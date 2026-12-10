@@ -170,22 +170,22 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
       {/* Frosted Glassmorphic Sticky Header */}
       <header className="sticky top-0 z-30 surface-glass-light border-b border-white/80 px-4 pt-3.5 pb-3 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <button
               type="button"
               onClick={onBack}
               aria-label="Go back"
-              className="surface-neu min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-800 cursor-pointer"
+              className="surface-neu min-w-[40px] min-h-[40px] rounded-2xl flex items-center justify-center text-slate-800 cursor-pointer shrink-0"
             >
               <ChevronLeft size={20} />
             </button>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="font-display text-lg font-bold text-slate-900 leading-tight truncate">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <h1 className="font-display text-base font-bold text-slate-900 leading-tight truncate">
                   Notifications
                 </h1>
                 {unreadCount > 0 && (
-                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">
+                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold shrink-0 whitespace-nowrap">
                     {unreadCount} new
                   </span>
                 )}

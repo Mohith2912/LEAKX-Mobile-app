@@ -73,9 +73,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     const isConnected = state === 'Connected';
     const isDisconnected = state === 'Disconnected';
     return (
-      <div className="surface-neu flex-1 px-2.5 py-2.5 flex items-center gap-2">
+      <div className="surface-neu flex-1 min-w-0 px-2 py-2 flex items-center gap-1.5">
         <div
-          className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+          className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
             isConnected
               ? 'bg-emerald-500/15 text-emerald-700'
               : isDisconnected
@@ -83,9 +83,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 : 'bg-slate-200/80 text-slate-500'
           }`}
         >
-          <Icon size={14} />
+          <Icon size={13} />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold text-slate-800 leading-tight truncate">{label}</p>
           <p
             className={`font-mono-tech text-[9px] font-semibold leading-tight truncate ${
@@ -102,19 +102,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   return (
     <div className="w-full h-full min-h-0 bg-[#EEF2F7] text-slate-900 flex flex-col overflow-y-auto select-none relative">
       {/* Obsidian Glassmorphic Header */}
-      <header className="relative bg-[#070D19] text-white px-5 pt-4 pb-6 rounded-b-[32px] shadow-[0_18px_40px_-14px_rgba(7,13,25,0.65)] shrink-0 overflow-hidden">
+      <header className="relative bg-[#070D19] text-white px-4 pt-4 pb-5 rounded-b-[30px] shadow-[0_18px_40px_-14px_rgba(7,13,25,0.65)] shrink-0 overflow-hidden">
         {/* Ambient Header Blobs */}
         <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
 
-        <div className="relative flex items-center justify-between mb-4 z-10">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="surface-glass-dark w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
+        <div className="relative flex items-center justify-between gap-2 mb-4 z-10">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="surface-glass-dark w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
               <LeakXLogo size="sm" showText={false} />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium text-cyan-300/90 leading-tight">{greeting},</p>
-              <h1 className="font-display text-base font-bold tracking-tight truncate">{userName}</h1>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-medium text-cyan-300/90 leading-tight truncate">{greeting},</p>
+              <h1 className="font-display text-sm font-bold tracking-tight truncate">{userName}</h1>
             </div>
           </div>
 
@@ -123,19 +123,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               type="button"
               onClick={handleRefresh}
               aria-label="Refresh telemetry"
-              className="surface-glass-dark w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
+              className="surface-glass-dark w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
             >
-              <RefreshCw size={15} className={isRefreshing ? 'animate-spin' : ''} />
+              <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('notifications')}
               aria-label="Notifications"
-              className="surface-glass-dark relative w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
+              className="surface-glass-dark relative w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
             >
-              <Bell size={17} />
+              <Bell size={16} />
               {unreadNotifsCount > 0 && (
-                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white font-mono-tech text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-red-500 text-white font-mono-tech text-[9px] font-bold flex items-center justify-center">
                   {unreadNotifsCount}
                 </span>
               )}
@@ -144,17 +144,17 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               type="button"
               onClick={() => onNavigate('settings')}
               aria-label="Settings"
-              className="surface-glass-dark w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
+              className="surface-glass-dark w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
             >
-              <Settings size={16} />
+              <Settings size={15} />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('profile')}
               aria-label="Profile"
-              className="surface-glass-dark w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
+              className="surface-glass-dark w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
             >
-              <User size={16} />
+              <User size={15} />
             </button>
           </div>
         </div>

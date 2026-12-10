@@ -201,8 +201,8 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack }) => {
           </div>
 
           {/* Interactive Bars */}
-          <div className="surface-neu-inset p-3">
-            <div className="flex items-end justify-between gap-1.5 h-36">
+          <div className="surface-neu-inset p-2.5">
+            <div className="flex items-end justify-between gap-1 h-36">
               {activeDataList.map((pt, idx) => {
                 const pct = Math.max(12, Math.round((pt.kg / maxKg) * 100));
                 const isSelected = idx === safeIdx;
@@ -211,11 +211,11 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack }) => {
                     key={pt.label}
                     type="button"
                     onClick={() => setSelectedIndex(idx)}
-                    className="flex-1 h-full flex flex-col items-center justify-end gap-1.5 cursor-pointer group"
+                    className="flex-1 min-w-0 h-full flex flex-col items-center justify-end gap-1.5 cursor-pointer group"
                   >
-                    <div className="w-full flex-1 flex items-end justify-center">
+                    <div className="w-full flex-1 flex items-end justify-center px-0.5">
                       <div
-                        className={`w-full max-w-[22px] rounded-t-xl transition-all duration-300 ${
+                        className={`w-full max-w-[20px] rounded-t-lg transition-all duration-300 ${
                           isSelected
                             ? 'bg-gradient-to-t from-sky-600 to-cyan-400 shadow-[0_0_12px_rgba(14,165,233,0.45)]'
                             : 'bg-slate-300/90 group-hover:bg-sky-300'
@@ -224,7 +224,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack }) => {
                       />
                     </div>
                     <span
-                      className={`font-mono-tech text-[9px] ${
+                      className={`font-mono-tech text-[8.5px] tracking-tighter leading-none truncate max-w-full ${
                         isSelected ? 'font-bold text-sky-700' : 'text-slate-500'
                       }`}
                     >
