@@ -198,11 +198,23 @@
     }
   ],
   "refill": {
-    "autoBookingEnabled": true,
+    "autoBookingEnabled": false,
     "reminderLeadDays": 3,
     "preferredProvider": "Indane",
     "preferredCategory": "Domestic 14.2 kg",
     "bookings": [
+      {
+        "id": "ref-mxh5byit",
+        "referenceNumber": "IND-2026-13900",
+        "provider": "Indane",
+        "category": "Domestic 14.2 kg",
+        "priceInr": 903,
+        "deliveryAddress": "Test",
+        "consumerNumber": "IND-1",
+        "status": "Pending Provider Confirmation",
+        "isAutoBooked": true,
+        "createdAt": "2026-12-10T05:58:28.229Z"
+      },
       {
         "id": "ref-101",
         "referenceNumber": "IND-2026-99412",
@@ -218,6 +230,17 @@
     ]
   },
   "notifications": [
+    {
+      "id": "notif-mxh5byiu",
+      "title": "Refill Booking Submitted",
+      "message": "Indane (Domestic 14.2 kg) booking IND-2026-13900 submitted. Awaiting provider confirmation.",
+      "category": "Normal",
+      "categoryType": "refill",
+      "categoryLabel": "Refill",
+      "time": "Just now",
+      "isRead": false,
+      "actionType": "refill"
+    },
     {
       "id": "notif-mxh245nj",
       "title": "LEAKX ALERT: High Gas Leakage",

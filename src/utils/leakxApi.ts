@@ -98,6 +98,11 @@ export const leakxApi = {
         estimatedRemainingDays: number | null;
         totalSessionsThisMonth: number;
       };
+      usageDistribution: {
+        low: { percent: number; daysCount: number; totalKg: number; estimatedCostInr: number };
+        medium: { percent: number; daysCount: number; totalKg: number; estimatedCostInr: number };
+        high: { percent: number; daysCount: number; totalKg: number; estimatedCostInr: number };
+      };
       telemetry: DeviceStatus;
     }>('/api/usage'),
 
@@ -127,6 +132,8 @@ export const leakxApi = {
       reminderLeadDays: number;
       preferredProvider: 'Indane' | 'Bharatgas' | 'HP Gas';
       preferredCategory: 'Domestic 14.2 kg' | 'Commercial 19 kg' | 'Mini 5 kg';
+      defaultConsumerNumber?: string;
+      defaultDeliveryAddress?: string;
       bookings: RefillBooking[];
     }>('/api/refill'),
 
@@ -138,6 +145,12 @@ export const leakxApi = {
     consumerNumber: string;
     isAutoBooked?: boolean;
   }) => request<{ success: boolean; booking: RefillBooking }>('/api/refill/book', { method: 'POST', body: JSON.stringify(payload) }),
+
+  cancelRefillBooking: (id: string) =>
+    request<{ success: boolean; booking: RefillBooking }>(`/api/refill/bookings/${id}/cancel`, { method: 'POST' }),
+
+  confirmRefillDelivery: (id: string) =>
+    request<{ success: boolean; booking: RefillBooking; telemetry: DeviceStatus }>(`/api/refill/bookings/${id}/confirm-delivery`, { method: 'POST' }),
 
   updateAutoBooking: (payload: {
     autoBookingEnabled?: boolean;

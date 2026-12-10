@@ -140,6 +140,12 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
       setReminderLeadDays(refillData.reminderLeadDays || 5);
       setBookings(refillData.bookings || []);
 
+      if (refillData.defaultConsumerNumber) {
+        setConsumerNumber((prev) => prev || refillData.defaultConsumerNumber || '');
+      }
+      if (refillData.defaultDeliveryAddress) {
+        setDeliveryAddress((prev) => prev || refillData.defaultDeliveryAddress || '');
+      }
       if (profileRes?.user) {
         setConsumerNumber((prev) => prev || profileRes.user.consumerNumber || '');
         setDeliveryAddress((prev) => prev || profileRes.user.deliveryAddress || '');
@@ -367,62 +373,62 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
         )}
 
         {/* 1. Smart Refill Prediction Section */}
-        <section className="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+        <section className="surface-neu p-4">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <div>
-                <h2 className="text-base font-bold text-slate-900">Smart Refill Prediction</h2>
-                <p className="text-xs text-slate-600">
+              <div className="min-w-0">
+                <h2 className="font-display text-sm font-bold text-slate-900 truncate">Smart Refill Prediction</h2>
+                <p className="text-[11px] text-slate-600 truncate">
                   Data basis: {prediction.dataBasisDays} days
                 </p>
               </div>
             </div>
-            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200 shrink-0">
               Estimated
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-                <Flame className="w-3.5 h-3.5 text-orange-600" />
-                <span>Remaining LPG</span>
+            <div className="surface-neu-inset p-3 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 mb-1">
+                <Flame className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+                <span className="truncate">Remaining LPG</span>
               </div>
-              <p className="text-xl font-extrabold text-slate-900">
+              <p className="font-mono-tech text-lg font-extrabold text-slate-900">
                 {prediction.remainingKg.toFixed(2)} kg
               </p>
-              <p className="text-xs font-semibold text-slate-700 mt-0.5">
+              <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
                 {Math.round(prediction.remainingPercent)}% remaining
               </p>
             </div>
 
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-                <Clock className="w-3.5 h-3.5 text-sky-600" />
-                <span>Estimated Days Left</span>
+            <div className="surface-neu-inset p-3 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 mb-1">
+                <Clock className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                <span className="truncate">Days Left</span>
               </div>
-              <p className="text-xl font-extrabold text-slate-900">
+              <p className="font-mono-tech text-lg font-extrabold text-slate-900">
                 {prediction.estimatedRemainingDays !== null
                   ? `${prediction.estimatedRemainingDays} days`
                   : 'Not enough data'}
               </p>
-              <p className="text-xs font-semibold text-slate-600 mt-0.5">Estimated</p>
+              <p className="text-[11px] font-semibold text-slate-600 mt-0.5">Estimated</p>
             </div>
           </div>
 
-          <div className="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-slate-700" />
+          <div className="mt-3 surface-neu-inset p-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Calendar className="w-4 h-4 text-slate-700 shrink-0" />
               <span className="text-xs font-semibold text-slate-700">
                 Estimated Empty Date
               </span>
             </div>
-            <span className="text-sm font-bold text-slate-900">
+            <span className="font-mono-tech text-xs font-bold text-slate-900 whitespace-nowrap">
               {prediction.estimatedEmptyDate
-                ? `${prediction.estimatedEmptyDate} (Estimated)`
+                ? `${prediction.estimatedEmptyDate} (Est.)`
                 : 'Not enough data'}
             </span>
           </div>
@@ -624,13 +630,49 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                     <span className="font-bold text-slate-900">₹{booking.priceInr}</span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-600">
-                    <span>Consumer: {booking.consumerNumber}</span>
-                    <span>
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-600">
+                    <span className="truncate">Consumer: {booking.consumerNumber}</span>
+                    <span className="whitespace-nowrap">
                       {booking.isAutoBooked ? 'Auto-Booked' : 'Manual'} •{' '}
                       {new Date(booking.createdAt).toLocaleDateString()}
                     </span>
                   </div>
+
+                  {booking.status === 'Pending Provider Confirmation' && (
+                    <div className="flex gap-2 pt-1.5">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const res = await leakxApi.confirmRefillDelivery(booking.id);
+                            setBookings((prev) => prev.map((b) => (b.id === booking.id ? res.booking : b)));
+                            onRefillConfirmed?.();
+                            showToast('Delivery confirmed & new cylinder cycle started');
+                          } catch (err) {
+                            setErrorMsg(err instanceof Error ? err.message : 'Failed to confirm delivery');
+                          }
+                        }}
+                        className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        Confirm Delivery
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const res = await leakxApi.cancelRefillBooking(booking.id);
+                            setBookings((prev) => prev.map((b) => (b.id === booking.id ? res.booking : b)));
+                            showToast('Booking cancelled');
+                          } catch (err) {
+                            setErrorMsg(err instanceof Error ? err.message : 'Failed to cancel booking');
+                          }
+                        }}
+                        className="min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

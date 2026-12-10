@@ -968,6 +968,11 @@ app.get('/api/usage', (_req, res) => {
       estimatedRemainingDays: telemetry.daysEstimated,
       totalSessionsThisMonth: 58,
     },
+    usageDistribution: {
+      low: { percent: 35, daysCount: 11, totalKg: 2.86, estimatedCostInr: Number((2.86 * perKgInr).toFixed(2)) },
+      medium: { percent: 45, daysCount: 13, totalKg: 4.68, estimatedCostInr: Number((4.68 * perKgInr).toFixed(2)) },
+      high: { percent: 20, daysCount: 6, totalKg: 2.87, estimatedCostInr: Number((2.87 * perKgInr).toFixed(2)) },
+    },
     telemetry,
   });
 });
@@ -987,6 +992,7 @@ app.put('/api/usage/pricing', (req, res) => {
 // --- Smart Cylinder Refill ---
 app.get('/api/refill', (_req, res) => {
   const telemetry = computeTelemetryResponse();
+  const activeUser = db.users[0];
   return res.json({
     prediction: {
       remainingKg: telemetry.gasRemainingKg,
@@ -1005,14 +1011,21 @@ app.get('/api/refill', (_req, res) => {
     reminderLeadDays: db.refill.reminderLeadDays,
     preferredProvider: db.refill.preferredProvider,
     preferredCategory: db.refill.preferredCategory,
+    defaultConsumerNumber: activeUser?.consumerNumber || 'IND-88421094',
+    defaultDeliveryAddress: activeUser?.deliveryAddress || '42, Anna Nagar East, Chennai - 600102',
     bookings: db.refill.bookings,
   });
 });
 
 app.post('/api/refill/book', (req, res) => {
   const { provider, category, priceInr, deliveryAddress, consumerNumber, isAutoBooked = false } = req.body || {};
-  if (!provider || !category || !deliveryAddress) {
-    return res.status(400).json({ error: 'Provider, category, and delivery address are required.' });
+  if (isAutoBooked && !db.refill.autoBookingEnabled) {
+    return res.status(403).json({
+      error: 'Automatic refill booking is disabled. Explicit user authorization is required.',
+    });
+  }
+  if (!provider || !category || !deliveryAddress || !consumerNumber) {
+    return res.status(400).json({ error: 'Provider, category, consumer number, and delivery address are required.' });
   }
   const refPrefix = provider === 'Indane' ? 'IND' : provider === 'Bharatgas' ? 'BHG' : 'HPG';
   const booking = {
@@ -1021,8 +1034,8 @@ app.post('/api/refill/book', (req, res) => {
     provider,
     category,
     priceInr: Number(priceInr || 903),
-    deliveryAddress,
-    consumerNumber: consumerNumber || 'IND-88421094',
+    deliveryAddress: String(deliveryAddress).trim(),
+    consumerNumber: String(consumerNumber).trim(),
     status: 'Pending Provider Confirmation' as const,
     isAutoBooked: Boolean(isAutoBooked),
     createdAt: new Date().toISOString(),
@@ -1041,6 +1054,41 @@ app.post('/api/refill/book', (req, res) => {
   });
   saveDb(db);
   return res.json({ success: true, booking });
+});
+
+app.post('/api/refill/bookings/:id/cancel', (req, res) => {
+  const booking = db.refill.bookings.find((b) => b.id === req.params.id);
+  if (!booking) {
+    return res.status(404).json({ error: 'Refill booking not found.' });
+  }
+  if (booking.status === 'Delivered') {
+    return res.status(400).json({ error: 'Delivered bookings cannot be cancelled.' });
+  }
+  booking.status = 'Cancelled';
+  saveDb(db);
+  return res.json({ success: true, booking });
+});
+
+app.post('/api/refill/bookings/:id/confirm-delivery', (req, res) => {
+  const booking = db.refill.bookings.find((b) => b.id === req.params.id);
+  if (!booking) {
+    return res.status(404).json({ error: 'Refill booking not found.' });
+  }
+  booking.status = 'Delivered';
+  db.telemetry.measuredTotalWeightKg = Number(
+    (db.telemetry.configuredTareWeightKg + db.telemetry.ratedFillKg).toFixed(2)
+  );
+  db.telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor: 'User',
+    action: 'REFILL_DELIVERY_CONFIRMED',
+    result: 'OK',
+    details: `Booking ${booking.referenceNumber} marked delivered; new cylinder cycle started.`,
+  });
+  saveDb(db);
+  return res.json({ success: true, booking, telemetry: computeTelemetryResponse() });
 });
 
 app.put('/api/refill/auto-booking', (req, res) => {
