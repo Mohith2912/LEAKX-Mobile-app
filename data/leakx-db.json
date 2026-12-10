@@ -198,8 +198,8 @@
     }
   ],
   "refill": {
-    "autoBookingEnabled": false,
-    "reminderLeadDays": 5,
+    "autoBookingEnabled": true,
+    "reminderLeadDays": 3,
     "preferredProvider": "Indane",
     "preferredCategory": "Domestic 14.2 kg",
     "bookings": [
@@ -325,6 +325,22 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxh43x99",
+      "timestamp": "2026-12-10T05:24:13.725Z",
+      "actor": "User (SOS)",
+      "action": "EMERGENCY_ACTION",
+      "result": "LOGGED",
+      "details": "User initiated: Family Contact"
+    },
+    {
+      "id": "aud-mxh43rzf",
+      "timestamp": "2026-12-10T05:24:06.891Z",
+      "actor": "User (SOS)",
+      "action": "SOS_TRIGGERED",
+      "result": "LOGGED",
+      "details": "User triggered SOS alarm (Sensor reading: 2340 ppm)"
+    },
     {
       "id": "aud-mxh245oa",
       "timestamp": "2026-12-10T04:28:25.402Z",

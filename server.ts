@@ -913,13 +913,62 @@ app.put('/api/night-mode', (req, res) => {
   return res.json({ success: true, nightMode: db.nightMode });
 });
 
-// --- Usage & Cost Estimation ---
+// --- Usage & Cost Estimation (Sequenced Time-Series) ---
 app.get('/api/usage', (_req, res) => {
   const perKgInr = Number((db.pricing.cylinderPriceInr / db.pricing.ratedFillKg).toFixed(2));
+  const telemetry = computeTelemetryResponse();
+
+  const weeklySeries = [
+    { label: 'W1', consumedKg: 2.55, estimatedCostInr: Number((2.55 * perKgInr).toFixed(2)), sessionsCount: 14 },
+    { label: 'W2', consumedKg: 2.78, estimatedCostInr: Number((2.78 * perKgInr).toFixed(2)), sessionsCount: 16 },
+    { label: 'W3', consumedKg: 2.42, estimatedCostInr: Number((2.42 * perKgInr).toFixed(2)), sessionsCount: 13 },
+    { label: 'W4', consumedKg: 2.66, estimatedCostInr: Number((2.66 * perKgInr).toFixed(2)), sessionsCount: 15 },
+  ];
+
+  const monthlyRawKg = [
+    { month: 'Jan', consumedKg: 11.4, sessionsCount: 58 },
+    { month: 'Feb', consumedKg: 10.2, sessionsCount: 52 },
+    { month: 'Mar', consumedKg: 11.8, sessionsCount: 60 },
+    { month: 'Apr', consumedKg: 10.9, sessionsCount: 55 },
+    { month: 'May', consumedKg: 12.1, sessionsCount: 62 },
+    { month: 'Jun', consumedKg: 11.0, sessionsCount: 56 },
+    { month: 'Jul', consumedKg: 10.6, sessionsCount: 54 },
+    { month: 'Aug', consumedKg: 11.5, sessionsCount: 58 },
+    { month: 'Sep', consumedKg: 10.8, sessionsCount: 54 },
+    { month: 'Oct', consumedKg: 12.4, sessionsCount: 63 },
+    { month: 'Nov', consumedKg: 11.7, sessionsCount: 59 },
+    { month: 'Dec', consumedKg: 10.41, sessionsCount: 58 },
+  ];
+
+  const monthlySeries = monthlyRawKg.map((m) => ({
+    ...m,
+    estimatedCostInr: Number((m.consumedKg * perKgInr).toFixed(2)),
+  }));
+
+  const yearlySeries = [
+    { year: '2024', consumedKg: 132.5, estimatedCostInr: Number((132.5 * perKgInr).toFixed(2)) },
+    { year: '2025', consumedKg: 138.2, estimatedCostInr: Number((138.2 * perKgInr).toFixed(2)) },
+    { year: '2026 YTD', consumedKg: 134.81, estimatedCostInr: Number((134.81 * perKgInr).toFixed(2)) },
+  ];
+
+  const sortedSessions = [...db.sessions].sort((a, b) => b.date.localeCompare(a.date));
+
   return res.json({
     pricing: { ...db.pricing, perKgInr },
-    sessions: db.sessions,
-    telemetry: computeTelemetryResponse(),
+    sessions: sortedSessions,
+    weeklySeries,
+    monthlySeries,
+    yearlySeries,
+    summary: {
+      totalConsumedThisMonthKg: 10.41,
+      totalEstimatedCostThisMonthInr: Number((10.41 * perKgInr).toFixed(2)),
+      avgDailyKg: telemetry.averageDailyConsumptionKg,
+      remainingKg: telemetry.gasRemainingKg,
+      remainingPercent: telemetry.gasRemainingPercent,
+      estimatedRemainingDays: telemetry.daysEstimated,
+      totalSessionsThisMonth: 58,
+    },
+    telemetry,
   });
 });
 

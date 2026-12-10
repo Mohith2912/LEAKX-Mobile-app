@@ -4,21 +4,18 @@ import {
   AlertTriangle,
   Flame,
   Battery,
-  Tag,
-  Phone,
-  Power,
-  X,
   Truck,
   Wrench,
   TrendingUp,
   BellRing,
   Cpu,
   ShieldAlert,
-  ExternalLink,
   CheckCircle2,
   CheckCheck,
   Filter,
   MapPin,
+  X,
+  ArrowRight,
 } from 'lucide-react';
 import { sampleNotifications } from '../../data/mockData';
 import { NotificationItem, NotificationCategoryType } from '../../types';
@@ -29,24 +26,17 @@ interface NotificationsScreenProps {
   onEmergencyClick: () => void;
 }
 
-interface CategoryTab {
+const CATEGORY_TABS: Array<{
   id: NotificationCategoryType;
   label: string;
-  shortLabel?: string;
   icon: React.ReactNode;
-}
-
-const NOTIFICATION_CATEGORIES: CategoryTab[] = [
-  { id: 'alerts', label: 'Gas Alerts', shortLabel: 'Gas Alerts', icon: <ShieldAlert size={23} /> },
-  { id: 'refill', label: 'Refills', shortLabel: 'Refills', icon: <Truck size={23} /> },
-  { id: 'maintenance', label: 'Maintenance & Safety', shortLabel: 'Maintenance', icon: <Wrench size={23} /> },
-  { id: 'usage', label: 'Usage Insights', shortLabel: 'Usage', icon: <TrendingUp size={23} /> },
-  { id: 'device', label: 'Device Health', shortLabel: 'Device Health', icon: <Cpu size={23} /> },
-];
-
-const CATEGORY_TABS: CategoryTab[] = [
-  { id: 'all', label: 'All Notifications', shortLabel: 'All', icon: <BellRing size={23} /> },
-  ...NOTIFICATION_CATEGORIES,
+}> = [
+  { id: 'all', label: 'All', icon: <BellRing size={15} /> },
+  { id: 'alerts', label: 'Gas Alerts', icon: <ShieldAlert size={15} /> },
+  { id: 'refill', label: 'Refills', icon: <Truck size={15} /> },
+  { id: 'maintenance', label: 'Maintenance', icon: <Wrench size={15} /> },
+  { id: 'usage', label: 'Usage', icon: <TrendingUp size={15} /> },
+  { id: 'device', label: 'Devices', icon: <Cpu size={15} /> },
 ];
 
 export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
@@ -56,7 +46,6 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const [notifications, setNotifications] = useState<NotificationItem[]>(sampleNotifications);
   const [selectedCategory, setSelectedCategory] = useState<NotificationCategoryType>('all');
   const [onlyUnread, setOnlyUnread] = useState(false);
-  const [showUrgentBanner, setShowUrgentBanner] = useState(true);
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
 
   useEffect(() => {
@@ -70,6 +59,11 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
       .catch(() => {});
   }, []);
 
+  const triggerFeedback = (msg: string) => {
+    setActionFeedback(msg);
+    setTimeout(() => setActionFeedback(null), 2600);
+  };
+
   const markAllRead = async () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     try {
@@ -79,9 +73,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   };
 
   const markOneRead = async (id: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-    );
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
     try {
       await leakxApi.markNotificationRead(id);
     } catch {}
@@ -92,621 +84,309 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   };
 
-  const triggerFeedback = (msg: string) => {
-    setActionFeedback(msg);
-    setTimeout(() => {
-      setActionFeedback(null);
-    }, 2800);
-  };
-
   const handleNotificationAction = (item: NotificationItem, e: React.MouseEvent) => {
     e.stopPropagation();
     markOneRead(item.id);
-
     if (item.actionType === 'leak_alert') {
       onEmergencyClick();
     } else if (item.actionType === 'refill') {
-      triggerFeedback(`Refill action initiated for ${item.title}`);
+      triggerFeedback(`Refill action ready for ${item.title}`);
     } else if (item.actionType === 'battery') {
-      triggerFeedback('Opening Battery Replacement Guide');
-    } else if (item.actionType === 'connectivity') {
-      triggerFeedback('Checking device Bluetooth & Internet connectivity...');
+      triggerFeedback('Check device battery status in Dashboard');
     } else {
-      triggerFeedback(`Action triggered for ${item.title}`);
+      triggerFeedback(`Updated ${item.title}`);
     }
   };
 
-  const isAlertItem = (item: NotificationItem) => {
-    return (
-      item.categoryType === 'alerts' ||
-      item.category === 'Critical' ||
-      item.category === 'Urgent' ||
-      item.title.toLowerCase().includes('leak') ||
-      item.actionType === 'leak_alert'
-    );
-  };
+  const isAlertItem = (item: NotificationItem) =>
+    item.categoryType === 'alerts' ||
+    item.category === 'Critical' ||
+    item.category === 'Urgent' ||
+    item.actionType === 'leak_alert';
 
-  const getCategoryStyle = (id: NotificationCategoryType, isSelected: boolean) => {
-    if (isSelected) {
-      if (id === 'alerts') {
-        return {
-          iconBox: 'bg-red-100 text-red-600 border-red-300 ring-2 ring-red-500/25 shadow-xs',
-          indicator: 'bg-red-600 opacity-100',
-          label: 'text-red-950 font-bold',
-        };
-      }
-      return {
-        iconBox: 'bg-teal-100 text-teal-800 border-teal-300 ring-2 ring-teal-500/25 shadow-xs',
-        indicator: 'bg-teal-600 opacity-100',
-        label: 'text-teal-950 font-bold',
-      };
-    }
-
-    switch (id) {
-      case 'all':
-        return {
-          iconBox: 'bg-teal-50/70 text-teal-700 border-teal-100/80 hover:bg-teal-100/50',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-slate-600 font-medium group-hover:text-slate-900',
-        };
-      case 'alerts':
-        return {
-          iconBox: 'bg-red-50 text-red-600 border-red-200/80 hover:bg-red-100/60',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-red-700 font-medium group-hover:text-red-900',
-        };
-      case 'refill':
-        return {
-          iconBox: 'bg-amber-50 text-amber-700 border-amber-200/80 hover:bg-amber-100/60',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-slate-600 font-medium group-hover:text-slate-900',
-        };
-      case 'maintenance':
-        return {
-          iconBox: 'bg-slate-100 text-slate-700 border-slate-200/80 hover:bg-slate-200/60',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-slate-600 font-medium group-hover:text-slate-900',
-        };
-      case 'usage':
-        return {
-          iconBox: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 hover:bg-emerald-100/60',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-slate-600 font-medium group-hover:text-slate-900',
-        };
-      case 'device':
-        return {
-          iconBox: 'bg-sky-50 text-sky-700 border-sky-200/80 hover:bg-sky-100/60',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-slate-600 font-medium group-hover:text-slate-900',
-        };
-      default:
-        return {
-          iconBox: 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200/60',
-          indicator: 'bg-transparent opacity-0',
-          label: 'text-slate-600 font-medium group-hover:text-slate-900',
-        };
-    }
-  };
-
-  const getCategoryBadge = (category: string) => {
-    switch (category) {
-      case 'Critical':
-        return 'bg-red-100 text-red-800 border-red-300 font-extrabold uppercase tracking-wide';
-      case 'Urgent':
-        return 'bg-red-50 text-red-700 border-red-200 font-bold';
-      case 'Important':
-        return 'bg-amber-50 text-amber-700 border-amber-200 font-semibold';
-      case 'Normal':
-        return 'bg-sky-50 text-sky-700 border-sky-200 font-medium';
-      case 'Info':
-      default:
-        return 'bg-slate-100 text-slate-600 border-slate-200 font-medium';
-    }
-  };
-
-  const getCategoryTagStyle = (type?: NotificationCategoryType) => {
-    switch (type) {
-      case 'alerts':
-        return 'bg-red-50 text-red-700 border-red-200 font-semibold';
-      case 'refill':
-        return 'bg-amber-50 text-amber-700 border-amber-200 font-semibold';
-      case 'maintenance':
-        return 'bg-slate-100 text-slate-700 border-slate-200 font-semibold';
-      case 'usage':
-        return 'bg-teal-50 text-teal-700 border-teal-200 font-semibold';
-      case 'device':
-        return 'bg-sky-50 text-sky-700 border-sky-200 font-semibold';
-      default:
-        return 'bg-slate-50 text-slate-600 border-slate-200 font-medium';
-    }
-  };
-
-  const getNotificationIcon = (item: NotificationItem) => {
-    const isAlert = isAlertItem(item);
-    if (isAlert) {
+  const getIconBadge = (item: NotificationItem) => {
+    if (isAlertItem(item)) {
       return (
-        <div className="w-10 h-10 rounded-xl bg-red-100 border border-red-200 flex items-center justify-center text-red-600 shrink-0 shadow-2xs">
-          <AlertTriangle size={19} />
+        <div className="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <AlertTriangle size={20} />
         </div>
       );
     }
-    if (item.categoryType === 'refill' || item.title.includes('Refill') || item.title.includes('Gas Low')) {
+    if (item.categoryType === 'refill') {
       return (
-        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 shrink-0 shadow-2xs">
-          <Flame size={19} />
+        <div className="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <Flame size={20} />
         </div>
       );
     }
-    if (item.categoryType === 'maintenance' || item.title.includes('Maintenance') || item.title.includes('Hose')) {
+    if (item.categoryType === 'device') {
       return (
-        <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-600 shrink-0 shadow-2xs">
-          <Wrench size={19} />
+        <div className="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          {item.title.toLowerCase().includes('battery') ? <Battery size={20} /> : <Cpu size={20} />}
         </div>
       );
     }
-    if (item.categoryType === 'usage' || item.title.includes('Milestone') || item.title.includes('Insight')) {
+    if (item.categoryType === 'usage') {
       return (
-        <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-teal-600 shrink-0 shadow-2xs">
-          <TrendingUp size={19} />
-        </div>
-      );
-    }
-    if (item.categoryType === 'device' || item.title.includes('Firmware') || item.title.includes('Battery')) {
-      return (
-        <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/80 flex items-center justify-center text-sky-600 shrink-0 shadow-2xs">
-          {item.title.includes('Battery') ? <Battery size={19} /> : <Cpu size={19} />}
+        <div className="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <TrendingUp size={20} />
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0 shadow-2xs">
-        <Tag size={19} />
+      <div className="w-11 h-11 rounded-2xl bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <Wrench size={19} />
       </div>
     );
   };
 
-  // Filtered and sorted notifications: critical & emergency alerts first, followed by other notifications
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const criticalAlert = notifications.find((n) => isAlertItem(n) && !n.isRead);
+
   const displayNotifications = [...notifications]
     .filter((item) => {
-      const matchesCategory =
-        selectedCategory === 'all' || item.categoryType === selectedCategory;
+      const matchesCat = selectedCategory === 'all' || item.categoryType === selectedCategory;
       const matchesUnread = !onlyUnread || !item.isRead;
-      return matchesCategory && matchesUnread;
+      return matchesCat && matchesUnread;
     })
     .sort((a, b) => {
-      const aIsAlert = isAlertItem(a);
-      const bIsAlert = isAlertItem(b);
-      if (aIsAlert && !bIsAlert) return -1;
-      if (!aIsAlert && bIsAlert) return 1;
-
-      // Severity ranking: Critical > Urgent > Important > Normal > Info
-      const severityScore: Record<string, number> = {
-        Critical: 0,
-        Urgent: 1,
-        Important: 2,
-        Normal: 3,
-        Info: 4,
-      };
-      const scoreA = severityScore[a.category] ?? 10;
-      const scoreB = severityScore[b.category] ?? 10;
-      if (scoreA !== scoreB) return scoreA - scoreB;
-
-      // Unread items before read items
-      if (!a.isRead && b.isRead) return -1;
-      if (a.isRead && !b.isRead) return 1;
-
+      const aAlert = isAlertItem(a);
+      const bAlert = isAlertItem(b);
+      if (aAlert !== bAlert) return aAlert ? -1 : 1;
+      if (a.isRead !== b.isRead) return a.isRead ? 1 : -1;
       return 0;
     });
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
-
-  const getCategoryCount = (catId: NotificationCategoryType) => {
-    if (catId === 'all') return notifications.length;
-    return notifications.filter((n) => n.categoryType === catId).length;
-  };
-
-  const getCategoryUnreadCount = (catId: NotificationCategoryType) => {
-    if (catId === 'all') return unreadCount;
-    return notifications.filter((n) => n.categoryType === catId && !n.isRead).length;
-  };
-
   return (
-    <div className="w-full h-full bg-[#f8fafc] text-slate-800 flex flex-col select-none overflow-y-auto overflow-x-hidden pb-12">
-      {/* Top Notification Feedback Toast */}
+    <div className="w-full h-full min-h-0 bg-[#EEF2F7] text-slate-900 flex flex-col select-none overflow-y-auto pb-10">
+      {/* Feedback Toast */}
       {actionFeedback && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white text-xs px-4 py-2.5 rounded-full shadow-xl flex items-center space-x-2 border border-slate-700 animate-in fade-in slide-in-from-top duration-200">
-          <CheckCircle2 size={14} className="text-emerald-400" />
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+          <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
           <span>{actionFeedback}</span>
         </div>
       )}
 
-      {/* Sticky Header Section */}
-      <div className="bg-white border-b border-slate-100 sticky top-0 z-30 shadow-xs">
-        {/* Top Header Row: Back Button + Title Block (2-line) + Compact Actions */}
-        <div className="px-3.5 sm:px-4 pt-3 pb-2.5 flex items-center justify-between">
-          {/* Left Side: Back Button + 2-line Title Block */}
-          <div className="flex items-center space-x-3 min-w-0">
+      {/* Frosted Glassmorphic Sticky Header */}
+      <header className="sticky top-0 z-30 surface-glass-light border-b border-white/80 px-4 pt-3.5 pb-3 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
             <button
+              type="button"
               onClick={onBack}
               aria-label="Go back"
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 active:scale-95 transition-all cursor-pointer shrink-0"
+              className="surface-neu min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-800 cursor-pointer"
             >
               <ChevronLeft size={20} />
             </button>
-
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight">
-                Notifications
-              </h1>
-              <p className="text-[11px] sm:text-xs text-slate-400 font-medium leading-tight truncate">
-                {unreadCount > 0
-                  ? `${unreadCount} unread notification${unreadCount > 1 ? 's' : ''}`
-                  : 'All caught up'}
+              <div className="flex items-center gap-2">
+                <h1 className="font-display text-lg font-bold text-slate-900 leading-tight truncate">
+                  Notifications
+                </h1>
+                {unreadCount > 0 && (
+                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">
+                    {unreadCount} new
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-slate-600 truncate">
+                Safety alerts, battery &amp; refill updates
               </p>
             </div>
           </div>
 
-          {/* Right Side: Unread Filter Toggle + Compact Mark All Read */}
-          <div className="flex items-center space-x-2 shrink-0">
-            {/* Unread Only Filter Toggle */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
-              onClick={() => setOnlyUnread((prev) => !prev)}
-              title={onlyUnread ? 'Showing unread only (tap to show all)' : 'Filter by unread'}
-              aria-pressed={onlyUnread}
-              className={`h-9 px-2.5 sm:px-3 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border active:scale-95 shadow-2xs ${
+              type="button"
+              onClick={() => setOnlyUnread((v) => !v)}
+              aria-label="Toggle unread filter"
+              className={`min-h-[40px] px-3 rounded-2xl text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all ${
                 onlyUnread
-                  ? 'bg-teal-600 text-white border-teal-600'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200/60'
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'surface-neu text-slate-700'
               }`}
             >
-              <Filter
-                size={12}
-                className={onlyUnread ? 'text-white' : 'text-slate-500'}
-              />
-              <span className="text-[11px]">Unread</span>
-              {unreadCount > 0 && (
-                <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                    onlyUnread
-                      ? 'bg-white/20 text-white'
-                      : 'bg-slate-200 text-slate-700'
-                  }`}
-                >
-                  {unreadCount}
-                </span>
-              )}
+              <Filter size={13} />
+              <span>Unread</span>
             </button>
 
-            {/* Compact Mark All Read Icon Button */}
-            {unreadCount > 0 && (
+            <button
+              type="button"
+              onClick={markAllRead}
+              aria-label="Mark all read"
+              className="surface-neu min-w-[40px] min-h-[40px] rounded-2xl flex items-center justify-center text-slate-700 cursor-pointer"
+            >
+              <CheckCheck size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Claymorphic / Neumorphic Category Filter Strip */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          {CATEGORY_TABS.map((tab) => {
+            const active = selectedCategory === tab.id;
+            const isAlertTab = tab.id === 'alerts';
+            return (
               <button
-                onClick={markAllRead}
-                title="Mark all notifications as read"
-                aria-label="Mark all notifications as read"
-                className="h-9 px-2.5 sm:px-3 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border border-transparent active:scale-95 shadow-2xs"
+                key={tab.id}
+                type="button"
+                onClick={() => setSelectedCategory(tab.id)}
+                className={`min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+                  active
+                    ? isAlertTab
+                      ? 'surface-clay bg-gradient-to-r from-red-600 to-rose-600 text-white'
+                      : 'surface-clay-dark bg-slate-900 text-white'
+                    : 'surface-neu text-slate-700'
+                }`}
               >
-                <CheckCheck size={15} className="text-teal-600 shrink-0" />
-                <span className="text-[11px] font-medium hidden xs:inline">Mark All</span>
+                {tab.icon}
+                <span>{tab.label}</span>
               </button>
-            )}
-          </div>
+            );
+          })}
         </div>
+      </header>
 
-        {/* Horizontally Scrollable Row of Large Icon-Based Category Items */}
-        <div className="w-full border-t border-slate-100/90 bg-white">
-          <div
-            className="flex items-start gap-2.5 sm:gap-3 px-3.5 sm:px-4 pt-3 pb-2 overflow-x-auto no-scrollbar scroll-smooth"
-            style={{
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-              WebkitOverflowScrolling: 'touch',
-            }}
-          >
-            {CATEGORY_TABS.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              const count = getCategoryCount(cat.id);
-              const unread = getCategoryUnreadCount(cat.id);
-              const style = getCategoryStyle(cat.id, isSelected);
-
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className="flex flex-col items-center shrink-0 w-[68px] sm:w-[72px] cursor-pointer group text-center transition-all focus:outline-none"
-                  aria-pressed={isSelected}
-                  aria-label={`${cat.label} category filter (${count} notifications)`}
-                >
-                  {/* Large 48x48px Icon inside softly colored rounded-square background */}
-                  <div className="relative">
-                    <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all duration-150 ${style.iconBox}`}
-                    >
-                      {cat.icon}
-                    </div>
-
-                    {/* Unread count badge if unread > 0 */}
-                    {unread > 0 && (
-                      <span
-                        className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full text-[9px] font-extrabold flex items-center justify-center text-white ring-2 ring-white shadow-xs ${
-                          cat.id === 'alerts' ? 'bg-red-600' : 'bg-teal-600'
-                        }`}
-                      >
-                        {unread}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Category label directly underneath */}
-                  <span
-                    className={`text-[11px] leading-[1.2] mt-1.5 transition-colors line-clamp-2 h-[27px] flex items-center justify-center px-0.5 text-center break-words ${style.label}`}
-                  >
-                    {cat.label}
+      <div className="px-4 pt-4 space-y-3.5 flex-1">
+        {/* Glassmorphic Urgent Leak Spotlight Banner */}
+        {criticalAlert && (
+          <div className="rounded-[26px] bg-gradient-to-br from-[#7F1D1D] to-[#991B1B] p-4 text-white shadow-lg border border-red-400/30">
+            <div className="surface-glass-dark rounded-2xl p-3.5 space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ShieldAlert size={18} className="text-red-300 shrink-0" />
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-red-100">
+                    Active Safety Alert
                   </span>
-
-                  {/* Underline indicator */}
-                  <span
-                    className={`h-0.5 w-6 rounded-full mt-1 transition-all duration-200 ${style.indicator}`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <div className="p-4 space-y-3.5">
-        {/* Urgent Gas Leak Red Card Banner (Page 2 & 164) */}
-        {showUrgentBanner && (
-          <div className="bg-gradient-to-r from-red-600 via-red-600 to-rose-600 text-white rounded-3xl p-4 shadow-lg space-y-3 relative overflow-hidden">
-            <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center shrink-0 mt-0.5 shadow-inner">
-                <AlertTriangle size={20} className="text-white animate-pulse" />
-              </div>
-              <div className="flex-1 pr-4">
-                <div className="flex items-center space-x-2">
-                  <span className="text-[9px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md text-white">
-                    Emergency Alert
-                  </span>
-                  <span className="text-[10px] text-white/80">Active</span>
                 </div>
-                <h3 className="text-sm font-bold text-white tracking-tight mt-1">
-                  Gas Leak Detected!
-                </h3>
-                <p className="text-[11px] text-white/90 leading-tight mt-0.5">
-                  Auto-shutoff activated. Check regulator & hose immediately.
-                </p>
+                {criticalAlert.cutoffStatus && (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 text-[10px] font-bold">
+                    Cut-off: {criticalAlert.cutoffStatus}
+                  </span>
+                )}
               </div>
+              <p className="text-xs text-rose-50 leading-relaxed">{criticalAlert.message}</p>
               <button
-                onClick={() => setShowUrgentBanner(false)}
-                className="text-white/60 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
-                title="Dismiss"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button
+                type="button"
                 onClick={onEmergencyClick}
-                className="py-2.5 px-3 rounded-xl bg-white text-red-600 font-bold text-xs flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition-all cursor-pointer hover:bg-red-50"
+                className="w-full min-h-[42px] rounded-xl bg-white text-red-900 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform"
               >
-                <Phone size={14} />
-                <span>Emergency Call</span>
-              </button>
-
-              <button
-                onClick={async () => {
-                  try {
-                    await leakxApi.controlValve('EMERGENCY_OFF', 'NotificationsBanner');
-                    triggerFeedback('Emergency Valve Closure Confirmed.');
-                  } catch {
-                    triggerFeedback('Auto-shutoff valve command sent.');
-                  }
-                }}
-                className="py-2.5 px-3 rounded-xl bg-red-800/90 hover:bg-red-900 text-white font-bold text-xs flex items-center justify-center space-x-1.5 active:scale-95 transition-all cursor-pointer shadow-sm"
-              >
-                <Power size={14} />
-                <span>Shutoff Valve</span>
+                <span>Open Emergency SOS</span>
+                <ArrowRight size={14} />
               </button>
             </div>
           </div>
         )}
 
-        {/* Current Active Category Title & Count Header */}
-        <div className="flex items-center justify-between px-1">
-          <div className="flex items-center space-x-2">
-            <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-              {CATEGORY_TABS.find((t) => t.id === selectedCategory)?.label || 'All Notifications'}
-            </h2>
-            <span className="text-[11px] font-semibold text-slate-400">
-              ({displayNotifications.length})
-            </span>
+        {/* Notification List (Neumorphic Cards) */}
+        {displayNotifications.length === 0 ? (
+          <div className="surface-neu p-8 text-center space-y-2 mt-4">
+            <BellRing size={28} className="mx-auto text-slate-400" />
+            <p className="font-display text-sm font-bold text-slate-800">No notifications here</p>
+            <p className="text-xs text-slate-500">
+              {onlyUnread ? 'All notifications in this category have been read.' : 'You are completely caught up.'}
+            </p>
           </div>
-          {(selectedCategory !== 'all' || onlyUnread) && (
-            <button
-              onClick={() => {
-                setSelectedCategory('all');
-                setOnlyUnread(false);
-              }}
-              className="text-[11px] font-semibold text-emerald-600 hover:text-emerald-700 flex items-center space-x-1 cursor-pointer bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200"
-            >
-              <span>Reset Filters</span>
-              <X size={12} />
-            </button>
-          )}
-        </div>
-
-        {/* Notifications List */}
-        {displayNotifications.length > 0 ? (
-          <div className="space-y-3">
-            {displayNotifications.map((item) => {
-              const isAlert = isAlertItem(item);
-
-              return (
-                <div
-                  key={item.id}
-                  onClick={() => markOneRead(item.id)}
-                  className={`rounded-2xl p-4 transition-all relative border cursor-pointer hover:shadow-md ${
-                    isAlert
-                      ? item.isRead
-                        ? 'bg-white border-red-200/90 shadow-2xs'
-                        : 'bg-red-50/30 border-red-300 shadow-sm ring-1 ring-red-500/20'
-                      : item.isRead
-                        ? 'bg-white border-slate-200/80 shadow-xs'
-                        : 'bg-white border-emerald-200/90 shadow-sm ring-1 ring-emerald-500/10'
-                  }`}
-                >
-                  {/* Unread indicator ribbon */}
-                  {!item.isRead && (
-                    <span
-                      className={`absolute top-3.5 right-3.5 w-2.5 h-2.5 rounded-full ring-4 ${
-                        isAlert
-                          ? 'bg-red-600 ring-red-100'
-                          : 'bg-emerald-500 ring-emerald-50'
-                      }`}
-                    />
-                  )}
-
-                  <div className="flex items-start space-x-3.5">
-                    {/* Category Themed Icon */}
-                    {getNotificationIcon(item)}
-
-                    {/* Main Content */}
-                    <div className="flex-1 pr-6">
-                      {/* Category and Severity Badges */}
-                      <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                        {item.categoryLabel && (
-                          <span
-                            className={`text-[9px] font-bold px-2 py-0.5 rounded-md border ${getCategoryTagStyle(
-                              item.categoryType
-                            )}`}
-                          >
-                            {item.categoryLabel}
+        ) : (
+          displayNotifications.map((item) => {
+            const alert = isAlertItem(item);
+            return (
+              <article
+                key={item.id}
+                onClick={() => markOneRead(item.id)}
+                className={`surface-neu p-4 space-y-2.5 cursor-pointer border ${
+                  !item.isRead
+                    ? alert
+                      ? 'border-red-300'
+                      : 'border-sky-300'
+                    : 'border-transparent opacity-90'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
+                    {getIconBadge(item)}
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h2 className="font-display text-xs font-bold text-slate-900">
+                          {item.title}
+                        </h2>
+                        {!item.isRead && (
+                          <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[9px] font-bold">
+                            Unread
                           </span>
                         )}
                         <span
-                          className={`text-[9px] px-2 py-0.5 rounded-md border ${getCategoryBadge(
-                            item.category
-                          )}`}
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
+                            alert
+                              ? 'bg-red-100 text-red-800'
+                              : 'bg-slate-200/80 text-slate-700'
+                          }`}
                         >
-                          {item.category}
+                          {item.categoryLabel || item.category}
                         </span>
                       </div>
-
-                      <h4
-                        className={`text-xs ${
-                          item.isRead
-                            ? isAlert
-                              ? 'font-bold text-red-950'
-                              : 'font-semibold text-slate-800'
-                            : isAlert
-                              ? 'font-extrabold text-red-900'
-                              : 'font-bold text-slate-900'
-                        }`}
-                      >
-                        {item.title}
-                      </h4>
-
-                      <p className="text-[11.5px] text-slate-600 leading-relaxed mt-1">
-                        {item.message}
+                      <p className="font-mono-tech text-[10px] text-slate-500 mt-0.5">
+                        {item.time}
                       </p>
-
-                      {(item.locationLabel || item.deviceSource || item.cutoffStatus) && (
-                        <div className="flex flex-wrap gap-1.5 mt-2">
-                          {item.locationLabel && (
-                            <span className="inline-flex items-center space-x-1 text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-                              <MapPin size={10} />
-                              <span>{item.locationLabel}</span>
-                            </span>
-                          )}
-                          {item.deviceSource && (
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-                              Device: {item.deviceSource}
-                            </span>
-                          )}
-                          {item.cutoffStatus && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              Cut-off: {item.cutoffStatus}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100">
-                        <span className="text-[10px] text-slate-400 font-medium">
-                          {item.time}
-                        </span>
-
-                        {/* Quick Action Button if applicable */}
-                        <div className="flex items-center space-x-2">
-                          {item.actionLabel && (
-                            <button
-                              onClick={(e) => handleNotificationAction(item, e)}
-                              className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center space-x-1 border transition-colors cursor-pointer ${
-                                isAlert
-                                  ? item.actionType === 'leak_alert'
-                                    ? 'bg-red-600 hover:bg-red-700 text-white border-red-700 shadow-2xs'
-                                    : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'
-                                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
-                              }`}
-                            >
-                              <span>{item.actionLabel}</span>
-                              <ExternalLink size={10} />
-                            </button>
-                          )}
-
-                          <button
-                            onClick={(e) => removeNotification(item.id, e)}
-                            className="text-slate-300 hover:text-red-500 p-1 rounded-md transition-colors"
-                            title="Delete notification"
-                          >
-                            <X size={13} />
-                          </button>
-                        </div>
-                      </div>
                     </div>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => removeNotification(item.id, e)}
+                    aria-label="Dismiss notification"
+                    className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-400 hover:text-slate-700 shrink-0 cursor-pointer"
+                  >
+                    <X size={15} />
+                  </button>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          /* Empty State when no notification matches the filter */
-          <div className="bg-white rounded-3xl p-8 text-center border border-slate-200 shadow-xs space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
-              <BellRing size={22} />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-800">
-                No notifications found
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                There are currently no notifications in the selected category
-                {onlyUnread ? ' matching the unread filter' : ''}.
-              </p>
-            </div>
-            <div className="pt-2 flex justify-center space-x-2">
-              {onlyUnread && (
-                <button
-                  onClick={() => setOnlyUnread(false)}
-                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
-                >
-                  Show Read Notifications
-                </button>
-              )}
-              {selectedCategory !== 'all' && (
-                <button
-                  onClick={() => setSelectedCategory('all')}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
-                >
-                  View All Categories
-                </button>
-              )}
-            </div>
-          </div>
+
+                <p className="text-xs text-slate-700 leading-relaxed">{item.message}</p>
+
+                {/* Metadata chips (Location, Device Source, Cut-Off Status) */}
+                {(item.locationLabel || item.deviceSource || item.cutoffStatus) && (
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {item.locationLabel && (
+                      <span className="surface-neu-inset px-2.5 py-1 text-[10px] font-semibold text-slate-700 inline-flex items-center gap-1">
+                        <MapPin size={11} className="text-slate-500" />
+                        {item.locationLabel}
+                      </span>
+                    )}
+                    {item.deviceSource && (
+                      <span className="surface-neu-inset px-2.5 py-1 text-[10px] font-semibold text-slate-700">
+                        {item.deviceSource}
+                      </span>
+                    )}
+                    {item.cutoffStatus && (
+                      <span className="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-[10px] font-bold">
+                        Cut-off: {item.cutoffStatus}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {item.actionLabel && (
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={(e) => handleNotificationAction(item, e)}
+                      className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+                        alert
+                          ? 'surface-clay bg-red-600 text-white'
+                          : 'surface-clay bg-white text-slate-900'
+                      }`}
+                    >
+                      <span>{item.actionLabel}</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })
         )}
       </div>
     </div>
   );
 };
-

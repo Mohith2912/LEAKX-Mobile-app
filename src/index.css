@@ -157,6 +157,89 @@ section::-webkit-scrollbar {
   }
 }
 
+@keyframes leakx3DEntrance {
+  0% {
+    opacity: 0;
+    filter: blur(6px) drop-shadow(0 0 8px rgba(34, 211, 238, 0.2));
+    transform: perspective(900px) translate3d(42px, 12px, -280px) rotateY(-110deg) rotate(-6deg) scale(0.52);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0px) drop-shadow(0 0 28px rgba(34, 211, 238, 0.5));
+    transform: perspective(900px) translate3d(0, 0, 12px) rotateY(8deg) rotate(1deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) drop-shadow(0 0 24px rgba(20, 184, 166, 0.42));
+    transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes leakxGlassSweep {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leakxCircuitDraw {
+  0% {
+    stroke-dashoffset: 420;
+    opacity: 0.15;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+}
+
+@keyframes leakxWaveDrift {
+  0% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    border-radius: 55% 45% 35% 65% / 60% 40% 55% 45%;
+    transform: translate(12px, -10px) scale(1.06) rotate(8deg);
+  }
+  100% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-leakx-3d-entrance {
+  animation: leakx3DEntrance 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-leakx-glass-sweep {
+  animation: leakxGlassSweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+.animate-leakx-circuit {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: leakxCircuitDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-leakx-wave {
+  animation: leakxWaveDrift 8s ease-in-out infinite;
+}
+
 .animate-leakx-rotate {
   animation: leakxSlowRotate 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;

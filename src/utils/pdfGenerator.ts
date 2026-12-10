@@ -564,7 +564,7 @@ export const generateMonthlyUsageReportPDF = (data: MonthlyUsageReportParams) =>
       doc.setFont('helvetica', 'italic');
       doc.setFontSize(7.5);
       doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text(`* Showing first 16 days of ${data.daysInMonth} total days. Complete digital logs stored on LEAKX Cloud.`, 15, y + 4);
+      doc.text(`* Showing first 16 days of ${data.daysInMonth} total days. Complete digital logs stored on LEAKX Backend.`, 15, y + 4);
       y += 8;
     }
 

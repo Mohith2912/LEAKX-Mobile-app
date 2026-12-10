@@ -1,263 +1,165 @@
 import React, { useEffect, useState } from 'react';
 import { LeakXLogo } from '../common/LeakXLogo';
-import {
-  Radio,
-  Sliders,
-  Scale,
-  ShieldCheck,
-  ArrowRight,
-  RotateCcw,
-  Wifi,
-  Bluetooth,
-  Signal,
-} from 'lucide-react';
 
 interface SplashScreenProps {
   onFinish: () => void;
 }
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
-  // stage 0: Massive X materializes; stage 1: LEAK emerges from after X; stage 2: Full ecosystem active
-  const [stage, setStage] = useState<0 | 1 | 2>(0);
-  const [selectedNode, setSelectedNode] = useState<'sensor' | 'regulator' | 'stand'>('sensor');
-  const [userInteracted, setUserInteracted] = useState(false);
+  // 'circuits' -> 'outline' -> 'ignite'
+  const [phase, setPhase] = useState<'circuits' | 'outline' | 'ignite'>('circuits');
   const [exiting, setExiting] = useState(false);
 
-  const startSequence = () => {
-    setStage(0);
-    setExiting(false);
-  };
-
   useEffect(() => {
-    const t1 = setTimeout(() => setStage(1), 950);
-    const t2 = setTimeout(() => setStage(2), 2000);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
-  }, [stage === 0]);
+    const tOutline = setTimeout(() => setPhase('outline'), 850);
+    const tIgnite = setTimeout(() => setPhase('ignite'), 1750);
+    const tExit = setTimeout(() => setExiting(true), 4100);
+    const tFinish = setTimeout(() => onFinish(), 4550);
 
-  useEffect(() => {
-    if (userInteracted) return;
-    const exitTimer = setTimeout(() => setExiting(true), 4800);
-    const finishTimer = setTimeout(() => onFinish(), 5200);
     return () => {
-      clearTimeout(exitTimer);
-      clearTimeout(finishTimer);
+      clearTimeout(tOutline);
+      clearTimeout(tIgnite);
+      clearTimeout(tExit);
+      clearTimeout(tFinish);
     };
-  }, [userInteracted, onFinish]);
-
-  const nodeDetails = {
-    sensor: {
-      title: 'Bluetooth Gas Sensor',
-      metric: '12 ppm • Air: Good',
-      desc: 'Continuously monitors kitchen air and fires an instant BLE cut-off signal on leak detection.',
-    },
-    regulator: {
-      title: 'Smart Gas Regulator',
-      metric: '0.3s Auto Cut-Off',
-      desc: 'Receives the sensor signal and isolates LPG supply with physical valve-closure confirmation.',
-    },
-    stand: {
-      title: 'Smart Cylinder Stand',
-      metric: '9.5 kg (67%) • 25d left',
-      desc: 'Measures cylinder weight minus tare weight to track real consumption and predict empty date.',
-    },
-  };
+  }, [onFinish]);
 
   return (
     <div
-      className={`relative w-full h-full bg-[#050A14] text-white flex flex-col justify-between px-5 py-5 overflow-hidden select-none transition-opacity duration-400 ${
+      className={`relative w-full h-full bg-[#03090F] text-white flex flex-col items-center justify-center overflow-hidden select-none transition-opacity duration-450 ${
         exiting ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Volumetric Ambient Glow */}
-      <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 -right-20 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
+      {/* Subtle Deep Cyan Radial Core Glow */}
+      <div
+        className={`absolute w-80 h-80 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none transition-all duration-1000 ${
+          phase === 'ignite' ? 'scale-125 opacity-90' : phase === 'outline' ? 'scale-100 opacity-60' : 'scale-50 opacity-20'
+        }`}
+      />
 
-      {/* Top Controls */}
-      <div className="flex items-center justify-between z-10">
-        <button
-          type="button"
-          onClick={() => {
-            setUserInteracted(true);
-            startSequence();
-          }}
-          className="surface-glass-dark min-h-[38px] px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-[11px] font-semibold text-cyan-200 hover:text-white cursor-pointer active:scale-95 transition-transform"
-        >
-          <RotateCcw size={12} />
-          <span>Replay</span>
-        </button>
+      {/* 3D Perspective Cyber Floor Grid (appears on ignite, matching 00:05 of video) */}
+      <div
+        className={`absolute bottom-0 inset-x-0 h-[38%] pointer-events-none transition-opacity duration-1000 ${
+          phase === 'ignite' ? 'opacity-45' : 'opacity-10'
+        }`}
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(34,211,238,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,211,238,0.22) 1px, transparent 1px)',
+          backgroundSize: '36px 26px',
+          transform: 'perspective(340px) rotateX(62deg) scale(1.4)',
+          transformOrigin: 'bottom center',
+          maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 15%, rgba(0,0,0,0) 100%)',
+          WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 15%, rgba(0,0,0,0) 100%)',
+        }}
+      />
 
-        <button
-          type="button"
-          onClick={onFinish}
-          className="surface-glass-dark min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold text-white/90 hover:text-white cursor-pointer active:scale-95 transition-transform flex items-center gap-1"
-        >
-          <span>{userInteracted ? 'Enter App' : 'Skip'}</span>
-          <ArrowRight size={13} />
-        </button>
-      </div>
+      {/* Dense Glowing Cyan Circuit Board Traces Converging to Center (matching 00:01-00:03) */}
+      <svg
+        viewBox="0 0 390 844"
+        fill="none"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="cTrace" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="rgba(34,211,238,0.1)" />
+            <stop offset="60%" stopColor="rgba(34,211,238,0.95)" />
+            <stop offset="100%" stopColor="rgba(165,243,252,1)" />
+          </linearGradient>
+        </defs>
 
-      {/* Massive "X" -> "LEAKX" Emergence Stage */}
-      <div className="flex-1 flex flex-col items-center justify-center z-10 my-2">
-        {/* Massive Sculptural X Emblem */}
-        <div className="relative flex items-center justify-center mb-5">
-          <div
-            className={`absolute w-48 h-48 rounded-full border border-cyan-400/20 transition-all duration-700 ${
-              stage >= 1 ? 'scale-105 opacity-100' : 'scale-75 opacity-40'
-            }`}
-          />
-          <div
-            className="absolute w-40 h-40 rounded-full border border-dashed border-emerald-300/30 animate-spin"
-            style={{ animationDuration: '12s' }}
-          />
-          <div className="surface-glass-dark w-28 h-28 rounded-[28px] flex items-center justify-center relative overflow-hidden shadow-[0_0_60px_rgba(6,182,212,0.35)]">
-            {/* Precision X Blades */}
-            <svg viewBox="0 0 100 100" className="w-20 h-20 absolute opacity-35">
-              <defs>
-                <linearGradient id="xBlade" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#22D3EE" />
-                  <stop offset="100%" stopColor="#10B981" />
-                </linearGradient>
-              </defs>
-              <line x1="16" y1="16" x2="84" y2="84" stroke="url(#xBlade)" strokeWidth="10" strokeLinecap="round" />
-              <line x1="84" y1="16" x2="16" y2="84" stroke="url(#xBlade)" strokeWidth="10" strokeLinecap="round" />
-            </svg>
-            <div className="relative z-10 animate-leakx-rotate">
-              <LeakXLogo size="sm" showText={false} />
-            </div>
-          </div>
-        </div>
+        {/* Background subtle circuit grid */}
+        <g stroke="rgba(34,211,238,0.12)" strokeWidth="1">
+          <path d="M 40 0 V 180 L 110 250 H 165" />
+          <path d="M 350 0 V 160 L 280 230 H 225" />
+          <path d="M 0 300 H 85 L 135 350" />
+          <path d="M 390 310 H 305 L 255 360" />
+          <path d="M 45 844 V 660 L 115 590 H 165" />
+          <path d="M 345 844 V 650 L 275 580 H 225" />
+        </g>
 
-        {/* Title Emerging From After the X */}
-        <div className="flex items-center justify-center overflow-hidden px-3 py-1">
-          <div className="flex items-baseline">
-            <span
-              className={`font-display text-4xl font-bold tracking-[0.14em] text-white transition-all duration-700 ease-out ${
-                stage >= 1
-                  ? 'max-w-[180px] opacity-100 translate-x-0 mr-0.5'
-                  : 'max-w-0 opacity-0 translate-x-8 overflow-hidden'
-              }`}
-              style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
-            >
-              LEAK
-            </span>
-            <span
-              className={`font-display text-5xl font-extrabold bg-gradient-to-br from-cyan-300 via-teal-300 to-emerald-400 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(34,211,238,0.65)] transition-all duration-700 ${
-                stage === 0 ? 'scale-125' : 'scale-100'
-              }`}
-            >
-              X
-            </span>
-          </div>
-        </div>
+        {/* Active Animated Neon Cyan Circuit Traces */}
+        <g filter="url(#neonGlow)" stroke="url(#cTrace)" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M 75 0 V 140 L 135 200 V 325" className="animate-leakx-circuit" />
+          <path d="M 195 0 V 110 L 175 130 V 310" className="animate-leakx-circuit" style={{ animationDelay: '80ms' }} />
+          <path d="M 315 0 V 135 L 255 195 V 325" className="animate-leakx-circuit" style={{ animationDelay: '140ms' }} />
 
-        {/* Tagline Reveal */}
-        <p
-          className={`text-[11px] font-semibold tracking-[0.22em] uppercase text-cyan-300/90 mt-1 mb-5 transition-all duration-700 ${
-            stage >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-          }`}
-        >
-          Smart LPG Safety Ecosystem
-        </p>
+          <path d="M 0 230 H 75 L 135 290 H 160" className="animate-leakx-circuit" style={{ animationDelay: '100ms' }} />
+          <path d="M 390 230 H 315 L 255 290 H 230" className="animate-leakx-circuit" style={{ animationDelay: '160ms' }} />
 
-        {/* Interactive 3-Node Protection Showcase */}
+          <path d="M 0 420 H 95 L 130 385" className="animate-leakx-circuit" style={{ animationDelay: '200ms' }} />
+          <path d="M 390 420 H 295 L 260 385" className="animate-leakx-circuit" style={{ animationDelay: '220ms' }} />
+
+          <path d="M 0 580 H 85 L 140 525" className="animate-leakx-circuit" style={{ animationDelay: '260ms' }} />
+          <path d="M 390 580 H 305 L 250 525" className="animate-leakx-circuit" style={{ animationDelay: '280ms' }} />
+
+          <path d="M 85 844 V 690 L 145 630 V 520" className="animate-leakx-circuit" style={{ animationDelay: '180ms' }} />
+          <path d="M 195 844 V 720 L 210 705 V 535" className="animate-leakx-circuit" style={{ animationDelay: '240ms' }} />
+          <path d="M 305 844 V 690 L 245 630 V 520" className="animate-leakx-circuit" style={{ animationDelay: '300ms' }} />
+        </g>
+
+        {/* Glowing Circuit Junction Nodes */}
+        <g fill="#67E8F9" filter="url(#neonGlow)" className={`transition-opacity duration-500 ${phase === 'circuits' ? 'opacity-60' : 'opacity-100'}`}>
+          <circle cx="135" cy="200" r="3" />
+          <circle cx="255" cy="195" r="3" />
+          <circle cx="75" cy="230" r="2.5" />
+          <circle cx="315" cy="230" r="2.5" />
+          <circle cx="95" cy="420" r="3" />
+          <circle cx="295" cy="420" r="3" />
+          <circle cx="145" cy="630" r="3" />
+          <circle cx="245" cy="630" r="3" />
+        </g>
+      </svg>
+
+      {/* Center Exact LEAKX Logo Stage (Seamless Neon-Cyan Illumination on Dark Circuit Stage) */}
+      <div className="relative z-10 flex flex-col items-center justify-center">
+        {/* Charging Neon Energy Ring before Reveal */}
         <div
-          className={`w-full surface-glass-dark rounded-3xl p-3.5 space-y-3 transition-all duration-700 ${
-            stage >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          className={`absolute w-52 h-52 rounded-full border border-cyan-300/40 transition-all duration-700 pointer-events-none ${
+            phase === 'outline'
+              ? 'scale-100 opacity-90 shadow-[0_0_40px_rgba(34,211,238,0.45)]'
+              : phase === 'ignite'
+                ? 'scale-125 opacity-0'
+                : 'scale-50 opacity-0'
           }`}
+        />
+
+        {/* Exact Current Application LEAKX Logo with Dark-Stage Neon Cyan Illumination */}
+        <div
+          className={`relative transition-all duration-900 ease-out ${
+            phase === 'circuits'
+              ? 'opacity-0 scale-75 blur-sm'
+              : phase === 'outline'
+                ? 'opacity-70 scale-95 brightness-125'
+                : 'opacity-100 scale-105'
+          }`}
+          style={{
+            filter:
+              phase === 'ignite'
+                ? 'invert(1) hue-rotate(180deg) brightness(1.22) contrast(1.25) drop-shadow(0 0 26px rgba(34,211,238,0.9))'
+                : 'invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.15) drop-shadow(0 0 14px rgba(34,211,238,0.6))',
+            mixBlendMode: 'screen',
+          }}
         >
-          <div className="flex items-center justify-between text-[10px] font-mono-tech text-slate-300">
-            <span>TAP NODE TO INSPECT</span>
-            <span className="text-emerald-400 font-semibold">INTERACTIVE</span>
-          </div>
-
-          <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setUserInteracted(true);
-                setSelectedNode('sensor');
-              }}
-              className={`rounded-2xl p-2 text-center border cursor-pointer transition-all ${
-                selectedNode === 'sensor'
-                  ? 'bg-sky-500/25 border-sky-400 shadow-[0_0_18px_rgba(56,189,248,0.3)]'
-                  : 'bg-white/5 border-white/10 opacity-75 hover:opacity-100'
-              }`}
-            >
-              <Radio size={16} className="mx-auto text-sky-300 mb-1" />
-              <p className="text-[10px] font-bold text-white">Sensor</p>
-            </button>
-
-            <ArrowRight size={13} className="text-cyan-400 animate-leakx-signal" />
-
-            <button
-              type="button"
-              onClick={() => {
-                setUserInteracted(true);
-                setSelectedNode('regulator');
-              }}
-              className={`rounded-2xl p-2 text-center border cursor-pointer transition-all ${
-                selectedNode === 'regulator'
-                  ? 'bg-emerald-500/25 border-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.3)]'
-                  : 'bg-white/5 border-white/10 opacity-75 hover:opacity-100'
-              }`}
-            >
-              <Sliders size={16} className="mx-auto text-emerald-300 mb-1" />
-              <p className="text-[10px] font-bold text-white">Regulator</p>
-            </button>
-
-            <ArrowRight size={13} className="text-emerald-400 animate-leakx-signal" />
-
-            <button
-              type="button"
-              onClick={() => {
-                setUserInteracted(true);
-                setSelectedNode('stand');
-              }}
-              className={`rounded-2xl p-2 text-center border cursor-pointer transition-all ${
-                selectedNode === 'stand'
-                  ? 'bg-indigo-500/25 border-indigo-400 shadow-[0_0_18px_rgba(99,102,241,0.3)]'
-                  : 'bg-white/5 border-white/10 opacity-75 hover:opacity-100'
-              }`}
-            >
-              <Scale size={16} className="mx-auto text-indigo-300 mb-1" />
-              <p className="text-[10px] font-bold text-white">Stand</p>
-            </button>
-          </div>
-
-          {/* Selected Node Detail Card */}
-          <div className="rounded-2xl bg-white/10 border border-white/10 p-2.5 text-left">
-            <div className="flex items-center justify-between gap-2 mb-0.5">
-              <span className="font-display text-xs font-bold text-white">{nodeDetails[selectedNode].title}</span>
-              <span className="font-mono-tech text-[10px] text-cyan-300">{nodeDetails[selectedNode].metric}</span>
-            </div>
-            <p className="text-[11px] text-slate-300 leading-snug">{nodeDetails[selectedNode].desc}</p>
-          </div>
-
-          {/* 3 Supported Channels */}
-          <div className="flex items-center justify-between pt-1.5 border-t border-white/10 text-[10px] text-slate-300">
-            <span className="inline-flex items-center gap-1"><Wifi size={11} className="text-emerald-400" /> Internet</span>
-            <span className="inline-flex items-center gap-1"><Bluetooth size={11} className="text-sky-400" /> Bluetooth</span>
-            <span className="inline-flex items-center gap-1"><Signal size={11} className="text-indigo-400" /> SIM / GSM</span>
-          </div>
+          <LeakXLogo size="xl" showText={true} />
         </div>
       </div>
 
-      {/* Bottom Enter / Status Bar */}
-      <div className="z-10 space-y-2">
-        <button
-          type="button"
-          onClick={onFinish}
-          className="surface-clay-dark w-full min-h-[46px] rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-transform"
-        >
-          <ShieldCheck size={16} />
-          <span>Launch Smart Dashboard</span>
-          <ArrowRight size={15} />
-        </button>
-      </div>
+      {/* Minimal Skip Button */}
+      <button
+        type="button"
+        onClick={onFinish}
+        className="absolute bottom-7 right-6 z-20 px-4 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-cyan-400/25 text-cyan-100/80 hover:text-white text-xs font-semibold backdrop-blur-md cursor-pointer active:scale-95 transition-all"
+      >
+        Skip
+      </button>
     </div>
   );
 };

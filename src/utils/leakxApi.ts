@@ -86,6 +86,18 @@ export const leakxApi = {
     request<{
       pricing: { cylinderPriceInr: number; ratedFillKg: number; perKgInr: number };
       sessions: GasSession[];
+      weeklySeries: Array<{ label: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>;
+      monthlySeries: Array<{ month: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>;
+      yearlySeries: Array<{ year: string; consumedKg: number; estimatedCostInr: number }>;
+      summary: {
+        totalConsumedThisMonthKg: number;
+        totalEstimatedCostThisMonthInr: number;
+        avgDailyKg: number;
+        remainingKg: number;
+        remainingPercent: number;
+        estimatedRemainingDays: number | null;
+        totalSessionsThisMonth: number;
+      };
       telemetry: DeviceStatus;
     }>('/api/usage'),
 
