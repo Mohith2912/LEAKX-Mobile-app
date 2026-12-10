@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* Universal Scrollbar Removal across all browsers and devices */
+*,
+*::before,
+*::after,
+html,
+body,
+#root,
+div,
+main,
+section,
+article,
+aside,
+nav,
+ul,
+ol,
+li {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar,
+div::-webkit-scrollbar,
+main::-webkit-scrollbar,
+section::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'Fira Code', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Glassmorphism Surfaces */
+  .surface-glass-dark {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 16px 40px -12px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .surface-glass-light {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Claymorphism Surfaces (Soft 3D inflated tactile cards) */
+  .surface-clay {
+    border-radius: 24px;
+    box-shadow:
+      0 12px 24px -6px rgba(15, 23, 42, 0.12),
+      inset 0 3px 6px rgba(255, 255, 255, 0.85),
+      inset 0 -5px 10px rgba(15, 23, 42, 0.08);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  }
+
+  .surface-clay:active {
+    transform: scale(0.97);
+    box-shadow:
+      0 6px 14px -4px rgba(15, 23, 42, 0.14),
+      inset 0 2px 4px rgba(255, 255, 255, 0.65),
+      inset 0 -2px 6px rgba(15, 23, 42, 0.1);
+  }
+
+  .surface-clay-dark {
+    border-radius: 24px;
+    box-shadow:
+      0 16px 32px -8px rgba(2, 6, 23, 0.65),
+      inset 0 2px 4px rgba(255, 255, 255, 0.2),
+      inset 0 -6px 12px rgba(2, 6, 23, 0.45);
+  }
+
+  /* Neumorphism Surfaces (Soft embossed & debossed on #EEF2F7 canvas) */
+  .surface-neu {
+    background: linear-gradient(145deg, #f5f8fc, #e4e9f2);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      -6px -6px 14px rgba(255, 255, 255, 0.92),
+      6px 6px 14px rgba(148, 163, 184, 0.32);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .surface-neu:active {
+    box-shadow:
+      inset 3px 3px 7px rgba(148, 163, 184, 0.35),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+  }
+
+  .surface-neu-inset {
+    background: #e9eef6;
+    border-radius: 18px;
+    box-shadow:
+      inset 4px 4px 9px rgba(148, 163, 184, 0.35),
+      inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes leakxSlowRotate {
+  0% {
+    transform: rotate(0deg) scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes leakxPulseSignal {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(6px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes leakxFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-leakx-rotate {
+  animation: leakxSlowRotate 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-leakx-signal {
+  animation: leakxPulseSignal 1.4s ease-in-out infinite;
+}
+
+.animate-leakx-float {
+  animation: leakxFloat 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leakx-rotate,
+  .animate-leakx-signal,
+  .animate-leakx-float {
+    animation: none !important;
+  }
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #07090e;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+}

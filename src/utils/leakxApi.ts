@@ -1,0 +1,171 @@
+import {
+  DeviceStatus,
+  GasSession,
+  HardwareDevice,
+  LeakIncident,
+  NotificationItem,
+  RefillBooking,
+  SupportTicket,
+  UserProfile,
+} from '../types';
+
+async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options?.headers || {}),
+    },
+    ...options,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  return data as T;
+}
+
+export const leakxApi = {
+  // Auth & Profile
+  register: (payload: {
+    name: string;
+    email: string;
+    phone?: string;
+    password?: string;
+    deliveryAddress?: string;
+    consumerNumber?: string;
+    preferredProvider?: string;
+  }) => request<{ success: boolean; user: UserProfile }>('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+
+  login: (payload: { email: string; password?: string }) =>
+    request<{ success: boolean; user: UserProfile; token: string }>('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+
+  getProfile: (email?: string) =>
+    request<{ user: UserProfile }>(`/api/auth/profile${email ? `?email=${encodeURIComponent(email)}` : ''}`),
+
+  updateProfile: (payload: Partial<UserProfile> & { email?: string }) =>
+    request<{ success: boolean; user: UserProfile }>('/api/auth/profile', { method: 'PUT', body: JSON.stringify(payload) }),
+
+  // Devices & 5-digit pairing
+  getDevices: () => request<{ devices: HardwareDevice[] }>('/api/devices'),
+
+  pairDevice: (payload: { deviceId?: string; deviceType?: 'regulator' | 'sensor' | 'stand'; pairingCode: string }) =>
+    request<{ success: boolean; device: HardwareDevice }>('/api/devices/pair', { method: 'POST', body: JSON.stringify(payload) }),
+
+  deviceAction: (id: string, action: 'disconnect' | 'reconnect' | 'unpair' | 'replace', newPairingCode?: string) =>
+    request<{ success: boolean; device: HardwareDevice }>(`/api/devices/${id}/action`, {
+      method: 'POST',
+      body: JSON.stringify({ action, newPairingCode }),
+    }),
+
+  // Telemetry & Valve Control
+  getTelemetry: () => request<DeviceStatus>('/api/telemetry'),
+
+  controlValve: (action: 'GAS_ON' | 'GAS_OFF' | 'EMERGENCY_OFF' | 'TOGGLE_CHILD_LOCK' | 'TOGGLE_VALVE_LOCK' | 'CONFIRM_REFILL', actor = 'User') =>
+    request<{ success: boolean; commandState: string; telemetry: DeviceStatus }>('/api/control/valve', {
+      method: 'POST',
+      body: JSON.stringify({ action, actor }),
+    }),
+
+  triggerLeakTest: (active: boolean, severity: 'Low' | 'Medium' | 'High' = 'High') =>
+    request<{ success: boolean; telemetry: DeviceStatus }>('/api/telemetry/leak-test', {
+      method: 'POST',
+      body: JSON.stringify({ active, severity }),
+    }),
+
+  // Night Mode
+  getNightMode: () => request<{ enabled: boolean; startTime: string; endTime: string; dailySchedule: boolean }>('/api/night-mode'),
+
+  updateNightMode: (payload: { enabled?: boolean; startTime?: string; endTime?: string; dailySchedule?: boolean }) =>
+    request<{ success: boolean; nightMode: { enabled: boolean; startTime: string; endTime: string; dailySchedule: boolean } }>('/api/night-mode', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  // Usage & Pricing
+  getUsage: () =>
+    request<{
+      pricing: { cylinderPriceInr: number; ratedFillKg: number; perKgInr: number };
+      sessions: GasSession[];
+      telemetry: DeviceStatus;
+    }>('/api/usage'),
+
+  updatePricing: (cylinderPriceInr: number, ratedFillKg?: number) =>
+    request<{ success: boolean; pricing: { cylinderPriceInr: number; ratedFillKg: number } }>('/api/usage/pricing', {
+      method: 'PUT',
+      body: JSON.stringify({ cylinderPriceInr, ratedFillKg }),
+    }),
+
+  // Refill
+  getRefill: () =>
+    request<{
+      prediction: {
+        remainingKg: number;
+        remainingPercent: number;
+        estimatedRemainingDays: number | null;
+        estimatedEmptyDate: string | null;
+        dataBasisDays: number;
+        isEstimate: boolean;
+      };
+      providers: Array<{
+        id: string;
+        name: 'Indane' | 'Bharatgas' | 'HP Gas';
+        categories: Array<{ name: 'Domestic 14.2 kg' | 'Commercial 19 kg' | 'Mini 5 kg'; priceInr: number }>;
+      }>;
+      autoBookingEnabled: boolean;
+      reminderLeadDays: number;
+      preferredProvider: 'Indane' | 'Bharatgas' | 'HP Gas';
+      preferredCategory: 'Domestic 14.2 kg' | 'Commercial 19 kg' | 'Mini 5 kg';
+      bookings: RefillBooking[];
+    }>('/api/refill'),
+
+  bookRefill: (payload: {
+    provider: 'Indane' | 'Bharatgas' | 'HP Gas';
+    category: 'Domestic 14.2 kg' | 'Commercial 19 kg' | 'Mini 5 kg';
+    priceInr: number;
+    deliveryAddress: string;
+    consumerNumber: string;
+    isAutoBooked?: boolean;
+  }) => request<{ success: boolean; booking: RefillBooking }>('/api/refill/book', { method: 'POST', body: JSON.stringify(payload) }),
+
+  updateAutoBooking: (payload: {
+    autoBookingEnabled?: boolean;
+    reminderLeadDays?: number;
+    preferredProvider?: string;
+    preferredCategory?: string;
+  }) => request<{ success: boolean; autoBookingEnabled: boolean; reminderLeadDays: number }>('/api/refill/auto-booking', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  }),
+
+  // Notifications & Leaks
+  getNotifications: () => request<{ notifications: NotificationItem[]; unreadCount: number }>('/api/notifications'),
+  markNotificationRead: (id: string) => request<{ success: boolean }>(`/api/notifications/${id}/read`, { method: 'POST' }),
+  markAllNotificationsRead: () => request<{ success: boolean }>('/api/notifications/read-all', { method: 'POST' }),
+  getLeaks: () => request<{ leaks: LeakIncident[] }>('/api/leaks'),
+
+  // Support & Emergency
+  getSupportTickets: () => request<{ tickets: SupportTicket[] }>('/api/support'),
+  createSupportTicket: (payload: {
+    type: SupportTicket['type'];
+    subject: string;
+    description: string;
+    preferredDate?: string;
+  }) => request<{ success: boolean; ticket: SupportTicket }>('/api/support/tickets', { method: 'POST', body: JSON.stringify(payload) }),
+
+  logEmergency: (action: string, details: string) =>
+    request<{ success: boolean }>('/api/emergency/log', { method: 'POST', body: JSON.stringify({ action, details }) }),
+
+  // Manager
+  getManagerOverview: (role: 'user' | 'manager') =>
+    request<{
+      users: UserProfile[];
+      devices: HardwareDevice[];
+      telemetry: DeviceStatus;
+      leaks: LeakIncident[];
+      supportTickets: SupportTicket[];
+      bookings: RefillBooking[];
+      auditLog: Array<{ id: string; timestamp: string; actor: string; action: string; result: string; details: string }>;
+    }>('/api/manager/overview', {
+      headers: { 'x-leakx-role': role },
+    }),
+};

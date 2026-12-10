@@ -1,0 +1,6 @@
+{
+  "name": "LEAKX - Smart Gas Monitoring",
+  "description": "Smart LPG gas safety, real-time monitoring, auto-shutoff regulator, usage analytics and emergency response app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

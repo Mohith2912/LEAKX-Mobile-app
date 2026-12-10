@@ -1,0 +1,1137 @@
+import express from 'express';
+import { createServer as createViteServer } from 'vite';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+
+app.use(express.json({ limit: '10mb' }));
+
+// ============================================================================
+// LEAKX Persistent Backend Store (JSON file backed + in-memory cache)
+// ============================================================================
+const DATA_DIR = path.resolve(__dirname, 'data');
+const DB_FILE = path.resolve(DATA_DIR, 'leakx-db.json');
+
+interface DbState {
+  users: Array<{
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+    passwordHash: string;
+    role: 'user' | 'manager';
+    language: 'English' | 'Tamil' | 'Hindi';
+    kitchenLabel: string;
+    deliveryAddress: string;
+    consumerNumber: string;
+    preferredProvider: 'Indane' | 'Bharatgas' | 'HP Gas';
+    emergencyContactName: string;
+    emergencyContactPhone: string;
+    familyContactPhone: string;
+    notificationPrefs: {
+      pushEnabled: boolean;
+      smsEnabled: boolean;
+      inAppEnabled: boolean;
+    };
+  }>;
+  devices: Array<{
+    id: string;
+    type: 'regulator' | 'sensor' | 'stand';
+    name: string;
+    pairingCode: string;
+    isPaired: boolean;
+    connectionState: 'Connected' | 'Disconnected' | 'Unavailable';
+    batteryPercent: number;
+    lastSeenAt: string;
+    firmwareVersion: string;
+    locationLabel: string;
+  }>;
+  telemetry: {
+    measuredTotalWeightKg: number;
+    configuredTareWeightKg: number;
+    ratedFillKg: number;
+    averageDailyConsumptionKg: number;
+    dataBasisDays: number;
+    temperatureC: number;
+    gasFlowRate: number;
+    isChildLockActive: boolean;
+    isValveLocked: boolean;
+    regulator: {
+      valveState: 'Open' | 'Closed' | 'Unknown';
+      gasSupplyState: 'Active' | 'Isolated' | 'Unknown';
+      cutoffCommanded: boolean;
+      valveClosureConfirmed: boolean;
+      batteryPercent: number;
+      connections: {
+        internet: 'Connected' | 'Disconnected' | 'Unavailable';
+        bluetooth: 'Connected' | 'Disconnected' | 'Unavailable';
+        simGsm: 'Connected' | 'Disconnected' | 'Unavailable';
+        smsDeliveryStatus: 'Confirmed' | 'Pending' | 'Unavailable';
+      };
+      lastCommandState: 'idle' | 'pending' | 'confirmed' | 'failed' | 'timed-out' | 'rejected';
+      lastCommandMessage: string;
+    };
+    sensor: {
+      sensorState: 'Monitoring' | 'Leak Detected' | 'Offline';
+      leakageDetected: boolean;
+      severity: 'None' | 'Low' | 'Medium' | 'High';
+      ppmReading: number;
+      airQuality: 'Good' | 'Normal' | 'Poor';
+      batteryPercent: number;
+      bluetoothStatus: 'Connected' | 'Disconnected' | 'Unavailable';
+      internetStatus: 'Connected' | 'Disconnected' | 'Unavailable';
+      simGsmStatus: 'Connected' | 'Disconnected' | 'Unavailable';
+      isOn: boolean;
+      lastSignalToRegulator: {
+        timestamp: string;
+        severity: 'Low' | 'Medium' | 'High';
+        regulatorConfirmedCutOff: boolean;
+      } | null;
+    };
+    cylinderStand: {
+      batteryPercent: number;
+      connectionState: 'Connected' | 'Disconnected' | 'Unavailable';
+      isOn: boolean;
+      lastValidReadingAt: string;
+    };
+  };
+  nightMode: {
+    enabled: boolean;
+    startTime: string;
+    endTime: string;
+    dailySchedule: boolean;
+  };
+  pricing: {
+    cylinderPriceInr: number;
+    ratedFillKg: number;
+  };
+  sessions: Array<{
+    id: string;
+    date: string;
+    startTime: string;
+    endTime: string;
+    durationMinutes: number;
+    estimatedConsumedKg: number;
+    estimatedCostInr: number;
+    valveOpenConfirmed: boolean;
+    valveCloseConfirmed: boolean;
+  }>;
+  refill: {
+    autoBookingEnabled: boolean; // MUST be false by default per spec 10.4
+    reminderLeadDays: number;
+    preferredProvider: 'Indane' | 'Bharatgas' | 'HP Gas';
+    preferredCategory: 'Domestic 14.2 kg' | 'Commercial 19 kg' | 'Mini 5 kg';
+    bookings: Array<{
+      id: string;
+      referenceNumber: string;
+      provider: 'Indane' | 'Bharatgas' | 'HP Gas';
+      category: 'Domestic 14.2 kg' | 'Commercial 19 kg' | 'Mini 5 kg';
+      priceInr: number;
+      deliveryAddress: string;
+      consumerNumber: string;
+      status: 'Pending Provider Confirmation' | 'Confirmed' | 'Out for Delivery' | 'Delivered' | 'Cancelled';
+      isAutoBooked: boolean;
+      createdAt: string;
+    }>;
+  };
+  notifications: Array<{
+    id: string;
+    title: string;
+    message: string;
+    category: 'Critical' | 'Urgent' | 'Important' | 'Normal' | 'Info';
+    categoryType: 'alerts' | 'refill' | 'maintenance' | 'usage' | 'device';
+    categoryLabel: string;
+    time: string;
+    isRead: boolean;
+    actionType?: 'leak_alert' | 'refill' | 'battery' | 'connectivity' | 'night_mode' | 'usage';
+    actionLabel?: string;
+    locationLabel?: string;
+    deviceSource?: string;
+    cutoffStatus?: 'Confirmed' | 'Commanded' | 'Confirmation Unavailable';
+  }>;
+  leaks: Array<{
+    id: string;
+    date: string;
+    time: string;
+    duration: string;
+    locationLabel: string;
+    reportingDevice: string;
+    severity: 'Low' | 'Medium' | 'High';
+    cutoffCommanded: boolean;
+    valveClosureConfirmed: boolean;
+    actionTaken: string;
+    isResolved: boolean;
+  }>;
+  supportTickets: Array<{
+    id: string;
+    type: 'Service Booking' | 'Technician Support' | 'Technical Feedback' | 'General Support';
+    subject: string;
+    description: string;
+    preferredDate?: string;
+    status: 'Submitted' | 'Assigned' | 'In Progress' | 'Resolved';
+    createdAt: string;
+  }>;
+  auditLog: Array<{
+    id: string;
+    timestamp: string;
+    actor: string;
+    action: string;
+    result: string;
+    details: string;
+  }>;
+}
+
+function createInitialDb(): DbState {
+  const nowIso = new Date().toISOString();
+  return {
+    users: [
+      {
+        id: 'usr-aadhithya',
+        name: 'Aadhithya',
+        email: 'aadhi@email.com',
+        phone: '+91 98765 43210',
+        passwordHash: 'demo1234',
+        role: 'user',
+        language: 'English',
+        kitchenLabel: 'Kitchen',
+        deliveryAddress: '42, Anna Nagar East, Chennai - 600102',
+        consumerNumber: 'IND-88421094',
+        preferredProvider: 'Indane',
+        emergencyContactName: 'Priya (Family)',
+        emergencyContactPhone: '+91 98765 11223',
+        familyContactPhone: '+91 98765 44556',
+        notificationPrefs: {
+          pushEnabled: true,
+          smsEnabled: true,
+          inAppEnabled: true,
+        },
+      },
+      {
+        id: 'mgr-leakx-01',
+        name: 'LEAKX Operations Manager',
+        email: 'manager@leakx.in',
+        phone: '+91 90000 10001',
+        passwordHash: 'manager123',
+        role: 'manager',
+        language: 'English',
+        kitchenLabel: 'Operations HQ',
+        deliveryAddress: 'LEAKX Control Center, Chennai',
+        consumerNumber: 'MGR-001',
+        preferredProvider: 'Indane',
+        emergencyContactName: 'Fire & Safety Desk',
+        emergencyContactPhone: '101',
+        familyContactPhone: '112',
+        notificationPrefs: {
+          pushEnabled: true,
+          smsEnabled: true,
+          inAppEnabled: true,
+        },
+      },
+    ],
+    devices: [
+      {
+        id: 'dev-reg-01',
+        type: 'regulator',
+        name: 'Smart Gas Regulator',
+        pairingCode: '48291',
+        isPaired: true,
+        connectionState: 'Connected',
+        batteryPercent: 86,
+        lastSeenAt: nowIso,
+        firmwareVersion: 'v2.4.1',
+        locationLabel: 'Kitchen',
+      },
+      {
+        id: 'dev-sen-01',
+        type: 'sensor',
+        name: 'Bluetooth Gas Sensor',
+        pairingCode: '73915',
+        isPaired: true,
+        connectionState: 'Connected',
+        batteryPercent: 78,
+        lastSeenAt: nowIso,
+        firmwareVersion: 'v1.9.0',
+        locationLabel: 'Kitchen',
+      },
+      {
+        id: 'dev-std-01',
+        type: 'stand',
+        name: 'Smart Cylinder Stand',
+        pairingCode: '61402',
+        isPaired: true,
+        connectionState: 'Connected',
+        batteryPercent: 91,
+        lastSeenAt: nowIso,
+        firmwareVersion: 'v2.1.3',
+        locationLabel: 'Kitchen',
+      },
+    ],
+    telemetry: {
+      measuredTotalWeightKg: 24.8,
+      configuredTareWeightKg: 15.3,
+      ratedFillKg: 14.2,
+      averageDailyConsumptionKg: 0.38,
+      dataBasisDays: 30,
+      temperatureC: 28,
+      gasFlowRate: 0.0,
+      isChildLockActive: false,
+      isValveLocked: false,
+      regulator: {
+        valveState: 'Closed',
+        gasSupplyState: 'Isolated',
+        cutoffCommanded: false,
+        valveClosureConfirmed: true,
+        batteryPercent: 86,
+        connections: {
+          internet: 'Connected',
+          bluetooth: 'Connected',
+          simGsm: 'Connected',
+          smsDeliveryStatus: 'Confirmed',
+        },
+        lastCommandState: 'confirmed',
+        lastCommandMessage: 'Valve closed & physically confirmed by regulator.',
+      },
+      sensor: {
+        sensorState: 'Monitoring',
+        leakageDetected: false,
+        severity: 'None',
+        ppmReading: 12,
+        airQuality: 'Good',
+        batteryPercent: 78,
+        bluetoothStatus: 'Connected',
+        internetStatus: 'Unavailable',
+        simGsmStatus: 'Unavailable',
+        isOn: true,
+        lastSignalToRegulator: null,
+      },
+      cylinderStand: {
+        batteryPercent: 91,
+        connectionState: 'Connected',
+        isOn: true,
+        lastValidReadingAt: nowIso,
+      },
+    },
+    nightMode: {
+      enabled: true,
+      startTime: '9:00 PM',
+      endTime: '6:00 AM',
+      dailySchedule: true,
+    },
+    pricing: {
+      cylinderPriceInr: 903,
+      ratedFillKg: 14.2,
+    },
+    sessions: [
+      { id: 'ses-1', date: '2026-12-10', startTime: '07:15 AM', endTime: '08:05 AM', durationMinutes: 50, estimatedConsumedKg: 0.21, estimatedCostInr: 13.35, valveOpenConfirmed: true, valveCloseConfirmed: true },
+      { id: 'ses-2', date: '2026-12-09', startTime: '07:40 PM', endTime: '08:30 PM', durationMinutes: 50, estimatedConsumedKg: 0.22, estimatedCostInr: 13.99, valveOpenConfirmed: true, valveCloseConfirmed: true },
+      { id: 'ses-3', date: '2026-12-09', startTime: '07:30 AM', endTime: '08:10 AM', durationMinutes: 40, estimatedConsumedKg: 0.16, estimatedCostInr: 10.17, valveOpenConfirmed: true, valveCloseConfirmed: true },
+      { id: 'ses-4', date: '2026-12-08', startTime: '01:00 PM', endTime: '01:45 PM', durationMinutes: 45, estimatedConsumedKg: 0.19, estimatedCostInr: 12.08, valveOpenConfirmed: true, valveCloseConfirmed: true },
+      { id: 'ses-5', date: '2026-12-08', startTime: '08:00 PM', endTime: '08:35 PM', durationMinutes: 35, estimatedConsumedKg: 0.15, estimatedCostInr: 9.54, valveOpenConfirmed: true, valveCloseConfirmed: true },
+    ],
+    refill: {
+      autoBookingEnabled: false,
+      reminderLeadDays: 5,
+      preferredProvider: 'Indane',
+      preferredCategory: 'Domestic 14.2 kg',
+      bookings: [
+        {
+          id: 'ref-101',
+          referenceNumber: 'IND-2026-99412',
+          provider: 'Indane',
+          category: 'Domestic 14.2 kg',
+          priceInr: 903,
+          deliveryAddress: '42, Anna Nagar East, Chennai - 600102',
+          consumerNumber: 'IND-88421094',
+          status: 'Delivered',
+          isAutoBooked: false,
+          createdAt: '2026-11-15T10:20:00.000Z',
+        },
+      ],
+    },
+    notifications: [
+      {
+        id: 'notif-1',
+        title: 'Regulator Cut-Off Verified',
+        message: 'LEAKX ALERT: Historical test event in Kitchen on 02 Dec 2026 at 10:30 PM. Automatic cut-off: confirmed. Please keep away from the affected area and follow safety instructions.',
+        category: 'Critical',
+        categoryType: 'alerts',
+        categoryLabel: 'Safety Alert',
+        time: '02 Dec, 10:30 PM',
+        isRead: false,
+        actionType: 'leak_alert',
+        actionLabel: 'View Leak Log',
+        locationLabel: 'Kitchen',
+        deviceSource: 'Bluetooth Gas Sensor',
+        cutoffStatus: 'Confirmed',
+      },
+      {
+        id: 'notif-2',
+        title: 'Cylinder Refill Prediction',
+        message: 'Your LPG cylinder has 9.5 kg (67%) remaining — estimated 25 days left.',
+        category: 'Info',
+        categoryType: 'refill',
+        categoryLabel: 'Refill',
+        time: 'Today, 8:15 AM',
+        isRead: false,
+        actionType: 'refill',
+        actionLabel: 'Open Refill Centre',
+      },
+      {
+        id: 'notif-3',
+        title: 'Night Mode Active',
+        message: 'Night Mode daily schedule (9:00 PM – 6:00 AM) is armed. Valve remains closed until authorized.',
+        category: 'Normal',
+        categoryType: 'device',
+        categoryLabel: 'Automation',
+        time: 'Yesterday, 9:00 PM',
+        isRead: true,
+        actionType: 'night_mode',
+      },
+    ],
+    leaks: [
+      {
+        id: 'leak-01',
+        date: '2026-12-02',
+        time: '10:30 PM',
+        duration: '0.3s cut-off',
+        locationLabel: 'Kitchen',
+        reportingDevice: 'Bluetooth Gas Sensor',
+        severity: 'High',
+        cutoffCommanded: true,
+        valveClosureConfirmed: true,
+        actionTaken: 'Bluetooth signal triggered Smart Gas Regulator auto cut-off; physical valve closure confirmed.',
+        isResolved: true,
+      },
+      {
+        id: 'leak-02',
+        date: '2026-11-18',
+        time: '06:12 PM',
+        duration: '0.4s cut-off',
+        locationLabel: 'Kitchen',
+        reportingDevice: 'Bluetooth Gas Sensor',
+        severity: 'Low',
+        cutoffCommanded: true,
+        valveClosureConfirmed: true,
+        actionTaken: 'Minor vapour spike detected; valve isolated and user alerted via Push & SIM/GSM SMS.',
+        isResolved: true,
+      },
+    ],
+    supportTickets: [
+      {
+        id: 'tkt-1',
+        type: 'Service Booking',
+        subject: 'Annual Regulator Seal Inspection',
+        description: 'Routine annual safety inspection of Smart Gas Regulator and hose.',
+        preferredDate: '2026-12-18',
+        status: 'Assigned',
+        createdAt: '2026-12-05T09:00:00.000Z',
+      },
+    ],
+    auditLog: [
+      {
+        id: 'aud-1',
+        timestamp: nowIso,
+        actor: 'System',
+        action: 'TELEMETRY_SYNC',
+        result: 'OK',
+        details: 'Initial verified device state synchronized across Internet, Bluetooth & SIM/GSM.',
+      },
+    ],
+  };
+}
+
+function loadDb(): DbState {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (fs.existsSync(DB_FILE)) {
+      const raw = fs.readFileSync(DB_FILE, 'utf-8');
+      return JSON.parse(raw) as DbState;
+    }
+  } catch (e) {
+    console.warn('Could not read leakx-db.json, initializing fresh DB:', e);
+  }
+  const initial = createInitialDb();
+  saveDb(initial);
+  return initial;
+}
+
+function saveDb(state: DbState) {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(DB_FILE, JSON.stringify(state, null, 2), 'utf-8');
+  } catch (e) {
+    console.warn('Could not persist leakx-db.json:', e);
+  }
+}
+
+const db: DbState = loadDb();
+
+function computeTelemetryResponse() {
+  const { telemetry } = db;
+  const remainingLpgKg = Math.max(
+    0,
+    Number((telemetry.measuredTotalWeightKg - telemetry.configuredTareWeightKg).toFixed(2))
+  );
+  const rawPct = (remainingLpgKg / telemetry.ratedFillKg) * 100;
+  const remainingLpgPercent = Math.min(100, Math.max(0, Math.round(rawPct)));
+
+  const avgDaily = telemetry.averageDailyConsumptionKg;
+  const hasEnoughData = avgDaily > 0 && telemetry.dataBasisDays >= 3;
+  const estimatedRemainingDays = hasEnoughData
+    ? Math.max(0, Math.round(remainingLpgKg / avgDaily))
+    : null;
+
+  let estimatedEmptyDate: string | null = null;
+  if (estimatedRemainingDays !== null) {
+    const d = new Date();
+    d.setDate(d.getDate() + estimatedRemainingDays);
+    estimatedEmptyDate = d.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  const isValveOpen = telemetry.regulator.valveState === 'Open';
+  const status: 'Normal' | 'Warning' | 'Critical' = telemetry.sensor.leakageDetected
+    ? 'Critical'
+    : remainingLpgPercent <= 20
+      ? 'Warning'
+      : 'Normal';
+
+  return {
+    gasRemainingPercent: remainingLpgPercent,
+    gasRemainingKg: remainingLpgKg,
+    measuredTotalWeightKg: telemetry.measuredTotalWeightKg,
+    configuredTareWeightKg: telemetry.configuredTareWeightKg,
+    ratedFillKg: telemetry.ratedFillKg,
+    daysEstimated: estimatedRemainingDays,
+    estimatedEmptyDate,
+    averageDailyConsumptionKg: avgDaily,
+    dataBasisDays: telemetry.dataBasisDays,
+    batteryPercent: Math.min(
+      telemetry.regulator.batteryPercent,
+      telemetry.sensor.batteryPercent,
+      telemetry.cylinderStand.batteryPercent
+    ),
+    temperatureC: telemetry.temperatureC,
+    wifiSignal: telemetry.regulator.connections.internet === 'Connected' ? 'Strong' : 'Offline',
+    wifiRssi: telemetry.regulator.connections.internet === 'Connected' ? '-58 dBm' : 'N/A',
+    isValveOpen,
+    valveState: telemetry.regulator.valveState,
+    cutoffCommanded: telemetry.regulator.cutoffCommanded,
+    valveClosureConfirmed: telemetry.regulator.valveClosureConfirmed,
+    gasFlowRate: isValveOpen ? telemetry.gasFlowRate || 0.42 : 0.0,
+    isChildLockActive: telemetry.isChildLockActive,
+    isValveLocked: telemetry.isValveLocked,
+    isNightModeEnabled: db.nightMode.enabled,
+    nightModeStart: db.nightMode.startTime,
+    nightModeEnd: db.nightMode.endTime,
+    status,
+    connections: telemetry.regulator.connections,
+    regulator: telemetry.regulator,
+    sensor: telemetry.sensor,
+    cylinderStand: {
+      measuredTotalWeightKg: telemetry.measuredTotalWeightKg,
+      configuredTareWeightKg: telemetry.configuredTareWeightKg,
+      ratedFillKg: telemetry.ratedFillKg,
+      remainingLpgKg,
+      remainingLpgPercent,
+      batteryPercent: telemetry.cylinderStand.batteryPercent,
+      connectionState: telemetry.cylinderStand.connectionState,
+      isOn: telemetry.cylinderStand.isOn,
+      lastValidReadingAt: telemetry.cylinderStand.lastValidReadingAt,
+      isStale: false,
+    },
+    lastUpdatedAt: new Date().toISOString(),
+  };
+}
+
+// ============================================================================
+// API Routes
+// ============================================================================
+
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', service: 'LEAKX Smart LPG Safety Backend', timestamp: new Date().toISOString() });
+});
+
+// --- Auth & Profile ---
+app.post('/api/auth/register', (req, res) => {
+  const { name, email, phone, password, deliveryAddress, consumerNumber, preferredProvider } = req.body || {};
+  if (!name || !email) {
+    return res.status(400).json({ error: 'Name and email are required.' });
+  }
+  const existing = db.users.find((u) => u.email.toLowerCase() === String(email).toLowerCase());
+  if (existing) {
+    return res.status(409).json({ error: 'An account with this email already exists.' });
+  }
+  const newUser = {
+    id: `usr-${Date.now().toString(36)}`,
+    name: String(name).trim(),
+    email: String(email).trim(),
+    phone: String(phone || '+91 98765 43210'),
+    passwordHash: String(password || 'demo1234'),
+    role: 'user' as const,
+    language: 'English' as const,
+    kitchenLabel: 'Kitchen',
+    deliveryAddress: String(deliveryAddress || '42, Anna Nagar East, Chennai - 600102'),
+    consumerNumber: String(consumerNumber || 'IND-88421094'),
+    preferredProvider: (preferredProvider || 'Indane') as 'Indane' | 'Bharatgas' | 'HP Gas',
+    emergencyContactName: 'Family Contact',
+    emergencyContactPhone: '+91 98765 11223',
+    familyContactPhone: '+91 98765 44556',
+    notificationPrefs: { pushEnabled: true, smsEnabled: true, inAppEnabled: true },
+  };
+  db.users.push(newUser);
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor: newUser.email,
+    action: 'USER_REGISTERED',
+    result: 'OK',
+    details: `New user account registered for ${newUser.name}`,
+  });
+  saveDb(db);
+  const { passwordHash: _, ...safeUser } = newUser;
+  return res.json({ success: true, user: safeUser });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body || {};
+  const user = db.users.find((u) => u.email.toLowerCase() === String(email || '').toLowerCase());
+  if (!user) {
+    return res.status(401).json({ error: 'Invalid email or password.' });
+  }
+  if (password && user.passwordHash !== password) {
+    return res.status(401).json({ error: 'Invalid email or password.' });
+  }
+  const { passwordHash: _, ...safeUser } = user;
+  return res.json({ success: true, user: safeUser, token: `lx-tok-${user.id}` });
+});
+
+app.get('/api/auth/profile', (req, res) => {
+  const email = String(req.query.email || 'aadhi@email.com');
+  const user = db.users.find((u) => u.email.toLowerCase() === email.toLowerCase()) || db.users[0];
+  const { passwordHash: _, ...safeUser } = user;
+  return res.json({ user: safeUser });
+});
+
+app.put('/api/auth/profile', (req, res) => {
+  const { email, ...updates } = req.body || {};
+  const idx = db.users.findIndex((u) => u.email.toLowerCase() === String(email || 'aadhi@email.com').toLowerCase());
+  const targetIdx = idx >= 0 ? idx : 0;
+  db.users[targetIdx] = {
+    ...db.users[targetIdx],
+    ...updates,
+    role: db.users[targetIdx].role, // prevent privilege escalation
+  };
+  saveDb(db);
+  const { passwordHash: _, ...safeUser } = db.users[targetIdx];
+  return res.json({ success: true, user: safeUser });
+});
+
+// --- Devices & 5-Digit Pairing ---
+app.get('/api/devices', (_req, res) => {
+  return res.json({ devices: db.devices });
+});
+
+app.post('/api/devices/pair', (req, res) => {
+  const { deviceId, pairingCode, deviceType } = req.body || {};
+  const code = String(pairingCode || '').trim();
+
+  if (!/^\d{5}$/.test(code) || code === '00000') {
+    return res.status(400).json({
+      success: false,
+      error: 'Invalid pairing code. Please enter a valid 5-digit numeric device code (e.g. 48291).',
+    });
+  }
+
+  let device = db.devices.find((d) => d.id === deviceId || d.type === deviceType || d.pairingCode === code);
+  if (!device) {
+    return res.status(404).json({ success: false, error: 'Device not found for pairing.' });
+  }
+
+  device.pairingCode = code;
+  device.isPaired = true;
+  device.connectionState = 'Connected';
+  device.lastSeenAt = new Date().toISOString();
+
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor: 'User',
+    action: 'DEVICE_PAIRED',
+    result: 'OK',
+    details: `Paired ${device.name} with 5-digit code ${code}`,
+  });
+  saveDb(db);
+  return res.json({ success: true, device });
+});
+
+app.post('/api/devices/:id/action', (req, res) => {
+  const { id } = req.params;
+  const { action, newPairingCode } = req.body || {};
+  const device = db.devices.find((d) => d.id === id);
+  if (!device) {
+    return res.status(404).json({ error: 'Device not found.' });
+  }
+
+  if (action === 'disconnect') {
+    device.connectionState = 'Disconnected';
+  } else if (action === 'reconnect') {
+    if (!device.isPaired) {
+      return res.status(400).json({ error: 'Device must be paired before reconnecting.' });
+    }
+    device.connectionState = 'Connected';
+    device.lastSeenAt = new Date().toISOString();
+  } else if (action === 'unpair') {
+    device.isPaired = false;
+    device.connectionState = 'Disconnected';
+  } else if (action === 'replace') {
+    const code = String(newPairingCode || '').trim();
+    if (!/^\d{5}$/.test(code) || code === '00000') {
+      return res.status(400).json({ error: 'Replacement requires a valid 5-digit pairing code.' });
+    }
+    device.pairingCode = code;
+    device.isPaired = true;
+    device.connectionState = 'Connected';
+    device.lastSeenAt = new Date().toISOString();
+  } else {
+    return res.status(400).json({ error: 'Unsupported device action.' });
+  }
+
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor: 'User',
+    action: `DEVICE_${String(action).toUpperCase()}`,
+    result: 'OK',
+    details: `${device.name} (${device.id}) -> ${action}`,
+  });
+  saveDb(db);
+  return res.json({ success: true, device });
+});
+
+// --- Telemetry & Safety Control ---
+app.get('/api/telemetry', (_req, res) => {
+  return res.json(computeTelemetryResponse());
+});
+
+app.post('/api/control/valve', (req, res) => {
+  const { action, actor = 'User' } = req.body || {};
+  const { telemetry } = db;
+
+  if (action === 'GAS_ON') {
+    // Mandatory Safety Interlock (Section 18)
+    if (telemetry.sensor.leakageDetected) {
+      telemetry.regulator.lastCommandState = 'rejected';
+      telemetry.regulator.lastCommandMessage = 'BLOCKED: Active gas leakage detected. Clear leakage before opening valve.';
+      db.auditLog.unshift({
+        id: `aud-${Date.now().toString(36)}`,
+        timestamp: new Date().toISOString(),
+        actor,
+        action: 'GAS_ON',
+        result: 'REJECTED_INTERLOCK',
+        details: 'Blocked unsafe GAS_ON during active leakage condition.',
+      });
+      saveDb(db);
+      return res.status(409).json({
+        success: false,
+        commandState: 'rejected',
+        error: 'Safety Interlock: Gas ON blocked because an active gas leakage is detected.',
+        telemetry: computeTelemetryResponse(),
+      });
+    }
+    if (telemetry.isValveLocked) {
+      telemetry.regulator.lastCommandState = 'rejected';
+      telemetry.regulator.lastCommandMessage = 'BLOCKED: Valve safety lock is engaged.';
+      saveDb(db);
+      return res.status(409).json({
+        success: false,
+        commandState: 'rejected',
+        error: 'Safety Interlock: Valve Lock is active. Unlock valve before turning gas ON.',
+        telemetry: computeTelemetryResponse(),
+      });
+    }
+
+    telemetry.regulator.valveState = 'Open';
+    telemetry.regulator.gasSupplyState = 'Active';
+    telemetry.regulator.cutoffCommanded = false;
+    telemetry.regulator.valveClosureConfirmed = false;
+    telemetry.regulator.lastCommandState = 'confirmed';
+    telemetry.regulator.lastCommandMessage = 'Gas ON confirmed by Smart Gas Regulator.';
+    telemetry.gasFlowRate = 0.42;
+  } else if (action === 'GAS_OFF' || action === 'EMERGENCY_OFF') {
+    telemetry.regulator.valveState = 'Closed';
+    telemetry.regulator.gasSupplyState = 'Isolated';
+    telemetry.regulator.cutoffCommanded = true;
+    telemetry.regulator.valveClosureConfirmed = true;
+    telemetry.regulator.lastCommandState = 'confirmed';
+    telemetry.regulator.lastCommandMessage =
+      action === 'EMERGENCY_OFF'
+        ? 'EMERGENCY OFF: Gas supply isolated & physical valve closure confirmed.'
+        : 'Gas OFF confirmed: Gas supply isolated.';
+    telemetry.gasFlowRate = 0.0;
+    if (action === 'EMERGENCY_OFF') {
+      telemetry.isValveLocked = true;
+    }
+  } else if (action === 'TOGGLE_CHILD_LOCK') {
+    telemetry.isChildLockActive = !telemetry.isChildLockActive;
+  } else if (action === 'TOGGLE_VALVE_LOCK') {
+    telemetry.isValveLocked = !telemetry.isValveLocked;
+  } else if (action === 'CONFIRM_REFILL') {
+    // Start a new cylinder cycle cleanly without distorting consumption history
+    telemetry.measuredTotalWeightKg = Number((telemetry.configuredTareWeightKg + telemetry.ratedFillKg).toFixed(2));
+    telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
+    db.notifications.unshift({
+      id: `notif-${Date.now().toString(36)}`,
+      title: 'New Cylinder Cycle Started',
+      message: `Cylinder replacement confirmed. Stand weight: ${telemetry.measuredTotalWeightKg} kg (100% LPG).`,
+      category: 'Normal',
+      categoryType: 'refill',
+      categoryLabel: 'Refill',
+      time: 'Just now',
+      isRead: false,
+      actionType: 'refill',
+    });
+  } else {
+    return res.status(400).json({ error: 'Invalid control action.' });
+  }
+
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor,
+    action: String(action),
+    result: 'CONFIRMED',
+    details: telemetry.regulator.lastCommandMessage || `Executed ${action}`,
+  });
+  saveDb(db);
+  return res.json({
+    success: true,
+    commandState: 'confirmed',
+    telemetry: computeTelemetryResponse(),
+  });
+});
+
+// Hardware Leak Test / Clear Endpoint (for hardware verification)
+app.post('/api/telemetry/leak-test', (req, res) => {
+  const { active = true, severity = 'High' } = req.body || {};
+  const { telemetry } = db;
+  const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const dateStr = new Date().toISOString().split('T')[0];
+
+  if (active) {
+    telemetry.sensor.leakageDetected = true;
+    telemetry.sensor.sensorState = 'Leak Detected';
+    telemetry.sensor.severity = severity;
+    telemetry.sensor.ppmReading = severity === 'High' ? 1450 : severity === 'Medium' ? 680 : 280;
+    telemetry.sensor.airQuality = 'Poor';
+    // Hardware Sensor-to-Regulator Automatic Cut-Off
+    telemetry.regulator.valveState = 'Closed';
+    telemetry.regulator.gasSupplyState = 'Isolated';
+    telemetry.regulator.cutoffCommanded = true;
+    telemetry.regulator.valveClosureConfirmed = true;
+    telemetry.regulator.lastCommandState = 'confirmed';
+    telemetry.regulator.lastCommandMessage = 'Automatic leakage cut-off confirmed by Smart Gas Regulator.';
+    telemetry.gasFlowRate = 0.0;
+    telemetry.sensor.lastSignalToRegulator = {
+      timestamp: new Date().toISOString(),
+      severity,
+      regulatorConfirmedCutOff: true,
+    };
+
+    db.leaks.unshift({
+      id: `leak-${Date.now().toString(36)}`,
+      date: dateStr,
+      time: nowStr,
+      duration: '0.3s cut-off',
+      locationLabel: 'Kitchen',
+      reportingDevice: 'Bluetooth Gas Sensor',
+      severity,
+      cutoffCommanded: true,
+      valveClosureConfirmed: true,
+      actionTaken: 'Sensor sent Bluetooth leak signal; Smart Gas Regulator isolated supply.',
+      isResolved: false,
+    });
+
+    db.notifications.unshift({
+      id: `notif-${Date.now().toString(36)}`,
+      title: `LEAKX ALERT: ${severity} Gas Leakage`,
+      message: `LEAKX ALERT: Gas leakage detected in Kitchen on ${dateStr} at ${nowStr}. Automatic cut-off: confirmed. Please keep away from the affected area and follow the safety instructions.`,
+      category: 'Critical',
+      categoryType: 'alerts',
+      categoryLabel: 'Safety Alert',
+      time: 'Just now',
+      isRead: false,
+      actionType: 'leak_alert',
+      actionLabel: 'Emergency SOS',
+      locationLabel: 'Kitchen',
+      deviceSource: 'Bluetooth Gas Sensor',
+      cutoffStatus: 'Confirmed',
+    });
+  } else {
+    telemetry.sensor.leakageDetected = false;
+    telemetry.sensor.sensorState = 'Monitoring';
+    telemetry.sensor.severity = 'None';
+    telemetry.sensor.ppmReading = 12;
+    telemetry.sensor.airQuality = 'Good';
+    db.leaks = db.leaks.map((l) => ({ ...l, isResolved: true }));
+  }
+
+  saveDb(db);
+  return res.json({ success: true, telemetry: computeTelemetryResponse() });
+});
+
+// --- Night Mode ---
+app.get('/api/night-mode', (_req, res) => {
+  return res.json(db.nightMode);
+});
+
+app.put('/api/night-mode', (req, res) => {
+  const { enabled, startTime, endTime, dailySchedule } = req.body || {};
+  db.nightMode = {
+    enabled: typeof enabled === 'boolean' ? enabled : db.nightMode.enabled,
+    startTime: startTime || db.nightMode.startTime,
+    endTime: endTime || db.nightMode.endTime,
+    dailySchedule: typeof dailySchedule === 'boolean' ? dailySchedule : db.nightMode.dailySchedule,
+  };
+  saveDb(db);
+  return res.json({ success: true, nightMode: db.nightMode });
+});
+
+// --- Usage & Cost Estimation ---
+app.get('/api/usage', (_req, res) => {
+  const perKgInr = Number((db.pricing.cylinderPriceInr / db.pricing.ratedFillKg).toFixed(2));
+  return res.json({
+    pricing: { ...db.pricing, perKgInr },
+    sessions: db.sessions,
+    telemetry: computeTelemetryResponse(),
+  });
+});
+
+app.put('/api/usage/pricing', (req, res) => {
+  const { cylinderPriceInr, ratedFillKg } = req.body || {};
+  if (typeof cylinderPriceInr === 'number' && cylinderPriceInr > 0) {
+    db.pricing.cylinderPriceInr = cylinderPriceInr;
+  }
+  if (typeof ratedFillKg === 'number' && ratedFillKg > 0) {
+    db.pricing.ratedFillKg = ratedFillKg;
+  }
+  saveDb(db);
+  return res.json({ success: true, pricing: db.pricing });
+});
+
+// --- Smart Cylinder Refill ---
+app.get('/api/refill', (_req, res) => {
+  const telemetry = computeTelemetryResponse();
+  return res.json({
+    prediction: {
+      remainingKg: telemetry.gasRemainingKg,
+      remainingPercent: telemetry.gasRemainingPercent,
+      estimatedRemainingDays: telemetry.daysEstimated,
+      estimatedEmptyDate: telemetry.estimatedEmptyDate,
+      dataBasisDays: telemetry.dataBasisDays,
+      isEstimate: true,
+    },
+    providers: [
+      { id: 'indane', name: 'Indane', categories: [{ name: 'Domestic 14.2 kg', priceInr: 903 }, { name: 'Commercial 19 kg', priceInr: 1768 }, { name: 'Mini 5 kg', priceInr: 342 }] },
+      { id: 'bharatgas', name: 'Bharatgas', categories: [{ name: 'Domestic 14.2 kg', priceInr: 905 }, { name: 'Commercial 19 kg', priceInr: 1772 }, { name: 'Mini 5 kg', priceInr: 345 }] },
+      { id: 'hpgas', name: 'HP Gas', categories: [{ name: 'Domestic 14.2 kg', priceInr: 903 }, { name: 'Commercial 19 kg', priceInr: 1765 }, { name: 'Mini 5 kg', priceInr: 340 }] },
+    ],
+    autoBookingEnabled: db.refill.autoBookingEnabled,
+    reminderLeadDays: db.refill.reminderLeadDays,
+    preferredProvider: db.refill.preferredProvider,
+    preferredCategory: db.refill.preferredCategory,
+    bookings: db.refill.bookings,
+  });
+});
+
+app.post('/api/refill/book', (req, res) => {
+  const { provider, category, priceInr, deliveryAddress, consumerNumber, isAutoBooked = false } = req.body || {};
+  if (!provider || !category || !deliveryAddress) {
+    return res.status(400).json({ error: 'Provider, category, and delivery address are required.' });
+  }
+  const refPrefix = provider === 'Indane' ? 'IND' : provider === 'Bharatgas' ? 'BHG' : 'HPG';
+  const booking = {
+    id: `ref-${Date.now().toString(36)}`,
+    referenceNumber: `${refPrefix}-2026-${Math.floor(10000 + Math.random() * 89999)}`,
+    provider,
+    category,
+    priceInr: Number(priceInr || 903),
+    deliveryAddress,
+    consumerNumber: consumerNumber || 'IND-88421094',
+    status: 'Pending Provider Confirmation' as const,
+    isAutoBooked: Boolean(isAutoBooked),
+    createdAt: new Date().toISOString(),
+  };
+  db.refill.bookings.unshift(booking);
+  db.notifications.unshift({
+    id: `notif-${Date.now().toString(36)}`,
+    title: 'Refill Booking Submitted',
+    message: `${provider} (${category}) booking ${booking.referenceNumber} submitted. Awaiting provider confirmation.`,
+    category: 'Normal',
+    categoryType: 'refill',
+    categoryLabel: 'Refill',
+    time: 'Just now',
+    isRead: false,
+    actionType: 'refill',
+  });
+  saveDb(db);
+  return res.json({ success: true, booking });
+});
+
+app.put('/api/refill/auto-booking', (req, res) => {
+  const { autoBookingEnabled, reminderLeadDays, preferredProvider, preferredCategory } = req.body || {};
+  if (typeof autoBookingEnabled === 'boolean') {
+    db.refill.autoBookingEnabled = autoBookingEnabled;
+  }
+  if (typeof reminderLeadDays === 'number' && reminderLeadDays >= 1 && reminderLeadDays <= 15) {
+    db.refill.reminderLeadDays = reminderLeadDays;
+  }
+  if (preferredProvider) db.refill.preferredProvider = preferredProvider;
+  if (preferredCategory) db.refill.preferredCategory = preferredCategory;
+  saveDb(db);
+  return res.json({
+    success: true,
+    autoBookingEnabled: db.refill.autoBookingEnabled,
+    reminderLeadDays: db.refill.reminderLeadDays,
+  });
+});
+
+// --- Notifications & Leaks ---
+app.get('/api/notifications', (_req, res) => {
+  return res.json({
+    notifications: db.notifications,
+    unreadCount: db.notifications.filter((n) => !n.isRead).length,
+  });
+});
+
+app.post('/api/notifications/:id/read', (req, res) => {
+  const { id } = req.params;
+  db.notifications = db.notifications.map((n) => (n.id === id ? { ...n, isRead: true } : n));
+  saveDb(db);
+  return res.json({ success: true });
+});
+
+app.post('/api/notifications/read-all', (_req, res) => {
+  db.notifications = db.notifications.map((n) => ({ ...n, isRead: true }));
+  saveDb(db);
+  return res.json({ success: true });
+});
+
+app.get('/api/leaks', (_req, res) => {
+  return res.json({ leaks: db.leaks });
+});
+
+// --- Support & Emergency ---
+app.get('/api/support', (_req, res) => {
+  return res.json({ tickets: db.supportTickets });
+});
+
+app.post('/api/support/tickets', (req, res) => {
+  const { type, subject, description, preferredDate } = req.body || {};
+  if (!subject || !description) {
+    return res.status(400).json({ error: 'Subject and description are required.' });
+  }
+  const ticket = {
+    id: `tkt-${Date.now().toString(36)}`,
+    type: type || 'Technical Feedback',
+    subject,
+    description,
+    preferredDate,
+    status: 'Submitted' as const,
+    createdAt: new Date().toISOString(),
+  };
+  db.supportTickets.unshift(ticket);
+  saveDb(db);
+  return res.json({ success: true, ticket });
+});
+
+app.post('/api/emergency/log', (req, res) => {
+  const { action, details } = req.body || {};
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor: 'User (SOS)',
+    action: String(action || 'EMERGENCY_SOS'),
+    result: 'LOGGED',
+    details: String(details || 'Emergency SOS action triggered'),
+  });
+  saveDb(db);
+  return res.json({ success: true });
+});
+
+// --- Manager Access & Management (Role-Based) ---
+app.get('/api/manager/overview', (req, res) => {
+  const role = String(req.headers['x-leakx-role'] || req.query.role || 'user');
+  if (role !== 'manager') {
+    return res.status(403).json({ error: 'Manager role required to access operations console.' });
+  }
+  return res.json({
+    users: db.users.map(({ passwordHash: _, ...u }) => u),
+    devices: db.devices,
+    telemetry: computeTelemetryResponse(),
+    leaks: db.leaks,
+    supportTickets: db.supportTickets,
+    bookings: db.refill.bookings,
+    auditLog: db.auditLog.slice(0, 30),
+  });
+});
+
+// ============================================================================
+// Vite / Static Server Setup
+// ============================================================================
+async function startServer() {
+  const isDev = process.env.NODE_ENV !== 'production';
+
+  if (isDev) {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = fs.existsSync(path.resolve(__dirname, 'dist'))
+      ? path.resolve(__dirname, 'dist')
+      : path.resolve(process.cwd(), 'dist');
+
+    if (fs.existsSync(distPath)) {
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        const indexPath = path.resolve(distPath, 'index.html');
+        if (fs.existsSync(indexPath)) {
+          res.sendFile(indexPath);
+        } else {
+          res.status(200).send('LEAKX Application is compiling or starting up.');
+        }
+      });
+    } else {
+      console.warn(`Production dist folder not found at ${distPath}. Please run npm run build.`);
+      app.get('*', (_req, res) => {
+        res.status(200).send('LEAKX Application starting up.');
+      });
+    }
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`LEAKX Server listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+});

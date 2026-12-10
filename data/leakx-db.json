@@ -1,0 +1,353 @@
+{
+  "users": [
+    {
+      "id": "usr-aadhithya",
+      "name": "Aadhithya",
+      "email": "aadhi@email.com",
+      "phone": "+91 98765 43210",
+      "passwordHash": "demo1234",
+      "role": "user",
+      "language": "English",
+      "kitchenLabel": "Kitchen",
+      "deliveryAddress": "42, Anna Nagar East, Chennai - 600102",
+      "consumerNumber": "IND-88421094",
+      "preferredProvider": "Indane",
+      "emergencyContactName": "Priya (Family)",
+      "emergencyContactPhone": "+91 98765 11223",
+      "familyContactPhone": "+91 98765 44556",
+      "notificationPrefs": {
+        "pushEnabled": true,
+        "smsEnabled": true,
+        "inAppEnabled": true
+      }
+    },
+    {
+      "id": "mgr-leakx-01",
+      "name": "LEAKX Operations Manager",
+      "email": "manager@leakx.in",
+      "phone": "+91 90000 10001",
+      "passwordHash": "manager123",
+      "role": "manager",
+      "language": "English",
+      "kitchenLabel": "Operations HQ",
+      "deliveryAddress": "LEAKX Control Center, Chennai",
+      "consumerNumber": "MGR-001",
+      "preferredProvider": "Indane",
+      "emergencyContactName": "Fire & Safety Desk",
+      "emergencyContactPhone": "101",
+      "familyContactPhone": "112",
+      "notificationPrefs": {
+        "pushEnabled": true,
+        "smsEnabled": true,
+        "inAppEnabled": true
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "dev-reg-01",
+      "type": "regulator",
+      "name": "Smart Gas Regulator",
+      "pairingCode": "48291",
+      "isPaired": true,
+      "connectionState": "Connected",
+      "batteryPercent": 86,
+      "lastSeenAt": "2026-12-10T04:28:24.381Z",
+      "firmwareVersion": "v2.4.1",
+      "locationLabel": "Kitchen"
+    },
+    {
+      "id": "dev-sen-01",
+      "type": "sensor",
+      "name": "Bluetooth Gas Sensor",
+      "pairingCode": "73915",
+      "isPaired": true,
+      "connectionState": "Connected",
+      "batteryPercent": 78,
+      "lastSeenAt": "2026-12-10T04:28:24.381Z",
+      "firmwareVersion": "v1.9.0",
+      "locationLabel": "Kitchen"
+    },
+    {
+      "id": "dev-std-01",
+      "type": "stand",
+      "name": "Smart Cylinder Stand",
+      "pairingCode": "61402",
+      "isPaired": true,
+      "connectionState": "Connected",
+      "batteryPercent": 91,
+      "lastSeenAt": "2026-12-10T04:28:24.381Z",
+      "firmwareVersion": "v2.1.3",
+      "locationLabel": "Kitchen"
+    }
+  ],
+  "telemetry": {
+    "measuredTotalWeightKg": 24.8,
+    "configuredTareWeightKg": 15.3,
+    "ratedFillKg": 14.2,
+    "averageDailyConsumptionKg": 0.38,
+    "dataBasisDays": 30,
+    "temperatureC": 28,
+    "gasFlowRate": 0,
+    "isChildLockActive": false,
+    "isValveLocked": false,
+    "regulator": {
+      "valveState": "Closed",
+      "gasSupplyState": "Isolated",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
+      "batteryPercent": 86,
+      "connections": {
+        "internet": "Connected",
+        "bluetooth": "Connected",
+        "simGsm": "Connected",
+        "smsDeliveryStatus": "Confirmed"
+      },
+      "lastCommandState": "rejected",
+      "lastCommandMessage": "BLOCKED: Active gas leakage detected. Clear leakage before opening valve."
+    },
+    "sensor": {
+      "sensorState": "Monitoring",
+      "leakageDetected": false,
+      "severity": "None",
+      "ppmReading": 12,
+      "airQuality": "Good",
+      "batteryPercent": 78,
+      "bluetoothStatus": "Connected",
+      "internetStatus": "Unavailable",
+      "simGsmStatus": "Unavailable",
+      "isOn": true,
+      "lastSignalToRegulator": {
+        "timestamp": "2026-12-10T04:28:25.375Z",
+        "severity": "High",
+        "regulatorConfirmedCutOff": true
+      }
+    },
+    "cylinderStand": {
+      "batteryPercent": 91,
+      "connectionState": "Connected",
+      "isOn": true,
+      "lastValidReadingAt": "2026-12-10T04:28:24.381Z"
+    }
+  },
+  "nightMode": {
+    "enabled": true,
+    "startTime": "9:00 PM",
+    "endTime": "6:00 AM",
+    "dailySchedule": true
+  },
+  "pricing": {
+    "cylinderPriceInr": 903,
+    "ratedFillKg": 14.2
+  },
+  "sessions": [
+    {
+      "id": "ses-1",
+      "date": "2026-12-10",
+      "startTime": "07:15 AM",
+      "endTime": "08:05 AM",
+      "durationMinutes": 50,
+      "estimatedConsumedKg": 0.21,
+      "estimatedCostInr": 13.35,
+      "valveOpenConfirmed": true,
+      "valveCloseConfirmed": true
+    },
+    {
+      "id": "ses-2",
+      "date": "2026-12-09",
+      "startTime": "07:40 PM",
+      "endTime": "08:30 PM",
+      "durationMinutes": 50,
+      "estimatedConsumedKg": 0.22,
+      "estimatedCostInr": 13.99,
+      "valveOpenConfirmed": true,
+      "valveCloseConfirmed": true
+    },
+    {
+      "id": "ses-3",
+      "date": "2026-12-09",
+      "startTime": "07:30 AM",
+      "endTime": "08:10 AM",
+      "durationMinutes": 40,
+      "estimatedConsumedKg": 0.16,
+      "estimatedCostInr": 10.17,
+      "valveOpenConfirmed": true,
+      "valveCloseConfirmed": true
+    },
+    {
+      "id": "ses-4",
+      "date": "2026-12-08",
+      "startTime": "01:00 PM",
+      "endTime": "01:45 PM",
+      "durationMinutes": 45,
+      "estimatedConsumedKg": 0.19,
+      "estimatedCostInr": 12.08,
+      "valveOpenConfirmed": true,
+      "valveCloseConfirmed": true
+    },
+    {
+      "id": "ses-5",
+      "date": "2026-12-08",
+      "startTime": "08:00 PM",
+      "endTime": "08:35 PM",
+      "durationMinutes": 35,
+      "estimatedConsumedKg": 0.15,
+      "estimatedCostInr": 9.54,
+      "valveOpenConfirmed": true,
+      "valveCloseConfirmed": true
+    }
+  ],
+  "refill": {
+    "autoBookingEnabled": false,
+    "reminderLeadDays": 5,
+    "preferredProvider": "Indane",
+    "preferredCategory": "Domestic 14.2 kg",
+    "bookings": [
+      {
+        "id": "ref-101",
+        "referenceNumber": "IND-2026-99412",
+        "provider": "Indane",
+        "category": "Domestic 14.2 kg",
+        "priceInr": 903,
+        "deliveryAddress": "42, Anna Nagar East, Chennai - 600102",
+        "consumerNumber": "IND-88421094",
+        "status": "Delivered",
+        "isAutoBooked": false,
+        "createdAt": "2026-11-15T10:20:00.000Z"
+      }
+    ]
+  },
+  "notifications": [
+    {
+      "id": "notif-mxh245nj",
+      "title": "LEAKX ALERT: High Gas Leakage",
+      "message": "LEAKX ALERT: Gas leakage detected in Kitchen on 2026-12-10 at 09:58 am. Automatic cut-off: confirmed. Please keep away from the affected area and follow the safety instructions.",
+      "category": "Critical",
+      "categoryType": "alerts",
+      "categoryLabel": "Safety Alert",
+      "time": "Just now",
+      "isRead": false,
+      "actionType": "leak_alert",
+      "actionLabel": "Emergency SOS",
+      "locationLabel": "Kitchen",
+      "deviceSource": "Bluetooth Gas Sensor",
+      "cutoffStatus": "Confirmed"
+    },
+    {
+      "id": "notif-1",
+      "title": "Regulator Cut-Off Verified",
+      "message": "LEAKX ALERT: Historical test event in Kitchen on 02 Dec 2026 at 10:30 PM. Automatic cut-off: confirmed. Please keep away from the affected area and follow safety instructions.",
+      "category": "Critical",
+      "categoryType": "alerts",
+      "categoryLabel": "Safety Alert",
+      "time": "02 Dec, 10:30 PM",
+      "isRead": false,
+      "actionType": "leak_alert",
+      "actionLabel": "View Leak Log",
+      "locationLabel": "Kitchen",
+      "deviceSource": "Bluetooth Gas Sensor",
+      "cutoffStatus": "Confirmed"
+    },
+    {
+      "id": "notif-2",
+      "title": "Cylinder Refill Prediction",
+      "message": "Your LPG cylinder has 9.5 kg (67%) remaining — estimated 25 days left.",
+      "category": "Info",
+      "categoryType": "refill",
+      "categoryLabel": "Refill",
+      "time": "Today, 8:15 AM",
+      "isRead": false,
+      "actionType": "refill",
+      "actionLabel": "Open Refill Centre"
+    },
+    {
+      "id": "notif-3",
+      "title": "Night Mode Active",
+      "message": "Night Mode daily schedule (9:00 PM – 6:00 AM) is armed. Valve remains closed until authorized.",
+      "category": "Normal",
+      "categoryType": "device",
+      "categoryLabel": "Automation",
+      "time": "Yesterday, 9:00 PM",
+      "isRead": true,
+      "actionType": "night_mode"
+    }
+  ],
+  "leaks": [
+    {
+      "id": "leak-mxh245nj",
+      "date": "2026-12-10",
+      "time": "09:58 am",
+      "duration": "0.3s cut-off",
+      "locationLabel": "Kitchen",
+      "reportingDevice": "Bluetooth Gas Sensor",
+      "severity": "High",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
+      "actionTaken": "Sensor sent Bluetooth leak signal; Smart Gas Regulator isolated supply.",
+      "isResolved": true
+    },
+    {
+      "id": "leak-01",
+      "date": "2026-12-02",
+      "time": "10:30 PM",
+      "duration": "0.3s cut-off",
+      "locationLabel": "Kitchen",
+      "reportingDevice": "Bluetooth Gas Sensor",
+      "severity": "High",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
+      "actionTaken": "Bluetooth signal triggered Smart Gas Regulator auto cut-off; physical valve closure confirmed.",
+      "isResolved": true
+    },
+    {
+      "id": "leak-02",
+      "date": "2026-11-18",
+      "time": "06:12 PM",
+      "duration": "0.4s cut-off",
+      "locationLabel": "Kitchen",
+      "reportingDevice": "Bluetooth Gas Sensor",
+      "severity": "Low",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
+      "actionTaken": "Minor vapour spike detected; valve isolated and user alerted via Push & SIM/GSM SMS.",
+      "isResolved": true
+    }
+  ],
+  "supportTickets": [
+    {
+      "id": "tkt-1",
+      "type": "Service Booking",
+      "subject": "Annual Regulator Seal Inspection",
+      "description": "Routine annual safety inspection of Smart Gas Regulator and hose.",
+      "preferredDate": "2026-12-18",
+      "status": "Assigned",
+      "createdAt": "2026-12-05T09:00:00.000Z"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "aud-mxh245oa",
+      "timestamp": "2026-12-10T04:28:25.402Z",
+      "actor": "Verifier",
+      "action": "GAS_ON",
+      "result": "REJECTED_INTERLOCK",
+      "details": "Blocked unsafe GAS_ON during active leakage condition."
+    },
+    {
+      "id": "aud-mxh245ms",
+      "timestamp": "2026-12-10T04:28:25.348Z",
+      "actor": "Verifier",
+      "action": "GAS_OFF",
+      "result": "CONFIRMED",
+      "details": "Gas OFF confirmed: Gas supply isolated."
+    },
+    {
+      "id": "aud-1",
+      "timestamp": "2026-12-10T04:28:24.381Z",
+      "actor": "System",
+      "action": "TELEMETRY_SYNC",
+      "result": "OK",
+      "details": "Initial verified device state synchronized across Internet, Bluetooth & SIM/GSM."
+    }
+  ]
+}

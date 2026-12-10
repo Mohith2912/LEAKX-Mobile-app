@@ -1,0 +1,39 @@
+<svg width="240" height="324" viewBox="0 0 120 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cylGradBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="28%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.85" />
+      <stop offset="72%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="40%" stop-color="#94a3b8" />
+      <stop offset="70%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Top Valve -->
+  <g transform="translate(60, 22)">
+    <ellipse cx="0" cy="0" rx="20" ry="6" fill="#0f172a" />
+    <ellipse cx="0" cy="-3" rx="18" ry="5.5" fill="url(#metalGrad)" />
+    <ellipse cx="0" cy="-5" rx="15" ry="4.5" fill="#0284c7" />
+    <rect x="-3" y="-12" width="6" height="8" rx="1.5" fill="#f59e0b" />
+    <ellipse cx="0" cy="-12" rx="3.5" ry="1.5" fill="#fef3c7" />
+  </g>
+
+  <!-- Handle Collar -->
+  <path d="M32 28 C32 16, 88 16, 88 28 L86 44 C84 48, 36 48, 34 44 Z" fill="url(#metalGrad)" />
+  <path d="M44 26 C44 23, 76 23, 76 26 C76 30, 44 30, 44 26 Z" fill="#0f172a" opacity="0.8" />
+  <ellipse cx="60" cy="45" rx="24" ry="4" fill="#0f172a" opacity="0.6" />
+
+  <!-- Main Body -->
+  <path d="M20 62 C20 44, 100 44, 100 62 L100 130 C100 144, 20 144, 20 130 Z" fill="url(#cylGradBlue)" />
+  <path d="M20 92 C32 94, 88 94, 100 92 L100 96 C88 98, 32 98, 20 96 Z" fill="#000000" opacity="0.25" />
+
+  <!-- Stand Base -->
+  <path d="M24 134 C24 130, 96 130, 96 134 L94 152 C94 156, 26 156, 26 152 Z" fill="#1e293b" />
+  <ellipse cx="60" cy="152" rx="34" ry="5" fill="#0f172a" />
+</svg>
