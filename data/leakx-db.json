@@ -88,14 +88,14 @@
     "averageDailyConsumptionKg": 0.38,
     "dataBasisDays": 30,
     "temperatureC": 28,
-    "gasFlowRate": 0,
+    "gasFlowRate": 0.42,
     "isChildLockActive": false,
     "isValveLocked": false,
     "regulator": {
-      "valveState": "Closed",
-      "gasSupplyState": "Isolated",
-      "cutoffCommanded": true,
-      "valveClosureConfirmed": true,
+      "valveState": "Open",
+      "gasSupplyState": "Active",
+      "cutoffCommanded": false,
+      "valveClosureConfirmed": false,
       "batteryPercent": 86,
       "connections": {
         "internet": "Connected",
@@ -103,8 +103,8 @@
         "simGsm": "Connected",
         "smsDeliveryStatus": "Confirmed"
       },
-      "lastCommandState": "rejected",
-      "lastCommandMessage": "BLOCKED: Active gas leakage detected. Clear leakage before opening valve."
+      "lastCommandState": "confirmed",
+      "lastCommandMessage": "Gas ON confirmed by Smart Gas Regulator."
     },
     "sensor": {
       "sensorState": "Monitoring",
@@ -127,7 +127,7 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-10T06:01:38.232Z"
+      "lastValidReadingAt": "2026-12-10T14:10:47.741Z"
     }
   },
   "nightMode": {
@@ -230,6 +230,17 @@
     ]
   },
   "notifications": [
+    {
+      "id": "notif-mxhmx3ct",
+      "title": "New Cylinder Cycle Started",
+      "message": "Cylinder replacement confirmed. Stand weight: 29.5 kg (100% LPG).",
+      "category": "Normal",
+      "categoryType": "refill",
+      "categoryLabel": "Refill",
+      "time": "Just now",
+      "isRead": false,
+      "actionType": "refill"
+    },
     {
       "id": "notif-mxh5byiu",
       "title": "Refill Booking Submitted",
@@ -348,6 +359,22 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxhmx661",
+      "timestamp": "2026-12-10T14:10:51.385Z",
+      "actor": "User",
+      "action": "GAS_ON",
+      "result": "CONFIRMED",
+      "details": "Gas ON confirmed by Smart Gas Regulator."
+    },
+    {
+      "id": "aud-mxhmx3ct",
+      "timestamp": "2026-12-10T14:10:47.741Z",
+      "actor": "User",
+      "action": "CONFIRM_REFILL",
+      "result": "CONFIRMED",
+      "details": "BLOCKED: Active gas leakage detected. Clear leakage before opening valve."
+    },
     {
       "id": "aud-mxh5g14o",
       "timestamp": "2026-12-10T06:01:38.232Z",
