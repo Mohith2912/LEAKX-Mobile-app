@@ -103,6 +103,10 @@ export const leakxApi = {
         medium: { percent: number; daysCount: number; totalKg: number; estimatedCostInr: number };
         high: { percent: number; daysCount: number; totalKg: number; estimatedCostInr: number };
       };
+      trendSeries: Record<
+        '7days' | '30days' | '3months',
+        Array<{ day: number; label: string; val: number; x: number; y: number; estimatedCostInr: number }>
+      >;
       telemetry: DeviceStatus;
     }>('/api/usage'),
 

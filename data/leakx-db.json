@@ -82,7 +82,7 @@
     }
   ],
   "telemetry": {
-    "measuredTotalWeightKg": 24.8,
+    "measuredTotalWeightKg": 29.5,
     "configuredTareWeightKg": 15.3,
     "ratedFillKg": 14.2,
     "averageDailyConsumptionKg": 0.38,
@@ -127,7 +127,7 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-10T04:28:24.381Z"
+      "lastValidReadingAt": "2026-12-10T06:01:38.232Z"
     }
   },
   "nightMode": {
@@ -198,10 +198,10 @@
     }
   ],
   "refill": {
-    "autoBookingEnabled": false,
+    "autoBookingEnabled": true,
     "reminderLeadDays": 3,
     "preferredProvider": "Indane",
-    "preferredCategory": "Domestic 14.2 kg",
+    "preferredCategory": "Mini 5 kg",
     "bookings": [
       {
         "id": "ref-mxh5byit",
@@ -211,7 +211,7 @@
         "priceInr": 903,
         "deliveryAddress": "Test",
         "consumerNumber": "IND-1",
-        "status": "Pending Provider Confirmation",
+        "status": "Delivered",
         "isAutoBooked": true,
         "createdAt": "2026-12-10T05:58:28.229Z"
       },
@@ -348,6 +348,14 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxh5g14o",
+      "timestamp": "2026-12-10T06:01:38.232Z",
+      "actor": "User",
+      "action": "REFILL_DELIVERY_CONFIRMED",
+      "result": "OK",
+      "details": "Booking IND-2026-13900 marked delivered; new cylinder cycle started."
+    },
     {
       "id": "aud-mxh43x99",
       "timestamp": "2026-12-10T05:24:13.725Z",
