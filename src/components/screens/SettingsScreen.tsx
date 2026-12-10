@@ -83,7 +83,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       setProfile(res.user);
       showToast(`Language set to ${next}`);
     } catch {
-      showToast(`Language set to ${next}`);
+      showToast(`Language set to ${next} (sync pending)`);
     }
   };
 
@@ -101,7 +101,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       setProfile(res.user);
       showToast(checked ? 'Push notifications enabled' : 'Push notifications muted');
     } catch {
-      showToast('Updated locally');
+      showToast('Updated locally (sync pending)');
     }
   };
 
@@ -119,7 +119,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       setProfile(res.user);
       showToast(checked ? 'SMS alerts enabled' : 'SMS alerts disabled');
     } catch {
-      showToast('Updated locally');
+      showToast('Updated locally (sync pending)');
     }
   };
 
@@ -134,23 +134,25 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     .toUpperCase();
 
   return (
-    <div className="w-full h-full bg-[#f8fafc] text-slate-800 flex flex-col select-none overflow-y-auto pb-8 relative">
+    <div className="w-full h-full min-h-0 bg-[#f8fafc] text-slate-800 flex flex-col select-none relative overflow-hidden">
       {toast && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg flex items-center space-x-1.5">
-          <Check size={14} className="text-cyan-400" />
-          <span>{toast}</span>
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg flex items-center space-x-1.5 text-center">
+          <Check size={14} className="text-cyan-400 shrink-0" />
+          <span className="break-words">{toast}</span>
         </div>
       )}
 
+      <div className="flex-1 min-h-0 overflow-y-auto pb-8 no-scrollbar">
       {/* Top Header */}
       <div className="p-4 flex items-center space-x-3 bg-white border-b border-slate-100 sticky top-0 z-20">
         <button
           onClick={onBack}
-          className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 cursor-pointer"
+          aria-label="Go back"
+          className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 cursor-pointer shrink-0"
         >
           <ChevronLeft size={20} />
         </button>
-        <h1 className="text-base font-bold text-slate-900 tracking-tight">
+        <h1 className="text-base font-bold text-slate-900 tracking-tight truncate min-w-0">
           Settings
         </h1>
       </div>
@@ -159,24 +161,24 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         {/* User Card */}
         <div
           onClick={onNavigateProfile}
-          className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between cursor-pointer hover:border-slate-200"
+          className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-200"
         >
-          <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#0284c7] text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+          <div className="flex items-center space-x-3 min-w-0 flex-1">
+            <div className="w-12 h-12 rounded-2xl bg-[#0284c7] text-white font-extrabold text-sm flex items-center justify-center shadow-xs shrink-0">
               {initials}
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">{displayName}</h3>
-              <p className="text-xs text-slate-400">{displayEmail}</p>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-bold text-slate-900 truncate">{displayName}</h3>
+              <p className="text-xs text-slate-400 truncate">{displayEmail}</p>
               <div className="flex items-center space-x-1 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                <span className="text-[10px] text-slate-500 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="text-[10px] text-slate-500 font-semibold truncate">
                   {isManager ? 'Operations Manager' : 'Premium Member'}
                 </span>
               </div>
             </div>
           </div>
-          <ChevronRight size={18} className="text-slate-400" />
+          <ChevronRight size={18} className="text-slate-400 shrink-0" />
         </div>
 
         {/* Operations Manager Console (Manager only) */}
@@ -190,20 +192,20 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 showToast('Operations Manager Console is available in manager mode');
               }
             }}
-            className="w-full min-h-[48px] px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#070D1E] to-[#0f172a] border border-cyan-500/40 text-white shadow-md flex items-center justify-between cursor-pointer active:scale-[0.99] transition-all"
+            className="w-full min-h-[48px] px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#070D1E] to-[#0f172a] border border-cyan-500/40 text-white shadow-md flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-all"
           >
-            <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+            <div className="flex items-center space-x-3 min-w-0 flex-1">
+              <div className="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
                 <ShieldAlert size={18} />
               </div>
-              <div className="text-left">
-                <p className="text-xs font-bold text-white">Operations Manager Console</p>
-                <p className="text-[10px] text-cyan-200/80">
+              <div className="text-left min-w-0">
+                <p className="text-xs font-bold text-white truncate">Operations Manager Console</p>
+                <p className="text-[10px] text-cyan-200/80 truncate">
                   Users, 3 hardware devices, leaks &amp; audit log
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="text-cyan-300" />
+            <ChevronRight size={18} className="text-cyan-300 shrink-0" />
           </button>
         )}
 
@@ -215,46 +217,46 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50 overflow-hidden">
             <button
               onClick={onNavigateProfile}
-              className="w-full p-4 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 cursor-pointer"
             >
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="flex items-center space-x-3 min-w-0 flex-1">
+                <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                   <User size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Profile &amp; Kitchen</h5>
-                  <p className="text-[10px] text-slate-400">
+                <div className="min-w-0">
+                  <h5 className="text-xs font-bold text-slate-900 truncate">Profile &amp; Kitchen</h5>
+                  <p className="text-[10px] text-slate-400 truncate">
                     {profile?.kitchenLabel || 'Home Kitchen'} · {profile?.preferredProvider || 'Indane'}
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-slate-400 shrink-0" />
             </button>
 
             <button
               onClick={onNavigateProfile}
-              className="w-full p-4 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 cursor-pointer"
             >
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+              <div className="flex items-center space-x-3 min-w-0 flex-1">
+                <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                   <Cpu size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Connected Devices</h5>
-                  <p className="text-[10px] text-slate-400">3 hardware devices</p>
+                <div className="min-w-0">
+                  <h5 className="text-xs font-bold text-slate-900 truncate">Connected Devices</h5>
+                  <p className="text-[10px] text-slate-400 truncate">3 hardware devices</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-slate-400 shrink-0" />
             </button>
 
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center space-x-3 min-w-0 flex-1">
+                <div className="w-8 h-8 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
                   <Home size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Consumer &amp; Address</h5>
-                  <p className="text-[10px] text-slate-400">
+                <div className="min-w-0">
+                  <h5 className="text-xs font-bold text-slate-900 truncate">Consumer &amp; Address</h5>
+                  <p className="text-[10px] text-slate-400 break-words">
                     {profile?.consumerNumber || 'IND-8842-901'} · {profile?.deliveryAddress || 'Chennai, Tamil Nadu'}
                   </p>
                 </div>
@@ -429,6 +431,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <LogOut size={16} />
           <span>Logout</span>
         </button>
+      </div>
       </div>
     </div>
   );

@@ -150,6 +150,82 @@ function generateMonthData(year: number, monthIndex: number) {
   };
 }
 
+const DEFAULT_MONTHLY_SERIES = [
+  { month: 'Jan', consumedKg: 11.4, sessionsCount: 58, estimatedCostInr: 725.04 },
+  { month: 'Feb', consumedKg: 10.2, sessionsCount: 52, estimatedCostInr: 648.72 },
+  { month: 'Mar', consumedKg: 11.8, sessionsCount: 60, estimatedCostInr: 750.48 },
+  { month: 'Apr', consumedKg: 10.9, sessionsCount: 55, estimatedCostInr: 693.24 },
+  { month: 'May', consumedKg: 12.1, sessionsCount: 62, estimatedCostInr: 769.56 },
+  { month: 'Jun', consumedKg: 11.0, sessionsCount: 56, estimatedCostInr: 699.6 },
+  { month: 'Jul', consumedKg: 10.6, sessionsCount: 54, estimatedCostInr: 674.16 },
+  { month: 'Aug', consumedKg: 11.5, sessionsCount: 58, estimatedCostInr: 731.4 },
+  { month: 'Sep', consumedKg: 10.8, sessionsCount: 54, estimatedCostInr: 686.88 },
+  { month: 'Oct', consumedKg: 12.4, sessionsCount: 63, estimatedCostInr: 788.64 },
+  { month: 'Nov', consumedKg: 11.7, sessionsCount: 59, estimatedCostInr: 744.12 },
+  { month: 'Dec', consumedKg: 10.41, sessionsCount: 58, estimatedCostInr: 662.08 },
+];
+
+const DEFAULT_YEARLY_SERIES = [
+  { year: '2024', consumedKg: 132.5, estimatedCostInr: 8427.0 },
+  { year: '2025', consumedKg: 138.2, estimatedCostInr: 8789.52 },
+  { year: '2026 YTD', consumedKg: 134.81, estimatedCostInr: 8573.92 },
+];
+
+interface DaySessionItem {
+  id: number;
+  name: string;
+  onTime: string;
+  offTime: string;
+  durationMinutes: number;
+  duration: string;
+  grams: number;
+  pct: number;
+}
+
+function buildDaySessions(totalGrams: number, sessionsCount: number): DaySessionItem[] {
+  const count = Math.max(1, Math.min(sessionsCount, 6));
+  const baseGrams = Math.floor(totalGrams / count);
+  const remainder = totalGrams - baseGrams * count;
+  const slots = [
+    { onTime: '06:27 AM', offTime: '06:59 AM', mins: 32 },
+    { onTime: '07:24 AM', offTime: '08:02 AM', mins: 38 },
+    { onTime: '12:15 PM', offTime: '12:52 PM', mins: 37 },
+    { onTime: '04:30 PM', offTime: '04:58 PM', mins: 28 },
+    { onTime: '07:45 PM', offTime: '08:25 PM', mins: 40 },
+    { onTime: '09:10 PM', offTime: '09:38 PM', mins: 28 },
+  ];
+  return Array.from({ length: count }).map((_, idx) => {
+    const slot = slots[idx % slots.length];
+    const grams = baseGrams + (idx === 0 ? remainder : 0);
+    const pct = totalGrams > 0 ? Math.round((grams / totalGrams) * 100) : Math.round(100 / count);
+    return {
+      id: idx + 1,
+      name: `Session ${idx + 1}`,
+      onTime: slot.onTime,
+      offTime: slot.offTime,
+      durationMinutes: slot.mins,
+      duration: `${slot.mins}m`,
+      grams,
+      pct,
+    };
+  });
+}
+
+function buildSmoothSvgPath(points: Array<{ x: number; y: number }>) {
+  if (points.length < 2) return '';
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i];
+    const p1 = points[i + 1];
+    const cpX1 = p0.x + (p1.x - p0.x) / 2.3;
+    const cpY1 = p0.y;
+    const cpX2 = p1.x - (p1.x - p0.x) / 2.3;
+    const cpY2 = p1.y;
+    d += ` C ${cpX1} ${cpY1}, ${cpX2} ${cpY2}, ${p1.x} ${p1.y}`;
+  }
+  return d;
+}
+
 export const UsageScreen: React.FC<UsageScreenProps> = ({
   onNavigate,
   deviceState = {
@@ -206,12 +282,31 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
   const [chartTimeframe, setChartTimeframe] = useState<'7days' | '30days' | '3months'>('30days');
   const [hoveredSplineDay, setHoveredSplineDay] = useState<number | null>(6);
   const [isGramFlowActive, setIsGramFlowActive] = useState<boolean>(true);
+  const [breakdownPeriod, setBreakdownPeriod] = useState<'month' | 'quarter' | 'year'>('month');
+  const [selectedBreakdownKey, setSelectedBreakdownKey] = useState<string | null>(null);
+  const [trendWindow, setTrendWindow] = useState<'12M' | '6M' | '3M'>('12M');
+  const [selectedTrendMonth, setSelectedTrendMonth] = useState<string>('Oct');
   const [pricing, setPricing] = useState<{ cylinderPriceInr: number; ratedFillKg: number; perKgInr: number }>({
-    cylinderPriceInr: 950,
+    cylinderPriceInr: 903,
     ratedFillKg: 14.2,
-    perKgInr: 66.9,
+    perKgInr: 63.59,
   });
   const [sessions, setSessions] = useState<GasSession[]>([]);
+  const [monthlySeries, setMonthlySeries] = useState<
+    Array<{ month: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>
+  >(DEFAULT_MONTHLY_SERIES);
+  const [yearlySeries, setYearlySeries] = useState<
+    Array<{ year: string; consumedKg: number; estimatedCostInr: number }>
+  >(DEFAULT_YEARLY_SERIES);
+  const [usageSummary, setUsageSummary] = useState<{
+    totalConsumedThisMonthKg: number;
+    totalEstimatedCostThisMonthInr: number;
+    avgDailyKg: number;
+    remainingKg: number;
+    remainingPercent: number;
+    estimatedRemainingDays: number | null;
+    totalSessionsThisMonth: number;
+  } | null>(null);
   const [usageDistribution, setUsageDistribution] = useState({
     low: { percent: 35, daysCount: 11, totalKg: 2.86, estimatedCostInr: 181.87 },
     medium: { percent: 45, daysCount: 13, totalKg: 4.68, estimatedCostInr: 297.6 },
@@ -223,28 +318,41 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
       Array<{ day: number; label: string; val: number; x: number; y: number; estimatedCostInr?: number }>
     > | null
   >(null);
-  const [priceInput, setPriceInput] = useState('950');
+  const [priceInput, setPriceInput] = useState('903');
   const [pricingStatus, setPricingStatus] = useState<string | null>(null);
 
+  const fetchUsageData = async () => {
+    try {
+      const res = await leakxApi.getUsage();
+      if (res.pricing) {
+        setPricing(res.pricing);
+        setPriceInput(String(res.pricing.cylinderPriceInr));
+      }
+      if (res.sessions) {
+        setSessions(res.sessions);
+      }
+      if (res.monthlySeries?.length) {
+        setMonthlySeries(res.monthlySeries);
+      }
+      if (res.yearlySeries?.length) {
+        setYearlySeries(res.yearlySeries);
+      }
+      if (res.summary) {
+        setUsageSummary(res.summary);
+      }
+      if (res.usageDistribution) {
+        setUsageDistribution(res.usageDistribution);
+      }
+      if (res.trendSeries) {
+        setTrendSeries(res.trendSeries);
+      }
+    } catch {
+      // keep fallback state when offline
+    }
+  };
+
   useEffect(() => {
-    leakxApi
-      .getUsage()
-      .then((res) => {
-        if (res.pricing) {
-          setPricing(res.pricing);
-          setPriceInput(String(res.pricing.cylinderPriceInr));
-        }
-        if (res.sessions) {
-          setSessions(res.sessions);
-        }
-        if (res.usageDistribution) {
-          setUsageDistribution(res.usageDistribution);
-        }
-        if (res.trendSeries) {
-          setTrendSeries(res.trendSeries);
-        }
-      })
-      .catch(() => {});
+    fetchUsageData();
   }, []);
 
   const handleSavePricing = async () => {
@@ -257,7 +365,8 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
       const res = await leakxApi.updatePricing(parsed, pricing.ratedFillKg);
       const perKg = Number((res.pricing.cylinderPriceInr / res.pricing.ratedFillKg).toFixed(2));
       setPricing({ ...res.pricing, perKgInr: perKg });
-      setPricingStatus('Pricing updated');
+      await fetchUsageData();
+      setPricingStatus('Pricing updated & synced');
     } catch {
       setPricingStatus('Failed to update pricing');
     }
@@ -270,41 +379,41 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
     }
     if (chartTimeframe === '30days') {
       return [
-        { day: 1, label: '1', val: 20, x: 40, y: 73 },
-        { day: 3, label: '3', val: 32, x: 66, y: 57 },
-        { day: 5, label: '5', val: 30, x: 92, y: 60 },
-        { day: 6, label: '6', val: 48, x: 118, y: 31 }, // Day 6 is highlighted
-        { day: 9, label: '9', val: 33, x: 144, y: 53 },
-        { day: 11, label: '11', val: 26, x: 170, y: 62 },
-        { day: 13, label: '13', val: 36, x: 196, y: 49 },
-        { day: 16, label: '16', val: 18, x: 222, y: 73 },
-        { day: 17, label: '17', val: 26, x: 248, y: 62 },
-        { day: 18, label: '18', val: 25, x: 274, y: 64 },
-        { day: 21, label: '21', val: 41, x: 300, y: 42 },
-        { day: 23, label: '23', val: 26, x: 326, y: 62 },
-        { day: 25, label: '25', val: 24, x: 352, y: 65 },
-        { day: 27, label: '27', val: 23, x: 378, y: 66 },
-        { day: 29, label: '29', val: 38, x: 404, y: 46 },
-        { day: 30, label: '30', val: 43, x: 430, y: 39 },
+        { day: 1, label: '1', val: 240, x: 40, y: 73 },
+        { day: 3, label: '3', val: 340, x: 66, y: 57 },
+        { day: 5, label: '5', val: 320, x: 92, y: 60 },
+        { day: 6, label: '6', val: 480, x: 118, y: 31 },
+        { day: 9, label: '9', val: 360, x: 144, y: 53 },
+        { day: 11, label: '11', val: 300, x: 170, y: 62 },
+        { day: 13, label: '13', val: 380, x: 196, y: 49 },
+        { day: 16, label: '16', val: 240, x: 222, y: 73 },
+        { day: 17, label: '17', val: 300, x: 248, y: 62 },
+        { day: 18, label: '18', val: 290, x: 274, y: 64 },
+        { day: 21, label: '21', val: 420, x: 300, y: 42 },
+        { day: 23, label: '23', val: 300, x: 326, y: 62 },
+        { day: 25, label: '25', val: 280, x: 352, y: 65 },
+        { day: 27, label: '27', val: 270, x: 378, y: 66 },
+        { day: 29, label: '29', val: 400, x: 404, y: 46 },
+        { day: 30, label: '30', val: 430, x: 430, y: 39 },
       ];
     } else if (chartTimeframe === '7days') {
       return [
-        { day: 1, label: '1', val: 8, x: 50, y: 75 },
-        { day: 2, label: '3', val: 12, x: 113, y: 55 },
-        { day: 3, label: '5', val: 10, x: 176, y: 63 },
-        { day: 4, label: '6', val: 17, x: 239, y: 35 },
-        { day: 5, label: '9', val: 11, x: 302, y: 59 },
-        { day: 6, label: '11', val: 9, x: 365, y: 71 },
-        { day: 7, label: '13', val: 14, x: 420, y: 45 },
+        { day: 1, label: 'D1', val: 310, x: 50, y: 66 },
+        { day: 2, label: 'D2', val: 390, x: 113, y: 50 },
+        { day: 3, label: 'D3', val: 340, x: 176, y: 60 },
+        { day: 4, label: 'D4', val: 480, x: 239, y: 34 },
+        { day: 5, label: 'D5', val: 360, x: 302, y: 56 },
+        { day: 6, label: 'D6', val: 290, x: 365, y: 70 },
+        { day: 7, label: 'D7', val: 410, x: 420, y: 46 },
       ];
     } else {
       return [
-        { day: 1, label: 'Jan', val: 138, x: 80, y: 68 },
-        { day: 2, label: 'Feb', val: 152, x: 240, y: 53 },
-        { day: 3, label: 'Mar', val: 164, x: 400, y: 41 },
+        { day: 1, label: 'Oct', val: 12400, x: 80, y: 42 },
+        { day: 2, label: 'Nov', val: 11700, x: 240, y: 50 },
+        { day: 3, label: 'Dec', val: 10410, x: 400, y: 62 },
       ];
     }
-  }, [chartTimeframe]);
+  }, [chartTimeframe, trendSeries]);
 
   const activePoint = useMemo(() => {
     return splinePoints.find((p) => p.day === hoveredSplineDay) || splinePoints[0];
@@ -332,12 +441,132 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
 
   const yAxisLabels = useMemo(() => {
     if (chartTimeframe === '3months') {
-      return ['2,000g', '1,000g', '0g'];
+      return ['20,000g', '10,000g', '0g'];
     } else if (chartTimeframe === '7days') {
-      return ['300g', '150g', '0g'];
+      return ['600g', '300g', '0g'];
     }
     return ['600g', '300g', '0g'];
   }, [chartTimeframe]);
+
+  // Monthly Breakdown data derived from leakxApi.getUsage() (Month / Quarter / Year)
+  const breakdownChartData = useMemo(() => {
+    if (breakdownPeriod === 'quarter') {
+      const quarters = [
+        { key: 'Q1', label: 'Q1', title: 'Q1 (Jan–Mar)', slice: monthlySeries.slice(0, 3) },
+        { key: 'Q2', label: 'Q2', title: 'Q2 (Apr–Jun)', slice: monthlySeries.slice(3, 6) },
+        { key: 'Q3', label: 'Q3', title: 'Q3 (Jul–Sep)', slice: monthlySeries.slice(6, 9) },
+        { key: 'Q4', label: 'Q4', title: 'Q4 (Oct–Dec)', slice: monthlySeries.slice(9, 12) },
+      ].map((q) => {
+        const val = Number(q.slice.reduce((s, m) => s + m.consumedKg, 0).toFixed(2));
+        const cost = Number(q.slice.reduce((s, m) => s + m.estimatedCostInr, 0).toFixed(2));
+        const sess = q.slice.reduce((s, m) => s + m.sessionsCount, 0);
+        return {
+          key: q.key,
+          label: q.label,
+          title: q.title,
+          val,
+          cost,
+          detail: `${sess} sessions`,
+        };
+      });
+      const axisMax = 40;
+      return {
+        items: quarters,
+        axisMax,
+        ticks: [40, 30, 20, 10, 0],
+      };
+    }
+
+    if (breakdownPeriod === 'year') {
+      const years = yearlySeries.map((y) => {
+        const cleanLabel = y.year.replace(' YTD', '');
+        return {
+          key: cleanLabel,
+          label: cleanLabel,
+          title: y.year,
+          val: y.consumedKg,
+          cost: y.estimatedCostInr,
+          detail: y.year.includes('YTD') ? 'Year-to-date total' : 'Full calendar year',
+        };
+      });
+      const maxVal = Math.max(160, ...years.map((y) => Math.ceil(y.val / 40) * 40));
+      const step = maxVal / 4;
+      return {
+        items: years,
+        axisMax: maxVal,
+        ticks: [maxVal, step * 3, step * 2, step, 0],
+      };
+    }
+
+    const months = monthlySeries.map((m) => ({
+      key: m.month,
+      label: m.month,
+      title: `${m.month} 2026`,
+      val: m.consumedKg,
+      cost: m.estimatedCostInr,
+      detail: `${m.sessionsCount} sessions`,
+    }));
+    const axisMax = 16;
+    return {
+      items: months,
+      axisMax,
+      ticks: [16, 12, 8, 4, 0],
+    };
+  }, [breakdownPeriod, monthlySeries, yearlySeries]);
+
+  const activeBreakdownBar = useMemo(() => {
+    const found = breakdownChartData.items.find((i) => i.key === selectedBreakdownKey);
+    if (found) return found;
+    return breakdownChartData.items.reduce(
+      (best, cur) => (cur.val > best.val ? cur : best),
+      breakdownChartData.items[0]
+    );
+  }, [breakdownChartData, selectedBreakdownKey]);
+
+  // Trend Analysis spline data in distribution-detail wired to monthlySeries
+  const distTrendData = useMemo(() => {
+    const sliceCount = trendWindow === '3M' ? 3 : trendWindow === '6M' ? 6 : 12;
+    const sliced = monthlySeries.slice(-sliceCount);
+    const maxKg = Math.max(16, ...sliced.map((m) => Math.ceil(m.consumedKg / 4) * 4));
+    const step = maxKg / 4;
+    const ticks = [maxKg, step * 3, step * 2, step, 0];
+
+    const startX = sliced.length <= 3 ? 36 : 14;
+    const endX = sliced.length <= 3 ? 244 : 266;
+    const spanX = sliced.length > 1 ? endX - startX : 0;
+
+    const points = sliced.map((m, idx) => {
+      const x = sliced.length > 1 ? Number((startX + (idx / (sliced.length - 1)) * spanX).toFixed(1)) : 140;
+      // Map 0..maxKg onto y=72..10
+      const ratio = Math.min(1, Math.max(0, m.consumedKg / maxKg));
+      const y = Number((72 - ratio * 60).toFixed(1));
+      return {
+        ...m,
+        x,
+        y,
+      };
+    });
+
+    const curve = buildSmoothSvgPath(points);
+    const area =
+      points.length >= 2
+        ? `${curve} L ${points[points.length - 1].x} 75 L ${points[0].x} 75 Z`
+        : '';
+
+    return {
+      points,
+      ticks,
+      curve,
+      area,
+    };
+  }, [monthlySeries, trendWindow]);
+
+  const activeDistTrendPoint = useMemo(() => {
+    return (
+      distTrendData.points.find((p) => p.month === selectedTrendMonth) ||
+      distTrendData.points[distTrendData.points.length - 1]
+    );
+  }, [distTrendData, selectedTrendMonth]);
 
   const xAxisPoints = useMemo(() => {
     if (chartTimeframe === '3months' || chartTimeframe === '7days') {
@@ -392,6 +621,23 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
     dayOfWeek: 2,
   };
 
+  const activeDaySessions = useMemo(
+    () => buildDaySessions(activeDayObj.valGrams, activeDayObj.sessionsCount),
+    [activeDayObj.valGrams, activeDayObj.sessionsCount]
+  );
+
+  const activeDayDurationFormatted = useMemo(() => {
+    const totalMins = activeDaySessions.reduce((s, item) => s + item.durationMinutes, 0);
+    const hrs = Math.floor(totalMins / 60);
+    const mins = totalMins % 60;
+    return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+  }, [activeDaySessions]);
+
+  const activeSessionObj = useMemo(
+    () => activeDaySessions.find((s) => s.id === selectedSessionId) || activeDaySessions[0],
+    [activeDaySessions, selectedSessionId]
+  );
+
   // Toast & Share Modal State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -430,14 +676,18 @@ export const UsageScreen: React.FC<UsageScreenProps> = ({
         day: selectedDay,
         monthTitle: selectedMonthTitle,
         valGrams: activeDayObj.valGrams,
-        sessionsCount: activeDayObj.sessionsCount,
-        duration: '1h 47m',
+        sessionsCount: activeDaySessions.length,
+        duration: activeDayDurationFormatted,
         status: activeDayObj.status,
-        sessions: [
-          { id: 1, name: 'Session 1', onTime: '06:27 AM', offTime: '06:59 AM', duration: '32m', grams: 80, pct: 33 },
-          { id: 2, name: 'Session 2', onTime: '07:24 AM', offTime: '08:02 AM', duration: '38m', grams: 80, pct: 33 },
-          { id: 3, name: 'Session 3', onTime: '09:17 AM', offTime: '09:54 AM', duration: '37m', grams: 80, pct: 33 },
-        ],
+        sessions: activeDaySessions.map((s) => ({
+          id: s.id,
+          name: s.name,
+          onTime: s.onTime,
+          offTime: s.offTime,
+          duration: s.duration,
+          grams: s.grams,
+          pct: s.pct,
+        })),
       });
       showToast(`✅ Day ${selectedDay} Usage Report downloaded!`);
     }, 350);
@@ -467,9 +717,9 @@ Generated by LEAKX Smart Gas Monitoring App`;
 📅 Date: Day ${selectedDay} • ${selectedMonthTitle}
 ━━━━━━━━━━━━━━━━━━━━━
 ⚖️ Gas Consumed: ${activeDayObj.valGrams}g (${tierLabel} Usage)
-🍳 Cooking Sessions: ${activeDayObj.sessionsCount} Sessions
-⏱️ Active Cooking Duration: 1h 47m
-⏰ First Usage: 06:27 AM | Last Usage: 09:54 AM
+🍳 Cooking Sessions: ${activeDaySessions.length} Sessions
+⏱️ Active Cooking Duration: ${activeDayDurationFormatted}
+⏰ First Usage: ${activeDaySessions[0]?.onTime || '06:27 AM'} | Last Usage: ${activeDaySessions[activeDaySessions.length - 1]?.offTime || '09:54 AM'}
 🛡️ Safety & Valve Status: Normal • Safe Cooking (0 Leaks)
 
 Generated by LEAKX Smart Gas Monitoring App`;
@@ -582,15 +832,19 @@ Generated by LEAKX Smart Gas Monitoring App`;
 
             {/* Current Usage Overview Card */}
             <div className="bg-[#FFFFFF] rounded-2xl p-5 shadow-sm border border-[#D9E2EC]">
-              <div className="flex justify-between items-start mb-4">
-                <div>
+              <div className="flex justify-between items-start gap-3 mb-4">
+                <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#64748B] uppercase">Current Usage</p>
                   <h2 className="text-3xl font-black text-[#172033] mt-1">{deviceState.gasRemainingKg} kg</h2>
-                  <p className="text-[10px] font-bold text-[#16A34A] mt-1">▲ 2.5% vs last month</p>
+                  <p className="text-[10px] font-bold text-[#16A34A] mt-1">
+                    {usageSummary ? `${usageSummary.totalConsumedThisMonthKg} kg used this month` : '▲ 2.5% vs last month'}
+                  </p>
                 </div>
-                <div className="text-right">
+                <div className="text-right shrink-0">
                    <p className="text-xs font-semibold text-[#64748B]">Daily Avg</p>
-                   <h3 className="text-lg font-black text-[#172033] mt-0.5">0.42 kg</h3>
+                   <h3 className="text-lg font-black text-[#172033] mt-0.5">
+                     {(usageSummary?.avgDailyKg ?? 0.38).toFixed(2)} kg
+                   </h3>
                 </div>
               </div>
               
@@ -620,47 +874,42 @@ Generated by LEAKX Smart Gas Monitoring App`;
           {/* Monthly Gas Usage Overview Card */}
           <div className="px-4 mt-4">
             <div className="bg-[#FFFFFF] rounded-3xl p-5 shadow-sm border border-[#D9E2EC]">
-              <div className="flex items-center justify-between mb-5">
-                <div>
-                  <h3 className="text-sm font-black text-[#172033] leading-tight">Monthly Gas Usage</h3>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-black text-[#172033] leading-tight truncate">Monthly Gas Usage</h3>
                 </div>
-                <div className="flex bg-[#F3F6FA] p-1 rounded-full">
-                  <span className="text-xs font-bold text-[#172033] px-3 py-1">2025</span>
+                <div className="flex bg-[#F3F6FA] p-1 rounded-full shrink-0">
+                  <span className="text-xs font-bold text-[#172033] px-3 py-1">2026</span>
                 </div>
               </div>
 
               {/* Y-Axis Grid & Bar Chart */}
               <div className="relative pt-3 pb-1">
                 <div className="h-40 flex items-end justify-between gap-1.5 relative z-10">
-                  {[
-                    { month: 'Jan', val: 14.2 },
-                    { month: 'Feb', val: 12.8 },
-                    { month: 'Mar', val: 11.5 },
-                    { month: 'Apr', val: 13.1 },
-                    { month: 'May', val: 15.4 },
-                    { month: 'Jun', val: 16.2 },
-                    { month: 'Jul', val: 18.5 },
-                    { month: 'Aug', val: 17.8 },
-                    { month: 'Sep', val: 14.6 },
-                    { month: 'Oct', val: 13.2 },
-                    { month: 'Nov', val: 12.1 },
-                    { month: 'Dec', val: 15.9 },
-                  ].map((item) => {
-                    const isActive = item.month === 'Mar';
+                  {monthlySeries.map((item, idx) => {
+                    const isActive = idx === selectedMonthIndex;
+                    const maxMonthlyKg = Math.max(15, ...monthlySeries.map((m) => m.consumedKg));
                     return (
-                      <div
+                      <button
                         key={item.month}
+                        type="button"
+                        onClick={() => {
+                          setSelectedMonthIndex(idx);
+                          setSelectedYear(2026);
+                          setActiveSubView('calendar-report');
+                        }}
                         className="flex-1 h-full flex flex-col justify-end items-center group cursor-pointer"
+                        title={`${item.month}: ${item.consumedKg} kg`}
                       >
                         {/* Bar */}
                         <div
                           className={`w-full rounded-t-lg transition-all duration-300 ${
                             isActive
                               ? 'bg-[#0F766E]'
-                              : 'bg-[#D1FAE5]'
+                              : 'bg-[#D1FAE5] group-hover:bg-[#99F6E4]'
                           }`}
                           style={{
-                            height: `${(item.val / 20) * 100}%`,
+                            height: `${(item.consumedKg / maxMonthlyKg) * 100}%`,
                             minHeight: '8px',
                           }}
                         />
@@ -672,7 +921,7 @@ Generated by LEAKX Smart Gas Monitoring App`;
                         >
                           {item.month}
                         </span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -686,19 +935,19 @@ Generated by LEAKX Smart Gas Monitoring App`;
               onClick={() => setActiveSubView('distribution-detail')}
               className="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-[#D5DEE8] cursor-pointer hover:border-[#0D9488] transition-all group"
             >
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <h3 className="text-sm font-bold text-[#172B3A] leading-tight">Usage Distribution</h3>
-                  <p className="text-xs text-[#526579] mt-0.5">By consumption level</p>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[#172B3A] leading-tight truncate">Usage Distribution</h3>
+                  <p className="text-xs text-[#526579] mt-0.5 truncate">By consumption level</p>
                 </div>
-                <div className="flex items-center space-x-1 text-xs text-[#0F766E] font-bold group-hover:translate-x-0.5 transition-transform">
+                <div className="flex items-center space-x-1 text-xs text-[#0F766E] font-bold group-hover:translate-x-0.5 transition-transform shrink-0 whitespace-nowrap">
                   <span>Breakdown</span>
                   <ChevronRight size={16} className="text-[#0D9488]" />
                 </div>
               </div>
 
-              <div className="flex items-center justify-around py-3">
-                <div className="relative w-32 h-32">
+              <div className="flex items-center justify-between gap-3 py-3">
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0">
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                     {(() => {
                       const c = 226.19;
@@ -751,73 +1000,74 @@ Generated by LEAKX Smart Gas Monitoring App`;
 
           {/* Monthly Summary Rows */}
           <div className="px-4 mt-4 pb-4">
-            <div className="flex items-center justify-between mb-3 px-1">
+            <div className="flex items-center justify-between gap-2 mb-3 px-1">
               <h3 className="text-sm font-bold text-[#172B3A]">
                 Monthly Summary
               </h3>
-              <span className="text-xs font-bold text-[#0F766E] bg-[#D1FAE5] border border-[#0D9488]/30 px-2.5 py-0.5 rounded-full">2025</span>
+              <span className="text-xs font-bold text-[#0F766E] bg-[#D1FAE5] border border-[#0D9488]/30 px-2.5 py-0.5 rounded-full shrink-0">2026</span>
             </div>
 
             <div className="space-y-2.5">
-              {[
-                { month: 'January', code: 'Jan', kg: '14.2 kg', pct: 75, trend: 'up', trendColor: 'text-[#0D9488]' },
-                { month: 'February', code: 'Feb', kg: '12.8 kg', pct: 65, trend: 'down', trendColor: 'text-[#DC2626]' },
-                { month: 'March', code: 'Mar', kg: '11.5 kg', pct: 58, trend: 'down', trendColor: 'text-[#DC2626]' },
-              ].map((m, idx) => (
-                <div
-                  key={m.code}
-                  onClick={() => {
-                    setSelectedMonthIndex(idx);
-                    setSelectedYear(2025);
-                    setActiveSubView('calendar-report');
-                  }}
-                  className="bg-white rounded-2xl p-3.5 shadow-xs border border-[#D5DEE8] flex items-center justify-between cursor-pointer hover:border-[#0D9488] transition-all active:scale-[0.99]"
-                >
-                  <div className="flex items-center space-x-3">
-                    <span className="text-xs font-black text-[#0F766E] bg-[#D1FAE5] border border-[#0D9488]/30 px-2.5 py-1.5 rounded-xl">
-                      {m.code}
-                    </span>
-                    <div>
-                      <h4 className="text-xs font-bold text-[#172B3A]">{m.month}</h4>
-                      <div className="w-28 h-2 bg-[#F3F6FA] border border-[#D5DEE8]/60 rounded-full mt-1.5 overflow-hidden">
-                        <div className="h-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] rounded-full" style={{ width: `${m.pct}%` }} />
+              {monthlySeries.slice(0, 3).map((m, idx) => {
+                const prevKg = idx === 0 ? monthlySeries[11]?.consumedKg || m.consumedKg : monthlySeries[idx - 1].consumedKg;
+                const isUp = m.consumedKg >= prevKg;
+                const pct = Math.min(100, Math.round((m.consumedKg / 15) * 100));
+                return (
+                  <div
+                    key={m.month}
+                    onClick={() => {
+                      setSelectedMonthIndex(idx);
+                      setSelectedYear(2026);
+                      setActiveSubView('calendar-report');
+                    }}
+                    className="bg-white rounded-2xl p-3.5 shadow-xs border border-[#D5DEE8] flex items-center justify-between gap-2 cursor-pointer hover:border-[#0D9488] transition-all active:scale-[0.99]"
+                  >
+                    <div className="flex items-center space-x-3 min-w-0">
+                      <span className="text-xs font-black text-[#0F766E] bg-[#D1FAE5] border border-[#0D9488]/30 px-2.5 py-1.5 rounded-xl shrink-0">
+                        {m.month}
+                      </span>
+                      <div className="min-w-0">
+                        <h4 className="text-xs font-bold text-[#172B3A] truncate">{MONTH_NAMES[idx]}</h4>
+                        <div className="w-28 h-2 bg-[#F3F6FA] border border-[#D5DEE8]/60 rounded-full mt-1.5 overflow-hidden">
+                          <div className="h-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] rounded-full" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <div className="text-xs font-black text-[#172B3A] whitespace-nowrap">{m.consumedKg} kg</div>
+                      <div className={`text-[10px] font-bold flex items-center justify-end space-x-0.5 mt-0.5 whitespace-nowrap ${isUp ? 'text-[#0D9488]' : 'text-[#DC2626]'}`}>
+                        {isUp ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />}
+                        <span>vs prev</span>
                       </div>
                     </div>
                   </div>
-
-                  <div className="text-right">
-                    <div className="text-xs font-black text-[#172B3A]">{m.kg}</div>
-                    <div className={`text-[10px] font-bold flex items-center justify-end space-x-0.5 mt-0.5 ${m.trendColor}`}>
-                      {m.trend === 'up' ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />}
-                      <span>vs prev</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Estimated INR Cost & Cylinder Pricing Card */}
             <div className="bg-white rounded-3xl p-4 shadow-xs border border-[#D5DEE8] space-y-3 mt-4">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
                   <h4 className="text-sm font-bold text-[#172B3A]">
                     Estimated Gas Cost (INR)
                   </h4>
-                  <p className="text-[11px] text-[#526579]">
+                  <p className="text-[11px] text-[#526579] leading-snug">
                     Estimated at ₹{pricing.perKgInr.toFixed(2)}/kg ({pricing.ratedFillKg} kg cylinder @ ₹{pricing.cylinderPriceInr})
                   </p>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0F766E] border border-teal-200 uppercase">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0F766E] border border-teal-200 uppercase shrink-0">
                   Estimated
                 </span>
               </div>
 
               {sessions.length > 0 && (
-                <div className="bg-[#F3F6FA] rounded-2xl p-3 flex items-center justify-between text-xs border border-[#D5DEE8]">
-                  <span className="text-[#526579] font-medium">
+                <div className="bg-[#F3F6FA] rounded-2xl p-3 flex items-center justify-between gap-2 text-xs border border-[#D5DEE8]">
+                  <span className="text-[#526579] font-medium min-w-0 truncate">
                     Recent {sessions.length} logged sessions
                   </span>
-                  <span className="font-black text-[#0F766E]">
+                  <span className="font-black text-[#0F766E] shrink-0 whitespace-nowrap">
                     Est. ₹
                     {sessions
                       .reduce((sum, s) => sum + (s.estimatedCostInr || 0), 0)
@@ -831,14 +1081,14 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   type="number"
                   value={priceInput}
                   onChange={(e) => setPriceInput(e.target.value)}
-                  className="flex-1 min-h-[44px] px-3 rounded-xl border border-[#D5DEE8] text-xs font-bold text-[#172B3A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl border border-[#D5DEE8] text-xs font-bold text-[#172B3A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                   placeholder="Cylinder price (INR)"
                   aria-label="Cylinder price in INR"
                 />
                 <button
                   type="button"
                   onClick={handleSavePricing}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D9488] text-white text-xs font-bold cursor-pointer transition-colors"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D9488] text-white text-xs font-bold cursor-pointer transition-colors shrink-0 whitespace-nowrap"
                 >
                   Update Price
                 </button>
@@ -1049,16 +1299,16 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   : 'border-[#D5DEE8] hover:border-[#0D9488]'
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center space-x-3.5 min-w-0">
                   <div className="w-11 h-11 rounded-2xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center shrink-0 border border-[#0D9488]/30">
                     <Activity size={20} className="stroke-[2.5]" />
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#172B3A] leading-tight">
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-[#172B3A] leading-tight truncate">
                       Low Usage
                     </h4>
-                    <span className="text-xs text-[#526579] mt-0.5 font-medium block">
+                    <span className="text-xs text-[#526579] mt-0.5 font-medium block truncate">
                       &lt; 0.3 kg/day
                     </span>
                   </div>
@@ -1080,9 +1330,9 @@ Generated by LEAKX Smart Gas Monitoring App`;
                 />
               </div>
 
-              <div className="flex justify-between items-center text-xs font-semibold">
-                <span className="text-[#526579]">{usageDistribution.low.daysCount} days/month</span>
-                <span className="font-mono-tech text-[#0F766E] font-bold">{usageDistribution.low.totalKg} kg • Est. ₹{usageDistribution.low.estimatedCostInr}</span>
+              <div className="flex justify-between items-center gap-2 text-xs font-semibold">
+                <span className="text-[#526579] min-w-0 truncate">{usageDistribution.low.daysCount} days/month</span>
+                <span className="font-mono-tech text-[#0F766E] font-bold shrink-0 whitespace-nowrap">{usageDistribution.low.totalKg} kg • Est. ₹{usageDistribution.low.estimatedCostInr}</span>
               </div>
             </div>
 
@@ -1095,16 +1345,16 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   : 'border-[#D5DEE8] hover:border-[#2563EB]'
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center space-x-3.5 min-w-0">
                   <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0 border border-blue-200">
                     <Activity size={20} className="stroke-[2.5]" />
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#172B3A] leading-tight">
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-[#172B3A] leading-tight truncate">
                       Medium Usage
                     </h4>
-                    <span className="text-xs text-[#526579] mt-0.5 font-medium block">
+                    <span className="text-xs text-[#526579] mt-0.5 font-medium block truncate">
                       0.3–0.6 kg/day
                     </span>
                   </div>
@@ -1126,9 +1376,9 @@ Generated by LEAKX Smart Gas Monitoring App`;
                 />
               </div>
 
-              <div className="flex justify-between items-center text-xs font-semibold">
-                <span className="text-[#526579]">{usageDistribution.medium.daysCount} days/month</span>
-                <span className="font-mono-tech text-[#2563EB] font-bold">{usageDistribution.medium.totalKg} kg • Est. ₹{usageDistribution.medium.estimatedCostInr}</span>
+              <div className="flex justify-between items-center gap-2 text-xs font-semibold">
+                <span className="text-[#526579] min-w-0 truncate">{usageDistribution.medium.daysCount} days/month</span>
+                <span className="font-mono-tech text-[#2563EB] font-bold shrink-0 whitespace-nowrap">{usageDistribution.medium.totalKg} kg • Est. ₹{usageDistribution.medium.estimatedCostInr}</span>
               </div>
             </div>
 
@@ -1141,16 +1391,16 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   : 'border-[#D5DEE8] hover:border-[#DC2626]'
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center space-x-3.5 min-w-0">
                   <div className="w-11 h-11 rounded-2xl bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0 border border-red-200">
                     <Activity size={20} className="stroke-[2.5]" />
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#172B3A] leading-tight">
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-[#172B3A] leading-tight truncate">
                       High Usage
                     </h4>
-                    <span className="text-xs text-[#526579] mt-0.5 font-medium block">
+                    <span className="text-xs text-[#526579] mt-0.5 font-medium block truncate">
                       &gt; 0.6 kg/day
                     </span>
                   </div>
@@ -1172,106 +1422,189 @@ Generated by LEAKX Smart Gas Monitoring App`;
                 />
               </div>
 
-              <div className="flex justify-between items-center text-xs font-semibold">
-                <span className="text-[#526579]">{usageDistribution.high.daysCount} days/month</span>
-                <span className="font-mono-tech text-[#DC2626] font-bold">{usageDistribution.high.totalKg} kg • Est. ₹{usageDistribution.high.estimatedCostInr}</span>
+              <div className="flex justify-between items-center gap-2 text-xs font-semibold">
+                <span className="text-[#526579] min-w-0 truncate">{usageDistribution.high.daysCount} days/month</span>
+                <span className="font-mono-tech text-[#DC2626] font-bold shrink-0 whitespace-nowrap">{usageDistribution.high.totalKg} kg • Est. ₹{usageDistribution.high.estimatedCostInr}</span>
               </div>
             </div>
 
             {/* Card 4: Monthly Breakdown Chart Card */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#D5DEE8]">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center space-x-2.5 text-[#172B3A]">
+              {/* Title Row */}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center space-x-2.5 text-[#172B3A] min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center shrink-0 border border-[#0D9488]/30">
                     <Calendar size={18} className="stroke-[2.5]" />
                   </div>
-                  <h3 className="text-sm font-bold tracking-tight">
-                    Monthly Breakdown
-                  </h3>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold tracking-tight truncate">
+                      Monthly Breakdown
+                    </h3>
+                    <p className="text-[11px] text-[#526579] truncate">
+                      {breakdownPeriod === 'month'
+                        ? '12 Months (Jan–Dec)'
+                        : breakdownPeriod === 'quarter'
+                        ? 'Quarterly Totals (Q1–Q4)'
+                        : 'Annual Totals (2024–2026)'}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Month Selector Toggle */}
-                <div className="bg-[#F3F6FA] rounded-full p-1 flex items-center space-x-0.5 border border-[#D5DEE8]">
-                  <span className="px-3 py-1 text-[11px] font-bold rounded-full bg-[#0F766E] text-white shadow-2xs">
-                    Month
-                  </span>
-                  <span className="px-2.5 py-1 text-[11px] font-medium text-[#526579] cursor-pointer hover:text-[#172B3A]">
-                    Quarter
-                  </span>
-                  <span className="px-2.5 py-1 text-[11px] font-medium text-[#526579] cursor-pointer hover:text-[#172B3A]">
-                    Year
-                  </span>
+                <span className="font-mono-tech text-[11px] font-bold text-[#0F766E] bg-[#D1FAE5] border border-[#0D9488]/30 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
+                  {activeBreakdownBar.val} kg
+                </span>
+              </div>
+
+              {/* Segmented Control on its own full-width row */}
+              <div className="w-full grid grid-cols-3 gap-1 bg-[#F3F6FA] rounded-xl p-1 border border-[#D5DEE8] mb-4">
+                {([
+                  { id: 'month', label: 'Month' },
+                  { id: 'quarter', label: 'Quarter' },
+                  { id: 'year', label: 'Year' },
+                ] as const).map((tab) => {
+                  const isActive = breakdownPeriod === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setBreakdownPeriod(tab.id);
+                        setSelectedBreakdownKey(null);
+                      }}
+                      className={`py-1.5 px-2 text-xs rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? 'bg-[#0F766E] text-white font-bold shadow-2xs'
+                          : 'text-[#526579] font-semibold hover:text-[#172B3A]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Dynamic Bar Graph (Month / Quarter / Year) */}
+              <div className="relative pt-3 pb-1">
+                <div className="absolute left-0 top-1 bottom-6 flex flex-col justify-between text-[9px] text-[#526579] font-medium">
+                  {breakdownChartData.ticks.map((tick) => (
+                    <span key={tick}>{tick}</span>
+                  ))}
+                </div>
+
+                <div
+                  className={`h-32 flex items-end justify-between pl-7 pr-1 relative z-10 ${
+                    breakdownPeriod === 'month' ? 'gap-1' : 'gap-4'
+                  }`}
+                >
+                  {breakdownChartData.items.map((item) => {
+                    const isSelected = activeBreakdownBar.key === item.key;
+                    const pctHeight = Math.min(100, Math.max(8, (item.val / breakdownChartData.axisMax) * 100));
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        onClick={() => setSelectedBreakdownKey(item.key)}
+                        className="flex-1 h-full flex flex-col justify-end items-center group cursor-pointer active:scale-95 transition-all min-w-0"
+                        title={`${item.title}: ${item.val} kg`}
+                      >
+                        <div
+                          className={`w-full max-w-[44px] rounded-t-md transition-all duration-300 ${
+                            isSelected
+                              ? 'bg-gradient-to-t from-[#115E59] to-[#14B8A6] ring-2 ring-[#0D9488]/30'
+                              : 'bg-gradient-to-t from-[#0F766E] to-[#0D9488] opacity-80 group-hover:opacity-100'
+                          }`}
+                          style={{
+                            height: `${pctHeight}%`,
+                            minHeight: '8px',
+                          }}
+                        />
+                        <span
+                          className={`text-[9px] mt-1.5 truncate max-w-full ${
+                            isSelected ? 'text-[#0F766E] font-extrabold' : 'text-[#526579] font-semibold'
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* 12-Month Rounded Bar Graph */}
-              <div className="relative pt-3 pb-1">
-                <div className="absolute left-0 top-1 bottom-6 flex flex-col justify-between text-[9px] text-[#526579] font-medium">
-                  <span>20</span>
-                  <span>15</span>
-                  <span>10</span>
-                  <span>5</span>
-                  <span>0</span>
-                </div>
-
-                <div className="h-32 flex items-end justify-between gap-1 pl-6 pr-1 relative z-10">
-                  {[
-                    { month: 'Jan', val: 13.0 },
-                    { month: 'Feb', val: 11.5 },
-                    { month: 'Mar', val: 10.8 },
-                    { month: 'Apr', val: 13.2 },
-                    { month: 'May', val: 15.1 },
-                    { month: 'Jun', val: 16.2 },
-                    { month: 'Jul', val: 18.5 },
-                    { month: 'Aug', val: 17.6 },
-                    { month: 'Sep', val: 14.8 },
-                    { month: 'Oct', val: 13.0 },
-                    { month: 'Nov', val: 11.8 },
-                    { month: 'Dec', val: 16.0 },
-                  ].map((item) => (
-                    <div key={item.month} className="flex-1 h-full flex flex-col justify-end items-center group cursor-pointer active:scale-95 transition-all">
-                      <div
-                        className="w-full rounded-t-md bg-gradient-to-t from-[#0F766E] to-[#0D9488] transition-all duration-300 hover:from-[#115E59] hover:to-[#0F766E]"
-                        style={{
-                          height: `${(item.val / 20) * 100}%`,
-                          minHeight: '8px',
-                        }}
-                      />
-                      <span className="text-[9px] text-[#526579] mt-1.5 font-semibold">
-                        {item.month}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+              {/* Selected Bar Inspection Readout */}
+              <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#172B3A]">
+                  {activeBreakdownBar.title} · <span className="text-[#526579] font-medium">{activeBreakdownBar.detail}</span>
+                </span>
+                <span className="font-mono-tech font-bold text-[#0F766E] whitespace-nowrap">
+                  {activeBreakdownBar.val} kg · Est. ₹{Math.round(activeBreakdownBar.cost).toLocaleString('en-IN')}
+                </span>
               </div>
             </div>
 
             {/* Card 5: Trend Analysis */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#D5DEE8]">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center space-x-2.5 text-[#172B3A]">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center space-x-2.5 text-[#172B3A] min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center shrink-0 border border-[#0D9488]/30">
                     <Activity size={18} className="stroke-[2.5]" />
                   </div>
-                  <h3 className="text-sm font-bold tracking-tight">
+                  <h3 className="text-sm font-bold tracking-tight truncate">
                     Trend Analysis
                   </h3>
                 </div>
 
-                <div className="bg-[#F3F6FA] border border-[#D5DEE8] rounded-full px-3 py-1 flex items-center space-x-1 text-xs font-semibold text-[#172B3A] shadow-2xs">
-                  <span>12 Months</span>
-                  <span className="text-[9px] text-[#526579]">▼</span>
+                {/* Compact Inline Window Selector (12M | 6M | 3M) */}
+                <div className="bg-[#F3F6FA] border border-[#D5DEE8] rounded-full p-0.5 flex items-center shrink-0">
+                  {(['12M', '6M', '3M'] as const).map((win) => {
+                    const isActive = trendWindow === win;
+                    return (
+                      <button
+                        key={win}
+                        type="button"
+                        onClick={() => {
+                          setTrendWindow(win);
+                          const sliceCount = win === '3M' ? 3 : win === '6M' ? 6 : 12;
+                          const sliced = monthlySeries.slice(-sliceCount);
+                          if (!sliced.some((m) => m.month === selectedTrendMonth)) {
+                            setSelectedTrendMonth(sliced[sliced.length - 1]?.month || 'Dec');
+                          }
+                        }}
+                        className={`px-2.5 py-1 text-[11px] font-bold rounded-full transition-all cursor-pointer whitespace-nowrap ${
+                          isActive
+                            ? 'bg-[#0F766E] text-white shadow-2xs'
+                            : 'text-[#526579] hover:text-[#172B3A]'
+                        }`}
+                      >
+                        {win}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Spline Area Chart */}
+              {/* Active Point Inspection Pill */}
+              {activeDistTrendPoint && (
+                <div className="mb-2 px-3 py-2 rounded-xl bg-[#F3F6FA] border border-[#D5DEE8] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-[#172B3A]">
+                    {activeDistTrendPoint.month} 2026{' '}
+                    <span className="font-medium text-[#526579]">
+                      ({activeDistTrendPoint.sessionsCount} sessions)
+                    </span>
+                  </span>
+                  <span className="font-mono-tech font-bold text-[#0F766E] whitespace-nowrap">
+                    {activeDistTrendPoint.consumedKg.toFixed(1)} kg · Est. ₹
+                    {Math.round(activeDistTrendPoint.estimatedCostInr).toLocaleString('en-IN')}
+                  </span>
+                </div>
+              )}
+
+              {/* Spline Area Chart wired to monthlySeries */}
               <div className="relative pt-2 pb-1">
                 <div className="absolute left-0 top-1 bottom-6 flex flex-col justify-between text-[9px] text-[#526579] font-medium">
-                  <span>20</span>
-                  <span>15</span>
-                  <span>10</span>
-                  <span>5</span>
-                  <span>0</span>
+                  {distTrendData.ticks.map((tick) => (
+                    <span key={tick}>{tick}</span>
+                  ))}
                 </div>
 
                 <div className="h-32 pl-6 pr-1 relative z-10">
@@ -1283,41 +1616,79 @@ Generated by LEAKX Smart Gas Monitoring App`;
                       </linearGradient>
                     </defs>
 
-                    <path
-                      d="M 10 32 Q 40 40, 70 42 T 120 30 T 170 12 T 220 32 T 270 20 L 270 75 L 10 75 Z"
-                      fill="url(#trendSplineTealGrad)"
-                    />
+                    {distTrendData.area && (
+                      <path d={distTrendData.area} fill="url(#trendSplineTealGrad)" />
+                    )}
 
-                    <path
-                      d="M 10 32 Q 40 40, 70 42 T 120 30 T 170 12 T 220 32 T 270 20"
-                      stroke="#0F766E"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
+                    {distTrendData.curve && (
+                      <path
+                        d={distTrendData.curve}
+                        stroke="#0F766E"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+                    )}
 
-                    <circle cx="10" cy="32" r="3.5" fill="#ffffff" stroke="#0F766E" strokeWidth="2" />
-                    <circle cx="70" cy="42" r="3.5" fill="#ffffff" stroke="#0F766E" strokeWidth="2" />
-                    <circle cx="120" cy="30" r="3.5" fill="#ffffff" stroke="#0F766E" strokeWidth="2" />
-                    <circle cx="170" cy="12" r="3.5" fill="#ffffff" stroke="#0F766E" strokeWidth="2" />
-                    <circle cx="220" cy="32" r="3.5" fill="#ffffff" stroke="#0F766E" strokeWidth="2" />
-                    <circle cx="270" cy="20" r="3.5" fill="#ffffff" stroke="#0F766E" strokeWidth="2" />
+                    {activeDistTrendPoint && (
+                      <line
+                        x1={activeDistTrendPoint.x}
+                        y1={activeDistTrendPoint.y}
+                        x2={activeDistTrendPoint.x}
+                        y2="75"
+                        stroke="#0F766E"
+                        strokeWidth="1"
+                        strokeDasharray="3 3"
+                        strokeOpacity="0.55"
+                      />
+                    )}
+
+                    {distTrendData.points.map((pt) => {
+                      const isActive = activeDistTrendPoint?.month === pt.month;
+                      return (
+                        <g key={pt.month}>
+                          {isActive && (
+                            <circle cx={pt.x} cy={pt.y} r="7" fill="#0F766E" fillOpacity="0.18" />
+                          )}
+                          <circle
+                            cx={pt.x}
+                            cy={pt.y}
+                            r={isActive ? 4.5 : 3.2}
+                            fill={isActive ? '#0F766E' : '#ffffff'}
+                            stroke={isActive ? '#ffffff' : '#0F766E'}
+                            strokeWidth="2"
+                            className="pointer-events-none"
+                          />
+                          <circle
+                            cx={pt.x}
+                            cy={pt.y}
+                            r="12"
+                            fill="transparent"
+                            className="cursor-pointer"
+                            onClick={() => setSelectedTrendMonth(pt.month)}
+                          />
+                        </g>
+                      );
+                    })}
                   </svg>
                 </div>
 
                 <div className="flex justify-between pl-6 pr-1 text-[9px] text-[#526579] font-medium mt-1">
-                  <span>Jan</span>
-                  <span>Feb</span>
-                  <span>Mar</span>
-                  <span>Apr</span>
-                  <span>May</span>
-                  <span>Jun</span>
-                  <span>Jul</span>
-                  <span>Aug</span>
-                  <span>Sep</span>
-                  <span>Oct</span>
-                  <span>Nov</span>
-                  <span>Dec</span>
+                  {distTrendData.points.map((pt) => {
+                    const isActive = activeDistTrendPoint?.month === pt.month;
+                    return (
+                      <button
+                        key={pt.month}
+                        type="button"
+                        onClick={() => setSelectedTrendMonth(pt.month)}
+                        className={`cursor-pointer transition-colors ${
+                          isActive ? 'text-[#0F766E] font-extrabold' : 'text-[#526579] hover:text-[#172B3A]'
+                        }`}
+                      >
+                        {pt.month}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -1333,20 +1704,20 @@ Generated by LEAKX Smart Gas Monitoring App`;
           {/* Top Header */}
           <div className="w-full bg-[#FFFFFF] px-5 pt-3 pb-6 relative shrink-0 border-b border-[#D9E2EC] rounded-b-[32px]">
             {/* Top Bar */}
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between gap-2 mb-4">
               <button
                 onClick={() => setActiveSubView('main')}
-                className="w-9 h-9 rounded-full bg-[#F3F6FA] hover:bg-[#D9E2EC] flex items-center justify-center text-[#64748B] transition-all cursor-pointer shadow-sm"
+                className="w-9 h-9 rounded-full bg-[#F3F6FA] hover:bg-[#D9E2EC] flex items-center justify-center text-[#64748B] transition-all cursor-pointer shadow-sm shrink-0"
                 title="Go back"
               >
                 <ChevronLeft size={20} className="stroke-[2.5]" />
               </button>
 
-              <h1 className="text-sm font-black text-[#172033] tracking-tight">
+              <h1 className="text-sm font-black text-[#172033] tracking-tight truncate min-w-0">
                 {selectedMonthTitle}
               </h1>
 
-              <div className="flex space-x-1.5">
+              <div className="flex space-x-1.5 shrink-0">
                 <button
                   onClick={handleDownloadMonthlyReport}
                   className="w-9 h-9 rounded-full bg-[#F3F6FA] hover:bg-[#D9E2EC] flex items-center justify-center text-[#64748B] transition-all"
@@ -1384,12 +1755,12 @@ Generated by LEAKX Smart Gas Monitoring App`;
           <div className="px-4 mt-4 relative z-20">
             <div className="bg-white border border-[#E2E8F0] rounded-3xl p-4 sm:p-5 relative text-[#172B3A] shadow-xs overflow-hidden">
               {/* Top Row: Clean Title and Functional Gram Flow Toggle */}
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <h3 className="text-sm font-bold text-[#172B3A] leading-tight">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[#172B3A] leading-tight truncate">
                     Gas Consumption
                   </h3>
-                  <p className="text-[11px] text-[#64748B] mt-0.5">
+                  <p className="text-[11px] text-[#64748B] mt-0.5 truncate">
                     {chartTimeframe === '7days'
                       ? '7-Day consumption trend'
                       : chartTimeframe === '3months'
@@ -1403,7 +1774,7 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   onClick={() => setIsGramFlowActive(!isGramFlowActive)}
                   type="button"
                   title={isGramFlowActive ? 'Gram Flow active (tap to hide flow area)' : 'Tap to show Gram Flow area'}
-                  className={`flex items-center space-x-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all cursor-pointer active:scale-95 ${
+                  className={`flex items-center space-x-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all cursor-pointer active:scale-95 shrink-0 whitespace-nowrap ${
                     isGramFlowActive
                       ? 'bg-[#D1FAE5] text-[#0F766E] border-[#0F8F83]/30 shadow-2xs'
                       : 'bg-[#F1F5F9] text-[#64748B] border-[#E2E8F0]'
@@ -1420,7 +1791,7 @@ Generated by LEAKX Smart Gas Monitoring App`;
               </div>
 
               {/* Second Row: Range Selector and Unit Indicator */}
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div className="bg-[#F1F5F9] p-0.5 rounded-full flex items-center border border-[#E2E8F0] shadow-inner">
                   {([
                     { id: '7days', label: '7 Days' },
@@ -1435,7 +1806,7 @@ Generated by LEAKX Smart Gas Monitoring App`;
                         if (tab.id === '7days') setHoveredSplineDay(4);
                         if (tab.id === '3months') setHoveredSplineDay(2);
                       }}
-                      className={`text-xs py-1.5 px-3 rounded-full transition-all cursor-pointer ${
+                      className={`text-[11px] py-1.5 px-2.5 rounded-full transition-all cursor-pointer whitespace-nowrap ${
                         chartTimeframe === tab.id
                           ? 'bg-[#0F766E] text-white shadow-xs font-bold'
                           : 'text-[#526579] hover:text-[#172B3A] font-medium'
@@ -1446,13 +1817,13 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   ))}
                 </div>
 
-                <span className="text-[11px] text-[#64748B] font-medium">
+                <span className="text-[11px] text-[#64748B] font-medium whitespace-nowrap shrink-0">
                   Unit: <span className="font-semibold text-[#172B3A]">Grams (g)</span>
                 </span>
               </div>
 
               {/* Chart Plot Area with Grid Lines and SVG Curve */}
-              <div className="relative w-full h-44 my-2 select-none">
+              <div className="relative w-full h-44 mt-6 mb-2 select-none">
                 <svg className="w-full h-full overflow-visible" viewBox="0 0 460 100" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="mintAreaGradient" x1="0" y1="0" x2="0" y2="1">
@@ -1556,7 +1927,7 @@ Generated by LEAKX Smart Gas Monitoring App`;
                 {/* Floating Tooltip pinned above active point (clamped to prevent edge clipping) */}
                 {activePoint && (
                   <div
-                    className="absolute -top-2 transform -translate-x-1/2 bg-[#172B3A] text-white px-3 py-1.5 rounded-xl shadow-md border border-slate-700/60 text-center pointer-events-none transition-all duration-150 z-20 whitespace-nowrap"
+                    className="absolute -top-4 transform -translate-x-1/2 bg-[#172B3A] text-white px-3 py-1.5 rounded-xl shadow-md border border-slate-700/60 text-center pointer-events-none transition-all duration-150 z-20 whitespace-nowrap"
                     style={{
                       left: `${Math.min(Math.max((activePoint.x / 460) * 100, 18), 82)}%`,
                     }}
@@ -1567,7 +1938,7 @@ Generated by LEAKX Smart Gas Monitoring App`;
                         : `Day ${activePoint.day} · ${MONTH_NAMES[selectedMonthIndex]}`}
                     </span>
                     <span className="text-xs font-bold text-white block mt-0.5">
-                      {activePoint.val * 10}g Used
+                      {activePoint.val.toLocaleString('en-IN')}g Used
                     </span>
                   </div>
                 )}
@@ -1606,34 +1977,34 @@ Generated by LEAKX Smart Gas Monitoring App`;
           <div className="px-4 mt-4">
             <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-[#D5DEE8]">
               {/* Clean Month/Year Header with Navigation Controls */}
-              <div className="flex items-center justify-between mb-3 px-1">
-                <div className="flex items-center space-x-2">
+              <div className="flex items-center justify-between gap-2 mb-3 px-1">
+                <div className="flex items-center space-x-2 min-w-0">
                   <button
                     onClick={handlePrevMonth}
                     aria-label="Previous Month"
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#526579] hover:text-[#172B3A] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#526579] hover:text-[#172B3A] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
                     title="Previous month"
                   >
                     <ChevronLeft size={18} className="stroke-[2.5]" />
                   </button>
-                  <div>
-                    <h3 className="text-base font-bold text-[#172B3A] leading-tight">
+                  <div className="min-w-0">
+                    <h3 className="text-base font-bold text-[#172B3A] leading-tight truncate">
                       {selectedMonthTitle}
                     </h3>
-                    <p className="text-[11px] text-[#526579]">
-                      Tap any date for daily cooking breakdown
+                    <p className="text-[11px] text-[#526579] truncate">
+                      Tap any date for daily breakdown
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-1.5">
-                  <span className="text-[10px] font-bold text-[#0F766E] bg-[#D1FAE5] px-2.5 py-1 rounded-full border border-[#0D9488]/30">
+                <div className="flex items-center space-x-1.5 shrink-0">
+                  <span className="text-[10px] font-bold text-[#0F766E] bg-[#D1FAE5] px-2.5 py-1 rounded-full border border-[#0D9488]/30 whitespace-nowrap">
                     {currentMonthData.daysInMonth} Days
                   </span>
                   <button
                     onClick={handleNextMonth}
                     aria-label="Next Month"
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#526579] hover:text-[#172B3A] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#526579] hover:text-[#172B3A] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
                     title="Next month"
                   >
                     <ChevronRight size={18} className="stroke-[2.5]" />
@@ -1739,40 +2110,40 @@ Generated by LEAKX Smart Gas Monitoring App`;
               </h3>
 
               <div className="space-y-3 text-xs px-1">
-                <div className="flex items-center justify-between py-1 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-7 h-7 rounded-xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center border border-[#0D9488]/30">
+                <div className="flex items-center justify-between gap-2 py-1 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center border border-[#0D9488]/30 shrink-0">
                       <RotateCcw size={14} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Total Gas Consumed</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Total Gas Consumed</span>
                   </div>
-                  <span className="font-black text-[#0F766E] text-xs">
+                  <span className="font-black text-[#0F766E] text-xs shrink-0 whitespace-nowrap">
                     {currentMonthData.totalKg} kg ({currentMonthData.totalGrams} g)
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-7 h-7 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200">
+                <div className="flex items-center justify-between gap-2 py-1 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200 shrink-0">
                       <Activity size={14} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Average Daily Usage</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Average Daily Usage</span>
                   </div>
-                  <span className="font-black text-[#2563EB] text-xs">
+                  <span className="font-black text-[#2563EB] text-xs shrink-0 whitespace-nowrap">
                     {currentMonthData.avgGramsPerDay} g / day
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-7 h-7 rounded-xl bg-red-50 text-[#DC2626] flex items-center justify-center border border-red-200">
+                <div className="flex items-center justify-between gap-2 py-1 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-red-50 text-[#DC2626] flex items-center justify-center border border-red-200 shrink-0">
                       <ArrowUpRight size={14} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Highest Usage Day</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Highest Usage Day</span>
                   </div>
                   <button
                     onClick={() => handleDateClick(currentMonthData.highestDay)}
-                    className="font-black text-[#DC2626] text-xs hover:underline flex items-center gap-1 cursor-pointer"
+                    className="font-black text-[#DC2626] text-xs hover:underline flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
                     title={`Click to view Day ${currentMonthData.highestDay} sessions`}
                   >
                     <span>{currentMonthData.highestDayText}</span>
@@ -1780,16 +2151,16 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between py-1 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-7 h-7 rounded-xl bg-[#D1FAE5] text-[#0D9488] flex items-center justify-center border border-[#0D9488]/30">
+                <div className="flex items-center justify-between gap-2 py-1 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-[#D1FAE5] text-[#0D9488] flex items-center justify-center border border-[#0D9488]/30 shrink-0">
                       <ArrowDownRight size={14} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Lowest Usage Day</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Lowest Usage Day</span>
                   </div>
                   <button
                     onClick={() => handleDateClick(currentMonthData.lowestDay)}
-                    className="font-black text-[#0D9488] text-xs hover:underline flex items-center gap-1 cursor-pointer"
+                    className="font-black text-[#0D9488] text-xs hover:underline flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
                     title={`Click to view Day ${currentMonthData.lowestDay} sessions`}
                   >
                     <span>{currentMonthData.lowestDayText}</span>
@@ -1797,26 +2168,26 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between py-1 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-7 h-7 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200">
+                <div className="flex items-center justify-between gap-2 py-1 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200 shrink-0">
                       <Zap size={14} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Total Sessions</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Total Sessions</span>
                   </div>
-                  <span className="font-black text-[#2563EB] text-xs">
+                  <span className="font-black text-[#2563EB] text-xs shrink-0 whitespace-nowrap">
                     {currentMonthData.totalSessions} sessions
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-7 h-7 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center border border-amber-200">
+                <div className="flex items-center justify-between gap-2 py-1">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center border border-amber-200 shrink-0">
                       <Clock size={14} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Total Duration</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Total Duration</span>
                   </div>
-                  <span className="font-black text-[#F59E0B] text-xs">
+                  <span className="font-black text-[#F59E0B] text-xs shrink-0 whitespace-nowrap">
                     {currentMonthData.durationFormatted}
                   </span>
                 </div>
@@ -1827,21 +2198,21 @@ Generated by LEAKX Smart Gas Monitoring App`;
           {/* Section 4: Organized Interactive Day Explorer Card */}
           <div className="px-4 mt-4 pb-6">
             <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-[#D5DEE8] space-y-3.5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <div className="w-8 h-8 rounded-xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center border border-[#0D9488]/30">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center space-x-2 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center border border-[#0D9488]/30 shrink-0">
                     <CalendarDays size={16} />
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#172B3A] leading-tight">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#172B3A] leading-tight truncate">
                       Explore Daily Sessions
                     </h3>
-                    <p className="text-[11px] text-[#526579]">
+                    <p className="text-[11px] text-[#526579] truncate">
                       Inspect ON/OFF events, flow graph &amp; burner rates
                     </p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-[#0D9488] bg-[#D1FAE5] px-2 py-0.5 rounded-md border border-[#0D9488]/20">
+                <span className="text-[10px] font-bold text-[#0D9488] bg-[#D1FAE5] px-2 py-0.5 rounded-md border border-[#0D9488]/20 shrink-0">
                   Interactive
                 </span>
               </div>
@@ -1890,9 +2261,11 @@ Generated by LEAKX Smart Gas Monitoring App`;
                 onClick={() => handleDateClick(selectedDay)}
                 className="w-full bg-[#0F766E] hover:bg-[#115E59] active:scale-98 text-white rounded-2xl py-3 px-4 flex items-center justify-center space-x-2 font-bold text-xs shadow-sm transition-all cursor-pointer"
               >
-                <Sparkles size={15} />
-                <span>Open Day {selectedDay} ({selectedMonthTitle} {selectedDay}) Details</span>
-                <ChevronRight size={15} />
+                <Sparkles size={15} className="shrink-0" />
+                <span className="truncate">
+                  Open Day {selectedDay} ({MONTH_NAMES[selectedMonthIndex]} {selectedYear}) Details
+                </span>
+                <ChevronRight size={15} className="shrink-0" />
               </button>
             </div>
           </div>
@@ -1912,25 +2285,25 @@ Generated by LEAKX Smart Gas Monitoring App`;
             }}
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between mb-3 relative z-10">
+            <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
               <button
                 onClick={() => setActiveSubView('calendar-report')}
-                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs"
+                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs shrink-0"
                 title="Back to Calendar"
               >
                 <ChevronLeft size={22} className="stroke-[2.5]" />
               </button>
 
-              <div className="text-center">
-                <span className="text-xs text-teal-100 font-medium block">
+              <div className="text-center min-w-0 flex-1">
+                <span className="text-xs text-teal-100 font-medium block truncate">
                   {selectedMonthTitle}
                 </span>
-                <h1 className="text-base font-bold text-white tracking-tight">
+                <h1 className="text-base font-bold text-white tracking-tight truncate">
                   Day {selectedDay} • Usage
                 </h1>
               </div>
 
-              <div className="flex space-x-1.5">
+              <div className="flex space-x-1.5 shrink-0">
                 <button
                   onClick={handleDownloadDailyReport}
                   aria-label="Download Daily Report"
@@ -1952,16 +2325,16 @@ Generated by LEAKX Smart Gas Monitoring App`;
 
             {/* 3 Metric Pills */}
             <div className="grid grid-cols-3 gap-2.5 text-center mt-3.5">
-              <div className="bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl p-2.5">
-                <span className="text-base font-black text-white block">{activeDayObj.valGrams}g</span>
+              <div className="bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl p-2.5 min-w-0">
+                <span className="text-base font-black text-white block truncate">{activeDayObj.valGrams}g</span>
                 <span className="text-[10px] text-teal-100 mt-0.5 block font-medium">Gas Used</span>
               </div>
-              <div className="bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl p-2.5">
-                <span className="text-base font-black text-white block">{activeDayObj.sessionsCount}</span>
+              <div className="bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl p-2.5 min-w-0">
+                <span className="text-base font-black text-white block">{activeDaySessions.length}</span>
                 <span className="text-[10px] text-teal-100 mt-0.5 block font-medium">Sessions</span>
               </div>
-              <div className="bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl p-2.5">
-                <span className="text-base font-black text-white block">1h 47m</span>
+              <div className="bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl p-2.5 min-w-0">
+                <span className="text-base font-black text-white block truncate">{activeDayDurationFormatted}</span>
                 <span className="text-[10px] text-teal-100 mt-0.5 block font-medium">Duration</span>
               </div>
             </div>
@@ -1982,50 +2355,52 @@ Generated by LEAKX Smart Gas Monitoring App`;
           <div className="px-4 mt-4 relative z-20">
             <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-[#D5DEE8]">
               <div className="text-sm font-bold text-[#172B3A] mb-3 flex items-center space-x-2">
-                <span className="w-6 h-6 rounded-full bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center text-xs border border-[#0D9488]/30">
+                <span className="w-6 h-6 rounded-full bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center text-xs border border-[#0D9488]/30 shrink-0">
                   ⚡
                 </span>
-                <span>Day {selectedDay} — Used {activeDayObj.sessionsCount} Times</span>
+                <span>Day {selectedDay} — Used {activeDaySessions.length} Times</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="bg-[#D1FAE5]/40 border border-[#0D9488]/30 p-3 rounded-2xl flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-full bg-white text-[#0F766E] flex items-center justify-center shadow-2xs border border-[#0D9488]/20">
+                <div className="bg-[#D1FAE5]/40 border border-[#0D9488]/30 p-3 rounded-2xl flex items-center space-x-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-white text-[#0F766E] flex items-center justify-center shadow-2xs border border-[#0D9488]/20 shrink-0">
                     <Power size={14} className="stroke-[2.5]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] text-[#526579] block font-medium">ON Events</span>
-                    <span className="font-bold text-[#0F766E] text-sm">{activeDayObj.sessionsCount}</span>
+                    <span className="font-bold text-[#0F766E] text-sm">{activeDaySessions.length}</span>
                   </div>
                 </div>
 
-                <div className="bg-red-50 border border-red-200 p-3 rounded-2xl flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-full bg-white text-[#DC2626] flex items-center justify-center shadow-2xs border border-red-200">
+                <div className="bg-red-50 border border-red-200 p-3 rounded-2xl flex items-center space-x-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-white text-[#DC2626] flex items-center justify-center shadow-2xs border border-red-200 shrink-0">
                     <Power size={14} className="stroke-[2.5]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] text-[#526579] block font-medium">OFF Events</span>
-                    <span className="font-bold text-[#DC2626] text-sm">{activeDayObj.sessionsCount}</span>
+                    <span className="font-bold text-[#DC2626] text-sm">{activeDaySessions.length}</span>
                   </div>
                 </div>
 
-                <div className="bg-blue-50 border border-blue-200 p-3 rounded-2xl flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-full bg-white text-[#2563EB] flex items-center justify-center shadow-2xs border border-blue-200">
+                <div className="bg-blue-50 border border-blue-200 p-3 rounded-2xl flex items-center space-x-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-white text-[#2563EB] flex items-center justify-center shadow-2xs border border-blue-200 shrink-0">
                     <Clock size={14} className="stroke-[2.5]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] text-[#526579] block font-medium">First Usage</span>
-                    <span className="font-bold text-[#2563EB] text-xs">06:27 AM</span>
+                    <span className="font-bold text-[#2563EB] text-xs">{activeDaySessions[0]?.onTime || '06:27 AM'}</span>
                   </div>
                 </div>
 
-                <div className="bg-amber-50 border border-amber-200 p-3 rounded-2xl flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-full bg-white text-[#F59E0B] flex items-center justify-center shadow-2xs border border-amber-200">
+                <div className="bg-amber-50 border border-amber-200 p-3 rounded-2xl flex items-center space-x-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-white text-[#F59E0B] flex items-center justify-center shadow-2xs border border-amber-200 shrink-0">
                     <Clock size={14} className="stroke-[2.5]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] text-[#526579] block font-medium">Last Usage</span>
-                    <span className="font-bold text-[#B45309] text-xs">09:54 AM</span>
+                    <span className="font-bold text-[#B45309] text-xs">
+                      {activeDaySessions[activeDaySessions.length - 1]?.offTime || '09:54 AM'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -2038,48 +2413,44 @@ Generated by LEAKX Smart Gas Monitoring App`;
               Session History
             </h3>
 
-            {[
-              { id: 1, name: 'Session 1', onTime: '06:27 AM', offTime: '06:59 AM', duration: '32m', grams: 80, pct: 33 },
-              { id: 2, name: 'Session 2', onTime: '07:24 AM', offTime: '08:02 AM', duration: '38m', grams: 80, pct: 33 },
-              { id: 3, name: 'Session 3', onTime: '09:17 AM', offTime: '09:54 AM', duration: '37m', grams: 80, pct: 33 },
-            ].map((s) => (
+            {activeDaySessions.map((s) => (
               <div
                 key={s.id}
                 onClick={() => handleSessionClick(s.id)}
                 className="bg-white rounded-3xl p-4 shadow-xs border border-[#D5DEE8] cursor-pointer hover:border-[#0D9488] transition-all active:scale-[0.99]"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-2.5">
-                    <span className="w-7 h-7 rounded-full bg-[#D1FAE5] text-[#0F766E] text-xs font-black flex items-center justify-center border border-[#0D9488]/30">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    <span className="w-7 h-7 rounded-full bg-[#D1FAE5] text-[#0F766E] text-xs font-black flex items-center justify-center border border-[#0D9488]/30 shrink-0">
                       {s.id}
                     </span>
-                    <div>
-                      <h4 className="text-xs font-bold text-[#172B3A]">{s.name}</h4>
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-[#172B3A] truncate">{s.name}</h4>
                       <span className="text-[10px] text-[#526579] font-medium">{s.pct}% of daily total</span>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <span className="text-xs font-black text-[#0F766E] block">{s.grams}g</span>
                     <span className="text-[10px] text-[#526579] font-medium">{s.duration}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 py-1">
-                  <div className="flex-1 bg-[#D1FAE5]/40 border border-[#0D9488]/30 rounded-2xl p-2.5 flex items-center space-x-2">
-                    <Power size={13} className="text-[#0F766E] stroke-[2.5]" />
-                    <div>
+                  <div className="flex-1 min-w-0 bg-[#D1FAE5]/40 border border-[#0D9488]/30 rounded-2xl p-2.5 flex items-center space-x-2">
+                    <Power size={13} className="text-[#0F766E] stroke-[2.5] shrink-0" />
+                    <div className="min-w-0">
                       <span className="text-[9px] text-[#526579] block font-medium">ON</span>
-                      <span className="text-xs font-bold text-[#0F766E]">{s.onTime}</span>
+                      <span className="text-xs font-bold text-[#0F766E] whitespace-nowrap">{s.onTime}</span>
                     </div>
                   </div>
 
                   <ChevronRight size={14} className="text-[#526579] shrink-0" />
 
-                  <div className="flex-1 bg-red-50 border border-red-200 rounded-2xl p-2.5 flex items-center space-x-2">
-                    <Power size={13} className="text-[#DC2626] stroke-[2.5]" />
-                    <div>
+                  <div className="flex-1 min-w-0 bg-red-50 border border-red-200 rounded-2xl p-2.5 flex items-center space-x-2">
+                    <Power size={13} className="text-[#DC2626] stroke-[2.5] shrink-0" />
+                    <div className="min-w-0">
                       <span className="text-[9px] text-[#526579] block font-medium">OFF</span>
-                      <span className="text-xs font-bold text-[#DC2626]">{s.offTime}</span>
+                      <span className="text-xs font-bold text-[#DC2626] whitespace-nowrap">{s.offTime}</span>
                     </div>
                   </div>
                 </div>
@@ -2099,44 +2470,44 @@ Generated by LEAKX Smart Gas Monitoring App`;
               </h3>
 
               <div className="space-y-2.5 text-xs px-1">
-                <div className="flex items-center justify-between py-1.5 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-6 h-6 rounded-full bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200">
+                <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-6 h-6 rounded-full bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200 shrink-0">
                       <Zap size={13} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Total Sessions</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Total Sessions</span>
                   </div>
-                  <span className="font-bold text-[#2563EB]">3</span>
+                  <span className="font-bold text-[#2563EB] shrink-0">{activeDaySessions.length}</span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-6 h-6 rounded-full bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center border border-[#0D9488]/30">
+                <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-6 h-6 rounded-full bg-[#D1FAE5] text-[#0F766E] flex items-center justify-center border border-[#0D9488]/30 shrink-0">
                       <RotateCcw size={13} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Gas Consumed</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Gas Consumed</span>
                   </div>
-                  <span className="font-bold text-[#0F766E]">{activeDayObj.valGrams}g ({(activeDayObj.valGrams / 1000).toFixed(3)} kg)</span>
+                  <span className="font-bold text-[#0F766E] shrink-0 whitespace-nowrap">{activeDayObj.valGrams}g ({(activeDayObj.valGrams / 1000).toFixed(3)} kg)</span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-6 h-6 rounded-full bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200">
+                <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-6 h-6 rounded-full bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-200 shrink-0">
                       <Clock size={13} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Total Duration</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Total Duration</span>
                   </div>
-                  <span className="font-bold text-[#2563EB]">1h 47m</span>
+                  <span className="font-bold text-[#2563EB] shrink-0">{activeDayDurationFormatted}</span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5 border-b border-[#D5DEE8]">
-                  <div className="flex items-center space-x-2.5 text-[#526579]">
-                    <span className="w-6 h-6 rounded-full bg-amber-50 text-[#F59E0B] flex items-center justify-center border border-amber-200">
+                <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#D5DEE8]">
+                  <div className="flex items-center space-x-2.5 text-[#526579] min-w-0">
+                    <span className="w-6 h-6 rounded-full bg-amber-50 text-[#F59E0B] flex items-center justify-center border border-amber-200 shrink-0">
                       <Activity size={13} />
                     </span>
-                    <span className="font-semibold text-[#172B3A]">Avg Per Session</span>
+                    <span className="font-semibold text-[#172B3A] truncate">Avg Per Session</span>
                   </div>
-                  <span className="font-bold text-[#B45309]">80g</span>
+                  <span className="font-bold text-[#B45309] shrink-0">{Math.round(activeDayObj.valGrams / activeDaySessions.length)}g</span>
                 </div>
 
                 <div className="flex items-center justify-between py-1.5">
@@ -2174,22 +2545,24 @@ Generated by LEAKX Smart Gas Monitoring App`;
               background: 'linear-gradient(180deg, #070D1E 0%, #0A1329 55%, #060B18 100%)',
             }}
           >
-            <div className="flex items-center justify-between relative z-10">
+            <div className="flex items-center justify-between gap-2 relative z-10">
               <button
                 onClick={() => setActiveSubView('day-usage')}
-                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs"
+                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs shrink-0"
                 title="Back to Day"
               >
                 <ChevronLeft size={22} className="stroke-[2.5]" />
               </button>
 
-              <h1 className="text-base font-bold text-white tracking-tight">
-                Session {selectedSessionId} Details
+              <h1 className="text-base font-bold text-white tracking-tight truncate min-w-0">
+                Session {activeSessionObj.id} Details
               </h1>
 
               <button
+                type="button"
+                onClick={() => handleOpenShareModal('daily')}
                 aria-label="Share"
-                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs"
+                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs shrink-0"
               >
                 <Share size={18} className="stroke-[2]" />
               </button>
@@ -2208,11 +2581,21 @@ Generated by LEAKX Smart Gas Monitoring App`;
                 <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="38" fill="none" stroke="#F3F6FA" strokeWidth="10" />
-                    <circle cx="50" cy="50" r="38" fill="none" stroke="#0F766E" strokeWidth="10" strokeDasharray="79 160" strokeDashoffset="0" strokeLinecap="round" />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="38"
+                      fill="none"
+                      stroke="#0F766E"
+                      strokeWidth="10"
+                      strokeDasharray={`${((activeSessionObj.pct / 100) * 238.76).toFixed(1)} 238.76`}
+                      strokeDashoffset="0"
+                      strokeLinecap="round"
+                    />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                     <span className="text-lg font-black text-[#0F766E] leading-none">
-                      33%
+                      {activeSessionObj.pct}%
                     </span>
                     <span className="text-[10px] text-[#526579] font-semibold mt-0.5">
                       of Day
@@ -2220,28 +2603,28 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   </div>
                 </div>
 
-                <div className="flex-1 space-y-2 text-xs">
-                  <div className="flex justify-between items-center pb-1.5 border-b border-[#D5DEE8]">
+                <div className="flex-1 min-w-0 space-y-2 text-xs">
+                  <div className="flex justify-between items-center gap-2 pb-1.5 border-b border-[#D5DEE8]">
                     <span className="text-[#526579] font-medium">Start Time</span>
-                    <span className="font-bold text-[#172B3A]">
-                      {selectedSessionId === 1 ? '06:27 AM' : selectedSessionId === 2 ? '07:24 AM' : '09:17 AM'}
+                    <span className="font-bold text-[#172B3A] whitespace-nowrap">
+                      {activeSessionObj.onTime}
                     </span>
                   </div>
-                  <div className="flex justify-between items-center pb-1.5 border-b border-[#D5DEE8]">
+                  <div className="flex justify-between items-center gap-2 pb-1.5 border-b border-[#D5DEE8]">
                     <span className="text-[#526579] font-medium">End Time</span>
-                    <span className="font-bold text-[#172B3A]">
-                      {selectedSessionId === 1 ? '06:59 AM' : selectedSessionId === 2 ? '08:02 AM' : '09:54 AM'}
+                    <span className="font-bold text-[#172B3A] whitespace-nowrap">
+                      {activeSessionObj.offTime}
                     </span>
                   </div>
-                  <div className="flex justify-between items-center pb-1.5 border-b border-[#D5DEE8]">
+                  <div className="flex justify-between items-center gap-2 pb-1.5 border-b border-[#D5DEE8]">
                     <span className="text-[#526579] font-medium">Duration</span>
-                    <span className="font-bold text-[#0F766E]">
-                      {selectedSessionId === 1 ? '32m' : selectedSessionId === 2 ? '38m' : '37m'}
+                    <span className="font-bold text-[#0F766E] whitespace-nowrap">
+                      {activeSessionObj.duration}
                     </span>
                   </div>
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between items-center gap-2">
                     <span className="text-[#526579] font-medium">Gas Used</span>
-                    <span className="font-bold text-[#0D9488]">80g</span>
+                    <span className="font-bold text-[#0D9488] whitespace-nowrap">{activeSessionObj.grams}g</span>
                   </div>
                 </div>
               </div>
@@ -2357,50 +2740,58 @@ Generated by LEAKX Smart Gas Monitoring App`;
             <div className="flex items-center space-x-3 mb-3 relative z-10">
               <button
                 onClick={() => setActiveSubView('main')}
-                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs"
+                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shadow-xs shrink-0"
                 title="Go back"
               >
                 <ChevronLeft size={20} className="stroke-[2.5]" />
               </button>
 
-              <div>
-                <h1 className="text-base font-bold text-white tracking-tight">
+              <div className="min-w-0">
+                <h1 className="text-base font-bold text-white tracking-tight truncate">
                   Total Usage Analytics
                 </h1>
-                <p className="text-xs text-teal-100 font-medium">
+                <p className="text-xs text-teal-100 font-medium truncate">
                   Lifetime LPG Gas &amp; Refill History
                 </p>
               </div>
             </div>
 
             {/* Total Usage Summary Cards Banner */}
-            <div className="grid grid-cols-2 gap-2 mt-2">
-              <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3">
-                <span className="text-[10px] text-teal-100 uppercase font-semibold block">Total Gas Consumed</span>
-                <p className="text-xl font-black text-white mt-0.5">175.3 kg</p>
-                <p className="text-[10px] text-teal-200">Annual 2024-2025</p>
-              </div>
+            {(() => {
+              const latestYear = yearlySeries[yearlySeries.length - 1] || { year: '2026 YTD', consumedKg: 134.81, estimatedCostInr: 8574 };
+              const totalMonthSum = monthlySeries.reduce((s, m) => s + m.consumedKg, 0);
+              const avgMo = monthlySeries.length ? totalMonthSum / monthlySeries.length : 11.2;
+              const refillsCount = Math.max(1, Math.round(latestYear.consumedKg / pricing.ratedFillKg));
+              return (
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3 min-w-0">
+                    <span className="text-[10px] text-teal-100 uppercase font-semibold block truncate">Total Gas Consumed</span>
+                    <p className="text-xl font-black text-white mt-0.5 truncate">{latestYear.consumedKg.toFixed(1)} kg</p>
+                    <p className="text-[10px] text-teal-200 truncate">{latestYear.year}</p>
+                  </div>
 
-              <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3">
-                <span className="text-[10px] text-teal-100 uppercase font-semibold block">Cylinders Refilled</span>
-                <p className="text-xl font-black text-amber-200 mt-0.5">12 Cylinders</p>
-                <p className="text-[10px] text-teal-200">14.2 kg Standard</p>
-              </div>
+                  <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3 min-w-0">
+                    <span className="text-[10px] text-teal-100 uppercase font-semibold block truncate">Cylinders Refilled</span>
+                    <p className="text-xl font-black text-amber-200 mt-0.5 truncate">{refillsCount} Cylinders</p>
+                    <p className="text-[10px] text-teal-200 truncate">{pricing.ratedFillKg} kg Standard</p>
+                  </div>
 
-              <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3">
-                <span className="text-[10px] text-teal-100 uppercase font-semibold block">Average Monthly Burn</span>
-                <p className="text-xl font-black text-cyan-200 mt-0.5">14.6 kg/mo</p>
-                <p className="text-[10px] text-teal-200">~0.48 kg/day avg</p>
-              </div>
+                  <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3 min-w-0">
+                    <span className="text-[10px] text-teal-100 uppercase font-semibold block truncate">Average Monthly Burn</span>
+                    <p className="text-xl font-black text-cyan-200 mt-0.5 truncate">{avgMo.toFixed(1)} kg/mo</p>
+                    <p className="text-[10px] text-teal-200 truncate">~{(avgMo / 30).toFixed(2)} kg/day avg</p>
+                  </div>
 
-              <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3">
-                <span className="text-[10px] text-teal-100 uppercase font-semibold block">Estimated Expense</span>
-                <p className="text-xl font-black text-emerald-200 mt-0.5">
-                  Est. ₹{(12 * pricing.cylinderPriceInr).toLocaleString('en-IN')}
-                </p>
-                <p className="text-[10px] text-teal-200">Estimated • 12 Refills @ ₹{pricing.cylinderPriceInr}</p>
-              </div>
-            </div>
+                  <div className="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3 min-w-0">
+                    <span className="text-[10px] text-teal-100 uppercase font-semibold block truncate">Estimated Expense</span>
+                    <p className="text-xl font-black text-emerald-200 mt-0.5 truncate">
+                      Est. ₹{Math.round(latestYear.estimatedCostInr).toLocaleString('en-IN')}
+                    </p>
+                    <p className="text-[10px] text-teal-200 truncate">Est. @ ₹{pricing.cylinderPriceInr}/cyl</p>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Body Content */}
@@ -2413,35 +2804,27 @@ Generated by LEAKX Smart Gas Monitoring App`;
               <p className="text-xs text-[#526579] mb-3.5">Total gas consumed per calendar year</p>
 
               <div className="space-y-3.5">
-                <div>
-                  <div className="flex justify-between text-xs font-bold mb-1.5">
-                    <span className="text-[#172B3A]">2025 (Current Year)</span>
-                    <span className="text-[#0F766E] font-black">175.3 kg</span>
-                  </div>
-                  <div className="w-full h-3 bg-[#F3F6FA] border border-[#D5DEE8]/60 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#0F766E] rounded-full" style={{ width: '92%' }} />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-bold mb-1.5">
-                    <span className="text-[#172B3A]">2024 (Previous Year)</span>
-                    <span className="text-[#2563EB] font-black">168.4 kg</span>
-                  </div>
-                  <div className="w-full h-3 bg-[#F3F6FA] border border-[#D5DEE8]/60 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#2563EB] rounded-full" style={{ width: '88%' }} />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-bold mb-1.5">
-                    <span className="text-[#172B3A]">2023 (Baseline)</span>
-                    <span className="text-[#B45309] font-black">155.0 kg</span>
-                  </div>
-                  <div className="w-full h-3 bg-[#F3F6FA] border border-[#D5DEE8]/60 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#F59E0B] rounded-full" style={{ width: '81%' }} />
-                  </div>
-                </div>
+                {[...yearlySeries].reverse().map((y, idx) => {
+                  const maxYearKg = Math.max(150, ...yearlySeries.map((yr) => yr.consumedKg));
+                  const pct = Math.min(100, Math.round((y.consumedKg / maxYearKg) * 100));
+                  const barColors = [
+                    { text: 'text-[#0F766E]', bg: 'bg-[#0F766E]' },
+                    { text: 'text-[#2563EB]', bg: 'bg-[#2563EB]' },
+                    { text: 'text-[#B45309]', bg: 'bg-[#F59E0B]' },
+                  ];
+                  const palette = barColors[idx % barColors.length];
+                  return (
+                    <div key={y.year}>
+                      <div className="flex justify-between gap-2 text-xs font-bold mb-1.5">
+                        <span className="text-[#172B3A]">{y.year}</span>
+                        <span className={`${palette.text} font-black whitespace-nowrap`}>{y.consumedKg} kg</span>
+                      </div>
+                      <div className="w-full h-3 bg-[#F3F6FA] border border-[#D5DEE8]/60 rounded-full overflow-hidden">
+                        <div className={`h-full ${palette.bg} rounded-full`} style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -2576,11 +2959,11 @@ Generated by LEAKX Smart Gas Monitoring App`;
                   </div>
                   <div>
                     <span className="text-[10px] text-[#526579] block">Sessions</span>
-                    <span className="font-bold text-[#172B3A]">{activeDayObj.sessionsCount} Sessions</span>
+                    <span className="font-bold text-[#172B3A]">{activeDaySessions.length} Sessions</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-[#526579] block">Cooking Duration</span>
-                    <span className="font-bold text-[#172B3A]">1h 47m</span>
+                    <span className="font-bold text-[#172B3A]">{activeDayDurationFormatted}</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-[#526579] block">Valve Status</span>

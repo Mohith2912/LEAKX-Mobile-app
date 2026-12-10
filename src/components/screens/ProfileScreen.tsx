@@ -260,15 +260,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   };
 
   return (
-    <div className="flex-1 w-full h-full bg-[#f4f7fc] text-slate-800 flex flex-col select-none overflow-y-auto pb-24 no-scrollbar">
+    <div className="flex-1 w-full h-full min-h-0 bg-[#f4f7fc] text-slate-800 flex flex-col select-none relative overflow-hidden">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center space-x-2 animate-fade-in border border-slate-700">
-          <Check size={14} className="text-teal-400" />
-          <span>{toastMessage}</span>
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center space-x-2 animate-fade-in border border-slate-700 text-center">
+          <Check size={14} className="text-teal-400 shrink-0" />
+          <span className="break-words">{toastMessage}</span>
         </div>
       )}
 
+      <div className="flex-1 min-h-0 overflow-y-auto pb-24 no-scrollbar">
       {/* ============================================================== */}
       {/* TOP TEAL GRADIENT HEADER (Exact match for Screenshot 091840) */}
       {/* ============================================================== */}
@@ -279,23 +280,25 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         }}
       >
         {/* Top App Bar */}
-        <div className="flex items-center justify-between mb-3 relative z-10">
+        <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
           <button
             onClick={onBack}
-            className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95"
+            className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 shrink-0"
             title="Go back"
+            aria-label="Go back"
           >
             <ChevronLeft size={20} className="stroke-[2.5]" />
           </button>
 
-          <h1 className="text-base font-bold text-white tracking-wide">Profile</h1>
+          <h1 className="text-base font-bold text-white tracking-wide truncate min-w-0 px-2">Profile</h1>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 shrink-0">
             {onOpenSettings && (
               <button
                 onClick={onOpenSettings}
-                className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95"
+                className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95"
                 title="Settings"
+                aria-label="Settings"
               >
                 <Settings size={16} />
               </button>
@@ -312,8 +315,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 setEditLanguage(userInfo.language);
                 setIsEditUserModalOpen(true);
               }}
-              className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95"
+              className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95"
               title="Edit profile"
+              aria-label="Edit profile"
             >
               <Edit2 size={16} />
             </button>
@@ -391,11 +395,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <User size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   FULL NAME
                 </p>
-                <p className="text-xs font-bold text-slate-900 mt-0.5">
+                <p className="text-xs font-bold text-slate-900 mt-0.5 break-words">
                   {userInfo.fullName}
                 </p>
               </div>
@@ -406,11 +410,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <Mail size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   EMAIL
                 </p>
-                <p className="text-xs font-bold text-slate-900 mt-0.5">
+                <p className="text-xs font-bold text-slate-900 mt-0.5 break-all">
                   {userInfo.email}
                 </p>
               </div>
@@ -421,11 +425,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <Phone size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   PHONE
                 </p>
-                <p className="text-xs font-bold text-slate-900 mt-0.5 font-mono">
+                <p className="text-xs font-bold text-slate-900 mt-0.5 font-mono break-words">
                   {userInfo.phone}
                 </p>
               </div>
@@ -436,11 +440,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <MapPin size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   DELIVERY ADDRESS
                 </p>
-                <p className="text-xs font-bold text-slate-900 mt-0.5">
+                <p className="text-xs font-bold text-slate-900 mt-0.5 break-words">
                   {userInfo.address}
                 </p>
               </div>
@@ -451,11 +455,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <Home size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   KITCHEN LABEL
                 </p>
-                <p className="text-xs font-bold text-slate-900 mt-0.5">
+                <p className="text-xs font-bold text-slate-900 mt-0.5 break-words">
                   {userInfo.kitchenLabel}
                 </p>
               </div>
@@ -466,11 +470,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <Hash size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   LPG CONSUMER · PROVIDER
                 </p>
-                <p className="text-xs font-bold text-slate-900 mt-0.5">
+                <p className="text-xs font-bold text-slate-900 mt-0.5 break-words">
                   {userInfo.consumerNumber} · {userInfo.preferredProvider}
                 </p>
               </div>
@@ -481,7 +485,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#e6f7f8] text-[#008080] flex items-center justify-center shrink-0">
                 <Globe size={18} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                   LANGUAGE
                 </p>
@@ -541,18 +545,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             {emergencyContacts.map((contact) => (
               <div
                 key={contact.id}
-                className="flex items-center justify-between"
+                className="flex items-center justify-between gap-2"
               >
-                <div className="flex items-center space-x-3.5">
+                <div className="flex items-center space-x-3.5 min-w-0 flex-1">
                   {/* Soft red user icon */}
                   <div className="w-10 h-10 rounded-full bg-[#fee2e2]/60 text-rose-500 flex items-center justify-center shrink-0">
                     <User size={18} />
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-xs font-bold text-slate-900 truncate">
                       {contact.name}
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-400 mt-0.5 truncate">
                       {contact.relation} · {contact.phone}
                     </p>
                   </div>
@@ -561,8 +565,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 {/* Green Call Action Button */}
                 <button
                   onClick={() => handleCall(contact.name, contact.phone)}
-                  className="w-9 h-9 rounded-full bg-[#e8fbf0] text-emerald-600 hover:bg-emerald-100 flex items-center justify-center transition-all cursor-pointer active:scale-95 shadow-2xs"
+                  className="w-11 h-11 rounded-full bg-[#e8fbf0] text-emerald-600 hover:bg-emerald-100 flex items-center justify-center transition-all cursor-pointer active:scale-95 shadow-2xs shrink-0"
                   title={`Call ${contact.name}`}
+                  aria-label={`Call ${contact.name}`}
                 >
                   <PhoneCall size={16} />
                 </button>
@@ -731,13 +736,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </button>
         </div>
       </div>
+      </div>
 
       {/* ============================================================== */}
       {/* EDIT USER INFO MODAL */}
       {/* ============================================================== */}
       {isEditUserModalOpen && (
         <div className="absolute inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl animate-fade-in border border-slate-100">
+          <div className="bg-white rounded-3xl p-5 w-full max-w-sm shadow-2xl animate-fade-in border border-slate-100 max-h-[85%] overflow-y-auto">
             <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900">Edit User Profile</h3>
               <button
@@ -802,53 +808,53 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                <div className="min-w-0">
+                  <label className="text-[11px] font-bold text-slate-600 block mb-1 truncate">
                     Kitchen Label
                   </label>
                   <input
                     type="text"
                     value={editKitchenLabel}
                     onChange={(e) => setEditKitchenLabel(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500"
+                    className="w-full min-w-0 px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500"
                   />
                 </div>
-                <div>
-                  <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                <div className="min-w-0">
+                  <label className="text-[11px] font-bold text-slate-600 block mb-1 truncate">
                     Consumer Number
                   </label>
                   <input
                     type="text"
                     value={editConsumerNumber}
                     onChange={(e) => setEditConsumerNumber(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500"
+                    className="w-full min-w-0 px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                <div className="min-w-0">
+                  <label className="text-[11px] font-bold text-slate-600 block mb-1 truncate">
                     Preferred Provider
                   </label>
                   <select
                     value={editProvider}
                     onChange={(e) => setEditProvider(e.target.value as UserProfile['preferredProvider'])}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500 bg-white"
+                    className="w-full min-w-0 px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500 bg-white"
                   >
                     <option value="Indane">Indane</option>
                     <option value="Bharatgas">Bharatgas</option>
                     <option value="HP Gas">HP Gas</option>
                   </select>
                 </div>
-                <div>
-                  <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                <div className="min-w-0">
+                  <label className="text-[11px] font-bold text-slate-600 block mb-1 truncate">
                     Language
                   </label>
                   <select
                     value={editLanguage}
                     onChange={(e) => setEditLanguage(e.target.value as UserProfile['language'])}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500 bg-white"
+                    className="w-full min-w-0 px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-teal-500 bg-white"
                   >
                     <option value="English">English</option>
                     <option value="Tamil">Tamil</option>

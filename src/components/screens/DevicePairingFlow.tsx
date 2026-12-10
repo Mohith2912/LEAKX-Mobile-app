@@ -152,20 +152,20 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
   const pairedCount = devices.filter((d) => d.isPaired).length;
 
   return (
-    <div className="w-full h-full min-h-0 bg-slate-50 text-slate-800 flex flex-col justify-between p-5 select-none relative overflow-y-auto">
+    <div className="w-full h-full min-h-0 bg-slate-50 text-slate-800 flex flex-col justify-between p-5 select-none relative overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3">
+      <div className="flex items-center justify-between gap-2 pb-3 shrink-0">
         <button
           type="button"
           onClick={onCancel || onComplete}
           aria-label="Back"
-          className="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 cursor-pointer"
+          className="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
         >
           <ChevronLeft size={20} />
         </button>
-        <div className="text-center">
-          <h1 className="text-base font-extrabold text-slate-900">Device Pairing</h1>
-          <p className="text-[11px] text-slate-500 font-medium">
+        <div className="text-center min-w-0 flex-1 px-1">
+          <h1 className="text-base font-extrabold text-slate-900 truncate">Device Pairing</h1>
+          <p className="text-[11px] text-slate-500 font-medium truncate">
             5-Digit Hardware Authorization ({pairedCount}/3 Paired)
           </p>
         </div>
@@ -173,7 +173,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           type="button"
           onClick={loadDevices}
           aria-label="Refresh devices"
-          className="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 cursor-pointer"
+          className="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
         >
           <RefreshCw size={17} />
         </button>
@@ -182,43 +182,44 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
       {/* Feedback Banner */}
       {feedback && !selectedDevice && (
         <div
-          className={`mb-3 p-3 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+          className={`mb-3 p-3 rounded-xl border text-xs font-medium flex items-center gap-2 shrink-0 ${
             feedback.type === 'success'
               ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
               : 'bg-red-50 border-red-200 text-red-800'
           }`}
         >
-          {feedback.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-          <span>{feedback.message}</span>
+          {feedback.type === 'success' ? <CheckCircle2 size={16} className="shrink-0" /> : <AlertCircle size={16} className="shrink-0" />}
+          <span className="break-words">{feedback.message}</span>
         </div>
       )}
 
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-3 pb-4 no-scrollbar">
       {/* 3 Supported Communication Channels */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 mb-3 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs">
         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
           Supported Communication Channels
         </p>
         <div className="grid grid-cols-3 gap-2">
-          <div className="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex flex-col items-center text-center">
-            <Wifi size={16} className="text-emerald-600 mb-1" />
-            <span className="text-[11px] font-bold text-slate-800">Internet</span>
-            <span className="text-[10px] font-semibold text-emerald-700">Connected</span>
+          <div className="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex flex-col items-center text-center min-w-0">
+            <Wifi size={16} className="text-emerald-600 mb-1 shrink-0" />
+            <span className="text-[11px] font-bold text-slate-800 truncate max-w-full">Internet</span>
+            <span className="text-[10px] font-semibold text-emerald-700 truncate max-w-full">Connected</span>
           </div>
-          <div className="p-2 rounded-xl bg-sky-50/70 border border-sky-200/70 flex flex-col items-center text-center">
-            <Bluetooth size={16} className="text-sky-600 mb-1" />
-            <span className="text-[11px] font-bold text-slate-800">Bluetooth</span>
-            <span className="text-[10px] font-semibold text-sky-700">Connected</span>
+          <div className="p-2 rounded-xl bg-sky-50/70 border border-sky-200/70 flex flex-col items-center text-center min-w-0">
+            <Bluetooth size={16} className="text-sky-600 mb-1 shrink-0" />
+            <span className="text-[11px] font-bold text-slate-800 truncate max-w-full">Bluetooth</span>
+            <span className="text-[10px] font-semibold text-sky-700 truncate max-w-full">Connected</span>
           </div>
-          <div className="p-2 rounded-xl bg-indigo-50/70 border border-indigo-200/70 flex flex-col items-center text-center">
-            <Signal size={16} className="text-indigo-600 mb-1" />
-            <span className="text-[11px] font-bold text-slate-800">SIM / GSM</span>
-            <span className="text-[10px] font-semibold text-indigo-700">Connected</span>
+          <div className="p-2 rounded-xl bg-indigo-50/70 border border-indigo-200/70 flex flex-col items-center text-center min-w-0">
+            <Signal size={16} className="text-indigo-600 mb-1 shrink-0" />
+            <span className="text-[11px] font-bold text-slate-800 truncate max-w-full">SIM / GSM</span>
+            <span className="text-[10px] font-semibold text-indigo-700 truncate max-w-full">Connected</span>
           </div>
         </div>
       </div>
 
       {/* 3 LEAKX Hardware Devices */}
-      <div className="flex-1 space-y-3 overflow-y-auto pb-4">
+      <div className="space-y-3">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-12 text-slate-500">
             <Loader2 size={28} className="animate-spin mb-2 text-slate-700" />
@@ -231,11 +232,11 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-sm font-bold text-slate-900">{dev.name}</h2>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                         dev.isPaired && dev.connectionState === 'Connected'
                           ? 'bg-emerald-100 text-emerald-800'
                           : dev.isPaired
@@ -246,7 +247,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                       {dev.isPaired ? dev.connectionState : 'Unpaired'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-slate-500 mt-0.5 break-words">
                     Code: <span className="font-mono font-semibold text-slate-700">{dev.isPaired ? dev.pairingCode : 'Not set'}</span> • {dev.locationLabel} • {dev.firmwareVersion}
                   </p>
                   <p className="text-[10px] text-slate-400 mt-0.5">
@@ -271,7 +272,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeviceAction(dev, 'disconnect')}
-                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <Link2Off size={13} />
                         <span>Disconnect</span>
@@ -280,7 +281,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeviceAction(dev, 'reconnect')}
-                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <RefreshCw size={13} />
                         <span>Reconnect</span>
@@ -289,7 +290,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenPairModal(dev, 'replace')}
-                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                     >
                       <Repeat size={13} />
                       <span>Replace</span>
@@ -297,7 +298,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDeviceAction(dev, 'unpair')}
-                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold cursor-pointer"
+                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold cursor-pointer"
                     >
                       Unpair
                     </button>
@@ -308,9 +309,10 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           ))
         )}
       </div>
+      </div>
 
       {/* Continue CTA */}
-      <div className="pt-2">
+      <div className="pt-3 shrink-0">
         <button
           type="button"
           onClick={onComplete}

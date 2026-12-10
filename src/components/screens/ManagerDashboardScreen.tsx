@@ -135,24 +135,24 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
           background: 'linear-gradient(180deg, #070D1E 0%, #0A1329 65%, #060B18 100%)',
         }}
       >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center space-x-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={onBack}
-              className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white cursor-pointer active:scale-95"
+              className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white cursor-pointer active:scale-95 shrink-0"
               aria-label="Go back"
             >
               <ChevronLeft size={20} />
             </button>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center space-x-1.5">
-                <ShieldAlert size={14} className="text-cyan-400" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                <ShieldAlert size={14} className="text-cyan-400 shrink-0" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 truncate">
                   Operations Console
                 </span>
               </div>
-              <h1 className="text-base font-bold text-white leading-tight">Manager Dashboard</h1>
+              <h1 className="text-base font-bold text-white leading-tight truncate">Manager Dashboard</h1>
             </div>
           </div>
 
@@ -160,7 +160,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
             type="button"
             onClick={loadOverview}
             disabled={loading}
-            className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white cursor-pointer active:scale-95 disabled:opacity-50"
+            className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white cursor-pointer active:scale-95 disabled:opacity-50 shrink-0"
             aria-label="Refresh overview"
           >
             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
@@ -227,12 +227,12 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
           <>
             {/* Top KPI Cards */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs">
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">LPG Level</span>
-                  <Flame size={15} className="text-cyan-600" />
+              <div className="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs min-w-0">
+                <div className="flex items-center justify-between text-slate-400 gap-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider truncate">LPG Level</span>
+                  <Flame size={15} className="text-cyan-600 shrink-0" />
                 </div>
-                <div className="mt-1.5 flex items-baseline space-x-1.5">
+                <div className="mt-1.5 flex items-baseline flex-wrap gap-x-1.5">
                   <span className="text-xl font-extrabold text-slate-900">
                     {data.telemetry.gasRemainingPercent}%
                   </span>
@@ -240,21 +240,21 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                     ({data.telemetry.gasRemainingKg.toFixed(1)} kg)
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-500 mt-1">
+                <p className="text-[10px] text-slate-500 mt-1 truncate">
                   Valve: <strong className="text-slate-800">{data.telemetry.valveState}</strong>
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs">
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">Fleet Health</span>
-                  <Users size={15} className="text-teal-600" />
+              <div className="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs min-w-0">
+                <div className="flex items-center justify-between text-slate-400 gap-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider truncate">Fleet Health</span>
+                  <Users size={15} className="text-teal-600 shrink-0" />
                 </div>
                 <div className="mt-1.5 flex items-baseline space-x-2">
                   <span className="text-xl font-extrabold text-slate-900">{data.devices.length}</span>
                   <span className="text-xs text-slate-500 font-semibold">Devices</span>
                 </div>
-                <p className="text-[10px] text-slate-500 mt-1">
+                <p className="text-[10px] text-slate-500 mt-1 truncate">
                   {data.users.length} registered {data.users.length === 1 ? 'user' : 'users'}
                 </p>
               </div>
@@ -266,24 +266,24 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                 System Communications
               </h2>
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 min-w-0">
                   <Wifi size={14} className="mx-auto text-cyan-600 mb-1" />
-                  <p className="text-[10px] text-slate-400 font-semibold">Internet</p>
-                  <p className="text-[11px] font-bold text-slate-800">
+                  <p className="text-[10px] text-slate-400 font-semibold truncate">Internet</p>
+                  <p className="text-[11px] font-bold text-slate-800 truncate">
                     {data.telemetry.connections.internet}
                   </p>
                 </div>
-                <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 min-w-0">
                   <Bluetooth size={14} className="mx-auto text-blue-600 mb-1" />
-                  <p className="text-[10px] text-slate-400 font-semibold">Bluetooth</p>
-                  <p className="text-[11px] font-bold text-slate-800">
+                  <p className="text-[10px] text-slate-400 font-semibold truncate">Bluetooth</p>
+                  <p className="text-[11px] font-bold text-slate-800 truncate">
                     {data.telemetry.connections.bluetooth}
                   </p>
                 </div>
-                <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 min-w-0">
                   <Radio size={14} className="mx-auto text-emerald-600 mb-1" />
-                  <p className="text-[10px] text-slate-400 font-semibold">SIM / GSM</p>
-                  <p className="text-[11px] font-bold text-slate-800">
+                  <p className="text-[10px] text-slate-400 font-semibold truncate">SIM / GSM</p>
+                  <p className="text-[11px] font-bold text-slate-800 truncate">
                     {data.telemetry.connections.simGsm}
                   </p>
                 </div>
@@ -300,24 +300,24 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                   key={dev.id}
                   className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5"
                 >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-900">{dev.name}</h3>
-                      <p className="text-[10px] text-slate-500">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-xs font-bold text-slate-900 truncate">{dev.name}</h3>
+                      <p className="text-[10px] text-slate-500 break-words">
                         {dev.locationLabel} · FW {dev.firmwareVersion} · Code {dev.pairingCode}
                       </p>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${connectionBadge(
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 whitespace-nowrap ${connectionBadge(
                         dev.connectionState
                       )}`}
                     >
                       {dev.connectionState}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] text-slate-600 pt-1">
                     <span className="flex items-center space-x-1">
-                      <Battery size={13} className="text-emerald-600" />
+                      <Battery size={13} className="text-emerald-600 shrink-0" />
                       <span>
                         Battery: <strong>{dev.batteryPercent ?? '--'}%</strong>
                       </span>
@@ -340,11 +340,11 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                   key={u.id}
                   className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between"
                 >
-                  <div className="min-w-0 pr-2">
-                    <div className="flex items-center space-x-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center space-x-2 min-w-0">
                       <h3 className="text-xs font-bold text-slate-900 truncate">{u.name}</h3>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${
+                        className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase shrink-0 ${
                           u.role === 'manager'
                             ? 'bg-cyan-100 text-cyan-800'
                             : 'bg-slate-200 text-slate-700'
@@ -366,18 +366,18 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
 
         {data && activeTab === 'leaks' && (
           <div className="space-y-3">
-            <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex items-center justify-between">
-              <div>
+            <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex items-center justify-between gap-2">
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Live Sensor State
                 </p>
-                <p className="text-sm font-bold text-slate-900 mt-0.5">
+                <p className="text-sm font-bold text-slate-900 mt-0.5 truncate">
                   {data.telemetry.sensor.sensorState} ·{' '}
                   {data.telemetry.sensor.ppmReading ?? 0} PPM
                 </p>
               </div>
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 whitespace-nowrap ${
                   data.telemetry.sensor.leakageDetected
                     ? 'bg-rose-100 text-rose-700'
                     : 'bg-emerald-100 text-emerald-700'
@@ -397,12 +397,12 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                   key={leak.id}
                   className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs space-y-2"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-xs font-bold text-slate-900">
                       {leak.date} · {leak.time}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                         leak.severity === 'High'
                           ? 'bg-rose-100 text-rose-700'
                           : leak.severity === 'Medium'
@@ -413,11 +413,11 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                       {leak.severity} Severity
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600">
+                  <p className="text-[11px] text-slate-600 break-words">
                     <strong>{leak.locationLabel}</strong> · {leak.reportingDevice}
                   </p>
-                  <p className="text-[11px] text-slate-500">{leak.actionTaken}</p>
-                  <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-100">
+                  <p className="text-[11px] text-slate-500 break-words">{leak.actionTaken}</p>
+                  <div className="flex items-center justify-between gap-2 flex-wrap text-[10px] pt-1 border-t border-slate-100">
                     <span className="flex items-center space-x-1 text-slate-600">
                       <CheckCircle2
                         size={12}
@@ -460,7 +460,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                     key={t.id}
                     className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs space-y-1.5"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full">
                         {t.type}
                       </span>
@@ -468,8 +468,8 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                         {t.status}
                       </span>
                     </div>
-                    <h3 className="text-xs font-bold text-slate-900">{t.subject}</h3>
-                    <p className="text-[11px] text-slate-600">{t.description}</p>
+                    <h3 className="text-xs font-bold text-slate-900 break-words">{t.subject}</h3>
+                    <p className="text-[11px] text-slate-600 break-words">{t.description}</p>
                     <p className="text-[10px] text-slate-400">
                       Created: {new Date(t.createdAt).toLocaleString()}
                       {t.preferredDate ? ` · Preferred: ${t.preferredDate}` : ''}
@@ -494,16 +494,16 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                     key={b.id}
                     className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs space-y-1"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="text-xs font-bold text-slate-900">{b.referenceNumber}</span>
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">
                         {b.status}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-700 font-medium">
+                    <p className="text-[11px] text-slate-700 font-medium break-words">
                       {b.provider} · {b.category} · ₹{b.priceInr}
                     </p>
-                    <p className="text-[10px] text-slate-500">
+                    <p className="text-[10px] text-slate-500 break-words">
                       Consumer #{b.consumerNumber} · {b.deliveryAddress}
                     </p>
                   </div>
@@ -525,10 +525,10 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                   key={entry.id}
                   className="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs space-y-1"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">{entry.action}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900 truncate min-w-0">{entry.action}</span>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${
                         entry.result.toLowerCase().includes('reject') ||
                         entry.result.toLowerCase().includes('fail')
                           ? 'bg-rose-100 text-rose-700'
@@ -538,8 +538,8 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                       {entry.result}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600">{entry.details}</p>
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+                  <p className="text-[11px] text-slate-600 break-words">{entry.details}</p>
+                  <div className="flex items-center justify-between gap-2 flex-wrap text-[10px] text-slate-400 pt-1">
                     <span>Actor: {entry.actor}</span>
                     <span className="flex items-center space-x-1">
                       <Clock size={10} />

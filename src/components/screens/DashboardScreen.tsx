@@ -73,7 +73,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     const isConnected = state === 'Connected';
     const isDisconnected = state === 'Disconnected';
     return (
-      <div className="surface-neu flex-1 min-w-0 px-2 py-2 flex items-center gap-1.5">
+      <div className="surface-neu w-full min-w-0 px-2 py-2 flex items-center gap-1.5">
         <div
           className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
             isConnected
@@ -88,7 +88,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold text-slate-800 leading-tight truncate">{label}</p>
           <p
-            className={`font-mono-tech text-[9px] font-semibold leading-tight truncate ${
+            className={`font-mono-tech text-[9px] tracking-tight font-semibold leading-tight truncate ${
               isConnected ? 'text-emerald-700' : isDisconnected ? 'text-amber-700' : 'text-slate-500'
             }`}
           >
@@ -108,8 +108,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <div className="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
 
         <div className="relative flex items-center justify-between gap-2 mb-4 z-10">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="surface-glass-dark w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <div className="bg-white p-1 rounded-xl shadow-sm w-10 h-10 flex items-center justify-center shrink-0">
               <LeakXLogo size="sm" showText={false} />
             </div>
             <div className="min-w-0 flex-1">
@@ -118,7 +118,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={handleRefresh}
@@ -166,10 +166,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             onClick={() => onNavigate('emergency')}
             className="relative z-10 w-full mb-3 p-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 border border-red-300/40 text-white flex items-center justify-between gap-2 shadow-lg cursor-pointer animate-pulse"
           >
-            <div className="flex items-center gap-2.5 text-left">
+            <div className="flex items-center gap-2.5 text-left min-w-0 flex-1">
               <ShieldAlert size={20} className="shrink-0" />
-              <div>
-                <p className="font-display text-xs font-bold">GAS LEAKAGE DETECTED</p>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-xs font-bold truncate">GAS LEAKAGE DETECTED</p>
                 <p className="text-[10px] text-red-100">
                   {deviceState.valveClosureConfirmed
                     ? 'Gas supply isolated • Valve closure confirmed'
@@ -184,12 +184,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         {/* Guest Banner */}
         {isGuest && (
           <div className="relative z-10 mb-3 px-3.5 py-2 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-between gap-2">
-            <span className="text-[11px] font-medium text-amber-100">Guest preview mode</span>
+            <span className="text-[11px] font-medium text-amber-100 min-w-0 truncate">Guest preview mode</span>
             {onUpgradeFromGuest && (
               <button
                 type="button"
                 onClick={onUpgradeFromGuest}
-                className="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-[10px] font-bold cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-[10px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
               >
                 Create Account
               </button>
@@ -214,10 +214,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           aria-expanded={isDashboardExpanded}
         >
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-2 mb-1.5">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${
                     isLeakActive
                       ? 'bg-red-500 text-white'
                       : isLowGas
@@ -228,7 +228,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   {isLeakActive ? <ShieldAlert size={11} /> : <ShieldCheck size={11} />}
                   <span>{deviceState.status}</span>
                 </span>
-                <span className="font-mono-tech text-[10px] text-slate-300">
+                <span className="font-mono-tech text-[10px] text-slate-300 whitespace-nowrap">
                   VALVE: <strong className="text-white">{deviceState.valveState.toUpperCase()}</strong>
                 </span>
               </div>
@@ -284,26 +284,26 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
           {isDashboardExpanded && (
             <div className="mt-4 pt-3.5 border-t border-white/15 grid grid-cols-2 gap-2.5 text-left">
-              <div className="rounded-2xl bg-white/10 p-3 border border-white/10">
+              <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
                 <p className="text-[10px] text-slate-300">Stand Weight</p>
                 <p className="font-mono-tech text-sm font-bold text-white">{deviceState.measuredTotalWeightKg} kg</p>
                 <p className="font-mono-tech text-[10px] text-slate-400">Tare: {deviceState.configuredTareWeightKg} kg</p>
               </div>
-              <div className="rounded-2xl bg-white/10 p-3 border border-white/10">
+              <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
                 <p className="text-[10px] text-slate-300">Avg. Daily Burn</p>
                 <p className="font-mono-tech text-sm font-bold text-white">
                   {deviceState.averageDailyConsumptionKg > 0 ? `${deviceState.averageDailyConsumptionKg} kg/d` : 'N/A'}
                 </p>
                 <p className="font-mono-tech text-[10px] text-slate-400">Fill: {deviceState.ratedFillKg} kg</p>
               </div>
-              <div className="rounded-2xl bg-white/10 p-3 border border-white/10">
+              <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
                 <p className="text-[10px] text-slate-300">Supply &amp; Cut-Off</p>
-                <p className="text-xs font-bold text-white">{deviceState.regulator.gasSupplyState}</p>
-                <p className="text-[10px] text-emerald-300">
+                <p className="text-xs font-bold text-white truncate">{deviceState.regulator.gasSupplyState}</p>
+                <p className="text-[10px] text-emerald-300 truncate">
                   {deviceState.valveClosureConfirmed ? 'Closure Confirmed' : deviceState.cutoffCommanded ? 'Cut-off Commanded' : 'Normal'}
                 </p>
               </div>
-              <div className="rounded-2xl bg-white/10 p-3 border border-white/10">
+              <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
                 <p className="text-[10px] text-slate-300">Night Mode</p>
                 <p className="text-xs font-bold text-white">{deviceState.isNightModeEnabled ? 'Armed' : 'Disabled'}</p>
                 <p className="font-mono-tech text-[10px] text-slate-400">
@@ -331,7 +331,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               Manage Pairing
             </button>
           </div>
-          <div className="flex gap-2.5">
+          <div className="grid grid-cols-3 gap-2">
             {renderConnectionBadge('Internet', deviceState.connections.internet, Wifi)}
             {renderConnectionBadge('Bluetooth', deviceState.connections.bluetooth, Bluetooth)}
             {renderConnectionBadge('SIM / GSM', deviceState.connections.simGsm, Signal)}
@@ -345,38 +345,38 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('remote-control')}
-              className="surface-clay bg-gradient-to-br from-sky-100 via-sky-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer"
+              className="surface-clay bg-gradient-to-br from-sky-100 via-sky-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-md">
+              <div className="flex items-center justify-between gap-1.5 w-full">
+                <div className="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-md shrink-0">
                   <Sliders size={19} />
                 </div>
-                <span className={`font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full ${deviceState.isValveOpen ? 'bg-emerald-200/80 text-emerald-900' : 'bg-white/80 text-slate-700'}`}>
+                <span className={`font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 whitespace-nowrap ${deviceState.isValveOpen ? 'bg-emerald-200/80 text-emerald-900' : 'bg-white/80 text-slate-700'}`}>
                   {deviceState.valveState}
                 </span>
               </div>
-              <div className="mt-2.5">
-                <p className="font-display text-xs font-bold text-slate-900">Gas Control</p>
-                <p className="text-[10px] text-slate-600">Valve &amp; interlocks</p>
+              <div className="mt-2.5 min-w-0 w-full">
+                <p className="font-display text-xs font-bold text-slate-900 truncate">Gas Control</p>
+                <p className="text-[10px] text-slate-600 truncate">Valve &amp; interlocks</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('cylinder-refill')}
-              className="surface-clay bg-gradient-to-br from-emerald-100 via-emerald-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer"
+              className="surface-clay bg-gradient-to-br from-emerald-100 via-emerald-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
+              <div className="flex items-center justify-between gap-1.5 w-full">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
                   <Fuel size={19} />
                 </div>
-                <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-emerald-800">
+                <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-emerald-800 shrink-0 whitespace-nowrap">
                   {deviceState.gasRemainingPercent}%
                 </span>
               </div>
-              <div className="mt-2.5">
-                <p className="font-display text-xs font-bold text-slate-900">Cylinder Refill</p>
-                <p className="text-[10px] text-slate-600">
+              <div className="mt-2.5 min-w-0 w-full">
+                <p className="font-display text-xs font-bold text-slate-900 truncate">Cylinder Refill</p>
+                <p className="text-[10px] text-slate-600 truncate">
                   {deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book'}
                 </p>
               </div>
@@ -385,38 +385,38 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <button
               type="button"
               onClick={() => setIsDeviceStatusModalOpen(true)}
-              className="surface-clay bg-gradient-to-br from-indigo-100 via-indigo-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer"
+              className="surface-clay bg-gradient-to-br from-indigo-100 via-indigo-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
+              <div className="flex items-center justify-between gap-1.5 w-full">
+                <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
                   <Cpu size={19} />
                 </div>
-                <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-indigo-800">
+                <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-indigo-800 shrink-0 whitespace-nowrap">
                   3 Active
                 </span>
               </div>
-              <div className="mt-2.5">
-                <p className="font-display text-xs font-bold text-slate-900">Device Status</p>
-                <p className="text-[10px] text-slate-600">Battery &amp; mesh</p>
+              <div className="mt-2.5 min-w-0 w-full">
+                <p className="font-display text-xs font-bold text-slate-900 truncate">Device Status</p>
+                <p className="text-[10px] text-slate-600 truncate">Battery &amp; mesh</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('emergency')}
-              className="surface-clay bg-gradient-to-br from-rose-200 via-red-100 to-rose-50 p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer"
+              className="surface-clay bg-gradient-to-br from-rose-200 via-red-100 to-rose-50 p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md">
+              <div className="flex items-center justify-between gap-1.5 w-full">
+                <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md shrink-0">
                   <AlertTriangle size={19} />
                 </div>
-                <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white">
+                <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white shrink-0 whitespace-nowrap">
                   SOS
                 </span>
               </div>
-              <div className="mt-2.5">
-                <p className="font-display text-xs font-bold text-red-950">SOS Emergency</p>
-                <p className="text-[10px] text-red-800">Cut-off &amp; Fire 101</p>
+              <div className="mt-2.5 min-w-0 w-full">
+                <p className="font-display text-xs font-bold text-red-950 truncate">SOS Emergency</p>
+                <p className="text-[10px] text-red-800 truncate">Cut-off &amp; Fire 101</p>
               </div>
             </button>
           </div>
@@ -431,11 +431,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onClick={() => onNavigate('remote-control')}
               className="surface-neu w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <Sliders size={19} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="font-display text-xs font-bold text-slate-900 truncate">Smart Gas Regulator</p>
                   <p className="text-[11px] text-slate-600 truncate">
                     Valve: {deviceState.regulator.valveState} • {deviceState.regulator.gasSupplyState}
@@ -457,11 +457,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onClick={() => onNavigate('bluetooth-sensor')}
               className="surface-neu w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${isLeakActive ? 'bg-red-600 text-white' : 'bg-sky-600 text-white'}`}>
                   <Radio size={19} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="font-display text-xs font-bold text-slate-900 truncate">Bluetooth Gas Sensor</p>
                   <p className="text-[11px] text-slate-600 truncate">
                     {deviceState.sensor.sensorState} • {deviceState.sensor.ppmReading ?? '--'} ppm
@@ -481,11 +481,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onClick={() => setIsDeviceStatusModalOpen(true)}
               className="surface-neu w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <Scale size={19} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="font-display text-xs font-bold text-slate-900 truncate">Smart Cylinder Stand</p>
                   <p className="text-[11px] text-slate-600 truncate">
                     Total: {deviceState.cylinderStand.measuredTotalWeightKg} kg • LPG: {deviceState.gasRemainingKg} kg
@@ -509,10 +509,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('night-mode')}
-              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer"
+              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0"
             >
               <Moon size={16} className="text-indigo-600 shrink-0" />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-display text-xs font-bold text-slate-800 truncate">Night Mode</p>
                 <p className="text-[10px] text-slate-500 truncate">{deviceState.isNightModeEnabled ? 'Armed' : 'Off'}</p>
               </div>
@@ -521,10 +521,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('leak-history')}
-              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer"
+              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0"
             >
               <History size={16} className="text-amber-600 shrink-0" />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-display text-xs font-bold text-slate-800 truncate">Leak History</p>
                 <p className="text-[10px] text-slate-500 truncate">Event logs</p>
               </div>
@@ -533,10 +533,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('reports')}
-              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer"
+              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0"
             >
               <FileText size={16} className="text-teal-600 shrink-0" />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-display text-xs font-bold text-slate-800 truncate">PDF Reports</p>
                 <p className="text-[10px] text-slate-500 truncate">Export usage</p>
               </div>
@@ -545,10 +545,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('support')}
-              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer"
+              className="surface-neu min-h-[52px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0"
             >
               <Headphones size={16} className="text-sky-600 shrink-0" />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-display text-xs font-bold text-slate-800 truncate">Support</p>
                 <p className="text-[10px] text-slate-500 truncate">Service &amp; help</p>
               </div>
@@ -574,34 +574,34 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
 
             <div className="space-y-2.5">
-              <div className="surface-neu-inset p-3 flex items-center justify-between">
-                <div>
-                  <p className="font-display text-xs font-bold text-slate-900">Smart Gas Regulator</p>
+              <div className="surface-neu-inset p-3 flex items-center justify-between gap-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-xs font-bold text-slate-900 truncate">Smart Gas Regulator</p>
                   <p className="text-[11px] text-slate-600">
                     Internet: {deviceState.connections.internet} • BLE: {deviceState.connections.bluetooth} • SIM/GSM: {deviceState.connections.simGsm}
                   </p>
                 </div>
-                <span className="font-mono-tech text-xs font-bold text-emerald-700">{deviceState.regulator.batteryPercent}%</span>
+                <span className="font-mono-tech text-xs font-bold text-emerald-700 shrink-0">{deviceState.regulator.batteryPercent}%</span>
               </div>
 
-              <div className="surface-neu-inset p-3 flex items-center justify-between">
-                <div>
-                  <p className="font-display text-xs font-bold text-slate-900">Bluetooth Gas Sensor</p>
+              <div className="surface-neu-inset p-3 flex items-center justify-between gap-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-xs font-bold text-slate-900 truncate">Bluetooth Gas Sensor</p>
                   <p className="text-[11px] text-slate-600">
                     Bluetooth: {deviceState.sensor.bluetoothStatus} • {deviceState.sensor.sensorState}
                   </p>
                 </div>
-                <span className="font-mono-tech text-xs font-bold text-emerald-700">{deviceState.sensor.batteryPercent}%</span>
+                <span className="font-mono-tech text-xs font-bold text-emerald-700 shrink-0">{deviceState.sensor.batteryPercent}%</span>
               </div>
 
-              <div className="surface-neu-inset p-3 flex items-center justify-between">
-                <div>
-                  <p className="font-display text-xs font-bold text-slate-900">Smart Cylinder Stand</p>
+              <div className="surface-neu-inset p-3 flex items-center justify-between gap-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-xs font-bold text-slate-900 truncate">Smart Cylinder Stand</p>
                   <p className="text-[11px] text-slate-600">
                     Total: {deviceState.measuredTotalWeightKg} kg • Tare: {deviceState.configuredTareWeightKg} kg
                   </p>
                 </div>
-                <span className="font-mono-tech text-xs font-bold text-emerald-700">{deviceState.cylinderStand.batteryPercent}%</span>
+                <span className="font-mono-tech text-xs font-bold text-emerald-700 shrink-0">{deviceState.cylinderStand.batteryPercent}%</span>
               </div>
             </div>
 
@@ -612,7 +612,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('device-scanning');
                 }}
-                className="surface-neu flex-1 min-h-[44px] text-slate-800 text-xs font-bold cursor-pointer"
+                className="surface-neu flex-1 min-h-[44px] px-3 text-slate-800 text-xs font-bold cursor-pointer"
               >
                 Pairing &amp; Devices
               </button>

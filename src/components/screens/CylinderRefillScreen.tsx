@@ -268,19 +268,19 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
   return (
     <div className="w-full h-full min-h-0 flex flex-col bg-[#EEF2F7] text-slate-900 select-none overflow-y-auto pb-10 no-scrollbar relative">
       {/* Top Header */}
-      <div className="sticky top-0 z-20 surface-glass-light border-b border-white/80 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="sticky top-0 z-20 surface-glass-light border-b border-white/80 px-4 py-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="surface-neu min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-800 cursor-pointer"
+            className="surface-neu min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-800 cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <div>
-            <h1 className="font-display text-lg font-bold text-slate-900 leading-tight">Cylinder Refill</h1>
-            <p className="text-xs text-slate-600">Prediction, manual booking &amp; history</p>
+          <div className="min-w-0">
+            <h1 className="font-display text-lg font-bold text-slate-900 leading-tight truncate">Cylinder Refill</h1>
+            <p className="text-xs text-slate-600 truncate">Prediction, manual booking &amp; history</p>
           </div>
         </div>
 
@@ -289,7 +289,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           onClick={loadRefillData}
           disabled={isLoading}
           aria-label="Refresh refill data"
-          className="surface-neu min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-700 cursor-pointer disabled:opacity-50"
+          className="surface-neu min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-700 cursor-pointer disabled:opacity-50 shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
@@ -299,21 +299,21 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
       {toastMsg && (
         <div className="mx-4 mt-3 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium flex items-center gap-2 shadow-lg">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMsg}</span>
+          <span className="min-w-0 break-words">{toastMsg}</span>
         </div>
       )}
 
       {/* Error Banner */}
       {errorMsg && (
         <div className="mx-4 mt-3 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
-            <span>{errorMsg}</span>
+            <span className="min-w-0 break-words">{errorMsg}</span>
           </div>
           <button
             type="button"
             onClick={() => setErrorMsg(null)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-rose-700"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-rose-700 shrink-0"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -332,7 +332,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
               <div className="w-10 h-10 rounded-xl bg-amber-200/80 text-amber-900 flex items-center justify-center shrink-0">
                 <Bell className="w-5 h-5" />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
                   Low Gas Alert
                 </p>
@@ -349,7 +349,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                 onClick={() => {
                   manualBookingRef.current?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 active:scale-95 transition"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 active:scale-95 transition whitespace-nowrap"
               >
                 Book Now
               </button>
@@ -357,14 +357,14 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                 type="button"
                 onClick={() => handleToggleAutoBooking(true)}
                 disabled={isUpdatingAutoBooking || autoBookingEnabled}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-200 text-amber-950 text-sm font-semibold hover:bg-amber-300 active:scale-95 transition disabled:opacity-60"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-200 text-amber-950 text-xs font-bold hover:bg-amber-300 active:scale-95 transition disabled:opacity-60 whitespace-nowrap"
               >
                 Enable Auto Booking
               </button>
               <button
                 type="button"
                 onClick={() => setPromptDismissed(true)}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-slate-800 text-sm font-semibold hover:bg-amber-100/50 active:scale-95 transition"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-slate-800 text-xs font-bold hover:bg-amber-100/50 active:scale-95 transition whitespace-nowrap"
               >
                 Not Now
               </button>
@@ -410,7 +410,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                 <Clock className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                 <span className="truncate">Days Left</span>
               </div>
-              <p className="font-mono-tech text-lg font-extrabold text-slate-900">
+              <p className="font-mono-tech text-base sm:text-lg font-extrabold text-slate-900 leading-tight break-words">
                 {prediction.estimatedRemainingDays !== null
                   ? `${prediction.estimatedRemainingDays} days`
                   : 'Not enough data'}
@@ -439,17 +439,17 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           ref={manualBookingRef}
           className="rounded-2xl bg-white border-2 border-slate-900/10 p-4 shadow-sm"
         >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
                 <Truck className="w-5 h-5" />
               </div>
-              <div>
-                <h2 className="text-base font-bold text-slate-900">Manual Refill Booking</h2>
-                <p className="text-xs text-slate-600">Select provider, cylinder &amp; confirm</p>
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-slate-900 truncate">Manual Refill Booking</h2>
+                <p className="text-xs text-slate-600 truncate">Select provider, cylinder &amp; confirm</p>
               </div>
             </div>
-            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0 whitespace-nowrap">
               Primary
             </span>
           </div>
@@ -457,9 +457,9 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           {latestBookingRef && (
             <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-              <div className="text-xs text-emerald-950">
+              <div className="text-xs text-emerald-950 min-w-0">
                 <span className="font-bold">Booking Submitted:</span> Reference{' '}
-                <span className="font-mono font-bold">{latestBookingRef}</span>
+                <span className="font-mono font-bold break-all">{latestBookingRef}</span>
               </div>
             </div>
           )}
@@ -477,7 +477,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                     key={provider}
                     type="button"
                     onClick={() => setSelectedProvider(provider)}
-                    className={`min-h-[44px] px-2 py-2.5 rounded-xl text-sm font-bold border transition ${
+                    className={`min-h-[44px] px-2 py-2.5 rounded-xl text-xs font-bold border transition whitespace-nowrap flex items-center justify-center cursor-pointer ${
                       active
                         ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
                         : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
@@ -495,7 +495,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
               Cylinder Category
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 gap-2.5">
               {(['Domestic 14.2 kg', 'Commercial 19 kg', 'Mini 5 kg'] as CategoryName[]).map(
                 (category) => {
                   const active = selectedCategory === category;
@@ -506,18 +506,20 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                       key={category}
                       type="button"
                       onClick={() => setSelectedCategory(category)}
-                      className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left border transition flex items-center justify-between ${
+                      className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-xl text-left border transition flex items-center justify-between gap-3 cursor-pointer ${
                         active
                           ? 'bg-sky-50 text-sky-950 border-sky-600 ring-1 ring-sky-600'
                           : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      <span className="text-sm font-bold flex items-center gap-1.5">
+                      <span className="flex items-center gap-2.5 min-w-0">
                         <Cylinder className="w-4 h-4 shrink-0" />
-                        {category}
+                        <span className="text-sm font-bold truncate">{category}</span>
                       </span>
                       {catPrice !== undefined && (
-                        <span className="text-xs font-extrabold">₹{catPrice}</span>
+                        <span className="font-mono-tech text-sm font-extrabold shrink-0 whitespace-nowrap">
+                          ₹{catPrice}
+                        </span>
                       )}
                     </button>
                   );
@@ -527,18 +529,18 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           </div>
 
           {/* Verified Price Box */}
-          <div className="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-700" />
-              <div>
+          <div className="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-emerald-900">Verified Price (INR)</p>
-                <p className="text-[11px] text-emerald-800">
+                <p className="text-[11px] text-emerald-800 truncate">
                   {selectedProvider} • {selectedCategory}
                 </p>
               </div>
             </div>
-            <div className="flex items-center text-xl font-extrabold text-emerald-950">
-              <IndianRupee className="w-4 h-4" />
+            <div className="flex items-center text-xl font-extrabold text-emerald-950 shrink-0 whitespace-nowrap">
+              <IndianRupee className="w-4 h-4 shrink-0" />
               <span>{verifiedPriceInr}</span>
             </div>
           </div>
@@ -610,12 +612,12 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                   key={booking.id}
                   className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-slate-900">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="font-mono text-xs font-bold text-slate-900 min-w-0 truncate">
                       Ref: {booking.referenceNumber}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadgeClasses(
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap shrink-0 ${getStatusBadgeClasses(
                         booking.status
                       )}`}
                     >
@@ -623,11 +625,11 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-700">
-                    <span className="font-semibold">
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-700">
+                    <span className="font-semibold min-w-0 truncate">
                       {booking.provider} • {booking.category}
                     </span>
-                    <span className="font-bold text-slate-900">₹{booking.priceInr}</span>
+                    <span className="font-bold text-slate-900 shrink-0 whitespace-nowrap">₹{booking.priceInr}</span>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-600">
@@ -682,10 +684,10 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
         {/* 3. Optional Automatic Booking Section (Clearly Separated, OFF by default) */}
         <section className="rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 p-4">
           <div className="flex items-start justify-between gap-3 mb-3">
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-bold text-slate-900">Optional Automatic Booking</h2>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-800">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-800 shrink-0">
                   {autoBookingEnabled ? 'ON' : 'OFF'}
                 </span>
               </div>
@@ -722,7 +724,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                     type="button"
                     disabled={isUpdatingAutoBooking}
                     onClick={() => handleChangeLeadDays(days)}
-                    className={`min-w-[44px] min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                    className={`min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold border transition whitespace-nowrap ${
                       active
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
@@ -761,21 +763,21 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
             </div>
 
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-slate-600">Provider</span>
-                <span className="font-bold text-slate-900">{selectedProvider}</span>
+              <div className="flex justify-between gap-3">
+                <span className="text-slate-600 shrink-0">Provider</span>
+                <span className="font-bold text-slate-900 text-right">{selectedProvider}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-600">Cylinder Category</span>
-                <span className="font-bold text-slate-900">{selectedCategory}</span>
+              <div className="flex justify-between gap-3">
+                <span className="text-slate-600 shrink-0">Cylinder Category</span>
+                <span className="font-bold text-slate-900 text-right">{selectedCategory}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-600">Verified Price</span>
-                <span className="font-extrabold text-emerald-700">₹{verifiedPriceInr}</span>
+              <div className="flex justify-between gap-3">
+                <span className="text-slate-600 shrink-0">Verified Price</span>
+                <span className="font-extrabold text-emerald-700 text-right">₹{verifiedPriceInr}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-600">Consumer Number</span>
-                <span className="font-mono font-bold text-slate-900">{consumerNumber}</span>
+              <div className="flex justify-between gap-3">
+                <span className="text-slate-600 shrink-0">Consumer Number</span>
+                <span className="font-mono font-bold text-slate-900 text-right min-w-0 break-all">{consumerNumber}</span>
               </div>
               <div className="pt-2 border-t border-slate-200">
                 <span className="text-slate-600 block mb-0.5">Delivery Address</span>

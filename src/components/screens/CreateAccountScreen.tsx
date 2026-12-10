@@ -91,19 +91,20 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
 
       {/* Top Bar with Back Button */}
-      <div className="flex items-center justify-between z-10 pt-1">
+      <div className="flex items-center justify-between gap-2 z-10 pt-1">
         <button
           type="button"
           onClick={onBack}
-          className="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-700 hover:text-slate-900 active:scale-95 transition-all cursor-pointer"
+          aria-label="Go back"
+          className="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-700 hover:text-slate-900 active:scale-95 transition-all cursor-pointer shrink-0"
         >
           <ChevronLeft size={18} />
         </button>
-        <span className="text-xs font-semibold text-cyan-700 bg-cyan-50 border border-cyan-200/60 px-2.5 py-1 rounded-full uppercase tracking-widest flex items-center space-x-1 shadow-2xs">
+        <span className="text-xs font-semibold text-cyan-700 bg-cyan-50 border border-cyan-200/60 px-2.5 py-1 rounded-full uppercase tracking-widest flex items-center space-x-1 shadow-2xs shrink-0 whitespace-nowrap">
           <ShieldCheck size={14} />
           <span>Step 1 of 2</span>
         </span>
-        <div className="w-9" />
+        <div className="w-11 shrink-0" />
       </div>
 
       {/* Title & Branding */}
@@ -181,8 +182,8 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
 
         {/* Password */}
         <div className="grid grid-cols-2 gap-2">
-          <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+          <div className="space-y-1 min-w-0">
+            <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider truncate block">
               Password
             </label>
             <div className="relative flex items-center bg-white border border-slate-200 rounded-xl px-2.5 py-2.5 focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-500/10 shadow-2xs transition-all">
@@ -198,14 +199,15 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-slate-400 hover:text-slate-600 ml-1 shrink-0"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="text-slate-400 hover:text-slate-600 ml-1 shrink-0 cursor-pointer"
               >
                 {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
               </button>
             </div>
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider truncate block">
               Confirm
             </label>
@@ -222,7 +224,8 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="text-slate-400 hover:text-slate-600 ml-1 shrink-0"
+                aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                className="text-slate-400 hover:text-slate-600 ml-1 shrink-0 cursor-pointer"
               >
                 {showConfirmPassword ? <EyeOff size={14} /> : <Eye size={14} />}
               </button>
@@ -249,7 +252,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#0080ff] to-[#00b4d8] hover:from-[#0070e0] hover:to-[#009ec0] text-white font-semibold text-sm shadow-[0_4px_16px_rgba(0,140,255,0.3)] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center space-x-2 mt-2"
+          className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#0080ff] to-[#00b4d8] hover:from-[#0070e0] hover:to-[#009ec0] text-white font-semibold text-sm shadow-[0_4px_16px_rgba(0,140,255,0.3)] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center space-x-2 mt-2 disabled:opacity-60"
         >
           {isSubmitting ? (
             <span>Creating Account...</span>

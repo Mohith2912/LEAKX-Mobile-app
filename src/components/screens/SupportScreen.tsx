@@ -204,12 +204,12 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       });
       setTickets((prev) => [res.ticket, ...prev]);
       showToast(`Ticket #${res.ticket.id} submitted (${res.ticket.status})`);
-    } catch {
-      showToast('Failed to submit ticket. Please try again.');
+      setTicketTitle('');
+      setTicketDesc('');
+      setActiveFeature(null);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to submit ticket. Please try again.');
     }
-    setTicketTitle('');
-    setTicketDesc('');
-    setActiveFeature(null);
   };
 
   // Submit Technical Feedback
@@ -222,11 +222,11 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       });
       setTickets((prev) => [res.ticket, ...prev]);
       showToast(`Thank you for rating us ${ratingStars} Stars!`);
-    } catch {
-      showToast(`Thank you for rating us ${ratingStars} Stars!`);
+      setFeedbackComment('');
+      setActiveFeature(null);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Unable to submit feedback. Please try again.');
     }
-    setFeedbackComment('');
-    setActiveFeature(null);
   };
 
   const supportTiles = [
@@ -308,27 +308,29 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   ];
 
   return (
-    <div className="w-full h-full bg-[#f8fafc] text-slate-800 flex flex-col select-none overflow-y-auto pb-24 no-scrollbar relative">
+    <div className="w-full h-full min-h-0 bg-[#f8fafc] text-slate-800 flex flex-col select-none relative overflow-hidden">
       {/* Toast popup */}
       {toastMessage && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-[150] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center space-x-2 border border-slate-700 animate-fade-in whitespace-nowrap">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[150] max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center space-x-2 border border-slate-700 animate-fade-in text-center">
           <Check size={14} className="text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="break-words">{toastMessage}</span>
         </div>
       )}
 
+      <div className="flex-1 min-h-0 overflow-y-auto pb-24 no-scrollbar">
       {/* ============================================================== */}
       {/* HEADER SECTION (Matching image.png exactly) */}
       {/* ============================================================== */}
       <div className="p-4 flex items-center space-x-3 bg-white border-b border-slate-100 sticky top-0 z-20">
         <button
           onClick={onBack}
-          className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+          className="w-11 h-11 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
           title="Go back"
+          aria-label="Go back"
         >
           <ChevronLeft size={20} className="stroke-[2.5]" />
         </button>
-        <h1 className="text-base font-black text-slate-900 tracking-tight">
+        <h1 className="text-base font-black text-slate-900 tracking-tight truncate min-w-0">
           Support &amp; Services
         </h1>
       </div>
@@ -405,27 +407,27 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             {serviceHistory.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-[22px] p-4 border border-slate-100 shadow-sm flex items-center justify-between"
+                className="bg-white rounded-[22px] p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-3"
               >
-                <div>
-                  <h4 className="text-xs font-black text-slate-900">
+                <div className="min-w-0">
+                  <h4 className="text-xs font-black text-slate-900 truncate">
                     {item.title}
                   </h4>
-                  <p className="text-[10px] text-slate-400 mt-1 font-semibold">
+                  <p className="text-[10px] text-slate-400 mt-1 font-semibold truncate">
                     {item.date} • {item.engineer}
                   </p>
                 </div>
 
                 {item.status === 'DONE' ? (
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-[#e8fbf3] text-emerald-600 border border-emerald-200 uppercase tracking-wide">
+                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-[#e8fbf3] text-emerald-600 border border-emerald-200 uppercase tracking-wide shrink-0">
                     DONE
                   </span>
                 ) : item.status === 'SCHEDULED' ? (
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-200 uppercase tracking-wide animate-pulse">
+                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-200 uppercase tracking-wide animate-pulse shrink-0">
                     SCHEDULED
                   </span>
                 ) : (
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 uppercase tracking-wide">
+                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 uppercase tracking-wide shrink-0">
                     PENDING
                   </span>
                 )}
@@ -433,6 +435,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             ))}
           </div>
         </div>
+      </div>
       </div>
 
       {/* ============================================================== */}
@@ -532,7 +535,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleSendChatMessage();
                 }}
-                className="flex-1 px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:border-blue-500 text-slate-800"
+                className="flex-1 min-w-0 px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:border-blue-500 text-slate-800"
               />
               <button
                 onClick={handleSendChatMessage}
@@ -967,12 +970,12 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
 
               {/* Grid: Category & Severity */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Category</label>
                   <select
                     value={ticketCategory}
                     onChange={(e) => setTicketCategory(e.target.value)}
-                    className="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none bg-slate-50 text-slate-800 font-bold"
+                    className="w-full min-w-0 px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none bg-slate-50 text-slate-800 font-bold"
                   >
                     <option value="Hardware">Hardware</option>
                     <option value="Mobile App">Mobile App</option>
@@ -981,12 +984,12 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   </select>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Severity</label>
                   <select
                     value={ticketSeverity}
                     onChange={(e) => setTicketSeverity(e.target.value)}
-                    className="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none bg-slate-50 text-slate-800 font-bold"
+                    className="w-full min-w-0 px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none bg-slate-50 text-slate-800 font-bold"
                   >
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>

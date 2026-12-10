@@ -110,19 +110,30 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
     onUpdateTimes(nextStart, nextEnd);
     try {
       await leakxApi.updateNightMode({ startTime: nextStart, endTime: nextEnd });
-    } catch {}
-    setEditingTarget(null);
-    setShowSuccessToast(true);
-    setTimeout(() => {
-      setShowSuccessToast(false);
-    }, 2000);
+      setEditingTarget(null);
+      setShowSuccessToast(true);
+      setTimeout(() => {
+        setShowSuccessToast(false);
+      }, 2000);
+    } catch (err) {
+      setEditingTarget(null);
+      setRestoreFeedback(
+        err instanceof Error ? err.message : 'Unable to sync schedule to server (saved locally).'
+      );
+      setTimeout(() => setRestoreFeedback(null), 3500);
+    }
   };
 
   const handleToggleEnabled = async (enabled: boolean) => {
     onToggleNightMode(enabled);
     try {
       await leakxApi.updateNightMode({ enabled });
-    } catch {}
+    } catch (err) {
+      setRestoreFeedback(
+        err instanceof Error ? err.message : 'Unable to sync Night Mode toggle (saved locally).'
+      );
+      setTimeout(() => setRestoreFeedback(null), 3500);
+    }
   };
 
   const handleManualRestoreGas = async () => {
@@ -159,7 +170,8 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
           <div className="flex items-center space-x-3 mb-2">
             <button
               onClick={() => setEditingTarget(null)}
-              className={`w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition shadow-xs ${
+              aria-label="Back to Night Mode"
+              className={`w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition shadow-xs shrink-0 ${
                 isNightModeEnabled
                   ? 'bg-white/10 hover:bg-white/15 text-white'
                   : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-200'
@@ -167,9 +179,9 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             >
               <ChevronLeft size={22} className="stroke-[2.5]" />
             </button>
-            <div className="flex items-center space-x-2">
-              <Moon size={18} className="text-[#a855f7] fill-[#a855f7]/40" />
-              <h1 className={`text-base font-bold tracking-tight ${isNightModeEnabled ? 'text-white' : 'text-slate-900'}`}>
+            <div className="flex items-center space-x-2 min-w-0">
+              <Moon size={18} className="text-[#a855f7] fill-[#a855f7]/40 shrink-0" />
+              <h1 className={`text-base font-bold tracking-tight truncate ${isNightModeEnabled ? 'text-white' : 'text-slate-900'}`}>
                 {isStart ? 'Set Start Time' : 'Set End Time'}
               </h1>
             </div>
@@ -295,7 +307,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                   <button
                     key={preset}
                     onClick={() => handleSelectPreset(preset)}
-                    className={`py-2.5 px-1 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+                    className={`min-h-[40px] py-2 px-1 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
                       isActive
                         ? 'bg-[#7c3aed] text-white font-bold shadow-[0_0_15px_#7c3aed]'
                         : isNightModeEnabled
@@ -326,14 +338,16 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
   // MAIN NIGHT MODE SCREEN (Dynamic Light / Dark Theme)
   // ==============================================================
   return (
-    <div className={`w-full h-full min-h-[640px] flex flex-col select-none relative overflow-y-auto pb-8 font-sans no-scrollbar transition-colors duration-300 ${
+    <div className={`w-full h-full min-h-0 flex flex-col select-none relative overflow-hidden font-sans transition-colors duration-300 ${
       isNightModeEnabled ? 'bg-[#0c0a1a] text-white' : 'bg-[#f3f5f8] text-slate-800'
     }`}>
+      <div className="flex-1 min-h-0 overflow-y-auto pb-8 no-scrollbar">
       {/* Top Header */}
       <div className="flex items-center space-x-3.5 px-5 pt-4 pb-2 z-10">
         <button
           onClick={onBack}
-          className={`w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition shadow-xs ${
+          aria-label="Go back"
+          className={`w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition shadow-xs shrink-0 ${
             isNightModeEnabled
               ? 'bg-white/10 text-slate-300 hover:text-white'
               : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-200/90'
@@ -341,7 +355,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         >
           <ChevronLeft size={22} className="stroke-[2.5]" />
         </button>
-        <h1 className={`text-xl font-bold tracking-tight ${
+        <h1 className={`text-xl font-bold tracking-tight truncate min-w-0 ${
           isNightModeEnabled ? 'text-white' : 'text-slate-900'
         }`}>
           Night Mode
@@ -373,12 +387,12 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
       {/* Enable Night Mode Switch Card */}
       <div className="px-5 mb-4">
-        <div className={`rounded-2xl p-4 flex items-center justify-between border transition-all ${
+        <div className={`rounded-2xl p-4 flex items-center justify-between gap-3 border transition-all ${
           isNightModeEnabled
             ? 'bg-[#17132e] border-indigo-950 shadow-lg shadow-purple-950/20'
             : 'bg-white border-slate-200/90 shadow-xs'
         }`}>
-          <div>
+          <div className="min-w-0">
             <h3 className={`text-xs font-bold ${
               isNightModeEnabled ? 'text-white' : 'text-slate-900'
             }`}>
@@ -393,7 +407,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             </p>
           </div>
 
-          <label className="relative inline-flex items-center cursor-pointer">
+          <label className="relative inline-flex items-center cursor-pointer shrink-0">
             <input
               type="checkbox"
               checked={isNightModeEnabled}
@@ -641,21 +655,21 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
           {nightUsageHistory.map((item, index) => (
             <div
               key={index}
-              className={`rounded-xl p-3 flex items-center justify-between text-xs border transition-all ${
+              className={`rounded-xl p-3 flex items-center justify-between gap-2 text-xs border transition-all ${
                 isNightModeEnabled
                   ? 'bg-[#17132e] border-indigo-950'
                   : 'bg-white border-slate-200/90 shadow-xs'
               }`}
             >
-              <div>
-                <div className={`font-semibold ${isNightModeEnabled ? 'text-white' : 'text-slate-900'}`}>
+              <div className="min-w-0">
+                <div className={`font-semibold truncate ${isNightModeEnabled ? 'text-white' : 'text-slate-900'}`}>
                   {item.date}
                 </div>
-                <div className={`text-[10px] mt-0.5 ${isNightModeEnabled ? 'text-slate-500' : 'text-slate-400'}`}>
+                <div className={`text-[10px] mt-0.5 truncate ${isNightModeEnabled ? 'text-slate-500' : 'text-slate-400'}`}>
                   {item.time}
                 </div>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <div className="text-emerald-500 font-bold">{item.usage}</div>
                 <div className={`text-[9px] uppercase font-medium ${isNightModeEnabled ? 'text-slate-500' : 'text-slate-400'}`}>
                   {item.status}
@@ -664,6 +678,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             </div>
           ))}
         </div>
+      </div>
       </div>
 
       {/* SCHEDULE UPDATED TOAST OVERLAY */}

@@ -517,16 +517,24 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   const handleDownload = (report: ReportItem) => {
     showToast(`📄 Generating "${report.title}.pdf"...`);
     setTimeout(() => {
-      generateSingleReportPDF(report);
-      showToast(`✅ Successfully downloaded ${report.title}.pdf`);
+      try {
+        generateSingleReportPDF(report);
+        showToast(`✅ Successfully downloaded ${report.title}.pdf`);
+      } catch {
+        showToast('Failed to generate PDF report');
+      }
     }, 400);
   };
 
   const handleDownloadComprehensive = () => {
     showToast(`📊 Generating comprehensive gas summary report...`);
     setTimeout(() => {
-      generateComprehensiveReportPDF(selectedYear, allReports);
-      showToast(`✅ Comprehensive Report Downloaded`);
+      try {
+        generateComprehensiveReportPDF(selectedYear, allReports);
+        showToast(`✅ Comprehensive Report Downloaded`);
+      } catch {
+        showToast('Failed to generate annual PDF bundle');
+      }
     }, 600);
   };
 
@@ -541,32 +549,34 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   const activeCategoryLabel = categories.find((c) => c.id === activeCategory)?.label || 'Monthly';
 
   return (
-    <div className="flex-1 w-full h-full bg-[#f3f5f8] text-slate-800 flex flex-col select-none overflow-y-auto pb-24 font-sans no-scrollbar">
+    <div className="flex-1 w-full h-full min-h-0 bg-[#f3f5f8] text-slate-800 flex flex-col select-none relative overflow-hidden font-sans">
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-10 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center space-x-2 animate-fade-in border border-slate-700 whitespace-nowrap">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[100] max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center space-x-2 animate-fade-in border border-slate-700 text-center">
           <Check size={14} className="text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="break-words">{toastMessage}</span>
         </div>
       )}
 
+      <div className="flex-1 min-h-0 overflow-y-auto pb-24 no-scrollbar flex flex-col">
       {/* ============================================================== */}
       {/* TOP NAVIGATION BAR (Light Theme) */}
       {/* ============================================================== */}
-      <div className="w-full px-5 pt-5 pb-2 shrink-0 flex items-center justify-between z-10">
+      <div className="w-full px-5 pt-5 pb-2 shrink-0 flex items-center justify-between gap-2 z-10">
         <button
           onClick={onBack}
-          className="w-11 h-11 rounded-full bg-white text-slate-800 flex items-center justify-center border border-slate-200/90 hover:bg-slate-50 shadow-xs transition-all cursor-pointer active:scale-95"
+          className="w-11 h-11 rounded-full bg-white text-slate-800 flex items-center justify-center border border-slate-200/90 hover:bg-slate-50 shadow-xs transition-all cursor-pointer active:scale-95 shrink-0"
           title="Go back"
+          aria-label="Go back"
         >
           <ChevronLeft size={20} className="stroke-[2.5]" />
         </button>
 
-        <div className="text-center">
-          <h1 className="text-base font-bold text-slate-900 tracking-tight leading-tight">
+        <div className="text-center min-w-0 flex-1 px-1">
+          <h1 className="text-base font-bold text-slate-900 tracking-tight leading-tight truncate">
             {activeCategoryLabel} Reports
           </h1>
-          <span className="text-[9px] text-emerald-600 font-extrabold tracking-widest block mt-0.5">
+          <span className="text-[9px] text-emerald-600 font-extrabold tracking-widest block mt-0.5 truncate">
             • TELEMETRY ARCHIVE
           </span>
         </div>
@@ -579,8 +589,9 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             setActiveCategory(categories[nextIdx].id);
             showToast(`Switched Category: ${categories[nextIdx].label}`);
           }}
-          className="w-11 h-11 rounded-full bg-white text-slate-700 flex items-center justify-center border border-slate-200/90 hover:bg-slate-50 shadow-xs transition-all cursor-pointer active:scale-95"
+          className="w-11 h-11 rounded-full bg-white text-slate-700 flex items-center justify-center border border-slate-200/90 hover:bg-slate-50 shadow-xs transition-all cursor-pointer active:scale-95 shrink-0"
           title="Switch category"
+          aria-label="Switch category"
         >
           {/* Custom three sliders filter icon matching reference design */}
           <div className="flex flex-col space-y-1 items-center justify-center">
@@ -654,24 +665,24 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
 
           {/* Grid Metrics */}
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div>
-              <span className="text-[10px] text-slate-500 uppercase block font-semibold tracking-wider">
+            <div className="min-w-0">
+              <span className="text-[10px] text-slate-500 uppercase block font-semibold tracking-wider truncate">
                 Total Fuel
               </span>
               <span className="text-sm font-black text-slate-900 block mt-0.5 tracking-tight">
                 {totalFuelVal} <span className="text-emerald-600 font-bold text-[11px]">kg</span>
               </span>
             </div>
-            <div className="border-x border-slate-100">
-              <span className="text-[10px] text-slate-500 uppercase block font-semibold tracking-wider">
+            <div className="border-x border-slate-100 min-w-0 px-1">
+              <span className="text-[10px] text-slate-500 uppercase block font-semibold tracking-wider truncate">
                 {avgLabel}
               </span>
               <span className="text-sm font-black text-slate-900 block mt-0.5 tracking-tight">
                 {avgFuelVal} <span className="text-emerald-600 font-bold text-[11px]">{fuelUnit}</span>
               </span>
             </div>
-            <div>
-              <span className="text-[10px] text-slate-500 uppercase block font-semibold tracking-wider">
+            <div className="min-w-0">
+              <span className="text-[10px] text-slate-500 uppercase block font-semibold tracking-wider truncate">
                 Leak Incidents
               </span>
               <span className="text-sm font-black text-slate-900 block mt-0.5">
@@ -687,18 +698,18 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       {/* ============================================================== */}
       {/* SECTION HEADER & YEAR SELECTOR PILLS */}
       {/* ============================================================== */}
-      <div className="px-5 mt-6 flex items-center justify-between">
-        <div>
-          <h2 className="text-sm font-bold text-slate-900 tracking-tight">
+      <div className="px-5 mt-6 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="text-sm font-bold text-slate-900 tracking-tight truncate">
             {activeCategoryLabel} Archive
           </h2>
-          <p className="text-[10px] text-slate-500 font-medium mt-0.5">
+          <p className="text-[10px] text-slate-500 font-medium mt-0.5 truncate">
             Download cryptographically signed audits
           </p>
         </div>
 
         {/* Dynamic Year Pills Selector */}
-        <div className="bg-slate-200/80 border border-slate-300/80 rounded-xl p-0.5 flex items-center space-x-0.5">
+        <div className="bg-slate-200/80 border border-slate-300/80 rounded-xl p-0.5 flex items-center space-x-0.5 shrink-0">
           <button
             onClick={() => setSelectedYear(2025)}
             className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
@@ -739,34 +750,34 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               className="bg-white border border-slate-200/90 hover:border-slate-300 rounded-[22px] p-3.5 flex items-center justify-between transition-all cursor-pointer shadow-xs hover:shadow-sm group"
             >
               {/* Left Side: Custom Doc Icon and Title Section */}
-              <div className="flex items-center space-x-3.5 min-w-0 pr-2">
+              <div className="flex items-center space-x-3 min-w-0 flex-1 pr-2">
                 <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0 group-hover:scale-105 transition-transform">
                   <FileText size={20} className="stroke-[2]" />
                 </div>
 
-                <div className="min-w-0">
-                  <div className="flex items-center space-x-1.5 flex-wrap">
-                    <h4 className="text-[13px] font-bold text-slate-900 leading-tight truncate">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center space-x-1.5 min-w-0">
+                    <h4 className="text-[13px] font-bold text-slate-900 leading-tight truncate min-w-0">
                       {report.title}
                     </h4>
 
                     {/* December Badge */}
                     {isDecember && (
-                      <span className="px-1.5 py-0.5 text-[8px] font-bold rounded-md bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-tight">
+                      <span className="px-1.5 py-0.5 text-[8px] font-bold rounded-md bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-tight shrink-0">
                         Latest
                       </span>
                     )}
 
                     {/* July Badge */}
                     {isJuly && (
-                      <span className="px-1.5 py-0.5 text-[8px] font-bold rounded-md bg-amber-50 text-amber-800 border border-amber-200 uppercase tracking-tight">
-                        Peak Month
+                      <span className="px-1.5 py-0.5 text-[8px] font-bold rounded-md bg-amber-50 text-amber-800 border border-amber-200 uppercase tracking-tight shrink-0">
+                        Peak
                       </span>
                     )}
                   </div>
 
                   {/* Weight / Leak Subtitle */}
-                  <div className="text-[11px] text-slate-500 mt-1 font-medium flex items-center space-x-1.5">
+                  <div className="text-[11px] text-slate-500 mt-1 font-medium flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
                     {isMarch ? (
                       <>
                         <span className="font-extrabold text-emerald-600">11.5 kg</span>
@@ -827,6 +838,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
           <span>Export {selectedYear} Annual Bundle (PDF)</span>
         </button>
       </div>
+      </div>
 
       {/* ============================================================== */}
       {/* DETAILED REPORT PREVIEW MODAL WITH DOWNLOAD PDF 📄 */}
@@ -858,16 +870,16 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-white text-slate-800 font-sans">
               {/* Official Document Banner */}
               <div className="bg-slate-50 border border-slate-200 rounded-3xl p-4 shadow-2xs relative overflow-hidden">
-                <div className="flex items-start justify-between border-b border-slate-200/80 pb-3 mb-3">
-                  <div className="flex items-center space-x-2">
-                    <Building2 className="text-blue-600" size={20} />
-                    <div>
-                      <h2 className="text-sm font-black text-slate-900 tracking-tight">LEAKX SMART GAS SAFETY</h2>
-                      <p className="text-[9px] text-slate-500">Official Safety &amp; Audit Certificate</p>
+                <div className="flex items-start justify-between gap-2 border-b border-slate-200/80 pb-3 mb-3">
+                  <div className="flex items-center space-x-2 min-w-0 flex-1">
+                    <Building2 className="text-blue-600 shrink-0" size={20} />
+                    <div className="min-w-0">
+                      <h2 className="text-sm font-black text-slate-900 tracking-tight truncate">LEAKX SMART GAS SAFETY</h2>
+                      <p className="text-[9px] text-slate-500 truncate">Official Safety &amp; Audit Certificate</p>
                     </div>
                   </div>
 
-                  <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
+                  <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider shrink-0">
                     {previewReport.status}
                   </span>
                 </div>

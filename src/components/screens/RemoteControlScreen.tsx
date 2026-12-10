@@ -132,14 +132,16 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
   const isGasOnBlocked = Boolean(deviceState.sensor?.leakageDetected || deviceState.isValveLocked);
 
   return (
-    <div className="w-full h-full bg-[#EEF2F7] text-slate-800 flex flex-col select-none relative overflow-y-auto">
+    <div className="w-full h-full min-h-0 bg-[#EEF2F7] text-slate-800 flex flex-col select-none relative overflow-hidden">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xl flex items-center space-x-2 border border-slate-700 animate-fade-in">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xl flex items-center space-x-2 border border-slate-700 animate-fade-in text-center">
           <Check size={14} className="text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="break-words">{toastMessage}</span>
         </div>
       )}
+
+      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col no-scrollbar">
 
       {activeModal === 'regulator' ? (
         /* ───────────────────────────────────────────────────────────── */
@@ -148,7 +150,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
         <div className="flex-1 flex flex-col w-full pb-6 space-y-3.5 animate-fade-in">
           {/* Top Hero White Header */}
           <div className="bg-white text-slate-900 px-4 pt-5 pb-6 rounded-b-[32px] shadow-sm border-b border-slate-100 relative flex flex-col items-center shrink-0">
-            <div className="w-full flex items-center justify-between mb-3">
+            <div className="w-full flex items-center justify-between gap-2 mb-3">
               <button
                 onClick={() => setActiveModal(null)}
                 className="w-11 h-11 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 flex items-center justify-center shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
@@ -157,10 +159,10 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               >
                 <ChevronLeft size={20} className="text-slate-800 stroke-[2.5]" />
               </button>
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase truncate min-w-0 px-2">
                 Smart Regulator
               </h1>
-              <div className="w-11" />
+              <div className="w-11 shrink-0" />
             </div>
 
             <div className="h-36 sm:h-44 my-1 flex items-center justify-center shrink-0">
@@ -225,7 +227,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               </span>
               <div className="grid grid-cols-2 gap-2.5">
                 <div
-                  className={`rounded-xl p-3 border ${
+                  className={`rounded-xl p-3 border min-w-0 ${
                     cutoffCommanded
                       ? 'bg-amber-50 border-amber-200 text-amber-900'
                       : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -239,7 +241,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   </div>
                 </div>
                 <div
-                  className={`rounded-xl p-3 border ${
+                  className={`rounded-xl p-3 border min-w-0 ${
                     valveClosureConfirmed
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                       : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -288,12 +290,12 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2 border-b border-slate-100">
-                <div className="flex items-center space-x-2.5">
-                  <Wifi size={18} className="text-blue-500" />
-                  <span className="text-sm font-medium text-slate-700">Wi-Fi / Internet</span>
+              <div className="flex items-center justify-between gap-2 py-2 border-b border-slate-100">
+                <div className="flex items-center space-x-2.5 min-w-0">
+                  <Wifi size={18} className="text-blue-500 shrink-0" />
+                  <span className="text-sm font-medium text-slate-700 truncate">Wi-Fi / Internet</span>
                 </div>
-                <span className="text-sm font-bold text-slate-900">
+                <span className="text-sm font-bold text-slate-900 text-right shrink-0">
                   {deviceState.connections?.internet || 'Connected'} ({deviceState.wifiRssi || '-62 dBm'})
                 </span>
               </div>
@@ -350,7 +352,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             </button>
 
             {/* Safety Locks */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
               <button
                 disabled={isExecuting}
                 onClick={() =>
@@ -359,17 +361,17 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                     `Child Lock ${!deviceState.isChildLockActive ? 'Enabled' : 'Disabled'}`
                   )
                 }
-                className={`min-h-[48px] rounded-2xl px-3 py-2.5 border flex items-center justify-between text-xs font-bold cursor-pointer transition-all ${
+                className={`min-h-[48px] rounded-2xl px-3 py-2.5 border flex items-center justify-between gap-1.5 text-[11px] font-bold cursor-pointer transition-all min-w-0 ${
                   deviceState.isChildLockActive
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <span className="flex items-center space-x-1.5">
-                  <Shield size={15} />
-                  <span>Child Lock</span>
+                <span className="flex items-center space-x-1.5 min-w-0">
+                  <Shield size={15} className="shrink-0" />
+                  <span className="truncate">Child Lock</span>
                 </span>
-                <span>{deviceState.isChildLockActive ? 'ON' : 'OFF'}</span>
+                <span className="shrink-0">{deviceState.isChildLockActive ? 'ON' : 'OFF'}</span>
               </button>
 
               <button
@@ -380,39 +382,40 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                     `Valve Lock ${!deviceState.isValveLocked ? 'Enabled' : 'Disabled'}`
                   )
                 }
-                className={`min-h-[48px] rounded-2xl px-3 py-2.5 border flex items-center justify-between text-xs font-bold cursor-pointer transition-all ${
+                className={`min-h-[48px] rounded-2xl px-3 py-2.5 border flex items-center justify-between gap-1.5 text-[11px] font-bold cursor-pointer transition-all min-w-0 ${
                   deviceState.isValveLocked
                     ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <span className="flex items-center space-x-1.5">
-                  <Lock size={15} />
-                  <span>Valve Lock</span>
+                <span className="flex items-center space-x-1.5 min-w-0">
+                  <Lock size={15} className="shrink-0" />
+                  <span className="truncate">Valve Lock</span>
                 </span>
-                <span>{deviceState.isValveLocked ? 'LOCKED' : 'UNLOCKED'}</span>
+                <span className="shrink-0">{deviceState.isValveLocked ? 'LOCKED' : 'UNLOCKED'}</span>
               </button>
             </div>
           </div>
         </div>
       ) : activeModal === 'cylinder-stand' ? (
         /* ───────────────────────────────────────────────────────────── */
-        /* VIEW 2: CYLINDER STAND FULL SCREEN (No Joystick)              */
+        /* VIEW 2: CYLINDER STAND FULL SCREEN                            */
         /* ───────────────────────────────────────────────────────────── */
         <div className="flex-1 flex flex-col w-full pb-6 space-y-3.5 animate-fade-in">
           <div className="bg-white text-slate-900 px-4 pt-5 pb-6 rounded-b-[32px] shadow-sm border-b border-slate-100 relative flex flex-col items-center shrink-0">
-            <div className="w-full flex items-center justify-between mb-3">
+            <div className="w-full flex items-center justify-between gap-2 mb-3">
               <button
                 onClick={() => setActiveModal(null)}
                 className="w-11 h-11 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 flex items-center justify-center shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Back to paired devices"
+                aria-label="Back to paired devices"
               >
                 <ChevronLeft size={20} className="text-slate-800 stroke-[2.5]" />
               </button>
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase truncate min-w-0 px-2">
                 Cylinder Stand
               </h1>
-              <div className="w-11" />
+              <div className="w-11 shrink-0" />
             </div>
 
             <div className="h-36 sm:h-44 my-1 flex items-center justify-center shrink-0">
@@ -506,18 +509,19 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
         /* ───────────────────────────────────────────────────────────── */
         <div className="flex-1 flex flex-col w-full pb-6 space-y-3.5 animate-fade-in">
           <div className="bg-white text-slate-900 px-4 pt-5 pb-6 rounded-b-[32px] shadow-sm border-b border-slate-100 relative flex flex-col items-center shrink-0">
-            <div className="w-full flex items-center justify-between mb-3">
+            <div className="w-full flex items-center justify-between gap-2 mb-3">
               <button
                 onClick={() => setActiveModal(null)}
                 className="w-11 h-11 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 flex items-center justify-center shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Back to paired devices"
+                aria-label="Back to paired devices"
               >
                 <ChevronLeft size={20} className="text-slate-800 stroke-[2.5]" />
               </button>
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase truncate min-w-0 px-2">
                 Bluetooth Sensor
               </h1>
-              <div className="w-11" />
+              <div className="w-11 shrink-0" />
             </div>
 
             <div className="h-36 sm:h-44 my-1 flex items-center justify-center shrink-0">
@@ -600,37 +604,37 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
         /* DEFAULT VIEW: PAIRED DEVICES LIST & QUICK CONTROLS            */
         /* ───────────────────────────────────────────────────────────── */
         <>
-          <div className="w-full bg-white text-slate-900 px-5 pt-4 pb-4 relative shrink-0 shadow-xs border-b border-slate-100 rounded-b-[24px]">
-            <div className="flex items-center justify-between">
+          <div className="w-full bg-white text-slate-900 px-4 pt-4 pb-4 relative shrink-0 shadow-xs border-b border-slate-100 rounded-b-[24px]">
+            <div className="flex items-center justify-between gap-2">
               <button
                 onClick={onBack}
-                className="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-800 cursor-pointer active:scale-95 transition-all"
+                className="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-800 cursor-pointer active:scale-95 transition-all shrink-0"
                 title="Go back"
                 aria-label="Go back"
               >
                 <ChevronLeft size={20} className="stroke-[2.5]" />
               </button>
 
-              <div className="text-center">
-                <h1 className="text-base font-black tracking-tight text-slate-900 uppercase">
+              <div className="text-center min-w-0 flex-1 px-1">
+                <h1 className="text-base font-black tracking-tight text-slate-900 uppercase truncate">
                   REMOTE <span className="text-blue-600">CONTROL</span>
                 </h1>
-                <p className="text-[10px] text-slate-500 font-medium">
+                <p className="text-[10px] text-slate-500 font-medium truncate">
                   Live Wireless Device Management
                 </p>
               </div>
 
-              <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold uppercase">
+              <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold uppercase shrink-0 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>3 Paired</span>
               </div>
             </div>
           </div>
 
-          <div className="px-5 pt-4 pb-8 bg-[#f4f7fc] flex-1 space-y-4">
+          <div className="px-4 pt-4 pb-8 bg-[#f4f7fc] flex-1 space-y-4">
             {/* Quick Valve Control & Command Status Bar */}
             <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs font-extrabold text-slate-800 uppercase tracking-wide">
                   Regulator Quick Control
                 </span>
@@ -676,7 +680,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1 border-t border-slate-100">
+              <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] text-slate-600 pt-1 border-t border-slate-100">
                 <span>
                   Cut-off Commanded: <strong>{cutoffCommanded ? 'Yes' : 'No'}</strong>
                 </span>
@@ -802,6 +806,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           </div>
         </>
       )}
+      </div>
 
       {/* CONFIRM ACTION MODAL DIALOG */}
       {modalAction && (

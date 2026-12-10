@@ -78,7 +78,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="w-full h-full min-h-0 bg-gradient-to-b from-slate-50 via-sky-50/20 to-white text-slate-800 flex flex-col justify-between p-6 select-none relative overflow-y-auto">
+    <div className="w-full h-full min-h-0 bg-gradient-to-b from-slate-50 via-sky-50/20 to-white text-slate-800 flex flex-col justify-between p-5 select-none relative overflow-y-auto">
       {/* Background glow */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
 
@@ -88,11 +88,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-700 hover:text-slate-900 active:scale-95 transition-all cursor-pointer"
+            aria-label="Go back"
+            className="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-700 hover:text-slate-900 active:scale-95 transition-all cursor-pointer shrink-0"
           >
             <ChevronLeft size={18} />
           </button>
-          <div className="w-9" />
+          <div className="w-11 shrink-0" />
         </div>
       )}
 
@@ -160,7 +161,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="text-slate-400 hover:text-slate-600 ml-2"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="text-slate-400 hover:text-slate-600 ml-2 p-1 shrink-0 cursor-pointer"
             >
               {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
@@ -205,22 +207,22 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <button
               type="button"
               onClick={fillDemoUser}
-              className="min-h-[44px] px-2.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-cyan-400 text-left transition-all cursor-pointer"
+              className="min-h-[44px] min-w-0 px-2.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-cyan-400 text-left transition-all cursor-pointer"
             >
-              <div className="flex items-center space-x-1 text-[11px] font-bold text-slate-800">
+              <div className="flex items-center space-x-1 text-[11px] font-bold text-slate-800 min-w-0">
                 <User size={12} className="text-cyan-600 shrink-0" />
-                <span>Standard User</span>
+                <span className="truncate">Standard User</span>
               </div>
               <p className="text-[9px] text-slate-500 truncate mt-0.5">aadhi@email.com / demo1234</p>
             </button>
             <button
               type="button"
               onClick={fillDemoManager}
-              className="min-h-[44px] px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-400 text-left transition-all cursor-pointer"
+              className="min-h-[44px] min-w-0 px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-400 text-left transition-all cursor-pointer"
             >
-              <div className="flex items-center space-x-1 text-[11px] font-bold text-white">
+              <div className="flex items-center space-x-1 text-[11px] font-bold text-white min-w-0">
                 <ShieldCheck size={12} className="text-cyan-400 shrink-0" />
-                <span>Demo Manager Login</span>
+                <span className="truncate">Demo Manager Login</span>
               </div>
               <p className="text-[9px] text-slate-300 truncate mt-0.5">manager@leakx.in / manager123</p>
             </button>
@@ -240,7 +242,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         <button
           type="button"
           onClick={onGoogleSignIn}
-          className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-2 shadow-2xs active:scale-98 transition-all cursor-pointer"
+          className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-2 shadow-2xs active:scale-98 transition-all cursor-pointer"
         >
           <svg width="16" height="16" viewBox="0 0 24 24">
             <path
@@ -266,7 +268,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         <button
           type="button"
           onClick={() => onSignInSuccess()}
-          className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-2 shadow-2xs active:scale-98 transition-all cursor-pointer"
+          className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-2 shadow-2xs active:scale-98 transition-all cursor-pointer"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className="text-slate-800">
             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-1 .04-2.14.67-2.8 1.44-.58.67-1.1 1.76-.96 2.82 1.11.09 2.16-.54 2.8-1.31z" />
@@ -277,7 +279,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         <button
           type="button"
           onClick={onBiometricClick}
-          className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-cyan-50/60 border border-cyan-200/80 text-xs font-semibold text-cyan-700 flex items-center justify-center space-x-2 shadow-2xs active:scale-98 transition-all cursor-pointer"
+          className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-cyan-50/60 border border-cyan-200/80 text-xs font-semibold text-cyan-700 flex items-center justify-center space-x-2 shadow-2xs active:scale-98 transition-all cursor-pointer"
         >
           <Fingerprint size={16} />
           <span>Biometric Login</span>
