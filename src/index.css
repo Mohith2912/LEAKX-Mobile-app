@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+:root {
+  --lx-canvas: #EDF1F7;
+  --lx-header: #08111E;
+  --lx-header-mid: #0F2137;
+  --lx-surface: rgba(255, 255, 255, 0.92);
+  --lx-surface-inset: #E6ECF4;
+  --lx-ink: #0B1526;
+  --lx-ink-secondary: #475569;
+  --lx-ink-muted: #64748B;
+  --lx-accent: #0891B2;
+  --lx-accent-light: #22D3EE;
+  --lx-success: #059669;
+  --lx-warning: #D97706;
+  --lx-danger: #DC2626;
+}
+
 /* Universal Scrollbar Removal across all browsers and devices */
 *,
 *::before,
@@ -44,13 +60,128 @@ section::-webkit-scrollbar {
     scrollbar-width: none !important;
   }
 
+  /* Unified Typography Classes */
   .font-display {
-    font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+    font-family: 'Outfit', 'Manrope', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   .font-mono-tech {
-    font-family: 'Fira Code', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Unified LEAKX Design System Primitives */
+  .lx-page {
+    background-color: var(--lx-canvas);
+    color: var(--lx-ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .lx-header {
+    background: linear-gradient(155deg, #08111E 0%, #0F2137 55%, #08111E 100%);
+    color: #FFFFFF;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    box-shadow: 0 14px 34px -12px rgba(8, 17, 30, 0.52);
+  }
+
+  .lx-header-danger {
+    background: linear-gradient(155deg, #450A0A 0%, #991B1B 55%, #450A0A 100%);
+    color: #FFFFFF;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    box-shadow: 0 14px 34px -12px rgba(127, 29, 29, 0.52);
+  }
+
+  .lx-header-btn {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+  }
+
+  .lx-card {
+    background: linear-gradient(145deg, #FFFFFF, #F5F8FC);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      -5px -5px 14px rgba(255, 255, 255, 0.9),
+      6px 6px 16px rgba(148, 163, 184, 0.24);
+  }
+
+  .lx-card-inset {
+    background-color: var(--lx-surface-inset);
+    border-radius: 16px;
+    border: 1px solid rgba(203, 213, 225, 0.45);
+    box-shadow:
+      inset 2px 2px 6px rgba(148, 163, 184, 0.25),
+      inset -2px -2px 6px rgba(255, 255, 255, 0.85);
+  }
+
+  .lx-section-title {
+    font-family: 'Outfit', 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--lx-ink);
+  }
+
+  .lx-label {
+    font-family: 'Outfit', 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lx-ink-muted);
+  }
+
+  .lx-btn-primary {
+    background: linear-gradient(135deg, #08111E 0%, #112640 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    font-family: 'Outfit', 'Manrope', sans-serif;
+    font-weight: 700;
+    box-shadow: 0 10px 24px -8px rgba(8, 17, 30, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 150ms ease, opacity 150ms ease;
+  }
+
+  .lx-btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .lx-btn-secondary {
+    background: linear-gradient(145deg, #FFFFFF, #F1F5F9);
+    color: var(--lx-ink);
+    border-radius: 16px;
+    border: 1px solid rgba(203, 213, 225, 0.7);
+    font-family: 'Outfit', 'Manrope', sans-serif;
+    font-weight: 700;
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+
+  .lx-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 15px;
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    color: var(--lx-ink);
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .lx-input:focus {
+    border-color: var(--lx-accent);
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
   }
 
   /* Glassmorphism Surfaces */
@@ -63,62 +194,53 @@ section::-webkit-scrollbar {
   }
 
   .surface-glass-light {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.72));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 32px -10px rgba(11, 21, 38, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
-  /* Claymorphism Surfaces (Soft 3D inflated tactile cards) */
+  /* Claymorphism Surfaces */
   .surface-clay {
-    border-radius: 24px;
+    border-radius: 22px;
     box-shadow:
-      0 12px 24px -6px rgba(15, 23, 42, 0.12),
-      inset 0 3px 6px rgba(255, 255, 255, 0.85),
-      inset 0 -5px 10px rgba(15, 23, 42, 0.08);
+      0 10px 22px -6px rgba(11, 21, 38, 0.11),
+      inset 0 3px 6px rgba(255, 255, 255, 0.88),
+      inset 0 -4px 8px rgba(11, 21, 38, 0.07);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
   }
 
   .surface-clay:active {
     transform: scale(0.97);
-    box-shadow:
-      0 6px 14px -4px rgba(15, 23, 42, 0.14),
-      inset 0 2px 4px rgba(255, 255, 255, 0.65),
-      inset 0 -2px 6px rgba(15, 23, 42, 0.1);
   }
 
   .surface-clay-dark {
-    border-radius: 24px;
+    border-radius: 22px;
     box-shadow:
-      0 16px 32px -8px rgba(2, 6, 23, 0.65),
-      inset 0 2px 4px rgba(255, 255, 255, 0.2),
-      inset 0 -6px 12px rgba(2, 6, 23, 0.45);
+      0 14px 28px -8px rgba(8, 17, 30, 0.58),
+      inset 0 2px 4px rgba(255, 255, 255, 0.18),
+      inset 0 -5px 10px rgba(2, 6, 23, 0.4);
   }
 
-  /* Neumorphism Surfaces (Soft embossed & debossed on #EEF2F7 canvas) */
+  /* Neumorphism Surfaces */
   .surface-neu {
-    background: linear-gradient(145deg, #f5f8fc, #e4e9f2);
+    background: linear-gradient(145deg, #FFFFFF, #F2F5FA);
     border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.88);
     box-shadow:
-      -6px -6px 14px rgba(255, 255, 255, 0.92),
-      6px 6px 14px rgba(148, 163, 184, 0.32);
+      -5px -5px 14px rgba(255, 255, 255, 0.92),
+      6px 6px 16px rgba(148, 163, 184, 0.25);
     transition: transform 160ms ease, box-shadow 160ms ease;
   }
 
-  .surface-neu:active {
-    box-shadow:
-      inset 3px 3px 7px rgba(148, 163, 184, 0.35),
-      inset -3px -3px 7px rgba(255, 255, 255, 0.85);
-  }
-
   .surface-neu-inset {
-    background: #e9eef6;
-    border-radius: 18px;
+    background: #E6ECF4;
+    border-radius: 16px;
+    border: 1px solid rgba(203, 213, 225, 0.4);
     box-shadow:
-      inset 4px 4px 9px rgba(148, 163, 184, 0.35),
-      inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+      inset 3px 3px 7px rgba(148, 163, 184, 0.26),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.88);
   }
 }
 
@@ -153,91 +275,8 @@ section::-webkit-scrollbar {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
-}
-
-@keyframes leakx3DEntrance {
-  0% {
-    opacity: 0;
-    filter: blur(6px) drop-shadow(0 0 8px rgba(34, 211, 238, 0.2));
-    transform: perspective(900px) translate3d(42px, 12px, -280px) rotateY(-110deg) rotate(-6deg) scale(0.52);
-  }
-  65% {
-    opacity: 1;
-    filter: blur(0px) drop-shadow(0 0 28px rgba(34, 211, 238, 0.5));
-    transform: perspective(900px) translate3d(0, 0, 12px) rotateY(8deg) rotate(1deg) scale(1.04);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0px) drop-shadow(0 0 24px rgba(20, 184, 166, 0.42));
-    transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) rotate(0deg) scale(1);
-  }
-}
-
-@keyframes leakxGlassSweep {
-  0% {
-    transform: translateX(-160%) skewX(-18deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.75;
-  }
-  80% {
-    opacity: 0.75;
-  }
-  100% {
-    transform: translateX(240%) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-@keyframes leakxCircuitDraw {
-  0% {
-    stroke-dashoffset: 420;
-    opacity: 0.15;
-  }
-  45% {
-    opacity: 0.95;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0.55;
-  }
-}
-
-@keyframes leakxWaveDrift {
-  0% {
-    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    transform: translate(0, 0) scale(1) rotate(0deg);
-  }
-  50% {
-    border-radius: 55% 45% 35% 65% / 60% 40% 55% 45%;
-    transform: translate(12px, -10px) scale(1.06) rotate(8deg);
-  }
-  100% {
-    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    transform: translate(0, 0) scale(1) rotate(0deg);
-  }
-}
-
-.animate-leakx-3d-entrance {
-  animation: leakx3DEntrance 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity, filter;
-}
-
-.animate-leakx-glass-sweep {
-  animation: leakxGlassSweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
-}
-
-.animate-leakx-circuit {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: leakxCircuitDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-leakx-wave {
-  animation: leakxWaveDrift 8s ease-in-out infinite;
 }
 
 .animate-leakx-rotate {
@@ -280,13 +319,14 @@ body,
 }
 
 body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: #07090e;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #050911;
+  color: #0B1526;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+  font-family: 'Outfit', 'Manrope', sans-serif;
 }

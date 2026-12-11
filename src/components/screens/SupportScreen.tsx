@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ChevronLeft,
   MessageSquare,
   MessageCircle,
   Phone,
@@ -20,10 +19,10 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
-  FileCode,
 } from 'lucide-react';
 import { SupportTicket } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
+import { UnifiedHeader } from '../common/UnifiedHeader';
 
 interface SupportScreenProps {
   onBack: () => void;
@@ -46,9 +45,19 @@ interface ChatMessage {
 
 export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  
+
   // Interactive Overlays
-  const [activeFeature, setActiveFeature] = useState<'live-chat' | 'whatsapp' | 'phone-support' | 'book-technician' | 'installation-guide' | 'faqs' | 'raise-ticket' | 'feedback' | null>(null);
+  const [activeFeature, setActiveFeature] = useState<
+    | 'live-chat'
+    | 'whatsapp'
+    | 'phone-support'
+    | 'book-technician'
+    | 'installation-guide'
+    | 'faqs'
+    | 'raise-ticket'
+    | 'feedback'
+    | null
+  >(null);
 
   // 1. Service History & Support Tickets State
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
@@ -99,10 +108,10 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   // 4. Installation Guide video state
   const [guideTab, setGuideTab] = useState<'pdf' | 'video'>('pdf');
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [videoProgress, setVideoProgress] = useState(15); // percent
+  const [videoProgress] = useState(15); // percent
 
   // 5. FAQs Expand state
-  const [expandedFaq, setExpandedExpandedFaq] = useState<number | null>(null);
+  const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
 
   // 6. Raise Ticket state
   const [ticketTitle, setTicketTitle] = useState('');
@@ -139,15 +148,19 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
     // Auto replies based on user questions
     setTimeout(() => {
       setIsTyping(false);
-      let replyText = "I've logged your query with our safety engineers. One of our human technicians will reply in approximately 2 minutes.";
-      
+      let replyText =
+        "I've logged your query with our safety engineers. One of our human technicians will reply in approximately 2 minutes.";
+
       const lower = inputSaved.toLowerCase();
       if (lower.includes('leak') || lower.includes('smell') || lower.includes('gas')) {
-        replyText = "⚠️ EMERGENCY SAFETY WARNING: If you smell a gas leak, immediately: 1. Close your manual cylinder regulator valve. 2. Open all windows. 3. Do not turn on any electrical switches. 4. Evacuate the room. Our smart automatic solenoid shut-off valve is verified active.";
+        replyText =
+          '⚠️ EMERGENCY SAFETY WARNING: If you smell a gas leak, immediately: 1. Close your manual cylinder regulator valve. 2. Open all windows. 3. Do not turn on any electrical switches. 4. Evacuate the room. Our smart automatic solenoid shut-off valve is verified active.';
       } else if (lower.includes('offline') || lower.includes('wi-fi') || lower.includes('connect')) {
-        replyText = "To reconnect your LEAKX Smart Regulator to Wi-Fi: 1. Press and hold the reset button for 5 seconds until the blue LED blinks. 2. Open the LEAKX app -> Settings -> Device Pairing -> Setup Wi-Fi.";
+        replyText =
+          'To reconnect your LEAKX Smart Regulator to Wi-Fi: 1. Press and hold the reset button for 5 seconds until the blue LED blinks. 2. Open the LEAKX app -> Settings -> Device Pairing -> Setup Wi-Fi.';
       } else if (lower.includes('battery') || lower.includes('charge')) {
-        replyText = "The smart regulator contains an internal rechargeable Lithium-polymer battery. Under normal active monitoring standby, it lasts approximately 45 days. Recharge using any standard Type-C cable.";
+        replyText =
+          'The smart regulator contains an internal rechargeable Lithium-polymer battery. Under normal active monitoring standby, it lasts approximately 45 days. Recharge using any standard Type-C cable.';
       }
 
       const sysMsg: ChatMessage = {
@@ -235,56 +248,56 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       title: 'Live Chat',
       subtitle: 'Avg reply: 2 min',
       icon: MessageSquare,
-      color: 'bg-blue-500',
+      iconBg: 'bg-cyan-50 text-[#0891B2] border border-cyan-200/70',
     },
     {
       id: 'whatsapp',
       title: 'WhatsApp',
       subtitle: 'Available 24/7',
       icon: MessageCircle,
-      color: 'bg-emerald-500',
+      iconBg: 'bg-emerald-50 text-[#059669] border border-emerald-200/70',
     },
     {
       id: 'phone-support',
       title: 'Phone Support',
       subtitle: '1800-LEAKX-01',
       icon: Phone,
-      color: 'bg-teal-500',
+      iconBg: 'bg-[#08111E] text-cyan-300 border border-slate-700',
     },
     {
       id: 'book-technician',
       title: 'Service Booking',
       subtitle: 'Next: Tomorrow',
       icon: Calendar,
-      color: 'bg-amber-500',
+      iconBg: 'bg-amber-50 text-[#D97706] border border-amber-200/70',
     },
     {
       id: 'installation-guide',
       title: 'Safety Guidance',
       subtitle: 'PDF + Video',
       icon: FileText,
-      color: 'bg-purple-500',
+      iconBg: 'bg-sky-50 text-[#0891B2] border border-sky-200/70',
     },
     {
       id: 'faqs',
       title: 'FAQs',
       subtitle: 'Safety & Device',
       icon: HelpCircle,
-      color: 'bg-cyan-500',
+      iconBg: 'bg-cyan-50 text-[#0891B2] border border-cyan-200/70',
     },
     {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
       icon: AlertTriangle,
-      color: 'bg-rose-500',
+      iconBg: 'bg-rose-50 text-[#DC2626] border border-rose-200/70',
     },
     {
       id: 'feedback',
       title: 'Technical Feedback',
       subtitle: 'Rate experience',
       icon: Star,
-      color: 'bg-amber-400',
+      iconBg: 'bg-amber-50 text-[#D97706] border border-amber-200/70',
     },
   ] as const;
 
@@ -308,55 +321,43 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   ];
 
   return (
-    <div className="w-full h-full min-h-0 bg-[#f8fafc] text-slate-800 flex flex-col select-none relative overflow-hidden">
+    <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       {/* Toast popup */}
       {toastMessage && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[150] max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center space-x-2 border border-slate-700 animate-fade-in text-center">
-          <Check size={14} className="text-emerald-400 shrink-0" />
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[150] max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/15 animate-fade-in text-center">
+          <Check size={14} className="text-cyan-300 shrink-0" />
           <span className="break-words">{toastMessage}</span>
         </div>
       )}
 
-      <div className="flex-1 min-h-0 overflow-y-auto pb-24 no-scrollbar">
-      {/* ============================================================== */}
-      {/* HEADER SECTION (Matching image.png exactly) */}
-      {/* ============================================================== */}
-      <div className="p-4 flex items-center space-x-3 bg-white border-b border-slate-100 sticky top-0 z-20">
-        <button
-          onClick={onBack}
-          className="w-11 h-11 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
-          title="Go back"
-          aria-label="Go back"
-        >
-          <ChevronLeft size={20} className="stroke-[2.5]" />
-        </button>
-        <h1 className="text-base font-black text-slate-900 tracking-tight truncate min-w-0">
-          Support &amp; Services
-        </h1>
-      </div>
+      {/* Unified Obsidian-Navy Header */}
+      <UnifiedHeader
+        title="Support & Services"
+        subtitle="24/7 gas safety helpdesk & bookings"
+        onBack={onBack}
+      />
 
-      <div className="p-5 space-y-6">
-        {/* ============================================================== */}
-        {/* 8 GRID TILES SECTION (Matching image.png exactly) */}
-        {/* ============================================================== */}
-        <div className="grid grid-cols-2 gap-4">
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-24 space-y-5 no-scrollbar">
+        {/* 8 GRID TILES SECTION */}
+        <div className="grid grid-cols-2 gap-3.5">
           {supportTiles.map((tile) => {
             const Icon = tile.icon;
             return (
               <button
+                type="button"
                 key={tile.id}
                 onClick={() => setActiveFeature(tile.id)}
-                className="bg-white rounded-[24px] p-4.5 shadow-[0_4px_16px_rgba(0,0,0,0.02)] border border-slate-100 hover:border-blue-300 hover:shadow-md active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center text-center group"
+                className="lx-card p-4 active:scale-[0.98] transition-all cursor-pointer flex flex-col items-center justify-center text-center group min-w-0"
               >
                 <div
-                  className={`w-12 h-12 rounded-full ${tile.color} text-white flex items-center justify-center mb-3 shadow-sm group-hover:scale-105 transition-transform`}
+                  className={`w-12 h-12 rounded-2xl ${tile.iconBg} flex items-center justify-center mb-2.5 shadow-2xs group-hover:scale-105 transition-transform shrink-0`}
                 >
-                  <Icon size={22} className="stroke-[2]" />
+                  <Icon size={21} className="stroke-[2]" />
                 </div>
-                <h4 className="text-xs font-black text-slate-900 leading-tight">
+                <h4 className="font-display text-xs font-bold text-[#0B1526] leading-tight truncate w-full">
                   {tile.title}
                 </h4>
-                <p className="text-[10px] text-slate-400 mt-1 font-semibold">
+                <p className="text-[11px] text-[#64748B] mt-1 font-medium truncate w-full">
                   {tile.subtitle}
                 </p>
               </button>
@@ -364,32 +365,32 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
           })}
         </div>
 
-        {/* ============================================================== */}
-        {/* SUPPORT TICKETS & SERVICE HISTORY                              */}
-        {/* ============================================================== */}
+        {/* SUPPORT TICKETS */}
         {tickets.length > 0 && (
-          <div className="pt-2">
-            <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-wider mb-3 px-1">
-              SUPPORT TICKETS ({tickets.length})
+          <div>
+            <h3 className="lx-label mb-2.5 px-1">
+              Support Tickets (<span className="font-mono-tech">{tickets.length}</span>)
             </h3>
             <div className="space-y-3">
               {tickets.map((t) => (
                 <div
                   key={t.id}
-                  className="bg-white rounded-[22px] p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-3"
+                  className="lx-card p-4 flex items-center justify-between gap-3"
                 >
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold text-blue-600 uppercase tracking-wide">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-display text-[10px] font-bold text-[#0891B2] uppercase tracking-wider truncate">
                       {t.type}
                     </div>
-                    <h4 className="text-xs font-black text-slate-900 truncate">{t.subject}</h4>
-                    <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">{t.description}</p>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
+                    <h4 className="font-display text-xs font-bold text-[#0B1526] truncate mt-0.5">
+                      {t.subject}
+                    </h4>
+                    <p className="text-[12px] text-[#475569] mt-0.5 line-clamp-1">{t.description}</p>
+                    <p className="font-mono-tech text-[10px] text-[#64748B] mt-1">
                       {new Date(t.createdAt).toLocaleDateString()}
                       {t.preferredDate ? ` • Preferred: ${t.preferredDate}` : ''}
                     </p>
                   </div>
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 uppercase tracking-wide shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-[#D97706] border border-amber-200 uppercase tracking-wider shrink-0">
                     {t.status}
                   </span>
                 </div>
@@ -398,36 +399,35 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
           </div>
         )}
 
-        <div className="pt-2">
-          <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-wider mb-3 px-1">
-            SERVICE HISTORY
-          </h3>
+        {/* SERVICE HISTORY */}
+        <div>
+          <h3 className="lx-label mb-2.5 px-1">Service History</h3>
 
           <div className="space-y-3">
             {serviceHistory.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-[22px] p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-3"
+                className="lx-card p-4 flex items-center justify-between gap-3"
               >
-                <div className="min-w-0">
-                  <h4 className="text-xs font-black text-slate-900 truncate">
+                <div className="min-w-0 flex-1">
+                  <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
                     {item.title}
                   </h4>
-                  <p className="text-[10px] text-slate-400 mt-1 font-semibold truncate">
+                  <p className="font-mono-tech text-[11px] text-[#64748B] mt-0.5 truncate">
                     {item.date} • {item.engineer}
                   </p>
                 </div>
 
                 {item.status === 'DONE' ? (
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-[#e8fbf3] text-emerald-600 border border-emerald-200 uppercase tracking-wide shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 uppercase tracking-wider shrink-0">
                     DONE
                   </span>
                 ) : item.status === 'SCHEDULED' ? (
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-200 uppercase tracking-wide animate-pulse shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-[#D97706] border border-amber-200 uppercase tracking-wider animate-pulse shrink-0">
                     SCHEDULED
                   </span>
                 ) : (
-                  <span className="text-[9px] font-black px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 uppercase tracking-wide shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-[#DC2626] border border-rose-200 uppercase tracking-wider shrink-0">
                     PENDING
                   </span>
                 )}
@@ -436,97 +436,105 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
           </div>
         </div>
       </div>
-      </div>
 
       {/* ============================================================== */}
       {/* INTERACTIVE COMPONENT 1: LIVE CHAT MODAL */}
       {/* ============================================================== */}
       {activeFeature === 'live-chat' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
-          <div className="bg-white w-full max-w-md h-[80vh] rounded-[36px] shadow-2xl flex flex-col overflow-hidden border border-slate-200 animate-slide-up">
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
+          <div className="bg-[#EDF1F7] w-full max-w-md h-[82vh] rounded-[28px] shadow-2xl flex flex-col overflow-hidden border border-white/80 animate-slide-up">
             {/* Modal Header */}
-            <div className="bg-blue-600 text-white p-4 flex items-center justify-between shrink-0">
-              <div className="flex items-center space-x-2.5">
-                <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white">
-                  <MessageSquare size={18} />
+            <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <MessageSquare size={17} className="text-cyan-300" />
                 </div>
-                <div>
-                  <h3 className="text-xs font-black text-white leading-tight">Live Support Assistant</h3>
-                  <span className="text-[9px] text-blue-100 font-semibold">LEAKX Automated System</span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-sm font-bold text-white leading-tight truncate">
+                    Live Support Assistant
+                  </h3>
+                  <span className="text-[10px] text-cyan-200/85 font-medium block truncate">
+                    LEAKX Automated System
+                  </span>
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="w-8 h-8 rounded-full bg-blue-700/60 hover:bg-blue-700 text-white flex items-center justify-center cursor-pointer transition"
+                aria-label="Close live chat"
+                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
             </div>
 
             {/* Chat Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 no-scrollbar">
               {chatMessages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex flex-col max-w-[80%] ${
+                  className={`flex flex-col max-w-[82%] ${
                     msg.sender === 'user' ? 'ml-auto items-end' : 'mr-auto items-start'
                   }`}
                 >
                   <div
-                    className={`p-3 rounded-3xl text-xs font-medium leading-relaxed shadow-2xs ${
+                    className={`p-3 rounded-2xl text-[12px] font-medium leading-relaxed shadow-2xs ${
                       msg.sender === 'user'
-                        ? 'bg-blue-600 text-white rounded-tr-none'
-                        : 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
+                        ? 'bg-[#08111E] text-white rounded-tr-none'
+                        : 'lx-card text-[#0B1526] rounded-tl-none'
                     }`}
                   >
                     {msg.text}
                   </div>
-                  <span className="text-[9px] text-slate-400 font-semibold mt-1 px-1">
+                  <span className="font-mono-tech text-[10px] text-[#64748B] mt-1 px-1">
                     {msg.time}
                   </span>
                 </div>
               ))}
 
               {isTyping && (
-                <div className="flex items-center space-x-1.5 p-3 rounded-2xl bg-white border border-slate-100 w-16 mr-auto">
-                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce delay-75" />
-                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce delay-150" />
-                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce delay-300" />
+                <div className="lx-card flex items-center gap-1.5 p-3 w-16 mr-auto">
+                  <span className="w-1.5 h-1.5 bg-[#0891B2] rounded-full animate-bounce delay-75" />
+                  <span className="w-1.5 h-1.5 bg-[#0891B2] rounded-full animate-bounce delay-150" />
+                  <span className="w-1.5 h-1.5 bg-[#0891B2] rounded-full animate-bounce delay-300" />
                 </div>
               )}
             </div>
 
             {/* Quick Helper Questions */}
-            <div className="px-4 py-2 bg-white border-t border-slate-100 flex items-center space-x-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <div className="px-4 py-2 bg-white/80 border-t border-slate-200/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
               <button
+                type="button"
                 onClick={() => {
                   setChatInput('Is there a gas leak?');
                   showToast('Click Send to report gas leak');
                 }}
-                className="px-2.5 py-1.5 bg-rose-50 text-rose-600 text-[10px] font-black border border-rose-100 rounded-full shrink-0"
+                className="px-2.5 py-1.5 bg-rose-50 text-[#DC2626] text-[10px] font-display font-bold border border-rose-200 rounded-full shrink-0 cursor-pointer"
               >
                 🚨 Leak Emergency
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setChatInput('How do I pair my smart regulator?');
                 }}
-                className="px-2.5 py-1.5 bg-blue-50 text-blue-600 text-[10px] font-black border border-blue-100 rounded-full shrink-0"
+                className="px-2.5 py-1.5 bg-cyan-50 text-[#0891B2] text-[10px] font-display font-bold border border-cyan-200 rounded-full shrink-0 cursor-pointer"
               >
                 ⚙️ Device Pairing
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setChatInput('Battery specifications');
                 }}
-                className="px-2.5 py-1.5 bg-slate-50 text-slate-600 text-[10px] font-black border border-slate-200 rounded-full shrink-0"
+                className="px-2.5 py-1.5 bg-slate-100 text-[#475569] text-[10px] font-display font-bold border border-slate-200 rounded-full shrink-0 cursor-pointer"
               >
                 🔋 Battery life
               </button>
             </div>
 
             {/* Chat Input Bar */}
-            <div className="p-3.5 bg-white border-t border-slate-100 flex items-center space-x-2 shrink-0">
+            <div className="p-3 bg-white border-t border-slate-200/70 flex items-center gap-2 shrink-0">
               <input
                 type="text"
                 placeholder="Type your safety question..."
@@ -535,11 +543,13 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleSendChatMessage();
                 }}
-                className="flex-1 min-w-0 px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:border-blue-500 text-slate-800"
+                className="lx-input flex-1 min-w-0"
               />
               <button
+                type="button"
                 onClick={handleSendChatMessage}
-                className="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-md cursor-pointer transition active:scale-95"
+                aria-label="Send message"
+                className="lx-btn-primary w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer"
               >
                 <Send size={15} />
               </button>
@@ -552,45 +562,49 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 2: WHATSAPP SIMULATED DRAWER */}
       {/* ============================================================== */}
       {activeFeature === 'whatsapp' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white w-full max-w-sm rounded-[36px] p-6 shadow-2xl animate-slide-up border border-slate-200 text-center space-y-4">
-            <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto shadow-2xs">
-              <MessageCircle size={28} className="stroke-[2.5]" />
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
+            <div className="w-14 h-14 bg-emerald-50 text-[#059669] border border-emerald-200 rounded-2xl flex items-center justify-center mx-auto">
+              <MessageCircle size={26} />
             </div>
 
             <div>
-              <h3 className="text-base font-black text-slate-900">WhatsApp Business Support</h3>
-              <p className="text-xs text-slate-400 mt-1 font-medium leading-relaxed">
-                Connect directly with our 24/7 localized safety helpdesk on WhatsApp. 
+              <h3 className="font-display text-base font-bold text-[#0B1526]">
+                WhatsApp Business Support
+              </h3>
+              <p className="text-[12px] text-[#475569] mt-1 leading-relaxed">
+                Connect directly with our 24/7 localized safety helpdesk on WhatsApp.
               </p>
             </div>
 
             {/* Simulated Chat Interface inside Modal */}
-            <div className="bg-[#efeae2] rounded-2xl p-3 text-left border border-slate-100 space-y-2 relative">
-              <div className="bg-[#e2f9cd] text-slate-800 p-2.5 rounded-xl rounded-tr-none text-[11px] max-w-[85%] ml-auto font-medium shadow-2xs">
+            <div className="lx-card-inset p-3 text-left space-y-2">
+              <div className="bg-[#08111E] text-white p-2.5 rounded-xl rounded-tr-none text-[11px] max-w-[85%] ml-auto font-medium">
                 Hi, I am facing an issue with my LEAKX smart cylinder stand. Can a technician help?
               </div>
-              <div className="bg-white text-slate-800 p-2.5 rounded-xl rounded-tl-none text-[11px] max-w-[85%] mr-auto font-medium shadow-2xs">
-                Sure! We are available. Tap "Chat on WhatsApp" below to open the official support channel.
+              <div className="bg-white text-[#0B1526] p-2.5 rounded-xl rounded-tl-none text-[11px] max-w-[85%] mr-auto font-medium border border-slate-200/70">
+                Sure! We are available. Tap &quot;Chat on WhatsApp&quot; below to open the official support channel.
               </div>
             </div>
 
-            <div className="flex flex-col space-y-2 pt-2">
+            <div className="flex flex-col gap-2 pt-1">
               <button
+                type="button"
                 onClick={() => {
                   window.open('https://wa.me/18005325901?text=Hello%20LeakX%20Support', '_blank');
                   setActiveFeature(null);
                   showToast('Redirected to official WhatsApp Chat');
                 }}
-                className="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-md transition active:scale-95 cursor-pointer flex items-center justify-center space-x-2"
+                className="min-h-[44px] py-3 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-display font-bold text-xs shadow-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
                 <MessageCircle size={15} />
                 <span>Chat on WhatsApp</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer"
+                className="lx-btn-secondary min-h-[44px] py-3 text-xs cursor-pointer"
               >
                 Cancel
               </button>
@@ -603,54 +617,64 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 3: PHONE SUPPORT INTERACTIVE CALL MODAL */}
       {/* ============================================================== */}
       {activeFeature === 'phone-support' && (
-        <div className="absolute inset-0 z-50 bg-slate-950 text-white flex flex-col p-6 animate-fade-in">
-          {/* Dialer caller screen */}
-          <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4 pt-12">
-            <div className="w-24 h-24 bg-teal-500/10 text-teal-400 border-2 border-teal-500/40 rounded-full flex items-center justify-center animate-pulse shadow-lg">
-              <Phone size={44} className="stroke-[2]" />
+        <div className="absolute inset-0 z-50 bg-[#08111E] text-white flex flex-col p-6 animate-fade-in">
+          <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4 pt-10">
+            <div className="w-24 h-24 bg-cyan-500/15 text-[#22D3EE] border-2 border-cyan-400/40 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+              <Phone size={42} className="stroke-[2]" />
             </div>
 
             <div>
-              <h2 className="text-xl font-black tracking-wide">Dialing Helpline</h2>
-              <span className="text-sm font-extrabold text-teal-400 tracking-widest block mt-1">1-800-LEAKX-01</span>
-              <p className="text-xs text-slate-500 font-bold mt-2">Connecting securely via cellular network...</p>
+              <h2 className="font-display text-xl font-bold tracking-tight">Dialing Helpline</h2>
+              <span className="font-mono-tech text-sm font-bold text-[#22D3EE] tracking-widest block mt-1">
+                1-800-LEAKX-01
+              </span>
+              <p className="text-[12px] text-slate-300 font-medium mt-2">
+                Connecting securely via cellular network...
+              </p>
             </div>
           </div>
 
-          {/* Dial actions */}
-          <div className="pb-12 space-y-8 w-full max-w-xs mx-auto">
+          <div className="pb-10 space-y-7 w-full max-w-xs mx-auto">
             <div className="grid grid-cols-3 gap-6 text-center text-xs">
-              <button className="flex flex-col items-center space-y-1.5 opacity-60">
-                <div className="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center"><User size={18} /></div>
-                <span className="font-semibold">Keypad</span>
+              <button type="button" className="flex flex-col items-center gap-1.5 opacity-70">
+                <div className="lx-header-btn w-12 h-12 rounded-full flex items-center justify-center">
+                  <User size={18} />
+                </div>
+                <span className="font-medium text-[11px]">Keypad</span>
               </button>
-              <button className="flex flex-col items-center space-y-1.5 opacity-60">
-                <div className="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center"><Clock size={18} /></div>
-                <span className="font-semibold">Mute</span>
+              <button type="button" className="flex flex-col items-center gap-1.5 opacity-70">
+                <div className="lx-header-btn w-12 h-12 rounded-full flex items-center justify-center">
+                  <Clock size={18} />
+                </div>
+                <span className="font-medium text-[11px]">Mute</span>
               </button>
-              <button className="flex flex-col items-center space-y-1.5 opacity-60">
-                <div className="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center"><Check size={18} /></div>
-                <span className="font-semibold">Speaker</span>
+              <button type="button" className="flex flex-col items-center gap-1.5 opacity-70">
+                <div className="lx-header-btn w-12 h-12 rounded-full flex items-center justify-center">
+                  <Check size={18} />
+                </div>
+                <span className="font-medium text-[11px]">Speaker</span>
               </button>
             </div>
 
-            <div className="flex flex-col space-y-3">
+            <div className="flex flex-col gap-3">
               <button
+                type="button"
                 onClick={() => {
                   window.open('tel:18005325901');
                   setActiveFeature(null);
                   showToast('Helpline call triggered');
                 }}
-                className="py-3.5 rounded-2xl bg-teal-500 hover:bg-teal-400 text-white font-black text-xs transition active:scale-95 cursor-pointer"
+                className="min-h-[46px] py-3 rounded-2xl bg-[#0891B2] hover:bg-cyan-700 text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
               >
                 Call Natively
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs transition active:scale-95 cursor-pointer"
+                className="min-h-[46px] py-3 rounded-2xl bg-[#DC2626] hover:bg-rose-700 text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
               >
-                Disconnect helpline
+                Disconnect Helpline
               </button>
             </div>
           </div>
@@ -661,109 +685,117 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 4: BOOK TECHNICIAN FORM MODAL */}
       {/* ============================================================== */}
       {activeFeature === 'book-technician' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
-          <div className="bg-white w-full max-w-md rounded-[36px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden max-h-[90vh] animate-slide-up">
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
+          <div className="bg-[#EDF1F7] w-full max-w-md rounded-[28px] shadow-2xl border border-white/80 flex flex-col overflow-hidden max-h-[90vh] animate-slide-up">
             {/* Modal Header */}
-            <div className="bg-amber-500 text-white p-4.5 flex items-center justify-between shrink-0">
-              <div className="flex items-center space-x-2.5">
-                <Calendar size={18} />
-                <h3 className="text-xs font-black tracking-wide uppercase">Book Gas Technician</h3>
+            <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <Calendar size={17} className="text-cyan-300" />
+                </div>
+                <h3 className="font-display text-sm font-bold text-white truncate">
+                  Book Gas Technician
+                </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="w-8 h-8 rounded-full bg-amber-600 hover:bg-amber-700 text-white flex items-center justify-center cursor-pointer"
+                aria-label="Close booking modal"
+                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
             </div>
 
             {/* Scrollable Form Body */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              {/* Type of service */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Service Category</label>
-                <select
-                  value={bookingType}
-                  onChange={(e) => setBookingType(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-amber-500 bg-slate-50 text-slate-800 font-bold"
-                >
-                  <option value="New Installation">New Installation</option>
-                  <option value="Annual Maintenance">Annual Maintenance</option>
-                  <option value="Leak Inspection & Repair">Leak Inspection &amp; Repair</option>
-                  <option value="Regulator Calibration">Regulator Calibration</option>
-                </select>
-              </div>
-
-              {/* Date */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Preferred Date</label>
-                <input
-                  type="date"
-                  value={bookingDate}
-                  onChange={(e) => setBookingDate(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-amber-500 bg-slate-50 text-slate-800 font-bold"
-                />
-              </div>
-
-              {/* Time Slot */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Preferred Time Window</label>
-                <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-bold">
-                  {[
-                    'Morning (9 AM - 12 PM)',
-                    'Afternoon (1 PM - 4 PM)',
-                    'Evening (5 PM - 8 PM)',
-                  ].map((slot) => {
-                    const isSelected = bookingTimeSlot === slot;
-                    return (
-                      <button
-                        key={slot}
-                        onClick={() => setBookingTimeSlot(slot)}
-                        className={`p-2.5 border rounded-xl cursor-pointer ${
-                          isSelected
-                            ? 'bg-amber-500/10 border-amber-500 text-amber-700 font-black'
-                            : 'bg-white border-slate-200 text-slate-500'
-                        }`}
-                      >
-                        {slot}
-                      </button>
-                    );
-                  })}
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 no-scrollbar">
+              <div className="lx-card p-4 space-y-4">
+                <div className="space-y-1.5">
+                  <label className="lx-label block">Service Category</label>
+                  <select
+                    value={bookingType}
+                    onChange={(e) => setBookingType(e.target.value)}
+                    className="lx-input font-semibold"
+                  >
+                    <option value="New Installation">New Installation</option>
+                    <option value="Annual Maintenance">Annual Maintenance</option>
+                    <option value="Leak Inspection & Repair">Leak Inspection &amp; Repair</option>
+                    <option value="Regulator Calibration">Regulator Calibration</option>
+                  </select>
                 </div>
-              </div>
 
-              {/* Address */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Service Address</label>
-                <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800">
-                  <MapPin size={16} className="text-amber-500 shrink-0" />
+                <div className="space-y-1.5">
+                  <label className="lx-label block">Preferred Date</label>
                   <input
-                    type="text"
-                    value={bookingAddress}
-                    onChange={(e) => setBookingAddress(e.target.value)}
-                    className="w-full bg-transparent focus:outline-none text-xs font-semibold"
+                    type="date"
+                    value={bookingDate}
+                    onChange={(e) => setBookingDate(e.target.value)}
+                    className="lx-input font-mono-tech"
                   />
                 </div>
+
+                <div className="space-y-1.5">
+                  <label className="lx-label block">Preferred Time Window</label>
+                  <div className="grid grid-cols-2 gap-2 text-center text-[11px] font-bold">
+                    {[
+                      'Morning (9 AM - 12 PM)',
+                      'Afternoon (1 PM - 4 PM)',
+                      'Evening (5 PM - 8 PM)',
+                    ].map((slot) => {
+                      const isSelected = bookingTimeSlot === slot;
+                      return (
+                        <button
+                          type="button"
+                          key={slot}
+                          onClick={() => setBookingTimeSlot(slot)}
+                          className={`p-2.5 rounded-xl cursor-pointer transition-all min-w-0 ${
+                            isSelected
+                              ? 'bg-cyan-50 border border-[#0891B2] text-[#0891B2] font-bold'
+                              : 'lx-card-inset text-[#475569] font-semibold'
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="lx-label block">Service Address</label>
+                  <div className="relative flex items-center">
+                    <MapPin size={16} className="text-[#0891B2] shrink-0 absolute left-3.5" />
+                    <input
+                      type="text"
+                      value={bookingAddress}
+                      onChange={(e) => setBookingAddress(e.target.value)}
+                      className="lx-input pl-10"
+                    />
+                  </div>
+                </div>
               </div>
 
-              {/* Verified Safety Badge */}
-              <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center space-x-2.5 text-[11px] text-emerald-800">
-                <CheckCircle2 size={16} className="text-emerald-500 shrink-0" />
-                <span className="font-semibold">Certified COVID-Safe &amp; Background-Verified Engineers only.</span>
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-2.5 text-[11px] text-[#059669]">
+                <CheckCircle2 size={16} className="shrink-0" />
+                <span className="font-semibold">
+                  Certified Safety &amp; Background-Verified Engineers only.
+                </span>
               </div>
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center space-x-2">
+            <div className="p-4 bg-white border-t border-slate-200/70 flex items-center gap-2.5 shrink-0">
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="flex-1 py-3 bg-white border border-slate-200 rounded-xl text-slate-600 font-bold text-xs cursor-pointer text-center"
+                className="lx-btn-secondary flex-1 min-h-[44px] py-2.5 text-xs cursor-pointer"
               >
                 Close
               </button>
               <button
+                type="button"
                 onClick={handleConfirmBooking}
-                className="flex-1 py-3 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-xl shadow-md cursor-pointer transition active:scale-95"
+                className="lx-btn-primary flex-1 min-h-[44px] py-2.5 text-xs cursor-pointer"
               >
                 Book Appointment
               </button>
@@ -776,36 +808,44 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 5: INSTALLATION GUIDE TAB OVERLAY */}
       {/* ============================================================== */}
       {activeFeature === 'installation-guide' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
-          <div className="bg-white w-full max-w-md h-[80vh] rounded-[36px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-slide-up">
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
+          <div className="bg-[#EDF1F7] w-full max-w-md h-[82vh] rounded-[28px] shadow-2xl border border-white/80 flex flex-col overflow-hidden animate-slide-up">
             {/* Modal Header */}
-            <div className="bg-purple-600 text-white p-4.5 flex items-center justify-between shrink-0">
-              <div className="flex items-center space-x-2.5">
-                <FileText size={18} />
-                <h3 className="text-xs font-black tracking-wide uppercase">Installation &amp; Setup Guide</h3>
+            <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <FileText size={17} className="text-cyan-300" />
+                </div>
+                <h3 className="font-display text-sm font-bold text-white truncate">
+                  Installation &amp; Setup Guide
+                </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="w-8 h-8 rounded-full bg-purple-700 hover:bg-purple-800 text-white flex items-center justify-center cursor-pointer"
+                aria-label="Close installation guide"
+                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
             </div>
 
             {/* Selector Tabs */}
-            <div className="bg-slate-50 p-2 flex items-center space-x-2 border-b border-slate-100 shrink-0">
+            <div className="bg-white/90 p-2 flex items-center gap-2 border-b border-slate-200/70 shrink-0">
               <button
+                type="button"
                 onClick={() => setGuideTab('pdf')}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold text-center cursor-pointer ${
-                  guideTab === 'pdf' ? 'bg-white text-purple-700 shadow-xs' : 'text-slate-500'
+                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-xs font-bold text-center cursor-pointer transition-all ${
+                  guideTab === 'pdf' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#475569]'
                 }`}
               >
                 📖 PDF Guide
               </button>
               <button
+                type="button"
                 onClick={() => setGuideTab('video')}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold text-center cursor-pointer ${
-                  guideTab === 'video' ? 'bg-white text-purple-700 shadow-xs' : 'text-slate-500'
+                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-xs font-bold text-center cursor-pointer transition-all ${
+                  guideTab === 'video' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#475569]'
                 }`}
               >
                 🎥 Video Tutorial
@@ -813,72 +853,98 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Content Area */}
-            <div className="flex-1 overflow-y-auto p-5 bg-[#faf5ff]/20">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 no-scrollbar">
               {guideTab === 'pdf' ? (
-                <div className="space-y-4 text-slate-700">
-                  <div className="flex items-start space-x-3.5 pb-3 border-b border-purple-100">
-                    <span className="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black shrink-0">1</span>
-                    <div className="text-xs leading-relaxed">
-                      <h4 className="font-black text-slate-900 text-xs">Mount Smart Regulator</h4>
-                      <p className="mt-1 font-semibold text-slate-500">Insert your LPG cylinder valve into the LEAKX collar and lock securely. Push down until the safety lock ring clicks into place.</p>
+                <div className="lx-card p-4 space-y-4">
+                  <div className="flex items-start gap-3 pb-3 border-b border-slate-200/70">
+                    <span className="font-mono-tech w-6 h-6 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 flex items-center justify-center text-xs font-bold shrink-0">
+                      1
+                    </span>
+                    <div className="text-[12px] leading-relaxed min-w-0">
+                      <h4 className="font-display font-bold text-[#0B1526] text-xs">
+                        Mount Smart Regulator
+                      </h4>
+                      <p className="mt-1 text-[#475569]">
+                        Insert your LPG cylinder valve into the LEAKX collar and lock securely. Push down until the safety lock ring clicks into place.
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start space-x-3.5 pb-3 border-b border-purple-100">
-                    <span className="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black shrink-0">2</span>
-                    <div className="text-xs leading-relaxed">
-                      <h4 className="font-black text-slate-900 text-xs">Place Cylinder Stand</h4>
-                      <p className="mt-1 font-semibold text-slate-500">Roll the cylinder stand on level floor and lift the LPG cylinder onto it, securing with correct weight calibrations.</p>
+                  <div className="flex items-start gap-3 pb-3 border-b border-slate-200/70">
+                    <span className="font-mono-tech w-6 h-6 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 flex items-center justify-center text-xs font-bold shrink-0">
+                      2
+                    </span>
+                    <div className="text-[12px] leading-relaxed min-w-0">
+                      <h4 className="font-display font-bold text-[#0B1526] text-xs">
+                        Place Cylinder Stand
+                      </h4>
+                      <p className="mt-1 text-[#475569]">
+                        Roll the cylinder stand on level floor and lift the LPG cylinder onto it, securing with correct weight calibrations.
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start space-x-3.5 pb-3">
-                    <span className="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black shrink-0">3</span>
-                    <div className="text-xs leading-relaxed">
-                      <h4 className="font-black text-slate-900 text-xs">Calibrate wireless MQ-4 Sensor</h4>
-                      <p className="mt-1 font-semibold text-slate-500">Mount the sensor onto the kitchen wall (12-18 inches above the floor level for LPG). Power on using the Type-C USB socket.</p>
+                  <div className="flex items-start gap-3">
+                    <span className="font-mono-tech w-6 h-6 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 flex items-center justify-center text-xs font-bold shrink-0">
+                      3
+                    </span>
+                    <div className="text-[12px] leading-relaxed min-w-0">
+                      <h4 className="font-display font-bold text-[#0B1526] text-xs">
+                        Calibrate wireless MQ-4 Sensor
+                      </h4>
+                      <p className="mt-1 text-[#475569]">
+                        Mount the sensor onto the kitchen wall (12-18 inches above the floor level for LPG). Power on using the Type-C USB socket.
+                      </p>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="space-y-4 text-center">
-                  {/* Simulated Video Player */}
-                  <div className="relative aspect-video rounded-3xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center overflow-hidden shadow-md group">
-                    {/* Simulated video graphics overlay */}
+                <div className="lx-card p-4 space-y-4 text-center">
+                  <div className="relative aspect-video rounded-2xl bg-[#08111E] border border-slate-700 flex flex-col items-center justify-center overflow-hidden shadow-md">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3 text-left">
-                      <span className="text-[10px] text-purple-300 font-extrabold uppercase tracking-wider">Chapter 2: Solenoid Calibration</span>
-                      <p className="text-[11px] text-white font-bold truncate mt-0.5">How to link Bluetooth wireless nodes</p>
+                      <span className="font-display text-[10px] text-cyan-300 font-bold uppercase tracking-wider">
+                        Chapter 2: Solenoid Calibration
+                      </span>
+                      <p className="text-[11px] text-white font-semibold truncate mt-0.5">
+                        How to link Bluetooth wireless nodes
+                      </p>
                     </div>
 
                     <button
+                      type="button"
                       onClick={() => setVideoPlaying(!videoPlaying)}
-                      className="w-12 h-12 rounded-full bg-purple-600/90 text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-10 cursor-pointer shadow-md"
+                      aria-label={videoPlaying ? 'Pause video' : 'Play video'}
+                      className="w-12 h-12 rounded-full bg-[#0891B2] text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-10 cursor-pointer shadow-md"
                     >
-                      {videoPlaying ? <Pause size={20} className="fill-current" /> : <Play size={20} className="fill-current ml-1" />}
+                      {videoPlaying ? (
+                        <Pause size={20} className="fill-current" />
+                      ) : (
+                        <Play size={20} className="fill-current ml-0.5" />
+                      )}
                     </button>
 
-                    {/* Progress slider bar */}
                     <div className="absolute bottom-10 left-3 right-3 h-1 bg-white/20 rounded-full overflow-hidden flex items-center">
-                      <div className="bg-purple-500 h-full rounded-full" style={{ width: `${videoProgress}%` }} />
+                      <div className="bg-[#22D3EE] h-full rounded-full" style={{ width: `${videoProgress}%` }} />
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-500 leading-relaxed font-semibold">
+                  <p className="text-[12px] text-[#475569] leading-relaxed">
                     Watch our 4-minute comprehensive setup video to link your smart safety suite.
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end shrink-0">
+            <div className="p-4 bg-white border-t border-slate-200/70 flex justify-end shrink-0">
               <button
+                type="button"
                 onClick={() => {
                   window.open('https://www.orimi.com/pdf-test.pdf', '_blank');
                   showToast('Opened Installation Manual PDF');
                 }}
-                className="flex-1 py-3 bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs rounded-2xl shadow-md cursor-pointer transition text-center"
+                className="lx-btn-primary w-full min-h-[44px] py-3 text-xs cursor-pointer text-center"
               >
-                Download full manual PDF
+                Download Full Manual PDF
               </button>
             </div>
           </div>
@@ -889,40 +955,48 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 6: FAQS LIST ACCORDION */}
       {/* ============================================================== */}
       {activeFeature === 'faqs' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
-          <div className="bg-white w-full max-w-md h-[80vh] rounded-[36px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-slide-up">
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
+          <div className="bg-[#EDF1F7] w-full max-w-md h-[82vh] rounded-[28px] shadow-2xl border border-white/80 flex flex-col overflow-hidden animate-slide-up">
             {/* Modal Header */}
-            <div className="bg-cyan-500 text-white p-4.5 flex items-center justify-between shrink-0">
-              <div className="flex items-center space-x-2.5">
-                <HelpCircle size={18} />
-                <h3 className="text-xs font-black tracking-wide uppercase">Frequently Asked Questions</h3>
+            <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <HelpCircle size={17} className="text-cyan-300" />
+                </div>
+                <h3 className="font-display text-sm font-bold text-white truncate">
+                  Frequently Asked Questions
+                </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="w-8 h-8 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white flex items-center justify-center cursor-pointer"
+                aria-label="Close FAQs"
+                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
             </div>
 
             {/* FAQ List */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-3">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 no-scrollbar">
               {faqs.map((faq, index) => {
                 const isOpen = expandedFaq === index;
                 return (
-                  <div
-                    key={index}
-                    className="border border-slate-100 rounded-2xl bg-slate-50/50 overflow-hidden transition-all duration-300"
-                  >
+                  <div key={index} className="lx-card overflow-hidden">
                     <button
-                      onClick={() => setExpandedExpandedFaq(isOpen ? null : index)}
-                      className="w-full p-4 flex items-center justify-between text-left text-xs font-black text-slate-800 hover:bg-slate-100/50"
+                      type="button"
+                      onClick={() => setExpandedFaq(isOpen ? null : index)}
+                      className="w-full p-4 flex items-center justify-between gap-2 text-left font-display text-xs font-bold text-[#0B1526] cursor-pointer"
                     >
-                      <span className="pr-2">{faq.q}</span>
-                      {isOpen ? <ChevronUp size={16} className="text-cyan-600" /> : <ChevronDown size={16} className="text-slate-400" />}
+                      <span className="leading-snug">{faq.q}</span>
+                      {isOpen ? (
+                        <ChevronUp size={16} className="text-[#0891B2] shrink-0" />
+                      ) : (
+                        <ChevronDown size={16} className="text-[#64748B] shrink-0" />
+                      )}
                     </button>
                     {isOpen && (
-                      <div className="p-4 bg-white text-xs font-semibold text-slate-500 leading-relaxed border-t border-slate-100/60 animate-fade-in">
+                      <div className="px-4 pb-4 pt-2 text-[12px] text-[#475569] leading-relaxed border-t border-slate-200/70 animate-fade-in">
                         {faq.a}
                       </div>
                     )}
@@ -938,90 +1012,97 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 7: RAISE TICKET FORM MODAL */}
       {/* ============================================================== */}
       {activeFeature === 'raise-ticket' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
-          <div className="bg-white w-full max-w-md rounded-[36px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden max-h-[90vh] animate-slide-up">
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in">
+          <div className="bg-[#EDF1F7] w-full max-w-md rounded-[28px] shadow-2xl border border-white/80 flex flex-col overflow-hidden max-h-[90vh] animate-slide-up">
             {/* Modal Header */}
-            <div className="bg-rose-500 text-white p-4.5 flex items-center justify-between shrink-0">
-              <div className="flex items-center space-x-2.5">
-                <AlertTriangle size={18} />
-                <h3 className="text-xs font-black tracking-wide uppercase">Raise Support Ticket</h3>
+            <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <AlertTriangle size={17} className="text-rose-300" />
+                </div>
+                <h3 className="font-display text-sm font-bold text-white truncate">
+                  Raise Support Ticket
+                </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="w-8 h-8 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center cursor-pointer"
+                aria-label="Close ticket modal"
+                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
             </div>
 
             {/* Scrollable Form Body */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              {/* Ticket Title */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Issue Title</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Wi-Fi reconnection fails"
-                  value={ticketTitle}
-                  onChange={(e) => setTicketTitle(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-rose-500 bg-slate-50 text-slate-800 font-bold"
-                />
-              </div>
-
-              {/* Grid: Category & Severity */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5 min-w-0">
-                  <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Category</label>
-                  <select
-                    value={ticketCategory}
-                    onChange={(e) => setTicketCategory(e.target.value)}
-                    className="w-full min-w-0 px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none bg-slate-50 text-slate-800 font-bold"
-                  >
-                    <option value="Hardware">Hardware</option>
-                    <option value="Mobile App">Mobile App</option>
-                    <option value="Solenoid Valve">Solenoid Valve</option>
-                    <option value="Billing/Other">Billing/Other</option>
-                  </select>
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 no-scrollbar">
+              <div className="lx-card p-4 space-y-4">
+                <div className="space-y-1.5">
+                  <label className="lx-label block">Issue Title</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Wi-Fi reconnection fails"
+                    value={ticketTitle}
+                    onChange={(e) => setTicketTitle(e.target.value)}
+                    className="lx-input"
+                  />
                 </div>
 
-                <div className="space-y-1.5 min-w-0">
-                  <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Severity</label>
-                  <select
-                    value={ticketSeverity}
-                    onChange={(e) => setTicketSeverity(e.target.value)}
-                    className="w-full min-w-0 px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none bg-slate-50 text-slate-800 font-bold"
-                  >
-                    <option value="Low">Low</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Critical (Urgent)">Critical (Urgent)</option>
-                  </select>
-                </div>
-              </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5 min-w-0">
+                    <label className="lx-label block truncate">Category</label>
+                    <select
+                      value={ticketCategory}
+                      onChange={(e) => setTicketCategory(e.target.value)}
+                      className="lx-input min-w-0"
+                    >
+                      <option value="Hardware">Hardware</option>
+                      <option value="Mobile App">Mobile App</option>
+                      <option value="Solenoid Valve">Solenoid Valve</option>
+                      <option value="Billing/Other">Billing/Other</option>
+                    </select>
+                  </div>
 
-              {/* Ticket Description */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Detailed Description</label>
-                <textarea
-                  rows={4}
-                  placeholder="Describe what occurred, any red lights on the device, or error codes displayed..."
-                  value={ticketDesc}
-                  onChange={(e) => setTicketDesc(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-rose-500 bg-slate-50 text-slate-800 font-semibold"
-                />
+                  <div className="space-y-1.5 min-w-0">
+                    <label className="lx-label block truncate">Severity</label>
+                    <select
+                      value={ticketSeverity}
+                      onChange={(e) => setTicketSeverity(e.target.value)}
+                      className="lx-input min-w-0"
+                    >
+                      <option value="Low">Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="Critical (Urgent)">Critical (Urgent)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="lx-label block">Detailed Description</label>
+                  <textarea
+                    rows={4}
+                    placeholder="Describe what occurred, any red lights on the device, or error codes displayed..."
+                    value={ticketDesc}
+                    onChange={(e) => setTicketDesc(e.target.value)}
+                    className="lx-input py-3 min-h-[96px]"
+                  />
+                </div>
               </div>
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center space-x-2 shrink-0">
+            <div className="p-4 bg-white border-t border-slate-200/70 flex items-center gap-2.5 shrink-0">
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="flex-1 py-3 bg-white border border-slate-200 rounded-xl text-slate-600 font-bold text-xs cursor-pointer text-center"
+                className="lx-btn-secondary flex-1 min-h-[44px] py-2.5 text-xs cursor-pointer"
               >
                 Close
               </button>
               <button
+                type="button"
                 onClick={handleSubmitTicket}
-                className="flex-1 py-3 bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs rounded-xl shadow-md cursor-pointer transition active:scale-95"
+                className="lx-btn-primary flex-1 min-h-[44px] py-2.5 text-xs cursor-pointer"
               >
                 Submit Ticket
               </button>
@@ -1034,28 +1115,33 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* INTERACTIVE COMPONENT 8: FEEDBACK FORM MODAL */}
       {/* ============================================================== */}
       {activeFeature === 'feedback' && (
-        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white w-full max-w-sm rounded-[36px] p-6 shadow-2xl border border-slate-200 animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center mx-auto shadow-2xs">
-              <Star size={28} className="stroke-[2] fill-current" />
+        <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
+            <div className="w-14 h-14 bg-amber-50 text-[#D97706] border border-amber-200 rounded-2xl flex items-center justify-center mx-auto">
+              <Star size={26} className="fill-current" />
             </div>
 
             <div>
-              <h3 className="text-base font-black text-slate-900">Rate your experience</h3>
-              <p className="text-xs text-slate-400 mt-1 font-medium">Your reviews direct our safety updates.</p>
+              <h3 className="font-display text-base font-bold text-[#0B1526]">
+                Rate your experience
+              </h3>
+              <p className="text-[12px] text-[#475569] mt-1">
+                Your reviews direct our safety updates.
+              </p>
             </div>
 
-            {/* Interactive Stars Row */}
-            <div className="flex justify-center space-x-2 py-2">
+            <div className="flex justify-center gap-2 py-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
+                  type="button"
                   key={star}
                   onClick={() => setRatingStars(star)}
+                  aria-label={`Rate ${star} stars`}
                   className="transition-transform hover:scale-110 active:scale-95 cursor-pointer text-amber-400"
                 >
                   <Star
                     size={28}
-                    className={`stroke-[2] ${star <= ratingStars ? 'fill-current' : 'text-slate-200'}`}
+                    className={`stroke-[2] ${star <= ratingStars ? 'fill-current' : 'text-slate-300'}`}
                   />
                 </button>
               ))}
@@ -1066,19 +1152,21 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
               placeholder="Tell us what you loved, or areas for improvement..."
               value={feedbackComment}
               onChange={(e) => setFeedbackComment(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-200 bg-slate-50 rounded-xl focus:outline-none focus:border-amber-400 text-slate-800 font-semibold"
+              className="lx-input py-3 min-h-[84px]"
             />
 
-            <div className="flex space-x-2 pt-2">
+            <div className="flex gap-2.5 pt-1">
               <button
+                type="button"
                 onClick={() => setActiveFeature(null)}
-                className="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer"
+                className="lx-btn-secondary flex-1 min-h-[44px] py-2.5 text-xs cursor-pointer"
               >
                 Cancel
               </button>
               <button
+                type="button"
                 onClick={handleSubmitFeedback}
-                className="flex-1 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs shadow-md transition active:scale-95 cursor-pointer"
+                className="lx-btn-primary flex-1 min-h-[44px] py-2.5 text-xs cursor-pointer"
               >
                 Submit Review
               </button>

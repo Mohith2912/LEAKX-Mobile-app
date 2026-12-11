@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ChevronLeft,
   ChevronRight,
   User,
   Cpu,
@@ -18,6 +17,7 @@ import {
 } from 'lucide-react';
 import { leakxApi } from '../../utils/leakxApi';
 import { UserProfile } from '../../types';
+import { UnifiedHeader } from '../common/UnifiedHeader';
 
 interface SettingsScreenProps {
   onBack: () => void;
@@ -39,7 +39,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onOpenManager,
 }) => {
   const effectiveEmail =
-    userEmail || (typeof window !== 'undefined' ? localStorage.getItem('leakx_user_email') || undefined : undefined);
+    userEmail ||
+    (typeof window !== 'undefined' ? localStorage.getItem('leakx_user_email') || undefined : undefined);
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -134,52 +135,47 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     .toUpperCase();
 
   return (
-    <div className="w-full h-full min-h-0 bg-[#f8fafc] text-slate-800 flex flex-col select-none relative overflow-hidden">
+    <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       {toast && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg flex items-center space-x-1.5 text-center">
-          <Check size={14} className="text-cyan-400 shrink-0" />
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg border border-white/15 flex items-center gap-1.5 text-center">
+          <Check size={14} className="text-cyan-300 shrink-0" />
           <span className="break-words">{toast}</span>
         </div>
       )}
 
-      <div className="flex-1 min-h-0 overflow-y-auto pb-8 no-scrollbar">
-      {/* Top Header */}
-      <div className="p-4 flex items-center space-x-3 bg-white border-b border-slate-100 sticky top-0 z-20">
-        <button
-          onClick={onBack}
-          aria-label="Go back"
-          className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 cursor-pointer shrink-0"
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <h1 className="text-base font-bold text-slate-900 tracking-tight truncate min-w-0">
-          Settings
-        </h1>
-      </div>
+      {/* Unified Obsidian-Navy Header */}
+      <UnifiedHeader
+        title="Settings"
+        subtitle="Account, alerts & system preferences"
+        onBack={onBack}
+      />
 
-      <div className="p-4 space-y-5">
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-24 space-y-4 no-scrollbar">
         {/* User Card */}
-        <div
+        <button
+          type="button"
           onClick={onNavigateProfile}
-          className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-200"
+          className="lx-card w-full p-4 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.99] transition-transform"
         >
-          <div className="flex items-center space-x-3 min-w-0 flex-1">
-            <div className="w-12 h-12 rounded-2xl bg-[#0284c7] text-white font-extrabold text-sm flex items-center justify-center shadow-xs shrink-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#22D3EE] font-display font-bold text-sm flex items-center justify-center shadow-xs shrink-0 border border-cyan-500/30">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-sm font-bold text-slate-900 truncate">{displayName}</h3>
-              <p className="text-xs text-slate-400 truncate">{displayEmail}</p>
-              <div className="flex items-center space-x-1 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                <span className="text-[10px] text-slate-500 font-semibold truncate">
+              <h3 className="font-display text-sm font-bold text-[#0B1526] truncate">
+                {displayName}
+              </h3>
+              <p className="text-[12px] text-[#475569] truncate">{displayEmail}</p>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0" />
+                <span className="text-[10px] text-[#64748B] font-semibold truncate">
                   {isManager ? 'Operations Manager' : 'Premium Member'}
                 </span>
               </div>
             </div>
           </div>
-          <ChevronRight size={18} className="text-slate-400 shrink-0" />
-        </div>
+          <ChevronRight size={18} className="text-[#64748B] shrink-0" />
+        </button>
 
         {/* Operations Manager Console (Manager only) */}
         {isManager && (
@@ -192,15 +188,17 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 showToast('Operations Manager Console is available in manager mode');
               }
             }}
-            className="w-full min-h-[48px] px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#070D1E] to-[#0f172a] border border-cyan-500/40 text-white shadow-md flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-all"
+            className="lx-btn-primary w-full min-h-[52px] px-4 py-3.5 border border-cyan-500/30 flex items-center justify-between gap-3 cursor-pointer"
           >
-            <div className="flex items-center space-x-3 min-w-0 flex-1">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <div className="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
                 <ShieldAlert size={18} />
               </div>
               <div className="text-left min-w-0">
-                <p className="text-xs font-bold text-white truncate">Operations Manager Console</p>
-                <p className="text-[10px] text-cyan-200/80 truncate">
+                <p className="font-display text-xs font-bold text-white truncate">
+                  Operations Manager Console
+                </p>
+                <p className="text-[10px] text-cyan-200/85 font-medium truncate">
                   Users, 3 hardware devices, leaks &amp; audit log
                 </p>
               </div>
@@ -211,53 +209,64 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         {/* ACCOUNT Section */}
         <div>
-          <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Account
-          </h4>
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50 overflow-hidden">
+          <h4 className="lx-label mb-2 px-1">Account</h4>
+          <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
             <button
+              type="button"
               onClick={onNavigateProfile}
-              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 cursor-pointer"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
             >
-              <div className="flex items-center space-x-3 min-w-0 flex-1">
-                <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
                   <User size={16} />
                 </div>
-                <div className="min-w-0">
-                  <h5 className="text-xs font-bold text-slate-900 truncate">Profile &amp; Kitchen</h5>
-                  <p className="text-[10px] text-slate-400 truncate">
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Profile &amp; Kitchen
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">
                     {profile?.kitchenLabel || 'Home Kitchen'} · {profile?.preferredProvider || 'Indane'}
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400 shrink-0" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </button>
 
             <button
+              type="button"
               onClick={onNavigateProfile}
-              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 cursor-pointer"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
             >
-              <div className="flex items-center space-x-3 min-w-0 flex-1">
-                <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
                   <Cpu size={16} />
                 </div>
-                <div className="min-w-0">
-                  <h5 className="text-xs font-bold text-slate-900 truncate">Connected Devices</h5>
-                  <p className="text-[10px] text-slate-400 truncate">3 hardware devices</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Connected Devices
+                  </h5>
+                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">
+                    3 hardware devices
+                  </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400 shrink-0" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </button>
 
             <div className="p-4 flex items-center justify-between gap-3">
-              <div className="flex items-center space-x-3 min-w-0 flex-1">
-                <div className="w-8 h-8 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Home size={16} />
                 </div>
-                <div className="min-w-0">
-                  <h5 className="text-xs font-bold text-slate-900 truncate">Consumer &amp; Address</h5>
-                  <p className="text-[10px] text-slate-400 break-words">
-                    {profile?.consumerNumber || 'IND-8842-901'} · {profile?.deliveryAddress || 'Chennai, Tamil Nadu'}
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Consumer &amp; Address
+                  </h5>
+                  <p className="font-mono-tech text-[11px] text-[#64748B] break-words">
+                    {profile?.consumerNumber || 'IND-8842-901'} ·{' '}
+                    <span className="font-body">
+                      {profile?.deliveryAddress || 'Chennai, Tamil Nadu'}
+                    </span>
                   </p>
                 </div>
               </div>
@@ -267,171 +276,185 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         {/* PREFERENCES Section */}
         <div>
-          <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Preferences
-          </h4>
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50 overflow-hidden">
+          <h4 className="lx-label mb-2 px-1">Preferences</h4>
+          <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
             {/* Notifications Toggle */}
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center shrink-0">
                   <Bell size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Push Notifications</h5>
-                  <p className="text-[10px] text-slate-400">Manage leak &amp; refill alerts</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Push Notifications
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">Manage leak &amp; refill alerts</p>
                 </div>
               </div>
 
-              <label className="relative inline-flex items-center cursor-pointer">
+              <label className="relative inline-flex items-center cursor-pointer shrink-0">
                 <input
                   type="checkbox"
                   checked={notificationsEnabled}
                   onChange={(e) => handleTogglePush(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0284c7]" />
+                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
             {/* SMS Alerts Toggle */}
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
                   <Bell size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">SMS / GSM Alerts</h5>
-                  <p className="text-[10px] text-slate-400">Fallback emergency SMS</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    SMS / GSM Alerts
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">Fallback emergency SMS</p>
                 </div>
               </div>
 
-              <label className="relative inline-flex items-center cursor-pointer">
+              <label className="relative inline-flex items-center cursor-pointer shrink-0">
                 <input
                   type="checkbox"
                   checked={smsEnabled}
                   onChange={(e) => handleToggleSms(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0284c7]" />
+                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
             {/* Dark Mode Toggle */}
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-500 flex items-center justify-center">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Moon size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Dark Mode</h5>
-                  <p className="text-[10px] text-slate-400">App appearance</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Dark Mode
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">App appearance</p>
                 </div>
               </div>
 
-              <label className="relative inline-flex items-center cursor-pointer">
+              <label className="relative inline-flex items-center cursor-pointer shrink-0">
                 <input
                   type="checkbox"
                   checked={darkModeEnabled}
                   onChange={(e) => setDarkModeEnabled(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0284c7]" />
+                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
             {/* Language */}
             <button
+              type="button"
               onClick={handleLanguageCycle}
-              className="w-full p-4 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
             >
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Globe size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Language (Tap to switch)</h5>
-                  <p className="text-[10px] text-slate-400">{language}</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Language (Tap to switch)
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">{language}</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </button>
 
             {/* Units */}
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
                   <Gauge size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Units</h5>
-                  <p className="text-[10px] text-slate-400">{units}</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">Units</h5>
+                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">{units}</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </div>
           </div>
         </div>
 
         {/* SUPPORT Section */}
         <div>
-          <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Support
-          </h4>
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50 overflow-hidden">
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center">
+          <h4 className="lx-label mb-2 px-1">Support</h4>
+          <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Info size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">About LEAKX</h5>
-                  <p className="text-[10px] text-slate-400">Version 2.4.1</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    About LEAKX
+                  </h5>
+                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">
+                    Version 2.4.1
+                  </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </div>
 
             <button
+              type="button"
               onClick={onNavigateSupport}
-              className="w-full p-4 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
             >
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
                   <HelpCircle size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Help &amp; Support</h5>
-                  <p className="text-[10px] text-slate-400">FAQ &amp; Contact</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Help &amp; Support
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">FAQ &amp; Contact</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </button>
 
-            <div className="p-4 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
                   <Shield size={16} />
                 </div>
-                <div>
-                  <h5 className="text-xs font-bold text-slate-900">Privacy Policy</h5>
-                  <p className="text-[10px] text-slate-400">Data usage</p>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    Privacy Policy
+                  </h5>
+                  <p className="text-[11px] text-[#64748B] truncate">Data usage</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-slate-400" />
+              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
             </div>
           </div>
         </div>
 
-        {/* Logout Button (Page 141) */}
+        {/* Logout Button */}
         <button
+          type="button"
           onClick={onLogout}
-          className="w-full py-3.5 px-4 rounded-2xl bg-[#fff1f2] border border-rose-200 text-rose-600 font-bold text-xs flex items-center justify-center space-x-2 active:scale-98 transition-all cursor-pointer"
+          className="w-full min-h-[46px] py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#DC2626] font-display font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
         >
           <LogOut size={16} />
           <span>Logout</span>
         </button>
-      </div>
       </div>
     </div>
   );

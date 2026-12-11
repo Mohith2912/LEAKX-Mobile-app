@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ChevronLeft,
   AlertTriangle,
   Flame,
   Phone,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react';
 import { audioAlert } from '../../utils/audioAlert';
 import { leakxApi } from '../../utils/leakxApi';
+import { UnifiedHeader } from '../common/UnifiedHeader';
 
 interface EmergencyScreenProps {
   onBack: () => void;
@@ -134,45 +134,25 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
   };
 
   return (
-    <div className="w-full h-full min-h-0 bg-[#EEF2F7] text-slate-900 flex flex-col select-none relative overflow-y-auto pb-8">
-      {/* Glassmorphic Crimson Command Header */}
-      <header className="relative bg-gradient-to-br from-[#7F1D1D] via-[#B91C1C] to-[#450A0A] px-4 pt-3.5 pb-5 text-white rounded-b-[28px] shadow-[0_14px_32px_-10px_rgba(153,27,27,0.55)] overflow-hidden shrink-0">
-        <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-rose-400/20 blur-2xl pointer-events-none" />
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <button
-              type="button"
-              onClick={() => {
-                audioAlert.stopAlarm();
-                onBack();
-              }}
-              aria-label="Go back"
-              className="surface-glass-dark min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-white cursor-pointer active:scale-95 transition-transform"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <AlertTriangle size={16} className="text-amber-300 shrink-0" />
-                <h1 className="font-display text-base font-bold tracking-wide uppercase truncate">
-                  Emergency SOS
-                </h1>
-              </div>
-              <p className="text-[10px] text-rose-100/85 truncate">
-                Priority safety &amp; valve isolation
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
+    <div className="lx-page w-full h-full min-h-0 flex flex-col select-none relative overflow-hidden">
+      <UnifiedHeader
+        variant="danger"
+        title="Emergency SOS"
+        subtitle="Priority safety & valve isolation"
+        onBack={() => {
+          audioAlert.stopAlarm();
+          onBack();
+        }}
+        rightSlot={
+          <>
             <button
               type="button"
               onClick={toggleSound}
               aria-label={isMuted ? 'Unmute Siren Sound' : 'Mute Siren Sound'}
-              className={`min-h-[38px] px-3 rounded-full text-[11px] font-bold flex items-center gap-1.5 border transition-all cursor-pointer ${
+              className={`min-h-[38px] px-3 rounded-2xl font-display text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                 !isMuted && isAlarmActive
-                  ? 'bg-white text-red-700 border-white shadow-lg animate-pulse'
-                  : 'surface-glass-dark text-white border-white/25'
+                  ? 'bg-white text-red-700 shadow-lg animate-pulse'
+                  : 'lx-header-btn'
               }`}
             >
               {!isMuted && isAlarmActive ? <Volume2 size={14} /> : <VolumeX size={14} />}
@@ -182,24 +162,24 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowCriticalLeakModal(true)}
-              className="surface-glass-dark min-h-[38px] px-3 rounded-full text-[11px] font-bold text-white cursor-pointer"
+              className="lx-header-btn min-h-[38px] px-3 rounded-2xl font-display text-[11px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
             >
               Alert
             </button>
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
 
-      <div className="px-4 pt-4 space-y-4 flex-1 flex flex-col">
-        {/* Live Sensor Status Bar (Neumorphic + Glass) */}
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4 flex flex-col">
+        {/* Live Sensor Status Bar */}
         <button
           type="button"
           onClick={toggleLeakSimulation}
-          className={`surface-neu w-full p-3.5 flex items-center justify-between gap-2 text-left cursor-pointer border ${
+          className={`lx-card w-full p-3.5 flex items-center justify-between gap-2 text-left cursor-pointer border ${
             isGasLeaking ? 'border-red-300/80' : 'border-emerald-300/80'
           }`}
         >
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <div
               className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
                 isGasLeaking ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'
@@ -207,22 +187,22 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             >
               {isGasLeaking ? <ShieldAlert size={19} /> : <ShieldCheck size={19} />}
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className={`font-display text-xs font-bold ${isGasLeaking ? 'text-red-800' : 'text-emerald-800'}`}>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className={`font-display text-[13px] font-bold ${isGasLeaking ? 'text-red-800' : 'text-emerald-800'}`}>
                   {isGasLeaking ? 'GAS LEAK ACTIVE' : 'SYSTEM AIR SAFE'}
                 </span>
-                <span className="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-800 border border-slate-200">
+                <span className="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0B1526] border border-slate-200 shrink-0">
                   {gasConcentration} ppm
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 mt-0.5 truncate">
+              <p className="text-[12px] font-medium text-[#475569] mt-0.5 truncate">
                 {isGasLeaking ? 'Tap SOS orb below to trigger siren & alert' : 'Tap to toggle hardware test state'}
               </p>
             </div>
           </div>
           <span
-            className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${
+            className={`px-2.5 py-1 rounded-full font-display text-[10px] font-bold shrink-0 whitespace-nowrap ${
               isGasLeaking ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'
             }`}
           >
@@ -232,7 +212,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
 
         {/* Claymorphic SOS Orb Centerpiece */}
         <div className="flex flex-col items-center justify-center py-3 text-center">
-          <div className="surface-neu p-4 rounded-full">
+          <div className="lx-card p-4 rounded-full">
             <button
               type="button"
               onClick={handleSosTrigger}
@@ -253,14 +233,14 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             </button>
           </div>
 
-          <p className="text-xs font-semibold text-slate-700 mt-3">
+          <p className="text-[12px] font-medium text-[#475569] mt-3">
             {isAlarmActive
               ? 'Warning siren active. Move away from the area immediately.'
               : 'Connectivity cannot guarantee emergency-service dispatch; call 101 directly if in danger.'}
           </p>
 
           {activeCallNotice && (
-            <div className="mt-2.5 surface-glass-light px-4 py-2 rounded-full border border-red-300 text-red-800 text-xs font-bold shadow-sm">
+            <div className="mt-2.5 lx-card px-4 py-2 rounded-full border border-red-300 text-red-800 font-display text-xs font-bold">
               {activeCallNotice}
             </div>
           )}
@@ -271,94 +251,94 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           <button
             type="button"
             onClick={() => handleActionCall('Fire Service (101)')}
-            className="surface-clay bg-gradient-to-br from-rose-200 via-red-100 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="surface-clay bg-gradient-to-br from-rose-200 via-red-100 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
             <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Phone size={18} />
             </div>
-            <div>
-              <p className="font-display text-xs font-bold text-red-950">Fire Service</p>
-              <p className="font-mono-tech text-[10px] font-bold text-red-700">Dial 101</p>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Fire Service</p>
+              <p className="font-mono-tech text-[11px] font-semibold text-red-700 truncate">Dial 101</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Emergency Contact')}
-            className="surface-clay bg-gradient-to-br from-amber-100 via-amber-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="surface-clay bg-gradient-to-br from-amber-100 via-amber-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
             <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Phone size={18} />
             </div>
-            <div>
-              <p className="font-display text-xs font-bold text-slate-900">Emergency</p>
-              <p className="text-[10px] font-semibold text-amber-800">Primary contact</p>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Emergency</p>
+              <p className="text-[11px] font-medium text-[#475569] truncate">Primary contact</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Family Contact')}
-            className="surface-clay bg-gradient-to-br from-sky-100 via-sky-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="surface-clay bg-gradient-to-br from-sky-100 via-sky-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-sm">
               <User size={18} />
             </div>
-            <div>
-              <p className="font-display text-xs font-bold text-slate-900">Family</p>
-              <p className="text-[10px] font-semibold text-sky-800">Alert family</p>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Family</p>
+              <p className="text-[11px] font-medium text-[#475569] truncate">Alert family</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Leakage Support (1800-LEAKX-01)')}
-            className="surface-clay bg-gradient-to-br from-teal-100 via-teal-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="surface-clay bg-gradient-to-br from-teal-100 via-teal-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
             <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Headphones size={18} />
             </div>
-            <div>
-              <p className="font-display text-xs font-bold text-slate-900">Leak Support</p>
-              <p className="text-[10px] font-semibold text-teal-800">24/7 helpline</p>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Leak Support</p>
+              <p className="text-[11px] font-medium text-[#475569] truncate">24/7 helpline</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Service Location Share')}
-            className="surface-clay bg-gradient-to-br from-emerald-100 via-emerald-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="surface-clay bg-gradient-to-br from-emerald-100 via-emerald-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
             <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Navigation size={18} />
             </div>
-            <div>
-              <p className="font-display text-xs font-bold text-slate-900">Location</p>
-              <p className="text-[10px] font-semibold text-emerald-800">Share GPS</p>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Location</p>
+              <p className="text-[11px] font-medium text-[#475569] truncate">Share GPS</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={handleRemoteValveOff}
-            className="surface-clay-dark bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="surface-clay-dark bg-gradient-to-br from-[#08111E] to-[#112640] text-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
             <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Power size={18} />
             </div>
-            <div>
-              <p className="font-display text-xs font-bold text-white">Valve OFF</p>
-              <p className="text-[10px] font-semibold text-cyan-300">Priority shutoff</p>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[13px] font-bold text-white truncate">Valve OFF</p>
+              <p className="text-[11px] font-semibold text-cyan-200/85 truncate">Priority shutoff</p>
             </div>
           </button>
         </div>
 
-        {/* Neumorphic Siren Controls */}
+        {/* Siren Controls */}
         <div className="grid grid-cols-2 gap-3 pt-1">
           <button
             type="button"
             onClick={toggleSound}
-            className="surface-neu min-h-[46px] px-3 text-xs font-bold text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="lx-btn-secondary min-h-[46px] px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
             {!isMuted && isAlarmActive ? <VolumeX size={15} /> : <Volume2 size={15} />}
             <span>{isMuted ? 'Unmute Siren' : 'Mute Siren'}</span>
@@ -367,7 +347,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           <button
             type="button"
             onClick={handleStopAlarm}
-            className="surface-neu min-h-[46px] px-3 text-xs font-bold text-red-700 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="lx-btn-secondary min-h-[46px] px-3 text-xs text-red-700 flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <X size={15} />
             <span>Stop Alarm</span>
@@ -375,9 +355,9 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
         </div>
       </div>
 
-      {/* Glassmorphic Critical Gas Leak Modal */}
+      {/* Glassmorphic Critical Gas Leak Modal (outside scroll container) */}
       {showCriticalLeakModal && (
-        <div className="absolute inset-0 z-50 bg-[#050914]/92 backdrop-blur-lg text-white flex flex-col justify-between p-5 overflow-y-auto">
+        <div className="absolute inset-0 z-50 bg-[#08111E]/95 backdrop-blur-lg text-white flex flex-col justify-between p-5 overflow-y-auto">
           <div className="flex flex-col items-center text-center mt-4">
             <div className="relative w-24 h-24 flex items-center justify-center mb-4">
               <div className="absolute inset-0 rounded-full bg-red-600/25 animate-ping" />
@@ -432,7 +412,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             <button
               type="button"
               onClick={handleRemoteValveOff}
-              className="surface-clay-dark w-full min-h-[48px] bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="surface-clay-dark w-full min-h-[48px] bg-red-600 hover:bg-red-700 text-white font-display font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <BellRing size={16} />
               <span>Confirm Remote Valve OFF</span>
@@ -441,7 +421,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             <button
               type="button"
               onClick={handleStopAlarm}
-              className="surface-glass-dark w-full min-h-[46px] rounded-2xl text-white font-semibold text-xs cursor-pointer"
+              className="surface-glass-dark w-full min-h-[46px] rounded-2xl text-white font-display font-semibold text-xs cursor-pointer"
             >
               Dismiss Siren (I am Safe)
             </button>
@@ -450,14 +430,14 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
               <button
                 type="button"
                 onClick={() => handleActionCall('Fire Service (101)')}
-                className="surface-glass-dark min-h-[44px] rounded-2xl text-slate-200 font-semibold text-xs cursor-pointer"
+                className="surface-glass-dark min-h-[44px] rounded-2xl text-slate-200 font-display font-semibold text-xs cursor-pointer"
               >
                 Call Fire (101)
               </button>
               <button
                 type="button"
                 onClick={toggleSound}
-                className="surface-glass-dark min-h-[44px] rounded-2xl text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                className="surface-glass-dark min-h-[44px] rounded-2xl text-slate-200 font-display font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {isMuted ? <Volume2 size={14} /> : <VolumeX size={14} />}
                 <span>{isMuted ? 'Unmute' : 'Silence'}</span>

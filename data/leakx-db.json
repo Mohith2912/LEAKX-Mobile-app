@@ -360,6 +360,22 @@
   ],
   "auditLog": [
     {
+      "id": "aud-mxigkyfk",
+      "timestamp": "2026-12-11T04:01:09.968Z",
+      "actor": "User",
+      "action": "GAS_ON",
+      "result": "CONFIRMED",
+      "details": "Gas ON confirmed by Smart Gas Regulator."
+    },
+    {
+      "id": "aud-mxigkxi4",
+      "timestamp": "2026-12-11T04:01:08.764Z",
+      "actor": "User",
+      "action": "GAS_OFF",
+      "result": "CONFIRMED",
+      "details": "Gas OFF confirmed: Gas supply isolated."
+    },
+    {
       "id": "aud-mxhmx661",
       "timestamp": "2026-12-10T14:10:51.385Z",
       "actor": "User",

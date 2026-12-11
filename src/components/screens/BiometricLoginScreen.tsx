@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronLeft, Fingerprint, CheckCircle2 } from 'lucide-react';
+import { UnifiedHeader } from '../common/UnifiedHeader';
+import { Fingerprint, CheckCircle2 } from 'lucide-react';
 
 interface BiometricLoginScreenProps {
   onBack: () => void;
@@ -27,104 +28,104 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
   };
 
   return (
-    <div className="w-full h-full min-h-0 bg-gradient-to-b from-slate-50 via-sky-50/20 to-white text-slate-800 flex flex-col justify-between p-6 select-none relative overflow-y-auto">
-      {/* Top back button */}
-      <div className="flex items-center">
-        <button
-          onClick={onBack}
-          className="w-10 h-10 rounded-full bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-700 hover:text-slate-900 cursor-pointer active:scale-95 transition-all"
-        >
-          <ChevronLeft size={20} />
-        </button>
-      </div>
+    <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
+      <UnifiedHeader
+        title="Biometric Login"
+        subtitle="Fingerprint & Face ID Access"
+        onBack={onBack}
+      />
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center text-center my-auto">
-        <h1 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
-          Biometric Login
-        </h1>
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-between gap-4">
+        {/* Sensor Card */}
+        <div className="lx-card p-6 flex-1 flex flex-col items-center justify-center text-center">
+          <h2 className="font-display text-[18px] font-bold text-[#0B1526] mb-1.5 tracking-tight">
+            Touch Sensor to Unlock
+          </h2>
 
-        <p className="text-xs text-slate-600 max-w-[250px] leading-relaxed mb-10 font-normal">
-          Use your fingerprint or Face ID for quick and secure access
-        </p>
+          <p className="text-[12px] text-[#475569] max-w-[250px] leading-relaxed mb-8">
+            Use your fingerprint or Face ID for quick and secure access.
+          </p>
 
-        {/* Fingerprint sensor graphic with ripple animation */}
-        <div
-          onClick={handleScan}
-          className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform"
-        >
-          {/* Concentric rings */}
+          {/* Fingerprint sensor graphic with ripple animation */}
           <div
-            className={`absolute inset-0 rounded-full border transition-all duration-700 ${
-              isAuthenticated
-                ? 'border-emerald-400 bg-emerald-50'
-                : isScanning
-                ? 'border-cyan-400 bg-cyan-100/50 animate-ping'
-                : 'border-slate-200 bg-sky-50/50'
-            }`}
-          />
-          <div
-            className={`absolute inset-4 rounded-full border transition-all duration-500 ${
-              isAuthenticated
-                ? 'border-emerald-500/60 bg-emerald-100/30'
-                : isScanning
-                ? 'border-cyan-500 animate-pulse'
-                : 'border-cyan-200/80 bg-white/60'
-            }`}
-          />
-          <div
-            className={`absolute inset-8 rounded-full border ${
-              isAuthenticated ? 'border-emerald-500' : 'border-cyan-300'
-            }`}
-          />
-
-          {/* Fingerprint Icon in Center */}
-          <div className="relative z-10 w-20 h-20 rounded-full bg-white shadow-md border border-slate-200 flex items-center justify-center">
-            <Fingerprint
-              size={48}
-              strokeWidth={1.75}
-              className={`transition-colors duration-300 ${
+            onClick={handleScan}
+            className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform"
+          >
+            {/* Concentric rings */}
+            <div
+              className={`absolute inset-0 rounded-full border transition-all duration-700 ${
                 isAuthenticated
-                  ? 'text-emerald-600'
+                  ? 'border-[#059669]/50 bg-emerald-500/10'
                   : isScanning
-                  ? 'text-cyan-600 animate-pulse'
-                  : 'text-cyan-600 group-hover:text-cyan-700'
+                  ? 'border-[#0891B2]/60 bg-[#0891B2]/15 animate-ping'
+                  : 'border-[#CBD5E1] bg-[#E6ECF4]/70'
               }`}
             />
+            <div
+              className={`absolute inset-4 rounded-full border transition-all duration-500 ${
+                isAuthenticated
+                  ? 'border-[#059669]/60 bg-emerald-500/15'
+                  : isScanning
+                  ? 'border-[#0891B2] animate-pulse'
+                  : 'border-[#0891B2]/35 bg-white/60'
+              }`}
+            />
+            <div
+              className={`absolute inset-8 rounded-full border ${
+                isAuthenticated ? 'border-[#059669]' : 'border-[#0891B2]/50'
+              }`}
+            />
+
+            {/* Fingerprint Icon in Center */}
+            <div className="relative z-10 w-20 h-20 rounded-full lx-card flex items-center justify-center">
+              <Fingerprint
+                size={46}
+                strokeWidth={1.75}
+                className={`transition-colors duration-300 ${
+                  isAuthenticated
+                    ? 'text-[#059669]'
+                    : isScanning
+                    ? 'text-[#0891B2] animate-pulse'
+                    : 'text-[#0891B2] group-hover:text-[#0B1526]'
+                }`}
+              />
+            </div>
+          </div>
+
+          {/* State label */}
+          <div className="mt-7">
+            {isAuthenticated ? (
+              <div className="lx-card-inset inline-flex items-center gap-2 text-[#059669] text-[12px] font-bold px-4 py-2">
+                <CheckCircle2 size={15} className="shrink-0" />
+                <span>Authentication Successful</span>
+              </div>
+            ) : (
+              <p className="text-[12px] text-[#64748B] font-medium">
+                {isScanning ? 'Scanning fingerprint...' : 'Touch the sensor to authenticate'}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* State label */}
-        <div className="mt-8">
-          {isAuthenticated ? (
-            <div className="flex items-center space-x-2 text-emerald-800 text-xs font-semibold bg-emerald-50 border border-emerald-200 px-4 py-1.5 rounded-full shadow-2xs">
-              <CheckCircle2 size={15} className="text-emerald-600" />
-              <span>Authentication Successful</span>
-            </div>
-          ) : (
-            <p className="text-xs text-slate-500 font-medium">
-              {isScanning ? 'Scanning fingerprint...' : 'Touch the sensor to authenticate'}
-            </p>
-          )}
+        {/* Bottom Buttons */}
+        <div className="w-full space-y-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleScan}
+            disabled={isScanning || isAuthenticated}
+            className="lx-btn-primary w-full min-h-[48px] text-[13px] cursor-pointer disabled:opacity-50"
+          >
+            Scan Fingerprint
+          </button>
+
+          <button
+            type="button"
+            onClick={onSkip}
+            className="lx-btn-secondary w-full min-h-[46px] text-[12px] text-[#475569] cursor-pointer"
+          >
+            Skip for now
+          </button>
         </div>
-      </div>
-
-      {/* Bottom Buttons */}
-      <div className="w-full space-y-3 pt-4">
-        <button
-          onClick={handleScan}
-          disabled={isScanning || isAuthenticated}
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0080ff] to-[#00b4d8] hover:from-[#0070e0] hover:to-[#009ec0] text-white font-semibold text-sm shadow-[0_4px_16px_rgba(0,140,255,0.3)] active:scale-98 transition-all cursor-pointer disabled:opacity-50"
-        >
-          Scan Fingerprint
-        </button>
-
-        <button
-          onClick={onSkip}
-          className="w-full py-2 text-center text-xs text-slate-500 hover:text-slate-800 font-semibold cursor-pointer transition-colors"
-        >
-          Skip for now
-        </button>
       </div>
     </div>
   );

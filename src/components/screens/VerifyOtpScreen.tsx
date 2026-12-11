@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, Shield } from 'lucide-react';
+import { UnifiedHeader } from '../common/UnifiedHeader';
+import { Shield, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 interface VerifyOtpScreenProps {
   onBack: () => void;
@@ -37,7 +38,6 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
     copy[index] = val;
     setDigits(copy);
 
-    // auto focus next input if applicable
     if (val && index < 5) {
       const nextInput = document.getElementById(`otp-input-${index + 1}`);
       nextInput?.focus();
@@ -82,36 +82,33 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   };
 
   return (
-    <div className="w-full h-full min-h-0 bg-gradient-to-b from-slate-50 via-sky-50/20 to-white text-slate-800 flex flex-col justify-between p-6 select-none relative overflow-y-auto">
-      {/* Top Bar with back */}
-      <div className="flex items-center">
-        <button
-          onClick={onBack}
-          className="w-10 h-10 rounded-full bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-700 hover:text-slate-900 cursor-pointer active:scale-95 transition-all"
-        >
-          <ChevronLeft size={20} />
-        </button>
-      </div>
+    <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
+      <UnifiedHeader
+        title="Verify OTP"
+        subtitle={otpPurpose === 'create-account' ? 'Account Verification' : 'Security Code Verification'}
+        onBack={onBack}
+      />
 
-      {/* Center content */}
-      <div className="flex-1 flex flex-col items-center justify-center text-center my-auto">
-        {/* Shield Icon in Glow */}
-        <div className="relative w-24 h-24 rounded-full bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-600 mb-6 shadow-[0_0_24px_rgba(6,182,212,0.18)]">
-          <Shield size={44} strokeWidth={1.75} />
-        </div>
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-center">
+        <div className="lx-card p-5 space-y-5 text-center">
+          <div className="w-16 h-16 mx-auto lx-card-inset flex items-center justify-center text-[#0891B2]">
+            <Shield size={32} strokeWidth={1.75} />
+          </div>
 
-        <h1 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
-          Verify OTP
-        </h1>
+          <div className="space-y-1.5">
+            <h2 className="font-display text-[18px] font-bold text-[#0B1526] tracking-tight">
+              Enter 6-Digit Code
+            </h2>
+            <p className="text-[12px] text-[#475569] leading-relaxed">
+              Verification code sent to{' '}
+              <span className="font-mono-tech font-bold text-[#0B1526] block mt-0.5">
+                {targetPhone}
+              </span>
+            </p>
+          </div>
 
-        <p className="text-xs text-slate-600 max-w-[240px] leading-relaxed mb-7 font-normal">
-          Enter the 6-digit code sent to <br />
-          <span className="text-slate-900 font-semibold">{targetPhone}</span>
-        </p>
-
-        {/* 6 OTP Input Boxes Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 w-full shadow-sm">
-          <div className="flex items-center justify-between gap-2">
+          {/* 6 OTP Input Boxes */}
+          <div className="flex items-center justify-between gap-1.5">
             {digits.map((digit, i) => (
               <input
                 key={i}
@@ -122,45 +119,49 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
                 value={digit}
                 onChange={(e) => handleDigitChange(i, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(i, e)}
-                className="w-11 h-12 rounded-xl bg-slate-50 border border-slate-200 focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/15 text-center text-lg font-bold text-slate-900 outline-none transition-all shadow-2xs"
+                className="lx-input !px-0 !min-h-[48px] flex-1 min-w-0 max-w-[46px] h-12 text-center font-mono-tech text-[18px] font-bold"
               />
             ))}
           </div>
 
           {errorMsg && (
-            <div className="mt-3 p-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs text-center font-medium">
-              {errorMsg}
+            <div className="p-2.5 rounded-[14px] bg-red-50 border border-red-200 text-[#DC2626] text-[12px] flex items-center justify-center gap-2 font-medium">
+              <AlertCircle size={15} className="shrink-0" />
+              <span>{errorMsg}</span>
             </div>
           )}
 
           {resendNotice && (
-            <div className="mt-3 p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs text-center font-medium">
-              {resendNotice}
+            <div className="p-2.5 rounded-[14px] bg-emerald-50 border border-emerald-200 text-[#059669] text-[12px] flex items-center justify-center gap-2 font-medium">
+              <CheckCircle2 size={15} className="shrink-0" />
+              <span>{resendNotice}</span>
             </div>
           )}
 
           {/* Verify OTP Button */}
           <button
+            type="button"
             onClick={handleVerify}
             disabled={isVerifying}
-            className="w-full mt-5 py-3.5 rounded-xl bg-gradient-to-r from-[#0080ff] to-[#00b4d8] hover:from-[#0070e0] hover:to-[#009ec0] text-white font-semibold text-sm shadow-[0_4px_16px_rgba(0,140,255,0.3)] active:scale-98 transition-all cursor-pointer disabled:opacity-60"
+            className="lx-btn-primary w-full min-h-[48px] text-[13px] cursor-pointer disabled:opacity-60"
           >
             {isVerifying ? 'Verifying...' : 'Verify OTP'}
           </button>
 
           {/* Resend Timer */}
-          <div className="mt-4 text-center">
+          <div className="pt-1 text-center">
             {timeLeft > 0 ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-[11px] text-[#64748B]">
                 Resend OTP in{' '}
-                <span className="text-cyan-600 font-semibold">
+                <span className="font-mono-tech text-[#0891B2] font-bold">
                   {formatTimer(timeLeft)}
                 </span>
               </p>
             ) : (
               <button
+                type="button"
                 onClick={handleResend}
-                className="text-xs text-cyan-600 hover:text-cyan-700 hover:underline font-semibold cursor-pointer"
+                className="text-[12px] text-[#0891B2] hover:underline font-bold cursor-pointer"
               >
                 Resend Code
               </button>

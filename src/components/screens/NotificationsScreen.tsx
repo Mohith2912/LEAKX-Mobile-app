@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ChevronLeft,
   AlertTriangle,
   Flame,
   Battery,
@@ -20,6 +19,7 @@ import {
 import { sampleNotifications } from '../../data/mockData';
 import { NotificationItem, NotificationCategoryType } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
+import { UnifiedHeader } from '../common/UnifiedHeader';
 
 interface NotificationsScreenProps {
   onBack: () => void;
@@ -31,12 +31,12 @@ const CATEGORY_TABS: Array<{
   label: string;
   icon: React.ReactNode;
 }> = [
-  { id: 'all', label: 'All', icon: <BellRing size={15} /> },
-  { id: 'alerts', label: 'Gas Alerts', icon: <ShieldAlert size={15} /> },
-  { id: 'refill', label: 'Refills', icon: <Truck size={15} /> },
-  { id: 'maintenance', label: 'Maintenance', icon: <Wrench size={15} /> },
-  { id: 'usage', label: 'Usage', icon: <TrendingUp size={15} /> },
-  { id: 'device', label: 'Devices', icon: <Cpu size={15} /> },
+  { id: 'all', label: 'All', icon: <BellRing size={14} /> },
+  { id: 'alerts', label: 'Gas Alerts', icon: <ShieldAlert size={14} /> },
+  { id: 'refill', label: 'Refills', icon: <Truck size={14} /> },
+  { id: 'maintenance', label: 'Maintenance', icon: <Wrench size={14} /> },
+  { id: 'usage', label: 'Usage', icon: <TrendingUp size={14} /> },
+  { id: 'device', label: 'Devices', icon: <Cpu size={14} /> },
 ];
 
 export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
@@ -107,35 +107,35 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const getIconBadge = (item: NotificationItem) => {
     if (isAlertItem(item)) {
       return (
-        <div className="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <AlertTriangle size={20} />
+        <div className="w-10 h-10 rounded-2xl bg-[#DC2626] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <AlertTriangle size={19} />
         </div>
       );
     }
     if (item.categoryType === 'refill') {
       return (
-        <div className="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <Flame size={20} />
+        <div className="w-10 h-10 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <Flame size={19} />
         </div>
       );
     }
     if (item.categoryType === 'device') {
       return (
-        <div className="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          {item.title.toLowerCase().includes('battery') ? <Battery size={20} /> : <Cpu size={20} />}
+        <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-xs">
+          {item.title.toLowerCase().includes('battery') ? <Battery size={19} /> : <Cpu size={19} />}
         </div>
       );
     }
     if (item.categoryType === 'usage') {
       return (
-        <div className="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <TrendingUp size={20} />
+        <div className="w-10 h-10 rounded-2xl bg-[#059669] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <TrendingUp size={19} />
         </div>
       );
     }
     return (
-      <div className="w-11 h-11 rounded-2xl bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-sm">
-        <Wrench size={19} />
+      <div className="w-10 h-10 rounded-2xl bg-[#08111E] text-cyan-300 flex items-center justify-center shrink-0 shadow-xs">
+        <Wrench size={18} />
       </div>
     );
   };
@@ -158,53 +158,35 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
     });
 
   return (
-    <div className="w-full h-full min-h-0 bg-[#EEF2F7] text-slate-900 flex flex-col select-none overflow-y-auto pb-10">
+    <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       {/* Feedback Toast */}
       {actionFeedback && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
-          <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-          <span>{actionFeedback}</span>
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-2 text-center">
+          <CheckCircle2 size={14} className="text-cyan-300 shrink-0" />
+          <span className="break-words">{actionFeedback}</span>
         </div>
       )}
 
-      {/* Frosted Glassmorphic Sticky Header */}
-      <header className="sticky top-0 z-30 surface-glass-light border-b border-white/80 px-4 pt-3.5 pb-3 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label="Go back"
-              className="surface-neu min-w-[40px] min-h-[40px] rounded-2xl flex items-center justify-center text-slate-800 cursor-pointer shrink-0"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <h1 className="font-display text-base font-bold text-slate-900 leading-tight truncate">
-                  Notifications
-                </h1>
-                {unreadCount > 0 && (
-                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold shrink-0 whitespace-nowrap">
-                    {unreadCount} new
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-slate-600 truncate">
-                Safety alerts, battery &amp; refill updates
-              </p>
-            </div>
-          </div>
-
+      {/* Unified Obsidian-Navy Header */}
+      <UnifiedHeader
+        title="Notifications"
+        subtitle="Safety alerts, battery & refill updates"
+        onBack={onBack}
+        rightSlot={
           <div className="flex items-center gap-1.5 shrink-0">
+            {unreadCount > 0 && (
+              <span className="font-mono-tech px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold shrink-0 whitespace-nowrap">
+                {unreadCount}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => setOnlyUnread((v) => !v)}
               aria-label="Toggle unread filter"
-              className={`min-h-[40px] px-3 rounded-2xl text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all ${
+              className={`min-h-[40px] px-2.5 rounded-2xl text-[11px] font-display font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 ${
                 onlyUnread
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'surface-neu text-slate-700'
+                  ? 'bg-[#0891B2] text-white border border-cyan-300/40 shadow-sm'
+                  : 'lx-header-btn'
               }`}
             >
               <Filter size={13} />
@@ -215,15 +197,15 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
               type="button"
               onClick={markAllRead}
               aria-label="Mark all read"
-              className="surface-neu min-w-[40px] min-h-[40px] rounded-2xl flex items-center justify-center text-slate-700 cursor-pointer"
+              className="lx-header-btn w-10 h-10 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform shrink-0"
             >
               <CheckCheck size={16} />
             </button>
           </div>
-        </div>
-
-        {/* Claymorphic / Neumorphic Category Filter Strip */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        }
+      >
+        {/* Category Filter Strip */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           {CATEGORY_TABS.map((tab) => {
             const active = selectedCategory === tab.id;
             const isAlertTab = tab.id === 'alerts';
@@ -232,12 +214,12 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setSelectedCategory(tab.id)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl font-display text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-all ${
                   active
                     ? isAlertTab
-                      ? 'surface-clay bg-gradient-to-r from-red-600 to-rose-600 text-white'
-                      : 'surface-clay-dark bg-slate-900 text-white'
-                    : 'surface-neu text-slate-700'
+                      ? 'bg-[#DC2626] text-white shadow-sm'
+                      : 'bg-[#0891B2] text-white shadow-sm'
+                    : 'bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10'
                 }`}
               >
                 {tab.icon}
@@ -246,31 +228,31 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
             );
           })}
         </div>
-      </header>
+      </UnifiedHeader>
 
-      <div className="px-4 pt-4 space-y-3.5 flex-1">
-        {/* Glassmorphic Urgent Leak Spotlight Banner */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-24 space-y-3.5 no-scrollbar">
+        {/* Urgent Leak Spotlight Banner */}
         {criticalAlert && (
-          <div className="rounded-[26px] bg-gradient-to-br from-[#7F1D1D] to-[#991B1B] p-4 text-white shadow-lg border border-red-400/30">
-            <div className="surface-glass-dark rounded-2xl p-3.5 space-y-2.5">
+          <div className="lx-header-danger rounded-[22px] p-4 text-white">
+            <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <ShieldAlert size={18} className="text-red-300 shrink-0" />
-                  <span className="font-display text-xs font-bold uppercase tracking-wider text-red-100">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ShieldAlert size={18} className="text-rose-200 shrink-0" />
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-rose-100 truncate">
                     Active Safety Alert
                   </span>
                 </div>
                 {criticalAlert.cutoffStatus && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 text-[10px] font-bold">
+                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold shrink-0 whitespace-nowrap">
                     Cut-off: {criticalAlert.cutoffStatus}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-rose-50 leading-relaxed">{criticalAlert.message}</p>
+              <p className="text-[12px] text-rose-50 leading-relaxed">{criticalAlert.message}</p>
               <button
                 type="button"
                 onClick={onEmergencyClick}
-                className="w-full min-h-[42px] rounded-xl bg-white text-red-900 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform"
+                className="w-full min-h-[42px] rounded-xl bg-white text-rose-900 font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform"
               >
                 <span>Open Emergency SOS</span>
                 <ArrowRight size={14} />
@@ -279,12 +261,12 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
           </div>
         )}
 
-        {/* Notification List (Neumorphic Cards) */}
+        {/* Notification List */}
         {displayNotifications.length === 0 ? (
-          <div className="surface-neu p-8 text-center space-y-2 mt-4">
-            <BellRing size={28} className="mx-auto text-slate-400" />
-            <p className="font-display text-sm font-bold text-slate-800">No notifications here</p>
-            <p className="text-xs text-slate-500">
+          <div className="lx-card p-8 text-center space-y-2 mt-4">
+            <BellRing size={28} className="mx-auto text-[#64748B]" />
+            <p className="font-display text-sm font-bold text-[#0B1526]">No notifications here</p>
+            <p className="text-[12px] text-[#475569]">
               {onlyUnread ? 'All notifications in this category have been read.' : 'You are completely caught up.'}
             </p>
           </div>
@@ -295,38 +277,38 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
               <article
                 key={item.id}
                 onClick={() => markOneRead(item.id)}
-                className={`surface-neu p-4 space-y-2.5 cursor-pointer border ${
+                className={`lx-card p-4 space-y-2.5 cursor-pointer transition-opacity ${
                   !item.isRead
                     ? alert
-                      ? 'border-red-300'
-                      : 'border-sky-300'
-                    : 'border-transparent opacity-90'
+                      ? 'border-rose-300'
+                      : 'border-cyan-300'
+                    : 'opacity-90'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 min-w-0">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
                     {getIconBadge(item)}
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="font-display text-xs font-bold text-slate-900">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <h2 className="font-display text-[13px] font-bold text-[#0B1526] leading-snug">
                           {item.title}
                         </h2>
                         {!item.isRead && (
-                          <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[9px] font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 text-[9px] font-bold shrink-0">
                             Unread
                           </span>
                         )}
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
                             alert
-                              ? 'bg-red-100 text-red-800'
-                              : 'bg-slate-200/80 text-slate-700'
+                              ? 'bg-rose-50 text-[#DC2626] border border-rose-200'
+                              : 'bg-slate-100 text-[#475569] border border-slate-200'
                           }`}
                         >
                           {item.categoryLabel || item.category}
                         </span>
                       </div>
-                      <p className="font-mono-tech text-[10px] text-slate-500 mt-0.5">
+                      <p className="font-mono-tech text-[10px] text-[#64748B] mt-0.5 truncate">
                         {item.time}
                       </p>
                     </div>
@@ -336,30 +318,30 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                     type="button"
                     onClick={(e) => removeNotification(item.id, e)}
                     aria-label="Dismiss notification"
-                    className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-400 hover:text-slate-700 shrink-0 cursor-pointer"
+                    className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-[#64748B] hover:text-[#0B1526] shrink-0 cursor-pointer"
                   >
                     <X size={15} />
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed">{item.message}</p>
+                <p className="text-[12px] text-[#475569] leading-relaxed">{item.message}</p>
 
                 {/* Metadata chips (Location, Device Source, Cut-Off Status) */}
                 {(item.locationLabel || item.deviceSource || item.cutoffStatus) && (
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
                     {item.locationLabel && (
-                      <span className="surface-neu-inset px-2.5 py-1 text-[10px] font-semibold text-slate-700 inline-flex items-center gap-1">
-                        <MapPin size={11} className="text-slate-500" />
-                        {item.locationLabel}
+                      <span className="lx-card-inset px-2.5 py-1 text-[10px] font-semibold text-[#475569] inline-flex items-center gap-1">
+                        <MapPin size={11} className="text-[#0891B2] shrink-0" />
+                        <span>{item.locationLabel}</span>
                       </span>
                     )}
                     {item.deviceSource && (
-                      <span className="surface-neu-inset px-2.5 py-1 text-[10px] font-semibold text-slate-700">
+                      <span className="lx-card-inset px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#475569]">
                         {item.deviceSource}
                       </span>
                     )}
                     {item.cutoffStatus && (
-                      <span className="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-[#059669] text-[10px] font-bold">
                         Cut-off: {item.cutoffStatus}
                       </span>
                     )}
@@ -371,10 +353,10 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                     <button
                       type="button"
                       onClick={(e) => handleNotificationAction(item, e)}
-                      className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+                      className={`min-h-[40px] px-3.5 py-2 text-xs font-display font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                         alert
-                          ? 'surface-clay bg-red-600 text-white'
-                          : 'surface-clay bg-white text-slate-900'
+                          ? 'rounded-2xl bg-[#DC2626] hover:bg-rose-700 text-white shadow-sm'
+                          : 'lx-btn-secondary'
                       }`}
                     >
                       <span>{item.actionLabel}</span>
