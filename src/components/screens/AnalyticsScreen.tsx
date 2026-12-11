@@ -9,15 +9,17 @@ import {
   Check,
   Calendar,
 } from 'lucide-react';
-import { GasSession } from '../../types';
+import { GasSession, Screen } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { BarsWithTrendChart } from '../common/BarsWithTrendChart';
 
 interface AnalyticsScreenProps {
   onBack?: () => void;
+  onNavigate?: (screen: Screen) => void;
 }
 
-export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack }) => {
+export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavigate }) => {
   const [timeframe, setTimeframe] = useState<'weekly' | 'monthly' | 'yearly'>('monthly');
   const [loading, setLoading] = useState(true);
   const [pricing, setPricing] = useState({ cylinderPriceInr: 903, ratedFillKg: 14.2, perKgInr: 63.59 });
@@ -157,7 +159,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack }) => {
           </div>
         </div>
 
-        {/* Interactive Sequenced Chart Card */}
+        {/* Interactive Sequenced Chart Card (Analytics 16: Bars with Trend Line) */}
         <section className="lx-card p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
@@ -172,56 +174,43 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack }) => {
                 </span>
               </h2>
               <p className="text-[12px] text-[#475569] mt-0.5 truncate">
-                Tap any bar to inspect kg &amp; estimated INR
+                Bars with trend line • Tap any bar to inspect kg &amp; INR
               </p>
             </div>
-            {selectedPoint && (
-              <div className="lx-card-inset px-2.5 py-1.5 text-right shrink-0">
-                <p className="font-mono-tech text-xs font-bold text-[#0B1526]">
-                  {selectedPoint.label}: {selectedPoint.kg} kg
-                </p>
-                <p className="font-mono-tech text-[10px] text-[#059669] font-semibold">
-                  Est. ₹{selectedPoint.cost}
-                </p>
-              </div>
-            )}
           </div>
 
-          {/* Interactive Bars */}
-          <div className="lx-card-inset p-2.5">
-            <div className="flex items-end justify-between gap-1 h-36">
-              {activeDataList.map((pt, idx) => {
-                const pct = Math.max(12, Math.round((pt.kg / maxKg) * 100));
-                const isSelected = idx === safeIdx;
-                return (
-                  <button
-                    key={pt.label}
-                    type="button"
-                    onClick={() => setSelectedIndex(idx)}
-                    className="flex-1 min-w-0 h-full flex flex-col items-center justify-end gap-1.5 cursor-pointer group"
-                  >
-                    <div className="w-full flex-1 flex items-end justify-center px-0.5">
-                      <div
-                        className={`w-full max-w-[20px] rounded-t-lg transition-all duration-300 ${
-                          isSelected
-                            ? 'bg-gradient-to-t from-[#0891B2] to-[#22D3EE] shadow-[0_0_12px_rgba(8,145,178,0.4)]'
-                            : 'bg-slate-300/90 group-hover:bg-cyan-300'
-                        }`}
-                        style={{ height: `${pct}%` }}
-                      />
-                    </div>
-                    <span
-                      className={`font-mono-tech text-[8.5px] tracking-tighter leading-none truncate max-w-full ${
-                        isSelected ? 'font-bold text-[#0891B2]' : 'text-[#64748B]'
-                      }`}
-                    >
-                      {pt.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <BarsWithTrendChart
+            points={activeDataList.map((pt, idx) => ({
+              id: idx,
+              label: pt.label,
+              value: pt.kg,
+              unitLabel: `${pt.kg} kg`,
+              secondaryLabel: `Est. ₹${pt.cost}`,
+              detailHint: `${pt.extra} · ${pt.kg} kg · Est. ₹${pt.cost}`,
+            }))}
+            selectedId={safeIdx}
+            onSelect={(id) => setSelectedIndex(Number(id))}
+            onOpenDetail={(id) => {
+              setSelectedIndex(Number(id));
+              if (!onNavigate) return;
+              if (timeframe === 'yearly') {
+                onNavigate('reports');
+              } else {
+                onNavigate('usage-monthly-breakdown');
+              }
+            }}
+            openDetailLabel={(pt) =>
+              timeframe === 'yearly' ? `Open ${pt.label} Reports` : `Open ${pt.label} Breakdown`
+            }
+            showTrendLine={true}
+            unitSuffix="kg"
+            heightClass="h-40"
+            activeSummaryTitle={
+              selectedPoint
+                ? `${selectedPoint.label} • ${selectedPoint.extra}`
+                : undefined
+            }
+          />
         </section>
 
         {/* Configurable Cylinder Price Basis (INR) */}

@@ -203,21 +203,8 @@ export default function App() {
     setCurrentScreen(screen);
   };
 
-  // Determine if status bar should have light icons (for dark backgrounds) or dark icons (for light backgrounds)
-  const isDarkScreen = [
-    'splash',
-    'night-mode',
-    'dashboard',
-    'remote-control',
-    'bluetooth-sensor',
-    'cylinder-refill',
-    'usage',
-    'analytics',
-    'emergency',
-    'reports',
-    'profile',
-    'manager-dashboard',
-  ].includes(currentScreen);
+  // Every screen except full-bleed light Welcome/Onboarding uses the unified #08111E dark header
+  const isDarkScreen = !['welcome', 'onboarding'].includes(currentScreen);
 
   // Bottom Navigation visibility
   const showBottomNav = [
@@ -489,7 +476,10 @@ export default function App() {
           )}
 
           {currentScreen === 'analytics' && (
-            <AnalyticsScreen onBack={() => handleNavigate('dashboard')} />
+            <AnalyticsScreen
+              onBack={() => handleNavigate('dashboard')}
+              onNavigate={handleNavigate}
+            />
           )}
 
           {currentScreen === 'reports' && (
