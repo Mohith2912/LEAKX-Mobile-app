@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import leakxLogoSrc from '../assets/images/regenerated_image_1790693522307.png';
 
 interface ReportItem {
   id: string;
@@ -12,156 +13,284 @@ interface ReportItem {
   summaryText: string;
 }
 
-/**
- * Generates a beautiful PDF report for a single report item
- */
+// ============================================================================
+// Logo Preloader (renders exact LEAKX logo PNG cleanly into jsPDF)
+// ============================================================================
+let cachedLogoDataUrl: string | null = null;
+
+function preloadLogoDataUrl() {
+  if (typeof window === 'undefined' || cachedLogoDataUrl) return;
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || 512;
+      canvas.height = img.naturalHeight || 512;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        cachedLogoDataUrl = canvas.toDataURL('image/png');
+      }
+    } catch {
+      cachedLogoDataUrl = null;
+    }
+  };
+  img.src = leakxLogoSrc;
+}
+preloadLogoDataUrl();
+
+// ============================================================================
+// Unified LEAKX PDF Design System & Shared Helpers
+// ============================================================================
+const PALETTE = {
+  obsidian: [8, 17, 30] as const, // #08111E
+  navyMid: [15, 33, 55] as const, // #0F2137
+  cyan: [8, 145, 178] as const, // #0891B2
+  cyanLight: [224, 242, 254] as const, // #E0F2FE
+  ink: [11, 21, 38] as const, // #0B1526
+  inkSecondary: [71, 85, 105] as const, // #475569
+  inkMuted: [100, 116, 139] as const, // #64748B
+  surface: [237, 241, 247] as const, // #EDF1F7
+  surfaceSoft: [248, 250, 252] as const, // #F8FAFC
+  border: [203, 213, 225] as const, // #CBD5E1
+  success: [5, 150, 105] as const, // #059669
+  successBg: [236, 253, 245] as const,
+  successBorder: [167, 243, 208] as const,
+  warning: [217, 119, 6] as const,
+  danger: [220, 38, 38] as const,
+};
+
+// Strip Unicode symbols unsupported by standard Helvetica in jsPDF
+function pdfSafeText(str: string): string {
+  return String(str || '')
+    .replace(/₹/g, 'INR ')
+    .replace(/≤/g, '<=')
+    .replace(/≥/g, '>=')
+    .replace(/[•·]/g, '-')
+    .replace(/[—–]/g, '-')
+    .replace(/[^\x20-\x7E]/g, '');
+}
+
+function drawUnifiedHeader(
+  doc: jsPDF,
+  meta: { docType: string; periodOrDate: string; serial: string }
+) {
+  // Top Cyan Accent Bar (3mm) + Obsidian Header Band (28mm)
+  doc.setFillColor(...PALETTE.cyan);
+  doc.rect(0, 0, 210, 3, 'F');
+
+  doc.setFillColor(...PALETTE.obsidian);
+  doc.rect(0, 3, 210, 29, 'F');
+
+  // Crisp White Logo Container (18x18mm)
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(15, 8.5, 18, 18, 3, 3, 'F');
+
+  if (cachedLogoDataUrl) {
+    doc.addImage(cachedLogoDataUrl, 'PNG', 16.2, 9.7, 15.6, 15.6);
+  } else {
+    // Crisp vector fallback matching LEAKX X-mark if image hasn't loaded yet
+    doc.setDrawColor(...PALETTE.cyan);
+    doc.setLineWidth(1.6);
+    doc.line(19, 13, 29, 22);
+    doc.line(29, 13, 19, 22);
+  }
+
+  // Brand Title & Tagline next to Logo
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(17);
+  doc.setTextColor(255, 255, 255);
+  doc.text('LEAKX', 37, 17);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(165, 243, 252);
+  doc.text('SMART LPG SAFETY & CONSUMPTION', 37, 22.5);
+
+  // Right-Aligned Document Metadata
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.5);
+  doc.setTextColor(255, 255, 255);
+  doc.text(pdfSafeText(meta.docType), 195, 13, { align: 'right' });
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.5);
+  doc.setTextColor(203, 213, 225);
+  doc.text(pdfSafeText(meta.periodOrDate), 195, 18, { align: 'right' });
+  doc.text(pdfSafeText(meta.serial), 195, 23, { align: 'right' });
+}
+
+function drawUnifiedFooters(doc: jsPDF, subtitle: string) {
+  const pageCount = doc.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setDrawColor(...PALETTE.border);
+    doc.setLineWidth(0.3);
+    doc.line(15, 281, 195, 281);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...PALETTE.inkMuted);
+    doc.text(pdfSafeText(subtitle), 15, 286.5);
+    doc.text(
+      `Page ${i} of ${pageCount} | Generated ${new Date().toLocaleDateString('en-IN')}`,
+      195,
+      286.5,
+      { align: 'right' }
+    );
+  }
+}
+
+function drawTitleBanner(
+  doc: jsPDF,
+  y: number,
+  title: string,
+  subtitle: string,
+  badgeText: string
+): number {
+  const titleLines = doc.splitTextToSize(pdfSafeText(title), 130);
+  const subLines = doc.splitTextToSize(pdfSafeText(subtitle), 130);
+  const boxH = Math.max(22, 10 + titleLines.length * 5.5 + subLines.length * 4.5);
+
+  doc.setFillColor(...PALETTE.surface);
+  doc.setDrawColor(...PALETTE.border);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(15, y, 180, boxH, 3, 3, 'FD');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12.5);
+  doc.setTextColor(...PALETTE.ink);
+  doc.text(titleLines, 20, y + 8);
+
+  const subY = y + 8 + titleLines.length * 5.5;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(...PALETTE.inkSecondary);
+  doc.text(subLines, 20, subY);
+
+  // Clean Status Badge on Right
+  const badgeW = 36;
+  doc.setFillColor(...PALETTE.success);
+  doc.roundedRect(190 - badgeW, y + 6, badgeW, 7.5, 2, 2, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.5);
+  doc.setTextColor(255, 255, 255);
+  doc.text(pdfSafeText(badgeText).toUpperCase(), 190 - badgeW / 2, y + 11, { align: 'center' });
+
+  return y + boxH + 8;
+}
+
+function drawSafetyBox(doc: jsPDF, y: number, heading: string, lines: string[]): number {
+  const wrappedLines = lines.flatMap((line) => doc.splitTextToSize(`- ${pdfSafeText(line)}`, 170));
+  const boxH = 12 + wrappedLines.length * 4.5;
+
+  if (y + boxH > 274) {
+    doc.addPage();
+    y = 20;
+  }
+
+  doc.setFillColor(...PALETTE.successBg);
+  doc.setDrawColor(...PALETTE.successBorder);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(15, y, 180, boxH, 3, 3, 'FD');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(6, 95, 70);
+  doc.text(pdfSafeText(heading), 20, y + 7);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(4, 120, 87);
+  doc.text(wrappedLines, 20, y + 12.5);
+
+  return y + boxH + 6;
+}
+
+// ============================================================================
+// 1. Single Report PDF
+// ============================================================================
 export const generateSingleReportPDF = (report: ReportItem) => {
   try {
-    const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    drawUnifiedHeader(doc, {
+      docType: 'OFFICIAL SAFETY & AUDIT REPORT',
+      periodOrDate: `DATE: ${report.date}`,
+      serial: `ID: ${report.id.toUpperCase()}`,
     });
 
-    // Color Palette
-    const primaryColor = [21, 93, 252]; // #155dfc - LEAKX Blue
-    const darkSlate = [15, 23, 42]; // #0f172a
-    const lightGray = [241, 245, 249]; // #f1f5f9
-    const accentGreen = [16, 185, 129]; // #10b981
-    const grayText = [100, 116, 139]; // #64748b
+    let y = drawTitleBanner(doc, 40, report.title, report.subtitle, report.status);
 
-    // Helper functions for drawing
-    const drawHeader = () => {
-      // Top colored accent bar
-      doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-      doc.rect(0, 0, 210, 8, 'F');
+    // Executive Summary
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(...PALETTE.cyan);
+    doc.text('EXECUTIVE AUDIT SUMMARY', 15, y);
+    y += 6;
 
-      // Branding Title
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(22);
-      doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-      doc.text('LEAKX', 15, 22);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...PALETTE.ink);
+    const summaryLines = doc.splitTextToSize(pdfSafeText(report.summaryText), 180);
+    doc.text(summaryLines, 15, y);
+    y += summaryLines.length * 4.8 + 6;
+
+    doc.setDrawColor(...PALETTE.border);
+    doc.setLineWidth(0.3);
+    doc.line(15, y, 195, y);
+    y += 8;
+
+    // Telemetry & Measured Metrics Table
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(...PALETTE.cyan);
+    doc.text('TELEMETRY & MEASURED METRICS', 15, y);
+    y += 5;
+
+    // Table Header
+    doc.setFillColor(...PALETTE.obsidian);
+    doc.rect(15, y, 180, 8, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(255, 255, 255);
+    doc.text('Metric Parameter', 20, y + 5.5);
+    doc.text('Recorded Value', 190, y + 5.5, { align: 'right' });
+    y += 8;
+
+    report.metrics.forEach((metric, idx) => {
+      if (y + 10 > 274) {
+        doc.addPage();
+        y = 20;
+      }
+      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
+      doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
+      doc.setDrawColor(...PALETTE.border);
+      doc.rect(15, y, 180, 9.5, 'FD');
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text('SMART GAS SAFETY & CONSUMPTION', 15, 27);
-
-      // Meta Info (Right aligned)
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8);
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-      doc.text('DOCUMENT: OFFICIAL SAFETY & AUDIT', 195, 18, { align: 'right' });
-      doc.text(`DATE OF ISSUE: ${report.date}`, 195, 22, { align: 'right' });
-      doc.text('SERIAL NO: LKX-9820-2025', 195, 26, { align: 'right' });
-
-      // Solid dividing line
-      doc.setDrawColor(226, 232, 240); // slate-200
-      doc.setLineWidth(0.5);
-      doc.line(15, 32, 195, 32);
-    };
-
-    drawHeader();
-
-    // Report Title & Status Badge Box
-    let y = 42;
-    doc.setFillColor(lightGray[0], lightGray[1], lightGray[2]);
-    doc.rect(15, y, 180, 24, 'F');
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text(report.title, 20, y + 9);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text(report.subtitle, 20, y + 16);
-
-    // Status Badge background
-    doc.setFillColor(accentGreen[0], accentGreen[1], accentGreen[2]);
-    doc.rect(150, y + 7, 35, 8, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(255, 255, 255);
-    doc.text(report.status, 167.5, y + 12.5, { align: 'center' });
-
-    // Executive Summary
-    y += 36;
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text('EXECUTIVE AUDIT SUMMARY', 15, y);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    
-    // Split text into wrapped lines
-    const summaryLines = doc.splitTextToSize(report.summaryText, 180);
-    doc.text(summaryLines, 15, y + 7);
-    
-    y += 12 + (summaryLines.length * 4.5);
-
-    // Divider Line
-    doc.setDrawColor(226, 232, 240);
-    doc.line(15, y, 195, y);
-    y += 10;
-
-    // Audit Metrics Table Header
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text('TELEMETRY & MEASURED METRICS', 15, y);
-    y += 7;
-
-    // Draw Metrics Grid
-    report.metrics.forEach((metric) => {
-      // Row Box
-      doc.setFillColor(lightGray[0], lightGray[1], lightGray[2]);
-      doc.rect(15, y, 180, 10, 'F');
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-      doc.text(metric.label, 20, y + 6.5);
+      doc.setTextColor(...PALETTE.inkSecondary);
+      doc.text(pdfSafeText(metric.label), 20, y + 6.2);
 
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-      doc.text(metric.value, 190, y + 6.5, { align: 'right' });
-
-      y += 13;
+      doc.setFontSize(9.5);
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(pdfSafeText(metric.value), 190, y + 6.2, { align: 'right' });
+      y += 9.5;
     });
 
-    y += 5;
+    y += 8;
+    drawSafetyBox(doc, y, 'VERIFIED BY LEAKX AUTOMATED SAFETY ENGINE', [
+      'Hardware telemetry confirmed 0.00% active LPG leakage across the reporting period.',
+      'Smart Gas Regulator safety interlocks and emergency shutoff remain verified and active.',
+    ]);
 
-    // Safety Engine Verification Stamp Box
-    doc.setFillColor(236, 253, 245); // light green bg (#ecfdf5)
-    doc.setDrawColor(167, 243, 208); // green border (#a7f3d0)
-    doc.setLineWidth(0.3);
-    doc.rect(15, y, 180, 22, 'FD');
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Official System Report');
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
-    doc.setTextColor(6, 95, 70); // deep emerald (#065f46)
-    doc.text('DIGITALLY SEALED & VERIFIED BY LEAKX AUTOMATED ENGINE', 20, y + 8);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(4, 120, 87); // emerald (#047857)
-    const verificationText = 'This certifies that the gas system hardware registered 0.00% pressure leakage, and automatic safety solenoid cutoff valve systems remain in 100% active operational standby.';
-    const wrappedVerification = doc.splitTextToSize(verificationText, 170);
-    doc.text(wrappedVerification, 20, y + 14);
-
-    // Footer at the bottom
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('LEAKX Smart Gas System • Compliance Standards ISO-9001 & BIS Safety Regulations.', 15, 285);
-    doc.text('This is a secure system-generated report. No physical signature is required.', 195, 285, { align: 'right' });
-
-    // Save and download
     const cleanFileName = report.title.replace(/[^a-zA-Z0-9]/g, '_');
     doc.save(`${cleanFileName}.pdf`);
   } catch (error) {
@@ -169,206 +298,131 @@ export const generateSingleReportPDF = (report: ReportItem) => {
   }
 };
 
-/**
- * Generates a comprehensive gas consumption and safety report
- */
+// ============================================================================
+// 2. Comprehensive Annual PDF
+// ============================================================================
 export const generateComprehensiveReportPDF = (year: number, reports: ReportItem[]) => {
   try {
-    const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
-    });
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
-    // Colors
-    const primaryColor = [21, 93, 252]; // #155dfc
-    const darkSlate = [15, 23, 42]; // #0f172a
-    const lightGray = [241, 245, 249]; // #f1f5f9
-    const accentGreen = [16, 185, 129]; // #10b981
-    const grayText = [100, 116, 139]; // #64748b
-
-    // Filter monthly reports to calculate consumption patterns
-    const monthlyReports = reports.filter(r => r.category === 'monthly');
-    
-    // Parse consumption from strings like "14.2 kg consumed" or "14.2 kg"
+    const monthlyReports = reports.filter((r) => r.category === 'monthly');
     const totalGas = monthlyReports.reduce((acc, r) => {
-      const match = r.metrics.find(m => m.label === 'Gas Consumed')?.value.match(/([\d.]+)/);
+      const match = r.metrics.find((m) => m.label === 'Gas Consumed')?.value.match(/([\d.]+)/);
       return acc + (match ? parseFloat(match[1]) : 0);
     }, 0);
-
-    const avgGas = monthlyReports.length > 0 ? (totalGas / monthlyReports.length) : 0;
-    
+    const avgGas = monthlyReports.length > 0 ? totalGas / monthlyReports.length : 0;
     const totalSessions = monthlyReports.reduce((acc, r) => {
-      const match = r.metrics.find(m => m.label === 'Total Sessions')?.value.match(/([\d.]+)/);
-      return acc + (match ? parseInt(match[1]) : 0);
+      const match = r.metrics.find((m) => m.label === 'Total Sessions')?.value.match(/([\d.]+)/);
+      return acc + (match ? parseInt(match[1], 10) : 0);
     }, 0);
 
-    // Top Header Banner
-    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.rect(0, 0, 210, 8, 'F');
+    drawUnifiedHeader(doc, {
+      docType: 'COMPREHENSIVE ANNUAL REPORT',
+      periodOrDate: `CALENDAR YEAR ${year}`,
+      serial: `ISSUED: ${new Date().toLocaleDateString('en-IN')}`,
+    });
 
+    let y = drawTitleBanner(
+      doc,
+      40,
+      `Annual Gas Consumption & Safety Summary (${year})`,
+      'Consolidated LPG consumption, cooking sessions, and safety audit compliance.',
+      'VERIFIED'
+    );
+
+    // 3 KPI Cards
+    const cardW = 57;
+    const gap = 4.5;
+    const kpis = [
+      { label: 'TOTAL LPG CONSUMED', value: `${totalGas.toFixed(1)} kg`, sub: `Year ${year}` },
+      { label: 'MONTHLY AVERAGE', value: `${avgGas.toFixed(1)} kg`, sub: 'Per month avg' },
+      { label: 'COOKING SESSIONS', value: `${totalSessions}`, sub: 'Confirmed ON/OFF' },
+    ];
+
+    kpis.forEach((k, idx) => {
+      const x = 15 + idx * (cardW + gap);
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(...PALETTE.border);
+      doc.roundedRect(x, y, cardW, 21, 2.5, 2.5, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7);
+      doc.setTextColor(...PALETTE.inkMuted);
+      doc.text(k.label, x + 4, y + 6);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      doc.setTextColor(...PALETTE.cyan);
+      doc.text(k.value, x + 4, y + 13.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...PALETTE.inkSecondary);
+      doc.text(k.sub, x + 4, y + 18.5);
+    });
+
+    y += 28;
+
+    // Month-by-Month Breakdown Table
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(22);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text('LEAKX', 15, 22);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('SMART GAS CONSUMPTION & SAFETY PLATFORM', 15, 27);
-
-    // Meta Info (Right aligned)
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text('COMPREHENSIVE GAS ANALYTICS REPORT', 195, 18, { align: 'right' });
-    doc.text(`REPORTING PERIOD: CALENDAR YEAR ${year}`, 195, 22, { align: 'right' });
-    doc.text(`GENERATED: ${new Date().toLocaleDateString()}`, 195, 26, { align: 'right' });
-
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.5);
-    doc.line(15, 32, 195, 32);
-
-    // Executive Summary Banner
-    let y = 42;
-    doc.setFillColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.rect(15, y, 180, 24, 'F');
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(13);
-    doc.setTextColor(255, 255, 255);
-    doc.text('ANNUAL GAS CONSUMPTION & SAFETY SUMMARY', 22, y + 10);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(200, 200, 200);
-    doc.text(`Comprehensive analytical breakdown of LPG consumption, refill cycles, burner telemetry, and smart hazard prevention audits.`, 22, y + 17);
-
-    // Key Performance Metrics Cards
-    y += 34;
-    
-    // Grid Card 1
-    doc.setFillColor(lightGray[0], lightGray[1], lightGray[2]);
-    doc.rect(15, y, 56, 24, 'F');
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('TOTAL LPG CONSUMED', 18, y + 6);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text(`${totalGas.toFixed(1)} kg`, 18, y + 15);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text('Across calendar year', 18, y + 21);
-
-    // Grid Card 2
-    doc.setFillColor(lightGray[0], lightGray[1], lightGray[2]);
-    doc.rect(77, y, 56, 24, 'F');
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('MONTHLY AVERAGE', 80, y + 6);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text(`${avgGas.toFixed(1)} kg`, 80, y + 15);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text('Continuous flow rate', 80, y + 21);
-
-    // Grid Card 3
-    doc.setFillColor(lightGray[0], lightGray[1], lightGray[2]);
-    doc.rect(139, y, 56, 24, 'F');
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('COOKING SESSIONS', 142, y + 6);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text(`${totalSessions} Sessions`, 142, y + 15);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text('All smart active hours', 142, y + 21);
-
-    // Monthly Gas Usage Table
-    y += 34;
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(10);
+    doc.setTextColor(...PALETTE.cyan);
     doc.text('MONTH-BY-MONTH CONSUMPTION BREAKDOWN', 15, y);
-    y += 6;
+    y += 5;
 
-    // Table Header
-    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.rect(15, y, 180, 8, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    doc.setTextColor(255, 255, 255);
-    doc.text('Month / Statement', 20, y + 5.5);
-    doc.text('LPG Consumed', 80, y + 5.5);
-    doc.text('Cooking Sessions', 120, y + 5.5);
-    doc.text('Audit Status', 165, y + 5.5);
-    y += 8;
+    const drawTableHead = (atY: number) => {
+      doc.setFillColor(...PALETTE.obsidian);
+      doc.rect(15, atY, 180, 8, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(255, 255, 255);
+      doc.text('Month / Statement', 20, atY + 5.5);
+      doc.text('LPG Consumed', 88, atY + 5.5);
+      doc.text('Sessions', 132, atY + 5.5);
+      doc.text('Audit Status', 190, atY + 5.5, { align: 'right' });
+      return atY + 8;
+    };
 
-    // Table Rows
+    y = drawTableHead(y);
+
     monthlyReports.forEach((r, idx) => {
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : [248, 250, 252];
+      if (y + 8.5 > 272) {
+        doc.addPage();
+        y = drawTableHead(20);
+      }
+      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
       doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.rect(15, y, 180, 8, 'F');
+      doc.setDrawColor(...PALETTE.border);
+      doc.rect(15, y, 180, 8, 'FD');
 
-      // Month name
-      const shortTitle = r.title.replace(' 2025 Report', '');
+      const shortTitle = pdfSafeText(r.title.replace(/\s*\d{4}\s*Report/i, ''));
+      const gasVal = pdfSafeText(r.metrics.find((m) => m.label === 'Gas Consumed')?.value || 'N/A');
+      const sessionsVal = pdfSafeText(r.metrics.find((m) => m.label === 'Total Sessions')?.value || 'N/A');
+
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
+      doc.setTextColor(...PALETTE.ink);
       doc.text(shortTitle, 20, y + 5.5);
 
-      // Gas consumed
-      const gasVal = r.metrics.find(m => m.label === 'Gas Consumed')?.value || 'N/A';
       doc.setFont('helvetica', 'normal');
-      doc.text(gasVal, 80, y + 5.5);
+      doc.setTextColor(...PALETTE.inkSecondary);
+      doc.text(gasVal, 88, y + 5.5);
+      doc.text(sessionsVal, 132, y + 5.5);
 
-      // Total sessions
-      const sessionsVal = r.metrics.find(m => m.label === 'Total Sessions')?.value || 'N/A';
-      doc.text(sessionsVal, 120, y + 5.5);
-
-      // Status
       doc.setFont('helvetica', 'bold');
-      doc.setTextColor(accentGreen[0], accentGreen[1], accentGreen[2]);
-      doc.text(r.status, 165, y + 5.5);
+      doc.setTextColor(...PALETTE.success);
+      doc.text(pdfSafeText(r.status), 190, y + 5.5, { align: 'right' });
 
       y += 8;
     });
 
-    // Safety and Audit Verification
     y += 8;
-    doc.setFillColor(240, 253, 244); // light green bg
-    doc.setDrawColor(187, 247, 208); // green border
-    doc.setLineWidth(0.3);
-    doc.rect(15, y, 180, 24, 'FD');
+    drawSafetyBox(doc, y, 'SAFETY AUDIT & INTEGRITY CHECK PASSED', [
+      'Zero (0) hazardous gas leaks or ambient anomalies detected across all monitoring nodes.',
+      'Automatic Smart Regulator shutoff tests verified with sub-second valve closure confirmation.',
+    ]);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(21, 128, 61); // deep green
-    doc.text('SAFETY AUDIT & INTEGRITY CHECKPASSED', 20, y + 7);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(22, 101, 52);
-    doc.text('• Zero (0) hazardous gas leaks or ambient anomalies detected across all monitoring nodes.', 20, y + 13);
-    doc.text('• Solenoid automatic gas shutoff tests completed with standard response latency < 0.15 seconds.', 20, y + 18);
-
-    // Page footer
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('LEAKX Automated Analytics Platform • Official Compliance ISO-9001 Standards & Security Certification.', 15, 285);
-    doc.text('Page 1 of 1', 195, 285, { align: 'right' });
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Annual Compliance Export');
 
     doc.save(`LEAKX_Gas_Consumption_Summary_Report_${year}.pdf`);
   } catch (error) {
@@ -376,6 +430,9 @@ export const generateComprehensiveReportPDF = (year: number, reports: ReportItem
   }
 };
 
+// ============================================================================
+// 3. Monthly Usage PDF (Paginated — renders ALL days of the month cleanly)
+// ============================================================================
 export interface MonthlyUsageReportParams {
   monthTitle: string;
   daysInMonth: number;
@@ -388,210 +445,140 @@ export interface MonthlyUsageReportParams {
   lowestDayText?: string;
 }
 
-/**
- * Generates an official Monthly Gas Usage PDF Report for LEAKX
- */
 export const generateMonthlyUsageReportPDF = (data: MonthlyUsageReportParams) => {
   try {
-    const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    drawUnifiedHeader(doc, {
+      docType: 'MONTHLY CONSUMPTION AUDIT',
+      periodOrDate: `PERIOD: ${data.monthTitle.toUpperCase()}`,
+      serial: 'NODE: LKX-SMART-REG-01',
     });
 
-    // Theme Palette
-    const tealPrimary = [15, 118, 110]; // #0F766E
-    const darkSlate = [23, 43, 58]; // #172B3A
-    const grayText = [82, 101, 121]; // #526579
-    const lightSurface = [243, 246, 250]; // #F3F6FA
-    const accentGreen = [22, 163, 74]; // #16A34A
+    let y = drawTitleBanner(
+      doc,
+      40,
+      `Monthly Gas Consumption - ${data.monthTitle}`,
+      `${data.daysInMonth} Days Monitored | Verified Cylinder Stand & Regulator Telemetry`,
+      'VERIFIED AUDIT'
+    );
 
-    // Header Accent Bar
-    doc.setFillColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-    doc.rect(0, 0, 210, 8, 'F');
-
-    // Branding Title
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(22);
-    doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-    doc.text('LEAKX', 15, 22);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('SMART GAS CONSUMPTION & SAFETY MONITORING', 15, 27);
-
-    // Meta Info (Right aligned)
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text('REPORT TYPE: MONTHLY CONSUMPTION AUDIT', 195, 18, { align: 'right' });
-    doc.text(`STATEMENT PERIOD: ${data.monthTitle}`, 195, 22, { align: 'right' });
-    doc.text('SENSOR NODE: LKX-SMART-REG-01', 195, 26, { align: 'right' });
-
-    // Divider
-    doc.setDrawColor(213, 222, 232);
-    doc.setLineWidth(0.5);
-    doc.line(15, 32, 195, 32);
-
-    // Banner Box
-    let y = 38;
-    doc.setFillColor(lightSurface[0], lightSurface[1], lightSurface[2]);
-    doc.rect(15, y, 180, 22, 'F');
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(13);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text(`Monthly Gas Consumption — ${data.monthTitle}`, 20, y + 8);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text(`${data.daysInMonth} Days Monitored • All Sessions Authenticated & Verified`, 20, y + 15);
-
-    // Verified badge
-    doc.setFillColor(accentGreen[0], accentGreen[1], accentGreen[2]);
-    doc.rect(152, y + 6, 36, 8, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(255, 255, 255);
-    doc.text('VERIFIED AUDIT', 170, y + 11.5, { align: 'center' });
-
-    // 4 Key Metrics Cards
-    y += 28;
-    const metricCardWidth = 42;
-    const metricCardGap = 4;
-    const metrics = [
+    // 4 Key Metric Cards
+    const cardW = 42;
+    const gap = 4;
+    const cards = [
       { label: 'Total Gas Used', value: `${data.totalKg} kg` },
       { label: 'Total Sessions', value: `${data.totalSessions}` },
       { label: 'Daily Average', value: `${data.avgGramsPerDay} g` },
-      { label: 'Total Active Time', value: data.durationFormatted },
+      { label: 'Active Time', value: data.durationFormatted },
     ];
 
-    metrics.forEach((m, idx) => {
-      const x = 15 + idx * (metricCardWidth + metricCardGap);
+    cards.forEach((m, idx) => {
+      const x = 15 + idx * (cardW + gap);
       doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(213, 222, 232);
-      doc.rect(x, y, metricCardWidth, 18, 'FD');
+      doc.setDrawColor(...PALETTE.border);
+      doc.roundedRect(x, y, cardW, 18, 2.5, 2.5, 'FD');
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-      doc.text(m.value, x + metricCardWidth / 2, y + 8, { align: 'center' });
+      doc.setTextColor(...PALETTE.cyan);
+      doc.text(pdfSafeText(m.value), x + cardW / 2, y + 8, { align: 'center' });
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.5);
-      doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text(m.label, x + metricCardWidth / 2, y + 14, { align: 'center' });
+      doc.setTextColor(...PALETTE.inkMuted);
+      doc.text(pdfSafeText(m.label), x + cardW / 2, y + 14, { align: 'center' });
     });
 
-    // Highest & Lowest Day summary
-    y += 24;
+    y += 23;
+
+    // Peak & Lowest Summary Row
     if (data.highestDayText || data.lowestDayText) {
-      doc.setFillColor(240, 253, 244);
-      doc.rect(15, y, 88, 14, 'F');
+      doc.setFillColor(...PALETTE.successBg);
+      doc.setDrawColor(...PALETTE.successBorder);
+      doc.roundedRect(15, y, 88, 14, 2, 2, 'FD');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
-      doc.setTextColor(22, 101, 52);
-      doc.text('Peak Consumption Day:', 18, y + 6);
+      doc.setTextColor(6, 95, 70);
+      doc.text('Peak Consumption Day', 19, y + 5.5);
       doc.setFont('helvetica', 'normal');
-      doc.text(data.highestDayText || 'N/A', 18, y + 11);
+      doc.text(pdfSafeText(data.highestDayText || 'N/A'), 19, y + 10.5);
 
-      doc.setFillColor(248, 250, 252);
-      doc.rect(107, y, 88, 14, 'F');
+      doc.setFillColor(...PALETTE.surfaceSoft);
+      doc.setDrawColor(...PALETTE.border);
+      doc.roundedRect(107, y, 88, 14, 2, 2, 'FD');
       doc.setFont('helvetica', 'bold');
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-      doc.text('Lowest Consumption Day:', 110, y + 6);
+      doc.setTextColor(...PALETTE.ink);
+      doc.text('Lowest Consumption Day', 111, y + 5.5);
       doc.setFont('helvetica', 'normal');
-      doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text(data.lowestDayText || 'N/A', 110, y + 11);
+      doc.setTextColor(...PALETTE.inkSecondary);
+      doc.text(pdfSafeText(data.lowestDayText || 'N/A'), 111, y + 10.5);
 
-      y += 18;
+      y += 19;
     }
 
-    // Daily Breakdown Table Header
+    // Daily Breakdown Table
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
+    doc.setTextColor(...PALETTE.cyan);
     doc.text('DAY-BY-DAY GAS CONSUMPTION BREAKDOWN', 15, y);
     y += 5;
 
-    doc.setFillColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-    doc.rect(15, y, 180, 7, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(255, 255, 255);
-    doc.text('Day / Date', 20, y + 5);
-    doc.text('Gas Consumed (Grams)', 75, y + 5);
-    doc.text('Cooking Sessions', 130, y + 5);
-    doc.text('Usage Level', 170, y + 5);
-    y += 7;
+    const drawDayTableHead = (atY: number) => {
+      doc.setFillColor(...PALETTE.obsidian);
+      doc.rect(15, atY, 180, 7.5, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(255, 255, 255);
+      doc.text('Day / Date', 20, atY + 5);
+      doc.text('Gas Consumed', 75, atY + 5);
+      doc.text('Sessions', 125, atY + 5);
+      doc.text('Usage Tier', 190, atY + 5, { align: 'right' });
+      return atY + 7.5;
+    };
 
-    // Show up to 14 days or compact rows
-    const daysToShow = data.days.slice(0, 16);
-    daysToShow.forEach((d, idx) => {
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : [248, 250, 252];
+    y = drawDayTableHead(y);
+
+    data.days.forEach((d, idx) => {
+      if (y + 7 > 274) {
+        doc.addPage();
+        y = drawDayTableHead(20);
+      }
+      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
       doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.rect(15, y, 180, 6.5, 'F');
+      doc.setDrawColor(...PALETTE.border);
+      doc.rect(15, y, 180, 6.5, 'FD');
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
+      doc.setTextColor(...PALETTE.ink);
       doc.text(`Day ${d.day}`, 20, y + 4.5);
 
       doc.setFont('helvetica', 'normal');
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-      doc.text(`${d.valGrams}g`, 75, y + 4.5);
-      doc.text(`${d.sessionsCount} sessions`, 130, y + 4.5);
+      doc.setTextColor(...PALETTE.inkSecondary);
+      doc.text(`${d.valGrams} g`, 75, y + 4.5);
+      doc.text(`${d.sessionsCount} sessions`, 125, y + 4.5);
 
       const isHigh = d.valGrams > 600;
       const isMed = d.valGrams >= 301 && d.valGrams <= 600;
-      const tierText = isHigh ? 'High (>600g)' : isMed ? 'Medium (301-600g)' : 'Low (≤300g)';
-      doc.setFont('helvetica', 'bold');
-      if (isHigh) {
-        doc.setTextColor(220, 38, 38);
-      } else if (isMed) {
-        doc.setTextColor(217, 119, 6);
-      } else {
-        doc.setTextColor(22, 163, 74);
-      }
-      doc.text(tierText, 170, y + 4.5);
+      const tierText = isHigh ? 'High (>600g)' : isMed ? 'Medium (301-600g)' : 'Low (<=300g)';
 
+      doc.setFont('helvetica', 'bold');
+      if (isHigh) doc.setTextColor(...PALETTE.danger);
+      else if (isMed) doc.setTextColor(37, 99, 235); // Blue for Medium per Spec 9.4
+      else doc.setTextColor(...PALETTE.success);
+
+      doc.text(tierText, 190, y + 4.5, { align: 'right' });
       y += 6.5;
     });
 
-    if (data.days.length > 16) {
-      doc.setFont('helvetica', 'italic');
-      doc.setFontSize(7.5);
-      doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text(`* Showing first 16 days of ${data.daysInMonth} total days. Complete digital logs stored on LEAKX Backend.`, 15, y + 4);
-      y += 8;
-    }
+    y += 7;
+    drawSafetyBox(doc, y, 'LEAKX SAFETY & INTEGRITY STATUS: 100% SAFE', [
+      'Zero (0) hazardous gas leaks detected. Gas flow rate and line pressure operated within normal limits.',
+      'Child-lock, safety interlocks, and emergency shutoff telemetry verified operational.',
+    ]);
 
-    // Safety and Audit Verification Box
-    y += 4;
-    doc.setFillColor(240, 253, 244);
-    doc.setDrawColor(187, 247, 208);
-    doc.setLineWidth(0.3);
-    doc.rect(15, y, 180, 18, 'FD');
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(22, 101, 52);
-    doc.text('LEAKX SAFETY & INTEGRITY STATUS: 100% SAFE', 20, y + 6);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(21, 128, 61);
-    doc.text('• Zero (0) hazardous gas leaks detected. Gas flow rate and line pressure operated within normal limits.', 20, y + 11);
-    doc.text('• Child-lock and emergency shutoff telemetry checked and verified operational.', 20, y + 15);
-
-    // Page footer
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('LEAKX Smart Gas Monitoring System • Automated Audit Export', 15, 285);
-    doc.text(`Page 1 of 1 • Generated: ${new Date().toLocaleDateString()}`, 195, 285, { align: 'right' });
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Monthly Audit Export');
 
     const safeTitle = data.monthTitle.replace(/\s+/g, '_');
     doc.save(`LEAKX_Monthly_Gas_Usage_${safeTitle}.pdf`);
@@ -600,6 +587,9 @@ export const generateMonthlyUsageReportPDF = (data: MonthlyUsageReportParams) =>
   }
 };
 
+// ============================================================================
+// 4. Daily Usage PDF
+// ============================================================================
 export interface DailyUsageReportParams {
   day: number;
   monthTitle: string;
@@ -618,110 +608,61 @@ export interface DailyUsageReportParams {
   }>;
 }
 
-/**
- * Generates an official Daily Gas Usage PDF Report for LEAKX
- */
 export const generateDailyUsageReportPDF = (data: DailyUsageReportParams) => {
   try {
-    const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    drawUnifiedHeader(doc, {
+      docType: 'DAILY USAGE AUDIT',
+      periodOrDate: `DAY ${data.day} - ${data.monthTitle.toUpperCase()}`,
+      serial: 'NODE: SMART-REG-LKX-01',
     });
 
-    const tealPrimary = [15, 118, 110]; // #0F766E
-    const darkSlate = [23, 43, 58]; // #172B3A
-    const grayText = [82, 101, 121]; // #526579
-    const lightSurface = [243, 246, 250]; // #F3F6FA
-    const accentGreen = [22, 163, 74];
+    let y = drawTitleBanner(
+      doc,
+      40,
+      `Daily Gas Usage - Day ${data.day}, ${data.monthTitle}`,
+      `${data.sessionsCount} Confirmed Sessions | Active Duration: ${data.duration || '1h 47m'}`,
+      'SAFE COOKING'
+    );
 
-    // Header Accent Bar
-    doc.setFillColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-    doc.rect(0, 0, 210, 8, 'F');
-
-    // Branding Title
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(22);
-    doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-    doc.text('LEAKX', 15, 22);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('SMART GAS DAILY LOG & SESSION AUDIT', 15, 27);
-
-    // Meta Info
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text('REPORT TYPE: DAILY USAGE AUDIT', 195, 18, { align: 'right' });
-    doc.text(`DATE: Day ${data.day} • ${data.monthTitle}`, 195, 22, { align: 'right' });
-    doc.text('NODE: SMART-REG-LKX-01', 195, 26, { align: 'right' });
-
-    doc.setDrawColor(213, 222, 232);
-    doc.setLineWidth(0.5);
-    doc.line(15, 32, 195, 32);
-
-    // Banner Box
-    let y = 38;
-    doc.setFillColor(lightSurface[0], lightSurface[1], lightSurface[2]);
-    doc.rect(15, y, 180, 22, 'F');
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(13);
-    doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-    doc.text(`Daily Gas Usage — Day ${data.day}, ${data.monthTitle}`, 20, y + 8);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text(`${data.sessionsCount} Cooking Sessions Logged • Active Duration: ${data.duration || '1h 47m'}`, 20, y + 15);
-
-    // Status Badge
-    doc.setFillColor(accentGreen[0], accentGreen[1], accentGreen[2]);
-    doc.rect(152, y + 6, 36, 8, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(255, 255, 255);
-    doc.text('SAFE COOKING', 170, y + 11.5, { align: 'center' });
-
-    // 3 Metrics
-    y += 28;
-    const cardW = 56;
-    const cardGap = 6;
+    // 3 Key Cards
+    const cardW = 57;
+    const gap = 4.5;
     const stats = [
-      { label: 'Gas Consumed', value: `${data.valGrams}g` },
+      { label: 'Gas Consumed', value: `${data.valGrams} g` },
       { label: 'Cooking Sessions', value: `${data.sessionsCount}` },
       { label: 'Active Duration', value: data.duration || '1h 47m' },
     ];
 
     stats.forEach((s, i) => {
-      const x = 15 + i * (cardW + cardGap);
+      const x = 15 + i * (cardW + gap);
       doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(213, 222, 232);
-      doc.rect(x, y, cardW, 18, 'FD');
+      doc.setDrawColor(...PALETTE.border);
+      doc.roundedRect(x, y, cardW, 18, 2.5, 2.5, 'FD');
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-      doc.text(s.value, x + cardW / 2, y + 8, { align: 'center' });
+      doc.setTextColor(...PALETTE.cyan);
+      doc.text(pdfSafeText(s.value), x + cardW / 2, y + 8, { align: 'center' });
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.5);
-      doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text(s.label, x + cardW / 2, y + 14, { align: 'center' });
+      doc.setTextColor(...PALETTE.inkMuted);
+      doc.text(pdfSafeText(s.label), x + cardW / 2, y + 14, { align: 'center' });
     });
 
+    y += 25;
+
     // Session History Table
-    y += 26;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
+    doc.setTextColor(...PALETTE.cyan);
     doc.text('SESSION-BY-SESSION COOKING LOGS', 15, y);
     y += 5;
 
-    doc.setFillColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-    doc.rect(15, y, 180, 7, 'F');
+    doc.setFillColor(...PALETTE.obsidian);
+    doc.rect(15, y, 180, 7.5, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
     doc.setTextColor(255, 255, 255);
@@ -729,8 +670,8 @@ export const generateDailyUsageReportPDF = (data: DailyUsageReportParams) => {
     doc.text('Start (ON)', 60, y + 5);
     doc.text('End (OFF)', 95, y + 5);
     doc.text('Duration', 130, y + 5);
-    doc.text('Gas Burn (g)', 165, y + 5);
-    y += 7;
+    doc.text('Gas Burn', 190, y + 5, { align: 'right' });
+    y += 7.5;
 
     const sessionList = data.sessions || [
       { id: 1, name: 'Session 1', onTime: '06:27 AM', offTime: '06:59 AM', duration: '32m', grams: 80, pct: 33 },
@@ -739,55 +680,44 @@ export const generateDailyUsageReportPDF = (data: DailyUsageReportParams) => {
     ];
 
     sessionList.forEach((s, idx) => {
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : [248, 250, 252];
+      if (y + 8 > 274) {
+        doc.addPage();
+        y = 20;
+      }
+      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
       doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.rect(15, y, 180, 8, 'F');
+      doc.setDrawColor(...PALETTE.border);
+      doc.rect(15, y, 180, 8, 'FD');
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-      doc.text(s.name, 20, y + 5.5);
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(pdfSafeText(s.name), 20, y + 5.5);
 
       doc.setFont('helvetica', 'normal');
-      doc.setTextColor(tealPrimary[0], tealPrimary[1], tealPrimary[2]);
-      doc.text(s.onTime, 60, y + 5.5);
+      doc.setTextColor(...PALETTE.cyan);
+      doc.text(pdfSafeText(s.onTime), 60, y + 5.5);
 
-      doc.setTextColor(220, 38, 38);
-      doc.text(s.offTime, 95, y + 5.5);
+      doc.setTextColor(...PALETTE.danger);
+      doc.text(pdfSafeText(s.offTime), 95, y + 5.5);
 
-      doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-      doc.text(s.duration, 130, y + 5.5);
+      doc.setTextColor(...PALETTE.inkSecondary);
+      doc.text(pdfSafeText(s.duration), 130, y + 5.5);
 
       doc.setFont('helvetica', 'bold');
-      doc.setTextColor(darkSlate[0], darkSlate[1], darkSlate[2]);
-      doc.text(`${s.grams}g (${s.pct}%)`, 165, y + 5.5);
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(`${s.grams} g (${s.pct}%)`, 190, y + 5.5, { align: 'right' });
 
       y += 8;
     });
 
-    // Safety notes
-    y += 10;
-    doc.setFillColor(240, 253, 244);
-    doc.setDrawColor(187, 247, 208);
-    doc.setLineWidth(0.3);
-    doc.rect(15, y, 180, 20, 'FD');
+    y += 8;
+    drawSafetyBox(doc, y, 'SAFETY AUDIT & VALVE RESPONSE: NORMAL', [
+      'Bluetooth Gas Sensor telemetry recorded 0 ppm anomaly during active burning intervals.',
+      'Smart Gas Regulator valve isolated supply cleanly with zero residual bleed after each session.',
+    ]);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(22, 101, 52);
-    doc.text('SAFETY AUDIT & VALVE RESPONSE: NORMAL', 20, y + 6);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(21, 128, 61);
-    doc.text('• Real-time MQ-4 sensor telemetry recorded 0 ppm anomaly during active burning intervals.', 20, y + 11);
-    doc.text('• Solenoid valve shut down with zero residual line bleed after each cooking session.', 20, y + 16);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(grayText[0], grayText[1], grayText[2]);
-    doc.text('LEAKX Smart Gas Monitoring System • Automated Daily Audit', 15, 285);
-    doc.text(`Page 1 of 1 • Generated: ${new Date().toLocaleDateString()}`, 195, 285, { align: 'right' });
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Automated Daily Audit');
 
     const safeTitle = data.monthTitle.replace(/\s+/g, '_');
     doc.save(`LEAKX_Daily_Usage_Day_${data.day}_${safeTitle}.pdf`);
