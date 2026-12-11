@@ -238,7 +238,7 @@
       "categoryType": "refill",
       "categoryLabel": "Refill",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "actionType": "refill"
     },
     {
@@ -249,7 +249,7 @@
       "categoryType": "refill",
       "categoryLabel": "Refill",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "actionType": "refill"
     },
     {
@@ -260,7 +260,7 @@
       "categoryType": "alerts",
       "categoryLabel": "Safety Alert",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "actionType": "leak_alert",
       "actionLabel": "Emergency SOS",
       "locationLabel": "Kitchen",
@@ -275,7 +275,7 @@
       "categoryType": "alerts",
       "categoryLabel": "Safety Alert",
       "time": "02 Dec, 10:30 PM",
-      "isRead": false,
+      "isRead": true,
       "actionType": "leak_alert",
       "actionLabel": "View Leak Log",
       "locationLabel": "Kitchen",
@@ -290,7 +290,7 @@
       "categoryType": "refill",
       "categoryLabel": "Refill",
       "time": "Today, 8:15 AM",
-      "isRead": false,
+      "isRead": true,
       "actionType": "refill",
       "actionLabel": "Open Refill Centre"
     },
