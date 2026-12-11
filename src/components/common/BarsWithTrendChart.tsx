@@ -95,10 +95,10 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
 
   return (
     <div className="space-y-3" onMouseLeave={() => setHoveredId(null)}>
-      {/* Top Interactive Bar: Active Summary + Mode Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-[#08111E] text-white shadow-sm">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 min-w-0">
+      {/* Top Interactive Bar: Row 1 (Title + Mode Toggle) & Row 2 (Metrics Strip — zero overlap) */}
+      <div className="px-3.5 py-3 rounded-2xl bg-[#08111E] text-white shadow-sm space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <span className="w-2 h-2 rounded-full bg-[#22D3EE] shrink-0 animate-pulse" />
             <span className="font-display text-xs font-semibold text-cyan-200 truncate">
               {hoveredId !== null
@@ -106,59 +106,60 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                 : activeSummaryTitle || `Selected: ${activePoint.label}`}
             </span>
           </div>
-          <div className="flex items-center gap-2 mt-0.5">
-            <span className="font-mono-tech text-sm font-bold text-white">
-              {activePoint.unitLabel}
-            </span>
-            {activePoint.secondaryLabel && (
-              <span className="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-cyan-200">
-                {activePoint.secondaryLabel}
-              </span>
-            )}
-            <span
-              className={`font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                deltaPct > 0
-                  ? 'bg-amber-400/20 text-amber-200'
-                  : 'bg-emerald-400/20 text-emerald-200'
-              }`}
-            >
-              {deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`} vs avg
-            </span>
-          </div>
+
+          {allowModeToggle && (
+            <div className="flex items-center gap-0.5 bg-white/10 p-0.5 rounded-full shrink-0">
+              {(
+                [
+                  { id: 'both', label: 'Both' },
+                  { id: 'bars', label: 'Bars' },
+                  { id: 'trend', label: 'Trend' },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setViewMode(m.id)}
+                  className={`px-2 py-1 rounded-full font-display text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    viewMode === m.id
+                      ? 'bg-[#0891B2] text-white'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {allowModeToggle && (
-          <div className="flex items-center gap-1 bg-white/10 p-0.5 rounded-full shrink-0">
-            {(
-              [
-                { id: 'both', label: 'Both' },
-                { id: 'bars', label: 'Bars' },
-                { id: 'trend', label: 'Trend' },
-              ] as const
-            ).map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setViewMode(m.id)}
-                className={`px-2 py-1 rounded-full font-display text-[10px] font-bold transition-colors cursor-pointer ${
-                  viewMode === m.id
-                    ? 'bg-[#0891B2] text-white'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-white/10">
+          <span className="font-mono-tech text-sm font-bold text-white whitespace-nowrap">
+            {activePoint.unitLabel}
+          </span>
+          {activePoint.secondaryLabel && (
+            <span className="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 whitespace-nowrap">
+              {activePoint.secondaryLabel}
+            </span>
+          )}
+          <span
+            className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
+              deltaPct > 0
+                ? 'bg-amber-400/20 text-amber-200'
+                : 'bg-emerald-400/20 text-emerald-200'
+            }`}
+          >
+            {deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`} vs avg
+          </span>
+        </div>
       </div>
 
       {/* Main Plot Canvas */}
-      <div className="lx-card-inset p-3 relative">
+      <div className="lx-card-inset p-3 relative overflow-hidden">
         <div className="flex gap-2">
           {/* Y-Axis Scale */}
           <div
-            className={`flex flex-col justify-between text-[9px] font-mono-tech text-[#64748B] pb-6 shrink-0 ${heightClass}`}
+            className={`flex flex-col justify-between text-[9px] font-mono-tech text-[#64748B] pt-7 pb-6 shrink-0 ${heightClass}`}
           >
             <span>{maxVal}{unitSuffix}</span>
             <span>{midVal}{unitSuffix}</span>
@@ -167,39 +168,40 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
 
           {/* Interactive Plot Area */}
           <div className="flex-1 min-w-0 relative">
-            <div className={`relative w-full ${heightClass} pb-6`}>
+            <div className={`relative w-full ${heightClass} pt-7 pb-6`}>
               {/* Horizontal Dashed Gridlines */}
-              <div className="absolute inset-x-0 top-1.5 bottom-6 flex flex-col justify-between pointer-events-none">
+              <div className="absolute inset-x-0 top-7 bottom-6 flex flex-col justify-between pointer-events-none">
                 <div className="border-b border-dashed border-slate-300/70 w-full" />
                 <div className="border-b border-dashed border-slate-300/70 w-full" />
                 <div className="border-b border-slate-300 w-full" />
               </div>
 
-              {/* Floating Cursor Guideline + Hover Callout */}
+              {/* Floating Cursor Guideline + Hover Callout (contained cleanly inside pt-7 headroom) */}
               {hoveredId !== null && (
                 <>
                   <div
-                    className="absolute top-1 bottom-6 w-px border-l border-dashed border-[#0891B2]/70 pointer-events-none z-10 transition-all duration-100"
+                    className="absolute top-7 bottom-6 w-px border-l border-dashed border-[#0891B2]/75 pointer-events-none z-10 transition-all duration-100"
                     style={{ left: `${((activeIdx + 0.5) / n) * 100}%` }}
                   />
                   <div
-                    className="absolute -top-2 -translate-x-1/2 -translate-y-full bg-[#08111E] text-white px-2.5 py-1 rounded-xl shadow-lg border border-cyan-400/30 pointer-events-none z-40 whitespace-nowrap"
+                    className="absolute top-0 -translate-x-1/2 bg-[#08111E] text-white px-2.5 py-0.5 rounded-full shadow-md border border-cyan-400/35 pointer-events-none z-40 whitespace-nowrap flex items-center gap-1.5"
                     style={{
                       left: `${Math.min(Math.max(((activeIdx + 0.5) / n) * 100, 18), 82)}%`,
                     }}
                   >
-                    <p className="font-display text-[9px] text-cyan-200 font-semibold leading-none">
+                    <span className="font-display text-[9px] text-cyan-200 font-bold">
                       {activePoint.label}
-                    </p>
-                    <p className="font-mono-tech text-[11px] font-bold text-white leading-tight mt-0.5">
+                    </span>
+                    <span className="text-white/40 text-[9px]">•</span>
+                    <span className="font-mono-tech text-[10px] font-bold text-white">
                       {activePoint.unitLabel}
-                    </p>
+                    </span>
                   </div>
                 </>
               )}
 
               {/* Interactive Bar Hit Columns */}
-              <div className="relative z-10 w-full h-full flex items-end justify-between pt-1.5">
+              <div className="relative z-10 w-full h-full flex items-end justify-between">
                 {points.map((pt) => {
                   const pct = Math.max(8, Math.min(100, Math.round((pt.value / maxVal) * 100)));
                   const isActive = pt.id === activePoint.id;
@@ -235,7 +237,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                 <svg
                   viewBox="0 0 1000 100"
                   preserveAspectRatio="none"
-                  className="absolute inset-x-0 top-0 bottom-6 w-full h-[calc(100%-1.5rem)] pointer-events-none z-20 overflow-visible"
+                  className="absolute inset-x-0 top-7 bottom-6 w-full h-[calc(100%-3.25rem)] pointer-events-none z-20 overflow-visible"
                 >
                   <defs>
                     <linearGradient id="lxTrendFill" x1="0" y1="0" x2="0" y2="1">
@@ -258,7 +260,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
 
               {/* Crisp Non-Distorted Trend Dots */}
               {showLine && (
-                <div className="absolute inset-x-0 top-0 bottom-6 z-30 pointer-events-none">
+                <div className="absolute inset-x-0 top-7 bottom-6 z-30 pointer-events-none">
                   {coords.map((c, idx) => {
                     const isActive = points[idx].id === activePoint.id;
                     return (
@@ -279,12 +281,13 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                 </div>
               )}
 
-              {/* Non-Truncating X-Axis Tick Labels */}
+              {/* Non-Colliding, Non-Truncating X-Axis Tick Labels */}
               <div className="absolute inset-x-0 bottom-0 h-5 pointer-events-none">
                 {points.map((pt, idx) => {
                   const isActive = pt.id === activePoint.id;
+                  const nearActive = n > 12 && !isActive && Math.abs(idx - activeIdx) <= 1;
                   const showTick =
-                    n <= 12 || idx === 0 || idx === n - 1 || idx % 4 === 0 || isActive;
+                    !nearActive && (n <= 12 || idx === 0 || idx === n - 1 || idx % 4 === 0 || isActive);
                   if (!showTick) return null;
                   return (
                     <span
