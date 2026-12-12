@@ -127,7 +127,10 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-10T14:10:47.741Z"
+      "lastValidReadingAt": "2026-12-12T17:25:18.574Z",
+      "positionX": 0,
+      "positionY": 0,
+      "lastMoveDirection": "CENTER"
     }
   },
   "nightMode": {
@@ -359,6 +362,70 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxkoqxym",
+      "timestamp": "2026-12-12T17:25:18.574Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxkoqxtd",
+      "timestamp": "2026-12-12T17:25:18.385Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
+    {
+      "id": "aud-mxkok30r",
+      "timestamp": "2026-12-12T17:19:58.539Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved CENTER -> Position (0, 0)."
+    },
+    {
+      "id": "aud-mxkok30m",
+      "timestamp": "2026-12-12T17:19:58.534Z",
+      "actor": "User",
+      "action": "SENSOR_POWER",
+      "result": "CONFIRMED",
+      "details": "Bluetooth Gas Sensor turned ON."
+    },
+    {
+      "id": "aud-mxkok30e",
+      "timestamp": "2026-12-12T17:19:58.526Z",
+      "actor": "User",
+      "action": "SENSOR_POWER",
+      "result": "CONFIRMED",
+      "details": "Bluetooth Gas Sensor turned OFF."
+    },
+    {
+      "id": "aud-mxkok309",
+      "timestamp": "2026-12-12T17:19:58.521Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxkok300",
+      "timestamp": "2026-12-12T17:19:58.512Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
+    {
+      "id": "aud-mxkok2zn",
+      "timestamp": "2026-12-12T17:19:58.499Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (0, 10)."
+    },
     {
       "id": "aud-mxigkyfk",
       "timestamp": "2026-12-11T04:01:09.968Z",
