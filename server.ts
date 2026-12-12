@@ -101,6 +101,9 @@ interface DbState {
       batteryPercent: number;
       connectionState: 'Connected' | 'Disconnected' | 'Unavailable';
       isOn: boolean;
+      positionX?: number;
+      positionY?: number;
+      lastMoveDirection?: 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'CENTER';
       lastValidReadingAt: string;
     };
   };
@@ -317,6 +320,9 @@ function createInitialDb(): DbState {
         batteryPercent: 91,
         connectionState: 'Connected',
         isOn: true,
+        positionX: 0,
+        positionY: 0,
+        lastMoveDirection: 'CENTER',
         lastValidReadingAt: nowIso,
       },
     },
@@ -506,15 +512,50 @@ function computeTelemetryResponse() {
   }
 
   const isValveOpen = telemetry.regulator.valveState === 'Open';
+  const gasConsumedKg = Number(Math.max(0, telemetry.ratedFillKg - remainingLpgKg).toFixed(2));
+  const daysRunning = Math.max(1, telemetry.dataBasisDays || 14);
+
+  const healthIssues: string[] = [];
+  if (
+    telemetry.regulator.batteryPercent <= 15 ||
+    telemetry.regulator.connections.internet === 'Unavailable' ||
+    telemetry.regulator.valveState === 'Unknown'
+  ) {
+    healthIssues.push('Smart Gas Regulator needs attention');
+  }
+  if (
+    !telemetry.sensor.isOn ||
+    telemetry.sensor.sensorState === 'Offline' ||
+    telemetry.sensor.bluetoothStatus !== 'Connected' ||
+    telemetry.sensor.batteryPercent <= 15 ||
+    telemetry.sensor.leakageDetected
+  ) {
+    healthIssues.push(
+      telemetry.sensor.leakageDetected
+        ? 'Bluetooth Gas Sensor detected active LPG leak'
+        : 'Bluetooth Gas Sensor is offline or disconnected'
+    );
+  }
+  if (
+    !telemetry.cylinderStand.isOn ||
+    telemetry.cylinderStand.connectionState !== 'Connected' ||
+    telemetry.cylinderStand.batteryPercent <= 15
+  ) {
+    healthIssues.push('Smart Cylinder Stand is powered off or disconnected');
+  }
+
+  const healthStatus: 'Normal' | 'Abnormal' = healthIssues.length > 0 ? 'Abnormal' : 'Normal';
   const status: 'Normal' | 'Warning' | 'Critical' = telemetry.sensor.leakageDetected
     ? 'Critical'
-    : remainingLpgPercent <= 20
+    : healthStatus === 'Abnormal' || remainingLpgPercent <= 20
       ? 'Warning'
       : 'Normal';
 
   return {
     gasRemainingPercent: remainingLpgPercent,
     gasRemainingKg: remainingLpgKg,
+    gasConsumedKg,
+    daysRunning,
     measuredTotalWeightKg: telemetry.measuredTotalWeightKg,
     configuredTareWeightKg: telemetry.configuredTareWeightKg,
     ratedFillKg: telemetry.ratedFillKg,
@@ -541,6 +582,8 @@ function computeTelemetryResponse() {
     nightModeStart: db.nightMode.startTime,
     nightModeEnd: db.nightMode.endTime,
     status,
+    healthStatus,
+    healthIssues,
     connections: telemetry.regulator.connections,
     regulator: telemetry.regulator,
     sensor: telemetry.sensor,
@@ -553,6 +596,9 @@ function computeTelemetryResponse() {
       batteryPercent: telemetry.cylinderStand.batteryPercent,
       connectionState: telemetry.cylinderStand.connectionState,
       isOn: telemetry.cylinderStand.isOn,
+      positionX: telemetry.cylinderStand.positionX ?? 0,
+      positionY: telemetry.cylinderStand.positionY ?? 0,
+      lastMoveDirection: telemetry.cylinderStand.lastMoveDirection ?? 'CENTER',
       lastValidReadingAt: telemetry.cylinderStand.lastValidReadingAt,
       isStale: false,
     },
@@ -823,6 +869,76 @@ app.post('/api/control/valve', (req, res) => {
   return res.json({
     success: true,
     commandState: 'confirmed',
+    telemetry: computeTelemetryResponse(),
+  });
+});
+
+// Device Power & Cylinder Stand Positioning Controls
+app.post('/api/control/device', (req, res) => {
+  const { action, enabled, direction, actor = 'User' } = req.body || {};
+  const { telemetry } = db;
+  let details = '';
+
+  if (action === 'STAND_POWER') {
+    const nextOn = typeof enabled === 'boolean' ? enabled : !telemetry.cylinderStand.isOn;
+    telemetry.cylinderStand.isOn = nextOn;
+    telemetry.cylinderStand.connectionState = nextOn ? 'Connected' : 'Disconnected';
+    telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
+    details = `Smart Cylinder Stand powered ${nextOn ? 'ON' : 'OFF'}.`;
+  } else if (action === 'STAND_MOVE') {
+    if (!telemetry.cylinderStand.isOn) {
+      return res.status(409).json({
+        success: false,
+        error: 'Turn ON Smart Cylinder Stand power before adjusting position.',
+        telemetry: computeTelemetryResponse(),
+      });
+    }
+    const dir = String(direction || 'CENTER').toUpperCase() as 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'CENTER';
+    let x = telemetry.cylinderStand.positionX ?? 0;
+    let y = telemetry.cylinderStand.positionY ?? 0;
+    const step = 10;
+    if (dir === 'UP') y = Math.min(100, y + step);
+    else if (dir === 'DOWN') y = Math.max(-100, y - step);
+    else if (dir === 'RIGHT') x = Math.min(100, x + step);
+    else if (dir === 'LEFT') x = Math.max(-100, x - step);
+    else if (dir === 'CENTER') {
+      x = 0;
+      y = 0;
+    } else {
+      return res.status(400).json({ error: 'Invalid direction.' });
+    }
+    telemetry.cylinderStand.positionX = x;
+    telemetry.cylinderStand.positionY = y;
+    telemetry.cylinderStand.lastMoveDirection = dir;
+    telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
+    details = `Cylinder Stand moved ${dir} -> Position (${x}, ${y}).`;
+  } else if (action === 'SENSOR_POWER') {
+    const nextOn = typeof enabled === 'boolean' ? enabled : !telemetry.sensor.isOn;
+    telemetry.sensor.isOn = nextOn;
+    telemetry.sensor.sensorState = nextOn
+      ? telemetry.sensor.leakageDetected
+        ? 'Leak Detected'
+        : 'Monitoring'
+      : 'Offline';
+    telemetry.sensor.bluetoothStatus = nextOn ? 'Connected' : 'Disconnected';
+    telemetry.regulator.connections.bluetooth = nextOn ? 'Connected' : 'Disconnected';
+    details = `Bluetooth Gas Sensor turned ${nextOn ? 'ON' : 'OFF'}.`;
+  } else {
+    return res.status(400).json({ error: 'Invalid device control action.' });
+  }
+
+  db.auditLog.unshift({
+    id: `aud-${Date.now().toString(36)}`,
+    timestamp: new Date().toISOString(),
+    actor,
+    action: String(action),
+    result: 'CONFIRMED',
+    details,
+  });
+  saveDb(db);
+  return res.json({
+    success: true,
+    details,
     telemetry: computeTelemetryResponse(),
   });
 });

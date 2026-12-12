@@ -279,6 +279,49 @@ section::-webkit-scrollbar {
   }
 }
 
+@keyframes lxScreenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes lxModalBackdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes lxModalPanel {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.lx-screen-enter {
+  animation: lxScreenEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lx-modal-backdrop {
+  animation: lxModalBackdrop 180ms ease-out both;
+}
+
+.lx-modal-panel {
+  animation: lxModalPanel 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-leakx-rotate {
   animation: leakxSlowRotate 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
@@ -295,7 +338,10 @@ section::-webkit-scrollbar {
 @media (prefers-reduced-motion: reduce) {
   .animate-leakx-rotate,
   .animate-leakx-signal,
-  .animate-leakx-float {
+  .animate-leakx-float,
+  .lx-screen-enter,
+  .lx-modal-backdrop,
+  .lx-modal-panel {
     animation: none !important;
   }
 }

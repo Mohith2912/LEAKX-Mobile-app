@@ -203,13 +203,16 @@ export default function App() {
     setCurrentScreen(screen);
   };
 
-  // Every screen except full-bleed light Welcome/Onboarding uses the unified #08111E dark header
-  const isDarkScreen = !['welcome', 'onboarding'].includes(currentScreen);
+  // Every screen except light Onboarding uses the obsidian #08111E frame base so Splash -> Welcome blends seamlessly
+  const isDarkScreen = currentScreen !== 'onboarding';
 
   // Bottom Navigation visibility
   const showBottomNav = [
     'dashboard',
     'usage',
+    'usage-monthly-breakdown',
+    'usage-distribution-detail',
+    'usage-detailed-report',
     'analytics',
     'cylinder-refill',
     'profile',
@@ -231,8 +234,11 @@ export default function App() {
       statusTheme={isDarkScreen ? 'dark' : 'light'}
     >
       <div className="flex-1 min-h-0 flex flex-col w-full h-full overflow-hidden relative">
-        {/* Screen Routing */}
-        <div className="flex-1 min-h-0 w-full h-full overflow-hidden relative flex flex-col">
+        {/* Screen Routing with subtle enter transition */}
+        <div
+          key={currentScreen}
+          className="flex-1 min-h-0 w-full h-full overflow-hidden relative flex flex-col lx-screen-enter"
+        >
           {currentScreen === 'splash' && (
             <SplashScreen onFinish={handleSplashFinish} />
           )}
@@ -367,6 +373,7 @@ export default function App() {
 
           {currentScreen === 'app-permissions' && (
             <AppPermissionsScreen
+              onBack={() => setCurrentScreen('login')}
               onContinue={() => setCurrentScreen('device-scanning')}
             />
           )}

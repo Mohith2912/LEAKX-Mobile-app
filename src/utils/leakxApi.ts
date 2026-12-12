@@ -66,6 +66,17 @@ export const leakxApi = {
       body: JSON.stringify({ action, actor }),
     }),
 
+  controlDevice: (payload: {
+    action: 'STAND_POWER' | 'STAND_MOVE' | 'SENSOR_POWER';
+    enabled?: boolean;
+    direction?: 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'CENTER';
+    actor?: string;
+  }) =>
+    request<{ success: boolean; details?: string; telemetry: DeviceStatus }>('/api/control/device', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
   triggerLeakTest: (active: boolean, severity: 'Low' | 'Medium' | 'High' = 'High') =>
     request<{ success: boolean; telemetry: DeviceStatus }>('/api/telemetry/leak-test', {
       method: 'POST',

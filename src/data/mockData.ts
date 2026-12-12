@@ -3,6 +3,8 @@ import { DeviceStatus, LeakIncident, NotificationItem } from '../types';
 export const initialDeviceState: DeviceStatus = {
   gasRemainingPercent: 67,
   gasRemainingKg: 9.5,
+  gasConsumedKg: 4.7,
+  daysRunning: 14,
   measuredTotalWeightKg: 24.8,
   configuredTareWeightKg: 15.3,
   ratedFillKg: 14.2,
@@ -24,6 +26,8 @@ export const initialDeviceState: DeviceStatus = {
   nightModeStart: '9:00 PM',
   nightModeEnd: '6:00 AM',
   status: 'Normal',
+  healthStatus: 'Normal',
+  healthIssues: [],
   connections: {
     internet: 'Connected',
     bluetooth: 'Connected',
@@ -67,6 +71,9 @@ export const initialDeviceState: DeviceStatus = {
     batteryPercent: 91,
     connectionState: 'Connected',
     isOn: true,
+    positionX: 0,
+    positionY: 0,
+    lastMoveDirection: 'CENTER',
     lastValidReadingAt: new Date().toISOString(),
     isStale: false,
   },

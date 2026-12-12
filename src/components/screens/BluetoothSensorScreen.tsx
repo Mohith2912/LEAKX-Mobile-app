@@ -62,6 +62,22 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
     }
   };
 
+  const handleToggleSensorPower = async (enabled: boolean) => {
+    setIsTesting(true);
+    setErrorMsg(null);
+    setStatusMessage(null);
+    try {
+      const res = await leakxApi.controlDevice({ action: 'SENSOR_POWER', enabled, actor: 'User' });
+      setTelemetry(res.telemetry);
+      onTelemetryUpdate?.(res.telemetry);
+      setStatusMessage(enabled ? 'Bluetooth Gas Sensor powered ON.' : 'Bluetooth Gas Sensor powered OFF.');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to toggle sensor power');
+    } finally {
+      setIsTesting(false);
+    }
+  };
+
   const getBluetoothBadge = (status: ConnectionState) => {
     switch (status) {
       case 'Connected':
@@ -182,25 +198,34 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
             </span>
           </div>
 
-          {/* Device Power & Bluetooth Status Row */}
+          {/* Device Power Control & Bluetooth Status Row */}
           <div className="mt-4 pt-3 border-t border-slate-200/70 grid grid-cols-2 gap-2.5">
-            <div className="lx-card-inset p-2.5 flex items-center justify-between gap-1.5 min-w-0">
+            <button
+              type="button"
+              disabled={isTesting}
+              onClick={() => handleToggleSensorPower(!sensor.isOn)}
+              className={`lx-card-inset p-2.5 flex items-center justify-between gap-1.5 min-w-0 cursor-pointer active:scale-[0.98] transition-all disabled:opacity-60 ${
+                sensor.isOn ? '!border-emerald-300/80' : '!border-red-300/80'
+              }`}
+            >
               <div className="flex items-center gap-1.5 min-w-0">
                 <Power
-                  className={`w-4 h-4 shrink-0 ${sensor.isOn ? 'text-emerald-600' : 'text-[#64748B]'}`}
+                  className={`w-4 h-4 shrink-0 ${sensor.isOn ? 'text-emerald-600' : 'text-red-600'}`}
                 />
-                <span className="font-display text-[11px] font-bold text-[#475569] truncate">Power</span>
+                <span className="font-display text-[11px] font-bold text-[#0B1526] truncate">
+                  {sensor.isOn ? 'Turn OFF' : 'Turn ON'}
+                </span>
               </div>
               <span
-                className={`font-mono-tech px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${
+                className={`font-mono-tech px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
                   sensor.isOn
-                    ? 'bg-emerald-100 text-emerald-900'
-                    : 'bg-slate-200 text-[#0B1526]'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-red-600 text-white'
                 }`}
               >
                 {sensor.isOn ? 'ON' : 'OFF'}
               </span>
-            </div>
+            </button>
 
             <div className="lx-card-inset p-2.5 flex items-center justify-between gap-1.5 min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">

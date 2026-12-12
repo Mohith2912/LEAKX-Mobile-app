@@ -10,7 +10,7 @@ import {
   Signal,
   Sliders,
   Fuel,
-  Cpu,
+  Activity,
   AlertTriangle,
   ChevronRight,
   ChevronDown,
@@ -19,8 +19,6 @@ import {
   History,
   FileText,
   Headphones,
-  Radio,
-  Scale,
   ShieldCheck,
   ShieldAlert,
   Battery,
@@ -28,6 +26,9 @@ import {
   X,
   RefreshCw,
 } from 'lucide-react';
+import smartRegulatorImg from '../../assets/images/regenerated_image_1790746925963.png';
+import cylinderStandImg from '../../assets/images/regenerated_image_1790746929204.png';
+import bluetoothSensorImg from '../../assets/images/regenerated_image_1790749358138.png';
 
 interface DashboardScreenProps {
   deviceState: DeviceStatus;
@@ -56,8 +57,64 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
 
-  const isLeakActive = deviceState.sensor?.leakageDetected || deviceState.status === 'Critical';
+  const isLeakActive = Boolean(deviceState.sensor?.leakageDetected || deviceState.status === 'Critical');
   const isLowGas = deviceState.gasRemainingPercent <= 20;
+
+  // Compute aggregate hardware health locally if backend hasn't populated it yet
+  const computedIssues: string[] = deviceState.healthIssues ? [...deviceState.healthIssues] : [];
+  if (!deviceState.healthIssues) {
+    if (
+      deviceState.regulator.batteryPercent <= 15 ||
+      deviceState.regulator.connections.internet === 'Unavailable' ||
+      deviceState.regulator.valveState === 'Unknown'
+    ) {
+      computedIssues.push('Smart Gas Regulator needs attention');
+    }
+    if (
+      !deviceState.sensor.isOn ||
+      deviceState.sensor.sensorState === 'Offline' ||
+      deviceState.sensor.bluetoothStatus !== 'Connected' ||
+      deviceState.sensor.batteryPercent <= 15 ||
+      deviceState.sensor.leakageDetected
+    ) {
+      computedIssues.push(
+        deviceState.sensor.leakageDetected
+          ? 'Bluetooth Gas Sensor detected active LPG leak'
+          : 'Bluetooth Gas Sensor is offline or disconnected'
+      );
+    }
+    if (
+      !deviceState.cylinderStand.isOn ||
+      deviceState.cylinderStand.connectionState !== 'Connected' ||
+      deviceState.cylinderStand.batteryPercent <= 15
+    ) {
+      computedIssues.push('Smart Cylinder Stand is powered off or disconnected');
+    }
+  }
+
+  const healthStatus: 'Normal' | 'Abnormal' =
+    deviceState.healthStatus || (computedIssues.length > 0 ? 'Abnormal' : 'Normal');
+  const isAbnormal = healthStatus === 'Abnormal' || isLeakActive;
+
+  const gasConsumedKg =
+    deviceState.gasConsumedKg ??
+    Number(Math.max(0, deviceState.ratedFillKg - deviceState.gasRemainingKg).toFixed(2));
+  const daysRunning = deviceState.daysRunning ?? 14;
+
+  const regulatorHealthy =
+    deviceState.regulator.batteryPercent > 15 &&
+    deviceState.regulator.connections.internet !== 'Unavailable' &&
+    deviceState.regulator.valveState !== 'Unknown';
+  const sensorHealthy =
+    deviceState.sensor.isOn &&
+    deviceState.sensor.sensorState !== 'Offline' &&
+    deviceState.sensor.bluetoothStatus === 'Connected' &&
+    deviceState.sensor.batteryPercent > 15 &&
+    !deviceState.sensor.leakageDetected;
+  const standHealthy =
+    deviceState.cylinderStand.isOn &&
+    deviceState.cylinderStand.connectionState === 'Connected' &&
+    deviceState.cylinderStand.batteryPercent > 15;
 
   const handleRefresh = async () => {
     if (!onRefreshTelemetry) return;
@@ -69,53 +126,172 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     }
   };
 
-  const renderConnectionBadge = (label: string, state: 'Connected' | 'Disconnected' | 'Unavailable', Icon: any) => {
+  const renderMiniConnection = (label: string, state: 'Connected' | 'Disconnected' | 'Unavailable', Icon: any) => {
     const isConnected = state === 'Connected';
     const isDisconnected = state === 'Disconnected';
     return (
-      <div className="lx-card w-full min-w-0 px-2.5 py-2.5 flex items-center gap-2">
-        <div
-          className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
-            isConnected
-              ? 'bg-emerald-500/15 text-emerald-700'
-              : isDisconnected
-                ? 'bg-amber-500/15 text-amber-700'
-                : 'bg-slate-200/80 text-[#64748B]'
-          }`}
-        >
-          <Icon size={14} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="font-display text-[11px] font-bold text-[#0B1526] leading-tight truncate">{label}</p>
-          <p
-            className={`font-mono-tech text-[9px] tracking-tight font-semibold leading-tight truncate ${
-              isConnected ? 'text-emerald-700' : isDisconnected ? 'text-amber-700' : 'text-[#64748B]'
-            }`}
-          >
-            {state}
-          </p>
-        </div>
-      </div>
+      <span
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors ${
+          isConnected
+            ? 'bg-emerald-400/15 border-emerald-400/30 text-emerald-200'
+            : isDisconnected
+              ? 'bg-amber-400/15 border-amber-400/30 text-amber-200'
+              : 'bg-white/10 border-white/15 text-slate-300'
+        }`}
+        title={`${label}: ${state}`}
+      >
+        <Icon size={10} className="shrink-0" />
+        <span className="truncate">{label}</span>
+      </span>
     );
   };
 
+  // Large Circular Gauge SVG geometry
+  const gaugeRadius = 58;
+  const gaugeCirc = 2 * Math.PI * gaugeRadius;
+  const gaugeOffset = gaugeCirc * (1 - Math.min(100, Math.max(0, deviceState.gasRemainingPercent)) / 100);
+  const gaugeStroke = isLeakActive ? '#EF4444' : isAbnormal || isLowGas ? '#F59E0B' : '#22C55E';
+
+  const hardwareTiles = [
+    {
+      id: 'regulator',
+      label: 'Regulator',
+      subLabel: deviceState.regulator.valveState,
+      percent: deviceState.regulator.batteryPercent,
+      healthy: regulatorHealthy,
+      img: smartRegulatorImg,
+      onClick: () => onNavigate('remote-control'),
+    },
+    {
+      id: 'sensor',
+      label: 'Gas Sensor',
+      subLabel: deviceState.sensor.isOn ? `${deviceState.sensor.ppmReading ?? 12} ppm` : 'OFF',
+      percent: deviceState.sensor.batteryPercent,
+      healthy: sensorHealthy,
+      img: bluetoothSensorImg,
+      onClick: () => onNavigate('bluetooth-sensor'),
+    },
+    {
+      id: 'stand',
+      label: 'Cyl. Stand',
+      subLabel: deviceState.cylinderStand.isOn ? `${deviceState.gasRemainingKg} kg` : 'OFF',
+      percent: deviceState.cylinderStand.batteryPercent,
+      healthy: standHealthy,
+      img: cylinderStandImg,
+      onClick: () => onNavigate('remote-control'),
+    },
+  ];
+
+  const quickAccessItems: Array<{
+    id: string;
+    title: string;
+    subtitle: string;
+    badge?: string;
+    badgeTone?: string;
+    iconBg: string;
+    cardTone: string;
+    Icon: any;
+    onClick: () => void;
+  }> = [
+    {
+      id: 'remote',
+      title: 'Remote Control',
+      subtitle: 'Valve, stand & sensor',
+      badge: deviceState.valveState,
+      badgeTone: deviceState.isValveOpen ? 'bg-emerald-200/85 text-emerald-900' : 'bg-white/90 text-[#475569]',
+      iconBg: 'bg-[#0891B2] text-white',
+      cardTone: 'from-sky-100/90 via-sky-50 to-white',
+      Icon: Sliders,
+      onClick: () => onNavigate('remote-control'),
+    },
+    {
+      id: 'monitoring',
+      title: 'Monitoring',
+      subtitle: 'Sessions & calendar',
+      badge: 'Live',
+      badgeTone: 'bg-cyan-100 text-[#0891B2]',
+      iconBg: 'bg-[#0D9488] text-white',
+      cardTone: 'from-teal-100/85 via-teal-50 to-white',
+      Icon: Activity,
+      onClick: () => onNavigate('usage'),
+    },
+    {
+      id: 'refill',
+      title: 'Cylinder Refill',
+      subtitle: deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book',
+      badge: `${deviceState.gasRemainingPercent}%`,
+      badgeTone: 'bg-white/90 text-emerald-800',
+      iconBg: 'bg-emerald-600 text-white',
+      cardTone: 'from-emerald-100/90 via-emerald-50 to-white',
+      Icon: Fuel,
+      onClick: () => onNavigate('cylinder-refill'),
+    },
+    {
+      id: 'emergency',
+      title: 'SOS Emergency',
+      subtitle: 'Cut-off & Fire 101',
+      badge: 'SOS',
+      badgeTone: 'bg-red-600 text-white',
+      iconBg: 'bg-red-600 text-white',
+      cardTone: 'from-rose-200/80 via-red-100/80 to-rose-50',
+      Icon: AlertTriangle,
+      onClick: () => onNavigate('emergency'),
+    },
+    {
+      id: 'night-mode',
+      title: 'Night Mode',
+      subtitle: deviceState.isNightModeEnabled ? 'Armed' : 'Off',
+      iconBg: 'bg-indigo-600 text-white',
+      cardTone: 'from-indigo-100/75 via-indigo-50/70 to-white',
+      Icon: Moon,
+      onClick: () => onNavigate('night-mode'),
+    },
+    {
+      id: 'leak-history',
+      title: 'Leak History',
+      subtitle: 'Event logs',
+      iconBg: 'bg-amber-600 text-white',
+      cardTone: 'from-amber-100/75 via-amber-50/70 to-white',
+      Icon: History,
+      onClick: () => onNavigate('leak-history'),
+    },
+    {
+      id: 'reports',
+      title: 'PDF Reports',
+      subtitle: 'Export usage',
+      iconBg: 'bg-[#08111E] text-white',
+      cardTone: 'from-slate-200/75 via-slate-100/70 to-white',
+      Icon: FileText,
+      onClick: () => onNavigate('reports'),
+    },
+    {
+      id: 'support',
+      title: 'Support',
+      subtitle: 'Service & help',
+      iconBg: 'bg-cyan-700 text-white',
+      cardTone: 'from-cyan-100/75 via-cyan-50/70 to-white',
+      Icon: Headphones,
+      onClick: () => onNavigate('support'),
+    },
+  ];
+
   return (
     <div className="lx-page w-full h-full min-h-0 flex flex-col select-none relative overflow-hidden">
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col">
-        {/* Obsidian-Navy Unified Header */}
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col pb-4">
+        {/* Obsidian-Navy Unified Header with Large Circular Hero Gauge */}
         <header className="lx-header relative px-4 pt-4 pb-5 shrink-0 overflow-hidden">
-          {/* Ambient Header Blobs */}
           <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
 
-          <div className="relative flex items-center justify-between gap-2 mb-4 z-10">
+          {/* Greeting Row */}
+          <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="bg-white p-1 rounded-xl shadow-sm w-10 h-10 flex items-center justify-center shrink-0">
+              <div className="bg-white p-1 rounded-xl shadow-sm w-9 h-9 flex items-center justify-center shrink-0">
                 <LeakXLogo size="sm" showText={false} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-medium text-cyan-200/85 leading-tight truncate">{greeting},</p>
-                <h1 className="font-display text-[17px] font-bold text-white tracking-tight leading-tight truncate">{userName}</h1>
+                <h1 className="font-display text-[16px] font-bold text-white tracking-tight leading-tight truncate">{userName}</h1>
               </div>
             </div>
 
@@ -124,19 +300,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={handleRefresh}
                 aria-label="Refresh telemetry"
-                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-8.5 h-8.5 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
+                <RefreshCw size={13} className={isRefreshing ? 'animate-spin' : ''} />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('notifications')}
                 aria-label="Notifications"
-                className="lx-header-btn relative w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn relative w-8.5 h-8.5 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Bell size={15} />
+                <Bell size={14} />
                 {unreadNotifsCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-red-600 text-white font-mono-tech text-[9px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-red-600 text-white font-mono-tech text-[9px] font-bold flex items-center justify-center">
                     {unreadNotifsCount}
                   </span>
                 )}
@@ -145,40 +321,67 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={() => onNavigate('settings')}
                 aria-label="Settings"
-                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-8.5 h-8.5 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Settings size={15} />
+                <Settings size={14} />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('profile')}
                 aria-label="Profile"
-                className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-8.5 h-8.5 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <User size={15} />
+                <User size={14} />
               </button>
             </div>
           </div>
+
+          {/* TOP DEVICE STATUS & CONNECTIVITY STRIP (Tappable to see all devices) */}
+          <button
+            type="button"
+            onClick={() => setIsDeviceStatusModalOpen(true)}
+            className="relative z-10 w-full mb-3 px-3 py-2 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/15 flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 ${
+                  isAbnormal
+                    ? 'bg-red-500/25 text-red-200 border border-red-400/40'
+                    : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35'
+                }`}
+              >
+                {isAbnormal ? <ShieldAlert size={11} /> : <ShieldCheck size={11} />}
+                <span>Device Status: {isAbnormal ? 'Abnormal' : 'Normal'}</span>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              {renderMiniConnection('Net', deviceState.connections.internet, Wifi)}
+              {renderMiniConnection('BLE', deviceState.connections.bluetooth, Bluetooth)}
+              {renderMiniConnection('SIM', deviceState.connections.simGsm, Signal)}
+              <ChevronRight size={13} className="text-slate-300 ml-0.5" />
+            </div>
+          </button>
 
           {/* Active Leakage Alert Banner */}
           {isLeakActive && (
             <button
               type="button"
               onClick={() => onNavigate('emergency')}
-              className="relative z-10 w-full mb-3 p-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 border border-red-300/40 text-white flex items-center justify-between gap-2 shadow-lg cursor-pointer animate-pulse"
+              className="relative z-10 w-full mb-3 p-3 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 border border-red-300/40 text-white flex items-center justify-between gap-2 shadow-lg cursor-pointer animate-pulse"
             >
               <div className="flex items-center gap-2.5 text-left min-w-0 flex-1">
-                <ShieldAlert size={20} className="shrink-0" />
+                <ShieldAlert size={18} className="shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold truncate">GAS LEAKAGE DETECTED</p>
-                  <p className="text-[11px] font-medium text-red-100 truncate">
+                  <p className="font-display text-[12px] font-bold truncate">GAS LEAKAGE DETECTED</p>
+                  <p className="text-[10px] font-medium text-red-100 truncate">
                     {deviceState.valveClosureConfirmed
                       ? 'Gas supply isolated • Valve closure confirmed'
                       : 'Tap for Emergency SOS & safety instructions'}
                   </p>
                 </div>
               </div>
-              <ChevronRight size={18} className="shrink-0" />
+              <ChevronRight size={16} className="shrink-0" />
             </button>
           )}
 
@@ -198,7 +401,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           )}
 
-          {/* Main Glassmorphic LPG Summary Card (Tappable to expand/enlarge) */}
+          {/* ENLARGED CENTERED CIRCULAR GAS DASHBOARD GAUGE */}
           <div
             role="button"
             tabIndex={0}
@@ -209,106 +412,97 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 setIsDashboardExpanded((prev) => !prev);
               }
             }}
-            className={`relative z-10 w-full surface-glass-dark rounded-[24px] p-4 cursor-pointer transition-all duration-300 ${
-              isDashboardExpanded ? 'ring-2 ring-cyan-400/60 scale-[1.01]' : ''
-            }`}
             aria-expanded={isDashboardExpanded}
+            className="relative z-10 w-full surface-glass-dark rounded-[26px] pt-4 pb-3.5 px-4 cursor-pointer transition-all duration-300"
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                  <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-display text-[10px] font-bold whitespace-nowrap ${
-                      isLeakActive
-                        ? 'bg-red-500 text-white'
-                        : isLowGas
-                          ? 'bg-amber-400 text-[#0B1526]'
-                          : 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/35'
-                    }`}
-                  >
-                    {isLeakActive ? <ShieldAlert size={11} /> : <ShieldCheck size={11} />}
-                    <span>{deviceState.status}</span>
-                  </span>
-                  <span className="font-mono-tech text-[10px] text-cyan-100/80 whitespace-nowrap">
-                    VALVE: <strong className="text-white">{deviceState.valveState.toUpperCase()}</strong>
-                  </span>
-                </div>
+            <div className="flex items-center justify-between text-[10px] font-mono-tech text-cyan-200/80 mb-1">
+              <span>VALVE: <strong className="text-white">{deviceState.valveState.toUpperCase()}</strong></span>
+              <span className="inline-flex items-center gap-1 text-cyan-200">
+                <span>{isDashboardExpanded ? 'Hide specs' : 'Tap for specs'}</span>
+                {isDashboardExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+              </span>
+            </div>
 
-                <div className="flex items-baseline gap-2.5 mt-1">
-                  <span className="font-mono-tech text-4xl font-bold tracking-tight text-white">
+            {/* Large Circular Gauge */}
+            <div className="flex flex-col items-center justify-center my-1">
+              <div className="relative w-36 h-36 flex items-center justify-center">
+                <svg className="w-36 h-36 -rotate-90" viewBox="0 0 144 144">
+                  <circle
+                    cx="72"
+                    cy="72"
+                    r={gaugeRadius}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.12)"
+                    strokeWidth="12"
+                  />
+                  <circle
+                    cx="72"
+                    cy="72"
+                    r={gaugeRadius}
+                    fill="none"
+                    stroke={gaugeStroke}
+                    strokeWidth="12"
+                    strokeLinecap="round"
+                    strokeDasharray={gaugeCirc}
+                    strokeDashoffset={gaugeOffset}
+                    style={{ transition: 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1), stroke 300ms ease' }}
+                  />
+                </svg>
+
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span className="font-mono-tech text-[34px] font-bold leading-none text-white tracking-tight">
                     {deviceState.gasRemainingPercent}%
                   </span>
-                  <span className="font-mono-tech text-sm font-semibold text-cyan-300">
-                    {deviceState.gasRemainingKg} kg
+                  <span className="text-[10px] font-medium text-slate-300 mt-1">Gas Remaining</span>
+                  <span
+                    className={`mt-1 inline-flex items-center gap-1 text-[10px] font-bold ${
+                      isAbnormal ? 'text-red-300' : 'text-emerald-300'
+                    }`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${isAbnormal ? 'bg-red-400' : 'bg-emerald-400'}`} />
+                    {isAbnormal ? 'Abnormal' : 'Normal'}
                   </span>
                 </div>
-
-                <p className="text-[11px] font-medium text-slate-300 mt-1">
-                  {deviceState.daysEstimated !== null ? (
-                    <>
-                      Est. <strong className="font-mono-tech text-white">{deviceState.daysEstimated} days</strong> left
-                      {deviceState.estimatedEmptyDate ? ` • ${deviceState.estimatedEmptyDate}` : ''}
-                    </>
-                  ) : (
-                    'Not enough data to estimate remaining days'
-                  )}
-                </p>
-              </div>
-
-              {/* Ring + Expand Indicator */}
-              <div className="flex flex-col items-center gap-1.5 shrink-0">
-                <div className="relative w-16 h-16 flex items-center justify-center">
-                  <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="6" />
-                    <circle
-                      cx="32"
-                      cy="32"
-                      r="26"
-                      fill="none"
-                      stroke={isLeakActive ? '#EF4444' : isLowGas ? '#F59E0B' : '#22C55E'}
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      strokeDasharray={`${2 * Math.PI * 26}`}
-                      strokeDashoffset={`${2 * Math.PI * 26 * (1 - deviceState.gasRemainingPercent / 100)}`}
-                    />
-                  </svg>
-                  <span className="absolute font-mono-tech text-[11px] font-bold text-white">
-                    {deviceState.gasRemainingKg}kg
-                  </span>
-                </div>
-                <span className="text-[10px] text-cyan-200 font-semibold flex items-center gap-0.5">
-                  {isDashboardExpanded ? 'Collapse' : 'Expand'}
-                  {isDashboardExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                </span>
               </div>
             </div>
 
+            {/* 3 Hero Metrics Under Circular Gauge (Remaining kg | Days Running | Consumed kg) */}
+            <div className="mt-2 pt-3 border-t border-white/15 grid grid-cols-3 divide-x divide-white/15 text-center">
+              <div className="px-1 min-w-0">
+                <p className="font-mono-tech text-[15px] font-bold text-white leading-tight truncate">
+                  {deviceState.gasRemainingKg} kg
+                </p>
+                <p className="text-[10px] text-cyan-200/80 font-medium mt-0.5 truncate">Remaining</p>
+              </div>
+              <div className="px-1 min-w-0">
+                <p className="font-mono-tech text-[15px] font-bold text-white leading-tight truncate">
+                  {daysRunning} days
+                </p>
+                <p className="text-[10px] text-cyan-200/80 font-medium mt-0.5 truncate">
+                  {deviceState.daysEstimated !== null ? `~${deviceState.daysEstimated}d left` : 'Days Active'}
+                </p>
+              </div>
+              <div className="px-1 min-w-0">
+                <p className="font-mono-tech text-[15px] font-bold text-cyan-300 leading-tight truncate">
+                  {gasConsumedKg} kg
+                </p>
+                <p className="text-[10px] text-cyan-200/80 font-medium mt-0.5 truncate">Consumed</p>
+              </div>
+            </div>
+
+            {/* Expanded Technical Telemetry */}
             {isDashboardExpanded && (
-              <div className="mt-4 pt-3.5 border-t border-white/15 grid grid-cols-2 gap-2.5 text-left">
-                <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
-                  <p className="text-[10px] font-medium text-cyan-100/75">Stand Weight</p>
-                  <p className="font-mono-tech text-sm font-bold text-white">{deviceState.measuredTotalWeightKg} kg</p>
-                  <p className="font-mono-tech text-[10px] text-slate-300">Tare: {deviceState.configuredTareWeightKg} kg</p>
-                </div>
-                <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
-                  <p className="text-[10px] font-medium text-cyan-100/75">Avg. Daily Burn</p>
-                  <p className="font-mono-tech text-sm font-bold text-white">
-                    {deviceState.averageDailyConsumptionKg > 0 ? `${deviceState.averageDailyConsumptionKg} kg/d` : 'N/A'}
-                  </p>
-                  <p className="font-mono-tech text-[10px] text-slate-300">Fill: {deviceState.ratedFillKg} kg</p>
-                </div>
-                <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
-                  <p className="text-[10px] font-medium text-cyan-100/75">Supply &amp; Cut-Off</p>
-                  <p className="font-display text-xs font-bold text-white truncate">{deviceState.regulator.gasSupplyState}</p>
-                  <p className="text-[10px] text-emerald-300 truncate">
-                    {deviceState.valveClosureConfirmed ? 'Closure Confirmed' : deviceState.cutoffCommanded ? 'Cut-off Commanded' : 'Normal'}
+              <div className="mt-3 pt-3 border-t border-white/15 grid grid-cols-2 gap-2 text-left">
+                <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
+                  <p className="text-[10px] text-cyan-100/75">Stand Total Weight</p>
+                  <p className="font-mono-tech text-xs font-bold text-white">
+                    {deviceState.measuredTotalWeightKg} kg <span className="text-slate-300 font-normal">(Tare {deviceState.configuredTareWeightKg}kg)</span>
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white/10 p-3 border border-white/10 min-w-0">
-                  <p className="text-[10px] font-medium text-cyan-100/75">Night Mode</p>
-                  <p className="font-display text-xs font-bold text-white">{deviceState.isNightModeEnabled ? 'Armed' : 'Disabled'}</p>
-                  <p className="font-mono-tech text-[10px] text-slate-300">
-                    {deviceState.nightModeStart} – {deviceState.nightModeEnd}
+                <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
+                  <p className="text-[10px] text-cyan-100/75">Night Mode</p>
+                  <p className="font-display text-xs font-bold text-white truncate">
+                    {deviceState.isNightModeEnabled ? 'Armed' : 'Off'} • <span className="font-mono-tech font-normal">{deviceState.nightModeStart}</span>
                   </p>
                 </div>
               </div>
@@ -317,264 +511,115 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </header>
 
         {/* Main Content */}
-        <div className="px-4 py-4 space-y-5 flex-1">
-          {/* 3 Supported Communication Methods */}
-          <section aria-label="Connectivity Status">
+        <div className="px-4 py-4 space-y-4 flex-1">
+          {/* COMPACT CONNECTED HARDWARE WITH IMAGE BACKGROUND + CENTERED % + BOTTOM NAME */}
+          <section aria-label="Connected Hardware Devices">
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <h2 className="lx-label">Communication Mesh</h2>
-              <button
-                type="button"
-                onClick={() => onNavigate('device-scanning')}
-                className="font-display text-[11px] font-bold text-[#0891B2] hover:opacity-80 cursor-pointer shrink-0"
-              >
-                Manage Pairing
-              </button>
+              <h2 className="lx-section-title">Connected Hardware</h2>
+              <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-bold text-[#059669] bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">
+                <Battery size={11} className="shrink-0" />
+                <span>Min {deviceState.batteryPercent}%</span>
+              </span>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {renderConnectionBadge('Internet', deviceState.connections.internet, Wifi)}
-              {renderConnectionBadge('Bluetooth', deviceState.connections.bluetooth, Bluetooth)}
-              {renderConnectionBadge('SIM / GSM', deviceState.connections.simGsm, Signal)}
+
+            <div className="grid grid-cols-3 gap-2.5">
+              {hardwareTiles.map((tile) => (
+                <button
+                  key={tile.id}
+                  type="button"
+                  onClick={tile.onClick}
+                  className="lx-card relative overflow-hidden p-2.5 flex flex-col items-center justify-between min-h-[104px] cursor-pointer active:scale-[0.97] hover:shadow-md transition-all duration-200 group"
+                >
+                  {/* Subtle Health Dot + Mini Battery */}
+                  <div className="w-full flex items-center justify-between z-10">
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        tile.healthy ? 'bg-emerald-500' : 'bg-red-500 animate-pulse'
+                      }`}
+                    />
+                    <Battery
+                      size={11}
+                      className={tile.percent <= 20 ? 'text-red-500' : 'text-[#64748B]'}
+                    />
+                  </div>
+
+                  {/* Device Image Background + Centered Percentage Overlay */}
+                  <div className="relative w-14 h-12 my-1 flex items-center justify-center">
+                    <img
+                      src={tile.img}
+                      alt={tile.label}
+                      className="w-12 h-12 object-contain opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-200 select-none pointer-events-none"
+                      referrerPolicy="no-referrer"
+                    />
+                    <span className="absolute font-mono-tech text-[14px] font-extrabold text-[#0B1526] bg-white/80 backdrop-blur-[2px] px-1.5 py-0.5 rounded-lg shadow-xs">
+                      {tile.percent}%
+                    </span>
+                  </div>
+
+                  {/* Device Name & Micro State Bottom */}
+                  <div className="w-full text-center z-10 min-w-0">
+                    <p className="font-display text-[11px] font-bold text-[#0B1526] truncate leading-tight">
+                      {tile.label}
+                    </p>
+                    <p
+                      className={`font-mono-tech text-[9px] font-semibold truncate ${
+                        tile.healthy ? 'text-[#059669]' : 'text-red-600'
+                      }`}
+                    >
+                      {tile.subLabel}
+                    </p>
+                  </div>
+                </button>
+              ))}
             </div>
           </section>
 
-          {/* Semantic Claymorphic Quick Actions */}
-          <section aria-label="Quick Actions">
-            <h2 className="lx-section-title mb-3">Quick Actions</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('remote-control')}
-                className="surface-clay bg-gradient-to-br from-sky-100 via-sky-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
-              >
-                <div className="flex items-center justify-between gap-1.5 w-full">
-                  <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shadow-md shrink-0">
-                    <Sliders size={19} />
-                  </div>
-                  <span
-                    className={`font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 whitespace-nowrap ${
-                      deviceState.isValveOpen ? 'bg-emerald-200/80 text-emerald-900' : 'bg-white/85 text-[#475569]'
-                    }`}
+          {/* COMPLETE QUICK ACCESS GRID (Includes Dedicated Monitoring Shortcut) */}
+          <section aria-label="Quick Access">
+            <h2 className="lx-section-title mb-2.5">Quick Access</h2>
+            <div className="grid grid-cols-2 gap-2.5">
+              {quickAccessItems.map((item) => {
+                const Icon = item.Icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={item.onClick}
+                    className={`surface-clay bg-gradient-to-br ${item.cardTone} p-3 min-h-[82px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5 transition-all duration-200`}
                   >
-                    {deviceState.valveState}
-                  </span>
-                </div>
-                <div className="mt-2.5 min-w-0 w-full">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Gas Control</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">Valve &amp; interlocks</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('cylinder-refill')}
-                className="surface-clay bg-gradient-to-br from-emerald-100 via-emerald-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
-              >
-                <div className="flex items-center justify-between gap-1.5 w-full">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
-                    <Fuel size={19} />
-                  </div>
-                  <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-emerald-800 shrink-0 whitespace-nowrap">
-                    {deviceState.gasRemainingPercent}%
-                  </span>
-                </div>
-                <div className="mt-2.5 min-w-0 w-full">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Cylinder Refill</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">
-                    {deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book'}
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsDeviceStatusModalOpen(true)}
-                className="surface-clay bg-gradient-to-br from-indigo-100 via-indigo-50 to-white p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
-              >
-                <div className="flex items-center justify-between gap-1.5 w-full">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
-                    <Cpu size={19} />
-                  </div>
-                  <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-indigo-800 shrink-0 whitespace-nowrap">
-                    3 Active
-                  </span>
-                </div>
-                <div className="mt-2.5 min-w-0 w-full">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Device Status</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">Battery &amp; mesh</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('emergency')}
-                className="surface-clay bg-gradient-to-br from-rose-200 via-red-100 to-rose-50 p-3.5 min-h-[92px] flex flex-col justify-between text-left cursor-pointer min-w-0"
-              >
-                <div className="flex items-center justify-between gap-1.5 w-full">
-                  <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md shrink-0">
-                    <AlertTriangle size={19} />
-                  </div>
-                  <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white shrink-0 whitespace-nowrap">
-                    SOS
-                  </span>
-                </div>
-                <div className="mt-2.5 min-w-0 w-full">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">SOS Emergency</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">Cut-off &amp; Fire 101</p>
-                </div>
-              </button>
-            </div>
-          </section>
-
-          {/* Connected Hardware Cards */}
-          <section aria-label="Hardware Devices">
-            <h2 className="lx-section-title mb-3">Connected Hardware</h2>
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('remote-control')}
-                className="lx-card w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer active:scale-[0.99] transition-transform"
-              >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-2xl bg-[#08111E] text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <Sliders size={19} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Gas Regulator</p>
-                    <p className="text-[12px] font-medium text-[#475569] truncate">
-                      Valve: {deviceState.regulator.valveState} • {deviceState.regulator.gasSupplyState}
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="font-mono-tech inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-                    <Battery size={14} /> {deviceState.regulator.batteryPercent}%
-                  </span>
-                  <p className="text-[10px] font-medium text-[#64748B]">
-                    {deviceState.regulator.valveClosureConfirmed ? 'Confirmed' : 'Active'}
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('bluetooth-sensor')}
-                className="lx-card w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer active:scale-[0.99] transition-transform"
-              >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div
-                    className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${
-                      isLeakActive ? 'bg-red-600 text-white' : 'bg-[#0891B2] text-white'
-                    }`}
-                  >
-                    <Radio size={19} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Bluetooth Gas Sensor</p>
-                    <p className="text-[12px] font-medium text-[#475569] truncate">
-                      {deviceState.sensor.sensorState} •{' '}
-                      <span className="font-mono-tech">{deviceState.sensor.ppmReading ?? '--'} ppm</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="font-mono-tech inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-                    <Battery size={14} /> {deviceState.sensor.batteryPercent}%
-                  </span>
-                  <p className="text-[10px] text-[#0891B2] font-semibold">BLE {deviceState.sensor.bluetoothStatus}</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsDeviceStatusModalOpen(true)}
-                className="lx-card w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer active:scale-[0.99] transition-transform"
-              >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <Scale size={19} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Cylinder Stand</p>
-                    <p className="text-[12px] font-medium text-[#475569] truncate">
-                      Total: <span className="font-mono-tech">{deviceState.cylinderStand.measuredTotalWeightKg} kg</span> • LPG:{' '}
-                      <span className="font-mono-tech">{deviceState.gasRemainingKg} kg</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="font-mono-tech inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-                    <Battery size={14} /> {deviceState.cylinderStand.batteryPercent}%
-                  </span>
-                  <p className="text-[10px] text-emerald-700 font-semibold">{deviceState.cylinderStand.connectionState}</p>
-                </div>
-              </button>
-            </div>
-          </section>
-
-          {/* Safety & Reporting Tools */}
-          <section aria-label="Safety and Reporting Tools" className="pb-3">
-            <h2 className="lx-section-title mb-3">Safety &amp; Reports</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('night-mode')}
-                className="lx-card min-h-[54px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0 active:scale-[0.99] transition-transform"
-              >
-                <Moon size={16} className="text-indigo-600 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Night Mode</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">
-                    {deviceState.isNightModeEnabled ? 'Armed' : 'Off'}
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('leak-history')}
-                className="lx-card min-h-[54px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0 active:scale-[0.99] transition-transform"
-              >
-                <History size={16} className="text-amber-600 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Leak History</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">Event logs</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('reports')}
-                className="lx-card min-h-[54px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0 active:scale-[0.99] transition-transform"
-              >
-                <FileText size={16} className="text-teal-600 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">PDF Reports</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">Export usage</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('support')}
-                className="lx-card min-h-[54px] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer min-w-0 active:scale-[0.99] transition-transform"
-              >
-                <Headphones size={16} className="text-[#0891B2] shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Support</p>
-                  <p className="text-[11px] font-medium text-[#475569] truncate">Service &amp; help</p>
-                </div>
-              </button>
+                    <div className="flex items-center justify-between gap-1.5 w-full">
+                      <div className={`w-9 h-9 rounded-xl ${item.iconBg} flex items-center justify-center shadow-sm shrink-0`}>
+                        <Icon size={17} />
+                      </div>
+                      {item.badge && (
+                        <span className={`font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${item.badgeTone}`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2 min-w-0 w-full">
+                      <p className="font-display text-[12px] font-bold text-[#0B1526] truncate">{item.title}</p>
+                      <p className="text-[10px] font-medium text-[#475569] truncate">{item.subtitle}</p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </section>
         </div>
       </div>
 
-      {/* Hardware Status Modal (outside scroll container) */}
+      {/* Hardware & Health Status Modal (Shows All Connected Devices + Normal/Abnormal Rollup) */}
       {isDeviceStatusModalOpen && (
-        <div className="absolute inset-0 z-50 bg-[#08111E]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-          <div className="lx-card w-full max-w-[360px] p-5 space-y-4">
+        <div className="lx-modal-backdrop absolute inset-0 z-50 bg-[#08111E]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+          <div className="lx-modal-panel lx-card w-full max-w-[360px] p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-[15px] font-bold text-[#0B1526] truncate">Hardware &amp; Battery Status</h3>
+              <div className="min-w-0">
+                <h3 className="font-display text-[15px] font-bold text-[#0B1526] truncate">All Connected Devices</h3>
+                <p className={`font-display text-[11px] font-bold ${isAbnormal ? 'text-red-600' : 'text-[#059669]'}`}>
+                  Overall Health: {healthStatus}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setIsDeviceStatusModalOpen(false)}
@@ -585,37 +630,83 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </button>
             </div>
 
+            {computedIssues.length > 0 && (
+              <div className="rounded-xl bg-red-50 border border-red-200 p-2.5 text-[11px] text-red-800 space-y-1">
+                {computedIssues.map((issue, idx) => (
+                  <p key={idx} className="font-medium flex items-center gap-1.5">
+                    <ShieldAlert size={13} className="shrink-0 text-red-600" />
+                    <span>{issue}</span>
+                  </p>
+                ))}
+              </div>
+            )}
+
             <div className="space-y-2.5">
-              <div className="lx-card-inset p-3 flex items-center justify-between gap-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Gas Regulator</p>
-                  <p className="text-[12px] font-medium text-[#475569]">
-                    Internet: {deviceState.connections.internet} • BLE: {deviceState.connections.bluetooth} • SIM/GSM: {deviceState.connections.simGsm}
-                  </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDeviceStatusModalOpen(false);
+                  onNavigate('remote-control');
+                }}
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-slate-200/70 transition-colors"
+              >
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <img src={smartRegulatorImg} alt="Smart Regulator" className="w-9 h-9 object-contain shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Gas Regulator</p>
+                    <p className="text-[11px] font-medium text-[#475569] truncate">
+                      Valve: {deviceState.regulator.valveState} • Net: {deviceState.connections.internet}
+                    </p>
+                  </div>
                 </div>
-                <span className="font-mono-tech text-xs font-bold text-emerald-700 shrink-0">{deviceState.regulator.batteryPercent}%</span>
-              </div>
+                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${regulatorHealthy ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>
+                  {regulatorHealthy ? `${deviceState.regulator.batteryPercent}%` : 'Fault'}
+                </span>
+              </button>
 
-              <div className="lx-card-inset p-3 flex items-center justify-between gap-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Bluetooth Gas Sensor</p>
-                  <p className="text-[12px] font-medium text-[#475569]">
-                    Bluetooth: {deviceState.sensor.bluetoothStatus} • {deviceState.sensor.sensorState}
-                  </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDeviceStatusModalOpen(false);
+                  onNavigate('bluetooth-sensor');
+                }}
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-slate-200/70 transition-colors"
+              >
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <img src={bluetoothSensorImg} alt="Bluetooth Sensor" className="w-9 h-9 object-contain shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Bluetooth Gas Sensor</p>
+                    <p className="text-[11px] font-medium text-[#475569] truncate">
+                      {deviceState.sensor.isOn ? `BLE ${deviceState.sensor.bluetoothStatus} • ${deviceState.sensor.sensorState}` : 'Powered OFF'}
+                    </p>
+                  </div>
                 </div>
-                <span className="font-mono-tech text-xs font-bold text-emerald-700 shrink-0">{deviceState.sensor.batteryPercent}%</span>
-              </div>
+                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${sensorHealthy ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>
+                  {sensorHealthy ? `${deviceState.sensor.batteryPercent}%` : 'Abnormal'}
+                </span>
+              </button>
 
-              <div className="lx-card-inset p-3 flex items-center justify-between gap-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Cylinder Stand</p>
-                  <p className="text-[12px] font-medium text-[#475569]">
-                    Total: <span className="font-mono-tech">{deviceState.measuredTotalWeightKg} kg</span> • Tare:{' '}
-                    <span className="font-mono-tech">{deviceState.configuredTareWeightKg} kg</span>
-                  </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDeviceStatusModalOpen(false);
+                  onNavigate('remote-control');
+                }}
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-slate-200/70 transition-colors"
+              >
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <img src={cylinderStandImg} alt="Cylinder Stand" className="w-9 h-9 object-contain shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Cylinder Stand</p>
+                    <p className="text-[11px] font-medium text-[#475569] truncate">
+                      {deviceState.cylinderStand.isOn ? `${deviceState.measuredTotalWeightKg} kg • Pos (${deviceState.cylinderStand.positionX ?? 0}, ${deviceState.cylinderStand.positionY ?? 0})` : 'Powered OFF'}
+                    </p>
+                  </div>
                 </div>
-                <span className="font-mono-tech text-xs font-bold text-emerald-700 shrink-0">{deviceState.cylinderStand.batteryPercent}%</span>
-              </div>
+                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${standHealthy ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>
+                  {standHealthy ? `${deviceState.cylinderStand.batteryPercent}%` : 'Abnormal'}
+                </span>
+              </button>
             </div>
 
             <div className="flex gap-2.5">
@@ -627,7 +718,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 }}
                 className="lx-btn-secondary flex-1 min-h-[44px] px-3 text-xs cursor-pointer"
               >
-                Pairing &amp; Devices
+                Manage Pairing
               </button>
               <button
                 type="button"

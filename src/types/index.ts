@@ -102,6 +102,9 @@ export interface CylinderStandTelemetry {
   batteryPercent: number;
   connectionState: ConnectionState;
   isOn: boolean;
+  positionX?: number;
+  positionY?: number;
+  lastMoveDirection?: 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'CENTER';
   lastValidReadingAt: string | null;
   isStale: boolean;
 }
@@ -109,6 +112,8 @@ export interface CylinderStandTelemetry {
 export interface DeviceStatus {
   gasRemainingPercent: number;
   gasRemainingKg: number;
+  gasConsumedKg?: number;
+  daysRunning?: number;
   measuredTotalWeightKg: number;
   configuredTareWeightKg: number;
   ratedFillKg: number;
@@ -130,6 +135,8 @@ export interface DeviceStatus {
   nightModeStart: string; // e.g. "9:00 PM"
   nightModeEnd: string; // e.g. "6:00 AM"
   status: 'Normal' | 'Warning' | 'Critical';
+  healthStatus?: 'Normal' | 'Abnormal';
+  healthIssues?: string[];
   connections: CommunicationStatus;
   regulator: RegulatorTelemetry;
   sensor: SensorTelemetry;

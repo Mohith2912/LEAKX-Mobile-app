@@ -198,10 +198,10 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
 
   // Smooth, continuous choreography timers
   useEffect(() => {
-    const tGrid = setTimeout(() => setGridVisible(true), 850);
-    const tLogo = setTimeout(() => setLogoVisible(true), 1050);
-    const tExit = setTimeout(() => setExiting(true), 3750);
-    const tFinish = setTimeout(() => triggerFinish(), 4200);
+    const tGrid = setTimeout(() => setGridVisible(true), 450);
+    const tLogo = setTimeout(() => setLogoVisible(true), 650);
+    const tExit = setTimeout(() => setExiting(true), 2550);
+    const tFinish = setTimeout(() => triggerFinish(), 3000);
 
     return () => {
       clearTimeout(tGrid);
@@ -213,7 +213,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
 
   return (
     <div
-      className={`relative w-full h-full bg-[#02080E] text-white flex flex-col items-center justify-center overflow-hidden select-none transition-opacity duration-500 ease-out ${
+      className={`relative w-full h-full bg-gradient-to-b from-[#040914] via-[#060E1F] to-[#081326] text-white flex flex-col items-center justify-center overflow-hidden select-none transition-opacity duration-500 ease-out ${
         exiting ? 'opacity-0' : 'opacity-100'
       }`}
     >
@@ -261,19 +261,33 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
         />
       </div>
 
-      {/* Exact Current Application LEAKX Logo (Single Continuous Ease Reveal) */}
-      <div className="relative z-10 flex flex-col items-center justify-center -mt-6">
+      {/* Exact Current Application LEAKX Logo (Subtle Concentric Halo + Smooth Reveal) */}
+      <div className="relative z-10 flex flex-col items-center justify-center -mt-4">
+        <div
+          className="absolute w-52 h-52 rounded-full border border-cyan-400/15 pointer-events-none transition-all duration-1000 ease-out"
+          style={{
+            opacity: logoVisible ? 0.75 : 0,
+            transform: logoVisible ? 'scale(1)' : 'scale(0.6)',
+          }}
+        />
+        <div
+          className="absolute w-36 h-36 rounded-full border border-cyan-300/20 pointer-events-none transition-all duration-1000 ease-out delay-75"
+          style={{
+            opacity: logoVisible ? 0.9 : 0,
+            transform: logoVisible ? 'scale(1)' : 'scale(0.65)',
+          }}
+        />
         <div
           className="will-change-transform"
           style={{
             opacity: logoVisible ? 1 : 0,
-            transform: logoVisible ? 'scale(1.04) translateY(0px)' : 'scale(0.84) translateY(10px)',
-            transition: 'opacity 950ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1)',
+            transform: logoVisible ? 'scale(1) translateY(0px)' : 'scale(0.86) translateY(8px)',
+            transition: 'opacity 850ms cubic-bezier(0.22, 1, 0.36, 1), transform 950ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
           <div
             style={{
-              filter: 'invert(1) hue-rotate(180deg) brightness(1.22) contrast(1.22)',
+              filter: 'invert(1) hue-rotate(180deg) brightness(0.96) contrast(1.42)',
               mixBlendMode: 'screen',
             }}
           >

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Power,
   AlertTriangle,
@@ -19,6 +19,11 @@ import {
   CheckCircle2,
   XCircle,
   Clock,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Crosshair,
 } from 'lucide-react';
 import { DeviceStatus, ValveCommandState } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
@@ -62,6 +67,55 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 2800);
   };
+
+  const executeDeviceControl = useCallback(
+    async (
+      payload: {
+        action: 'STAND_POWER' | 'STAND_MOVE' | 'SENSOR_POWER';
+        enabled?: boolean;
+        direction?: 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'CENTER';
+      },
+      successLabel: string
+    ) => {
+      setIsExecuting(true);
+      setInterlockError(null);
+      try {
+        const res = await leakxApi.controlDevice({ ...payload, actor: 'User' });
+        onUpdateDeviceState(res.telemetry);
+        showToast(res.details || successLabel);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Failed to execute device command';
+        setInterlockError(msg);
+        showToast(msg);
+      } finally {
+        setIsExecuting(false);
+      }
+    },
+    [onUpdateDeviceState]
+  );
+
+  // Keyboard Arrow / WASD navigation support while Cylinder Stand modal is open
+  useEffect(() => {
+    if (activeModal !== 'cylinder-stand' || isExecuting) return;
+    const handleKey = (e: KeyboardEvent) => {
+      const map: Record<string, 'UP' | 'DOWN' | 'LEFT' | 'RIGHT'> = {
+        ArrowUp: 'UP',
+        ArrowDown: 'DOWN',
+        ArrowLeft: 'LEFT',
+        ArrowRight: 'RIGHT',
+        w: 'UP',
+        s: 'DOWN',
+        a: 'LEFT',
+        d: 'RIGHT',
+      };
+      const dir = map[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      executeDeviceControl({ action: 'STAND_MOVE', direction: dir }, `Cylinder Stand moved ${dir}`);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [activeModal, isExecuting, executeDeviceControl]);
 
   const executeValveCommand = async (action: ValveAction, successLabel: string) => {
     setIsExecuting(true);
@@ -407,11 +461,13 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             <div className="lx-card p-4 flex flex-col items-center text-center">
-              <div className="h-36 my-1 flex items-center justify-center shrink-0">
+              <div className="h-32 my-1 flex items-center justify-center shrink-0">
                 <img
                   src={cylinderStandImg}
                   alt="Cylinder Stand Device"
-                  className="max-h-36 w-auto object-contain filter drop-shadow-md"
+                  className={`max-h-32 w-auto object-contain filter drop-shadow-md transition-opacity duration-300 ${
+                    deviceState.cylinderStand?.isOn ? 'opacity-100' : 'opacity-45'
+                  }`}
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -419,15 +475,139 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               <div className="flex items-center gap-1.5 text-[12px] text-[#475569] font-semibold mt-1">
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    deviceState.cylinderStand?.connectionState === 'Connected'
+                    deviceState.cylinderStand?.isOn && deviceState.cylinderStand?.connectionState === 'Connected'
                       ? 'bg-emerald-500 animate-pulse'
-                      : 'bg-slate-400'
+                      : 'bg-red-500'
                   }`}
                 />
                 <span>
-                  {deviceState.cylinderStand?.connectionState || 'Connected'} — Fuel Level{' '}
-                  <span className="font-mono-tech font-bold text-[#0B1526]">{deviceState.gasRemainingPercent}%</span>
+                  {deviceState.cylinderStand?.isOn
+                    ? `Powered ON — Fuel Level ${deviceState.gasRemainingPercent}%`
+                    : 'Powered OFF (Stand Offline)'}
                 </span>
+              </div>
+
+              {/* Cylinder Stand Power ON / OFF Switch */}
+              <div className="w-full grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-slate-200/70">
+                <button
+                  type="button"
+                  disabled={isExecuting || deviceState.cylinderStand?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'STAND_POWER', enabled: true }, 'Cylinder Stand powered ON')
+                  }
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    deviceState.cylinderStand?.isOn
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'lx-btn-secondary'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Power ON</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'STAND_POWER', enabled: false }, 'Cylinder Stand powered OFF')
+                  }
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    !deviceState.cylinderStand?.isOn
+                      ? 'bg-red-600 text-white shadow-sm'
+                      : 'lx-btn-secondary text-red-700'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Power OFF</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Cylinder Stand Movement Controls (Joystick / Keyboard Arrows) */}
+            <div className="lx-card px-4 py-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="lx-label block">STAND POSITIONING CONTROL</span>
+                  <p className="text-[11px] font-medium text-[#475569] mt-0.5">
+                    Tap arrows or use keyboard Arrow keys / WASD
+                  </p>
+                </div>
+                <span className="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-[#0891B2]">
+                  X: {deviceState.cylinderStand?.positionX ?? 0} • Y: {deviceState.cylinderStand?.positionY ?? 0}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 items-center">
+                {/* Live Mini Position Arena */}
+                <div className="lx-card-inset h-32 relative flex items-center justify-center overflow-hidden">
+                  <div className="absolute inset-x-3 h-px bg-slate-300/70" />
+                  <div className="absolute inset-y-3 w-px bg-slate-300/70" />
+                  <div
+                    className={`w-5 h-5 rounded-full border-2 border-white shadow-md transition-all duration-300 ease-out ${
+                      deviceState.cylinderStand?.isOn ? 'bg-[#0891B2]' : 'bg-slate-400'
+                    }`}
+                    style={{
+                      transform: `translate(${((deviceState.cylinderStand?.positionX ?? 0) / 100) * 44}px, ${
+                        (-(deviceState.cylinderStand?.positionY ?? 0) / 100) * 44
+                      }px)`,
+                    }}
+                  />
+                  <span className="absolute bottom-1.5 right-2 font-mono-tech text-[9px] font-semibold text-[#64748B]">
+                    {deviceState.cylinderStand?.lastMoveDirection || 'CENTER'}
+                  </span>
+                </div>
+
+                {/* Tactile 3x3 D-Pad / Joystick */}
+                <div className="grid grid-cols-3 gap-1.5 w-32 mx-auto">
+                  <div />
+                  <button
+                    type="button"
+                    disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                    onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'UP' }, 'Moved Up')}
+                    aria-label="Move Stand Forward"
+                    className="lx-btn-secondary h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                  >
+                    <ArrowUp size={16} />
+                  </button>
+                  <div />
+                  <button
+                    type="button"
+                    disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                    onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'LEFT' }, 'Moved Left')}
+                    aria-label="Move Stand Left"
+                    className="lx-btn-secondary h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                  >
+                    <ArrowLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                    onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'CENTER' }, 'Centered Stand')}
+                    aria-label="Center Stand"
+                    className="lx-btn-primary h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                  >
+                    <Crosshair size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                    onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'RIGHT' }, 'Moved Right')}
+                    aria-label="Move Stand Right"
+                    className="lx-btn-secondary h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                  >
+                    <ArrowRight size={16} />
+                  </button>
+                  <div />
+                  <button
+                    type="button"
+                    disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                    onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'DOWN' }, 'Moved Down')}
+                    aria-label="Move Stand Back"
+                    className="lx-btn-secondary h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                  >
+                    <ArrowDown size={16} />
+                  </button>
+                  <div />
+                </div>
               </div>
             </div>
 
@@ -505,11 +685,13 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             <div className="lx-card p-4 flex flex-col items-center text-center">
-              <div className="h-36 my-1 flex items-center justify-center shrink-0">
+              <div className="h-32 my-1 flex items-center justify-center shrink-0">
                 <img
                   src={bluetoothSensorImg}
                   alt="Bluetooth Sensor Device"
-                  className="max-h-36 w-auto object-contain filter drop-shadow-md"
+                  className={`max-h-32 w-auto object-contain filter drop-shadow-md transition-opacity duration-300 ${
+                    deviceState.sensor?.isOn ? 'opacity-100' : 'opacity-45'
+                  }`}
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -521,14 +703,50 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                       ? 'bg-red-500 animate-ping'
                       : deviceState.sensor?.isOn
                       ? 'bg-emerald-500 animate-pulse'
-                      : 'bg-slate-400'
+                      : 'bg-red-500'
                   }`}
                 />
                 <span>
-                  {deviceState.sensor?.leakageDetected
+                  {!deviceState.sensor?.isOn
+                    ? 'Powered OFF (Sensor Offline)'
+                    : deviceState.sensor?.leakageDetected
                     ? `Leak Detected (${deviceState.sensor.ppmReading ?? 0} PPM)`
                     : `Monitoring — Air ${deviceState.sensor?.airQuality || 'Good'}`}
                 </span>
+              </div>
+
+              {/* Bluetooth Sensor Power ON / OFF Switch */}
+              <div className="w-full grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-slate-200/70">
+                <button
+                  type="button"
+                  disabled={isExecuting || deviceState.sensor?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'SENSOR_POWER', enabled: true }, 'Bluetooth Sensor turned ON')
+                  }
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    deviceState.sensor?.isOn
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'lx-btn-secondary'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Sensor ON</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isExecuting || !deviceState.sensor?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'SENSOR_POWER', enabled: false }, 'Bluetooth Sensor turned OFF')
+                  }
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    !deviceState.sensor?.isOn
+                      ? 'bg-red-600 text-white shadow-sm'
+                      : 'lx-btn-secondary text-red-700'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Sensor OFF</span>
+                </button>
               </div>
             </div>
 
@@ -770,8 +988,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
       {/* CONFIRM ACTION MODAL DIALOG (outside scroll container) */}
       {modalAction && (
-        <div className="absolute inset-0 z-50 bg-[#08111E]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-          <div className="lx-card w-full max-w-sm p-5 space-y-4">
+        <div className="lx-modal-backdrop absolute inset-0 z-50 bg-[#08111E]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+          <div className="lx-modal-panel lx-card w-full max-w-sm p-5 space-y-4">
             <h3 className="font-display text-[15px] font-bold text-[#0B1526] tracking-tight">
               Confirm Action
             </h3>
