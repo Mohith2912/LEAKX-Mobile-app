@@ -127,7 +127,7 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-12T17:25:18.574Z",
+      "lastValidReadingAt": "2026-12-14T04:49:51.346Z",
       "positionX": 0,
       "positionY": 0,
       "lastMoveDirection": "CENTER"
@@ -362,6 +362,22 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxmsn4ky",
+      "timestamp": "2026-12-14T04:49:51.346Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxmsn4kn",
+      "timestamp": "2026-12-14T04:49:51.335Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
     {
       "id": "aud-mxkoqxym",
       "timestamp": "2026-12-12T17:25:18.574Z",
