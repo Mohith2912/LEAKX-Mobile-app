@@ -350,7 +350,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         {/* Hero Status + Enable Switch Card */}
         <div className="lx-card p-4 space-y-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#0891B2] flex items-center justify-center shrink-0 shadow-sm border border-[#0891B2]/35">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm border border-indigo-400/40">
               <Moon size={22} />
             </div>
             <div className="min-w-0 flex-1">
@@ -412,7 +412,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
               className="lx-card-inset p-3.5 text-left cursor-pointer active:scale-[0.98] transition-transform min-w-0"
             >
               <div className="flex items-center gap-1.5 lx-label">
-                <Clock size={12} className="text-[#0891B2] shrink-0" />
+                <Clock size={12} className="text-indigo-600 shrink-0" />
                 <span>Start</span>
               </div>
               <div className="font-mono-tech text-lg font-bold text-[#091220] tracking-tight mt-1 truncate">
@@ -430,7 +430,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
               className="lx-card-inset p-3.5 text-left cursor-pointer active:scale-[0.98] transition-transform min-w-0"
             >
               <div className="flex items-center gap-1.5 lx-label">
-                <Sun size={12} className="text-[#0891B2] shrink-0" />
+                <Sun size={12} className="text-amber-500 shrink-0" />
                 <span>End</span>
               </div>
               <div className="font-mono-tech text-lg font-bold text-[#091220] tracking-tight mt-1 truncate">
@@ -444,7 +444,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
           {/* Info Badge */}
           <div className="lx-card-inset flex items-center gap-2 text-[11px] text-[#091220] px-3 py-2.5">
-            <Check size={14} className="text-[#0891B2] shrink-0" />
+            <Check size={14} className="text-emerald-600 shrink-0" />
             <span className="font-medium leading-snug">
               Gas valve OFF from <span className="font-mono-tech font-bold text-[#091220]">{startTime}</span> to{' '}
               <span className="font-mono-tech font-bold text-[#091220]">{endTime}</span> (default 9:00 PM – 6:00 AM)
@@ -453,7 +453,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
           {/* Explicit Safety Notice */}
           <div className="flex items-start gap-2 text-[11px] px-3 py-2.5 rounded-2xl border text-[#091220] bg-[#08111E]/10 border-[#091220]/20">
-            <ShieldAlert size={15} className="text-[#091220] shrink-0 mt-0.5" />
+            <ShieldAlert size={15} className="text-amber-600 shrink-0 mt-0.5" />
             <span className="font-medium leading-relaxed">
               Safety Policy: Gas is NEVER auto-restored to ON at end time without a safety check and explicit user authorization.
             </span>
@@ -467,7 +467,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             onClick={handleManualRestoreGas}
             className="lx-btn-secondary w-full min-h-[48px] px-4 py-3 text-xs flex items-center justify-center gap-2 cursor-pointer"
           >
-            <RotateCw size={15} className="text-[#0891B2] shrink-0" />
+            <RotateCw size={15} className="text-emerald-600 shrink-0" />
             <span>Authorize Safety Check &amp; Restore Gas</span>
           </button>
           {restoreFeedback && (
@@ -518,25 +518,25 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="lx-card p-3.5 min-w-0">
-              <Moon size={16} className="text-[#0891B2] mb-1.5" />
+              <Moon size={16} className="text-indigo-600 mb-1.5" />
               <div className="font-mono-tech text-base font-bold text-[#091220] truncate">28</div>
               <div className="text-[11px] text-[#091220] truncate">Total Sessions</div>
             </div>
 
             <div className="lx-card p-3.5 min-w-0">
-              <Sparkles size={16} className="text-[#0891B2] mb-1.5" />
+              <Sparkles size={16} className="text-emerald-600 mb-1.5" />
               <div className="font-mono-tech text-base font-bold text-[#091220] truncate">3.2 kg</div>
               <div className="text-[11px] text-[#091220] truncate">Gas Saved</div>
             </div>
 
             <div className="lx-card p-3.5 min-w-0">
-              <Clock size={16} className="text-[#0891B2] mb-1.5" />
+              <Clock size={16} className="text-sky-600 mb-1.5" />
               <div className="font-mono-tech text-base font-bold text-[#091220] truncate">8h 3m</div>
               <div className="text-[11px] text-[#091220] truncate">Avg Duration</div>
             </div>
 
             <div className="lx-card p-3.5 min-w-0">
-              <IndianRupee size={16} className="text-[#0891B2] mb-1.5" />
+              <IndianRupee size={16} className="text-amber-600 mb-1.5" />
               <div className="font-mono-tech text-base font-bold text-[#091220] truncate">₹256</div>
               <div className="text-[11px] text-[#091220] truncate">Amount Saved</div>
             </div>
@@ -576,7 +576,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
       {/* SCHEDULE UPDATED TOAST OVERLAY */}
       {showSuccessToast && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-          <div className="w-20 h-20 rounded-full bg-[#0891B2]/20 border-2 border-[#0891B2] flex items-center justify-center text-white mb-5 shadow-[0_0_32px_rgba(8,145,178,0.35)]">
+          <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 mb-5 shadow-[0_0_32px_rgba(16,185,129,0.35)]">
             <CheckCircle2 size={44} strokeWidth={2.2} />
           </div>
 

@@ -179,9 +179,9 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 size={16} className="shrink-0" />
+            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle size={16} className="shrink-0" />
+            <AlertCircle size={16} className="text-red-600 shrink-0" />
           )}
           <span className="break-words min-w-0">{feedback.message}</span>
         </div>
@@ -193,7 +193,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           <p className="lx-label">Supported Communication Channels</p>
           <div className="grid grid-cols-3 gap-2">
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Wifi size={16} className="text-[#0891B2] mb-1 shrink-0" />
+              <Wifi size={16} className="text-emerald-600 mb-1 shrink-0" />
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 Internet
               </span>
@@ -202,7 +202,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               </span>
             </div>
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Bluetooth size={16} className="text-[#0891B2] mb-1 shrink-0" />
+              <Bluetooth size={16} className="text-sky-600 mb-1 shrink-0" />
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 Bluetooth
               </span>
@@ -211,7 +211,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               </span>
             </div>
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Signal size={16} className="text-[#0F2137] mb-1 shrink-0" />
+              <Signal size={16} className="text-amber-600 mb-1 shrink-0" />
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 SIM / GSM
               </span>
@@ -331,7 +331,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           onClick={onComplete}
           className="lx-btn-primary w-full min-h-[48px] py-3 px-6 text-[13px] flex items-center justify-center gap-2 cursor-pointer"
         >
-          <ShieldCheck size={17} className="shrink-0" />
+          <ShieldCheck size={17} className="text-emerald-400 shrink-0" />
           <span>Continue to Smart Dashboard</span>
           <ArrowRight size={16} className="shrink-0" />
         </button>
@@ -380,9 +380,9 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                 }`}
               >
                 {feedback.type === 'success' ? (
-                  <CheckCircle2 size={15} className="shrink-0" />
+                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                 ) : (
-                  <AlertCircle size={15} className="shrink-0" />
+                  <AlertCircle size={15} className="text-red-600 shrink-0" />
                 )}
                 <span className="min-w-0">{feedback.message}</span>
               </div>

@@ -248,56 +248,56 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       title: 'Live Chat',
       subtitle: 'Avg reply: 2 min',
       icon: MessageSquare,
-      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
+      iconBg: 'bg-sky-50 text-sky-600 border border-sky-200/75',
     },
     {
       id: 'whatsapp',
       title: 'WhatsApp',
       subtitle: 'Available 24/7',
       icon: MessageCircle,
-      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
+      iconBg: 'bg-emerald-50 text-emerald-600 border border-emerald-200/75',
     },
     {
       id: 'phone-support',
       title: 'Phone Support',
       subtitle: '1800-LEAKX-01',
       icon: Phone,
-      iconBg: 'bg-[#08111E] text-[#0891B2] border border-[#091220]/20',
+      iconBg: 'bg-red-50 text-red-600 border border-red-200/75',
     },
     {
       id: 'book-technician',
       title: 'Service Booking',
       subtitle: 'Next: Tomorrow',
       icon: Calendar,
-      iconBg: 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20',
+      iconBg: 'bg-amber-50 text-amber-600 border border-amber-200/75',
     },
     {
       id: 'installation-guide',
       title: 'Safety Guidance',
       subtitle: 'PDF + Video',
       icon: FileText,
-      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
+      iconBg: 'bg-indigo-50 text-indigo-600 border border-indigo-200/75',
     },
     {
       id: 'faqs',
       title: 'FAQs',
       subtitle: 'Safety & Device',
       icon: HelpCircle,
-      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
+      iconBg: 'bg-teal-50 text-teal-600 border border-teal-200/75',
     },
     {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
       icon: AlertTriangle,
-      iconBg: 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20',
+      iconBg: 'bg-rose-50 text-rose-600 border border-rose-200/75',
     },
     {
       id: 'feedback',
       title: 'Technical Feedback',
       subtitle: 'Rate experience',
       icon: Star,
-      iconBg: 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20',
+      iconBg: 'bg-amber-50 text-amber-500 border border-amber-200/75',
     },
   ] as const;
 
@@ -325,7 +325,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* Toast popup */}
       {toastMessage && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[150] max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/15 animate-fade-in text-center">
-          <Check size={14} className="text-[#0891B2] shrink-0" />
+          <Check size={14} className="text-emerald-400 shrink-0" />
           <span className="break-words">{toastMessage}</span>
         </div>
       )}
@@ -619,7 +619,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'phone-support' && (
         <div className="absolute inset-0 z-50 bg-[#08111E] text-white flex flex-col p-6 animate-fade-in">
           <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4 pt-10">
-            <div className="w-24 h-24 bg-[#0891B2]/20 text-white border-2 border-[#0891B2] rounded-full flex items-center justify-center animate-pulse shadow-lg">
+            <div className="w-24 h-24 bg-emerald-500/20 text-emerald-400 border-2 border-emerald-400 rounded-full flex items-center justify-center animate-pulse shadow-lg">
               <Phone size={42} className="stroke-[2]" />
             </div>
 
@@ -1117,7 +1117,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'feedback' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 rounded-2xl flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 bg-amber-50 text-amber-500 border border-amber-200 rounded-2xl flex items-center justify-center mx-auto">
               <Star size={26} className="fill-current" />
             </div>
 
@@ -1137,11 +1137,11 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   key={star}
                   onClick={() => setRatingStars(star)}
                   aria-label={`Rate ${star} stars`}
-                  className="transition-transform hover:scale-110 active:scale-95 cursor-pointer text-[#091220]"
+                  className="transition-transform hover:scale-110 active:scale-95 cursor-pointer text-amber-400"
                 >
                   <Star
                     size={28}
-                    className={`stroke-[2] ${star <= ratingStars ? 'fill-current' : 'text-white/75'}`}
+                    className={`stroke-[2] ${star <= ratingStars ? 'fill-current' : 'text-[#091220]/20'}`}
                   />
                 </button>
               ))}

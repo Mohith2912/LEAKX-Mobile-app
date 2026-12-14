@@ -91,7 +91,7 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
 
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-center">
         <div className="lx-card p-5 space-y-5 text-center">
-          <div className="w-16 h-16 mx-auto lx-card-inset flex items-center justify-center text-[#0891B2]">
+          <div className="w-16 h-16 mx-auto lx-card-inset flex items-center justify-center text-emerald-600">
             <Shield size={32} strokeWidth={1.75} />
           </div>
 
@@ -126,14 +126,14 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
 
           {errorMsg && (
             <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center justify-center gap-2 font-medium">
-              <AlertCircle size={15} className="shrink-0" />
+              <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {resendNotice && (
             <div className="p-2.5 rounded-[14px] bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] text-[12px] flex items-center justify-center gap-2 font-medium">
-              <CheckCircle2 size={15} className="shrink-0" />
+              <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
               <span>{resendNotice}</span>
             </div>
           )}

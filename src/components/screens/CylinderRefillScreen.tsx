@@ -288,7 +288,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
         {/* Toast Notification */}
         {toastMsg && (
           <div className="mx-4 mt-3 px-4 py-3 rounded-2xl bg-[#08111E] text-white text-[12px] font-medium flex items-center gap-2 shadow-lg">
-            <CheckCircle2 className="w-4 h-4 text-[#0891B2] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span className="min-w-0 break-words">{toastMsg}</span>
           </div>
         )}
@@ -297,7 +297,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
         {errorMsg && (
           <div className="mx-4 mt-3 px-4 py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] font-medium flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-[#091220]" />
+              <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
               <span className="min-w-0 break-words">{errorMsg}</span>
             </div>
             <button
@@ -319,7 +319,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
               className="lx-card border-2 border-[#091220]/20 bg-[#08111E]/10 p-4"
             >
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#08111E]/10 text-[#091220] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
                   <Bell className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -364,7 +364,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           <section className="lx-card p-4">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -384,7 +384,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
             <div className="grid grid-cols-2 gap-3">
               <div className="lx-card-inset p-3 min-w-0">
                 <div className="flex items-center gap-1.5 lx-label mb-1">
-                  <Flame className="w-3.5 h-3.5 text-[#091220] shrink-0" />
+                  <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span className="truncate">Remaining LPG</span>
                 </div>
                 <p className="font-mono-tech text-lg font-bold text-[#091220]">
@@ -397,7 +397,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
 
               <div className="lx-card-inset p-3 min-w-0">
                 <div className="flex items-center gap-1.5 lx-label mb-1">
-                  <Clock className="w-3.5 h-3.5 text-[#0891B2] shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                   <span className="truncate">Days Left</span>
                 </div>
                 <p className="font-mono-tech text-base sm:text-lg font-bold text-[#091220] leading-tight break-words">
@@ -411,7 +411,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
 
             <div className="mt-3 lx-card-inset p-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <Calendar className="w-4 h-4 text-[#091220] shrink-0" />
+                <Calendar className="w-4 h-4 text-teal-600 shrink-0" />
                 <span className="text-[12px] font-semibold text-[#091220]">
                   Estimated Empty Date
                 </span>
@@ -428,7 +428,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           <section ref={manualBookingRef} className="lx-card p-4">
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-xl bg-[#08111E] text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -447,7 +447,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
 
             {latestBookingRef && (
               <div className="mb-4 p-3 rounded-2xl bg-[#0891B2]/10 border border-[#0891B2]/35 flex items-center gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-[#0891B2] shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                 <div className="text-[12px] text-[#0891B2] min-w-0">
                   <span className="font-bold">Booking Submitted:</span> Reference{' '}
                   <span className="font-mono-tech font-bold break-all">{latestBookingRef}</span>
@@ -498,7 +498,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                         }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
-                          <Cylinder className="w-4 h-4 text-[#0891B2] shrink-0" />
+                          <Cylinder className="w-4 h-4 text-emerald-600 shrink-0" />
                           <span className="font-display text-[13px] font-bold truncate">{category}</span>
                         </span>
                         {catPrice !== undefined && (
@@ -516,7 +516,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
             {/* Verified Price Box */}
             <div className="mb-4 rounded-2xl bg-[#0891B2]/10 border border-[#0891B2]/35 p-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <ShieldCheck className="w-5 h-5 text-[#0891B2] shrink-0" />
+                <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
                 <div className="min-w-0">
                   <p className="font-display text-[13px] font-bold text-[#0891B2]">Verified Price (INR)</p>
                   <p className="text-[11px] font-medium text-[#0891B2] truncate">
@@ -551,7 +551,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                   Delivery Address
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-[#091220] absolute left-3.5 top-3.5" />
+                  <MapPin className="w-4 h-4 text-red-500 absolute left-3.5 top-3.5" />
                   <textarea
                     id="refill-delivery-address"
                     rows={2}
@@ -576,7 +576,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           {/* Booking Reference & Status History */}
           <section className="lx-card p-4">
             <div className="flex items-center gap-2 mb-3">
-              <History className="w-4 h-4 text-[#0891B2] shrink-0" />
+              <History className="w-4 h-4 text-indigo-600 shrink-0" />
               <h2 className="lx-section-title truncate">Booking Reference &amp; Status History</h2>
             </div>
 

@@ -90,7 +90,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
 
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
           <div className="lx-card p-6 max-w-xs w-full flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center mb-4">
               <Lock size={28} />
             </div>
             <h2 className="font-display text-lg font-bold text-[#091220]">Access Denied</h2>
@@ -203,7 +203,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
               <div className="lx-card p-3.5 min-w-0">
                 <div className="flex items-center justify-between gap-1">
                   <span className="lx-label truncate">LPG Level</span>
-                  <Flame size={15} className="text-[#0891B2] shrink-0" />
+                  <Flame size={15} className="text-amber-500 shrink-0" />
                 </div>
                 <div className="mt-1.5 flex items-baseline flex-wrap gap-x-1.5">
                   <span className="font-mono-tech text-xl font-bold text-[#091220]">
@@ -221,7 +221,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
               <div className="lx-card p-3.5 min-w-0">
                 <div className="flex items-center justify-between gap-1">
                   <span className="lx-label truncate">Fleet Health</span>
-                  <Users size={15} className="text-[#0891B2] shrink-0" />
+                  <Users size={15} className="text-indigo-600 shrink-0" />
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
                   <span className="font-mono-tech text-xl font-bold text-[#091220]">
@@ -241,21 +241,21 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
               <h2 className="lx-section-title">System Communications</h2>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="lx-card-inset p-2.5 min-w-0">
-                  <Wifi size={14} className="mx-auto text-[#0891B2] mb-1" />
+                  <Wifi size={14} className="mx-auto text-emerald-600 mb-1" />
                   <p className="lx-label truncate">Internet</p>
                   <p className="font-display text-[11px] font-bold text-[#091220] truncate mt-0.5">
                     {data.telemetry.connections.internet}
                   </p>
                 </div>
                 <div className="lx-card-inset p-2.5 min-w-0">
-                  <Bluetooth size={14} className="mx-auto text-[#0891B2] mb-1" />
+                  <Bluetooth size={14} className="mx-auto text-sky-600 mb-1" />
                   <p className="lx-label truncate">Bluetooth</p>
                   <p className="font-display text-[11px] font-bold text-[#091220] truncate mt-0.5">
                     {data.telemetry.connections.bluetooth}
                   </p>
                 </div>
                 <div className="lx-card-inset p-2.5 min-w-0">
-                  <Radio size={14} className="mx-auto text-[#0891B2] mb-1" />
+                  <Radio size={14} className="mx-auto text-amber-600 mb-1" />
                   <p className="lx-label truncate">SIM / GSM</p>
                   <p className="font-display text-[11px] font-bold text-[#091220] truncate mt-0.5">
                     {data.telemetry.connections.simGsm}
@@ -290,7 +290,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                   </div>
                   <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] text-[#091220] pt-1">
                     <span className="flex items-center gap-1">
-                      <Battery size={13} className="text-[#0891B2] shrink-0" />
+                      <Battery size={13} className="text-emerald-600 shrink-0" />
                       <span>
                         Battery:{' '}
                         <strong className="font-mono-tech text-[#091220]">

@@ -318,7 +318,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wind size={17} className="text-[#0891B2] shrink-0" />
+                  <Wind size={17} className="text-sky-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Gas Flow</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -328,7 +328,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Flame size={17} className="text-[#0891B2] shrink-0" />
+                  <Flame size={17} className="text-amber-500 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Valve State</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
@@ -338,7 +338,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between gap-2 py-2.5 border-b border-[#091220]/20">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wifi size={17} className="text-[#0891B2] shrink-0" />
+                  <Wifi size={17} className="text-emerald-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Wi-Fi / Internet</span>
                 </div>
                 <span className="font-mono-tech text-[12px] font-bold text-[#091220] text-right shrink-0">
@@ -348,7 +348,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Zap size={17} className="text-[#0891B2] shrink-0" />
+                  <Zap size={17} className="text-amber-500 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Battery</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -392,7 +392,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 onClick={() => setModalAction('emergency')}
                 className="w-full min-h-[52px] rounded-2xl bg-[#08111E] hover:bg-[#08111E] text-white font-display font-bold uppercase text-xs flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
               >
-                <AlertTriangle size={18} />
+                <AlertTriangle size={18} className="text-red-400" />
                 <span>Emergency Valve Shutoff</span>
               </button>
 
@@ -413,7 +413,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   }`}
                 >
                   <span className="flex items-center gap-1.5 min-w-0">
-                    <Shield size={15} className="shrink-0" />
+                    <Shield size={15} className={`shrink-0 ${deviceState.isChildLockActive ? 'text-amber-400' : 'text-indigo-600'}`} />
                     <span className="truncate">Child Lock</span>
                   </span>
                   <span className="font-mono-tech shrink-0">{deviceState.isChildLockActive ? 'ON' : 'OFF'}</span>
@@ -434,7 +434,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   }`}
                 >
                   <span className="flex items-center gap-1.5 min-w-0">
-                    <Lock size={15} className="shrink-0" />
+                    <Lock size={15} className={`shrink-0 ${deviceState.isValveLocked ? 'text-red-400' : 'text-amber-600'}`} />
                     <span className="truncate">Valve Lock</span>
                   </span>
                   <span className="font-mono-tech shrink-0">{deviceState.isValveLocked ? 'LOCKED' : 'UNLOCKED'}</span>
@@ -616,7 +616,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Fuel size={17} className="text-[#0891B2] shrink-0" />
+                  <Fuel size={17} className="text-emerald-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Gas Remaining</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -626,7 +626,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Scale size={17} className="text-[#0891B2] shrink-0" />
+                  <Scale size={17} className="text-indigo-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Total Weight</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -636,7 +636,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Calendar size={17} className="text-[#091220] shrink-0" />
+                  <Calendar size={17} className="text-teal-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Estimated Days Left</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -646,7 +646,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Zap size={17} className="text-[#0891B2] shrink-0" />
+                  <Zap size={17} className="text-amber-500 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Stand Battery</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -755,7 +755,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Radio size={17} className="text-[#091220] shrink-0" />
+                  <Radio size={17} className="text-red-500 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Gas Density</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -765,7 +765,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Shield size={17} className="text-[#0891B2] shrink-0" />
+                  <Shield size={17} className="text-emerald-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Air Quality</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
@@ -775,7 +775,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wifi size={17} className="text-[#0891B2] shrink-0" />
+                  <Wifi size={17} className="text-sky-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Bluetooth</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
@@ -785,7 +785,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               <div className="flex items-center justify-between py-2 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Zap size={17} className="text-[#0891B2] shrink-0" />
+                  <Zap size={17} className="text-amber-500 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Battery</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
@@ -822,7 +822,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
               {interlockError && (
                 <div className="rounded-xl p-2.5 bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] font-medium flex items-start gap-2">
-                  <ShieldAlert size={16} className="text-[#091220] shrink-0 mt-0.5" />
+                  <ShieldAlert size={16} className="text-red-600 shrink-0 mt-0.5" />
                   <span className="min-w-0 break-words">{interlockError}</span>
                 </div>
               )}
@@ -889,7 +889,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 Solenoid valve control, safety interlocks, child lock &amp; valve lock.
               </p>
               <div className="flex items-center gap-2 mt-2.5 mb-3.5">
-                <span className="w-2 h-2 rounded-full bg-[#0891B2] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] uppercase">
                   {deviceState.connections?.internet || 'Connected'}
                 </span>

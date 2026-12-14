@@ -83,10 +83,10 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
                 strokeWidth={1.75}
                 className={`transition-colors duration-300 ${
                   isAuthenticated
-                    ? 'text-[#0891B2]'
+                    ? 'text-emerald-600'
                     : isScanning
-                    ? 'text-[#0891B2] animate-pulse'
-                    : 'text-[#0891B2] group-hover:text-[#091220]'
+                    ? 'text-sky-600 animate-pulse'
+                    : 'text-[#0891B2] group-hover:text-indigo-600'
                 }`}
               />
             </div>
@@ -96,7 +96,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
           <div className="mt-7">
             {isAuthenticated ? (
               <div className="lx-card-inset inline-flex items-center gap-2 text-[#0891B2] text-[12px] font-bold px-4 py-2">
-                <CheckCircle2 size={15} className="shrink-0" />
+                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                 <span>Authentication Successful</span>
               </div>
             ) : (

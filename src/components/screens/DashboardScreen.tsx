@@ -127,16 +127,22 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   const renderMiniConnection = (label: string, state: 'Connected' | 'Disconnected' | 'Unavailable', Icon: any) => {
     const isConnected = state === 'Connected';
+    const isDisconnected = state === 'Disconnected';
     return (
       <span
         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors ${
           isConnected
             ? 'bg-[#0891B2]/20 border-[#0891B2]/45 text-white'
-            : 'bg-white/10 border-white/25 text-white/60'
+            : 'bg-white/10 border-white/25 text-white/75'
         }`}
         title={`${label}: ${state}`}
       >
-        <Icon size={10} className="shrink-0" />
+        <Icon
+          size={10}
+          className={`shrink-0 ${
+            isConnected ? 'text-emerald-400' : isDisconnected ? 'text-amber-400' : 'text-white/50'
+          }`}
+        />
         <span className="truncate">{label}</span>
       </span>
     );
@@ -184,6 +190,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     badge?: string;
     highlighted?: boolean;
     inverted?: boolean;
+    iconBg: string;
     Icon: any;
     onClick: () => void;
   }> = [
@@ -193,6 +200,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: 'Valve, stand & sensor',
       badge: deviceState.valveState,
       highlighted: deviceState.isValveOpen,
+      iconBg: 'bg-[#0891B2] text-white',
       Icon: Sliders,
       onClick: () => onNavigate('remote-control'),
     },
@@ -202,6 +210,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: 'Sessions & calendar',
       badge: 'Live',
       highlighted: true,
+      iconBg: 'bg-teal-600 text-white',
       Icon: Activity,
       onClick: () => onNavigate('usage'),
     },
@@ -210,6 +219,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Cylinder Refill',
       subtitle: deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book',
       badge: `${deviceState.gasRemainingPercent}%`,
+      iconBg: 'bg-emerald-600 text-white',
       Icon: Fuel,
       onClick: () => onNavigate('cylinder-refill'),
     },
@@ -219,6 +229,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: 'Cut-off & helpline',
       badge: 'SOS',
       inverted: true,
+      iconBg: 'bg-red-600 text-white',
       Icon: AlertTriangle,
       onClick: () => onNavigate('emergency'),
     },
@@ -226,6 +237,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'night-mode',
       title: 'Night Mode',
       subtitle: deviceState.isNightModeEnabled ? 'Armed' : 'Off',
+      iconBg: 'bg-indigo-600 text-white',
       Icon: Moon,
       onClick: () => onNavigate('night-mode'),
     },
@@ -233,6 +245,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'leak-history',
       title: 'Leak History',
       subtitle: 'Event logs',
+      iconBg: 'bg-amber-500 text-white',
       Icon: History,
       onClick: () => onNavigate('leak-history'),
     },
@@ -240,6 +253,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'reports',
       title: 'PDF Reports',
       subtitle: 'Export usage',
+      iconBg: 'bg-violet-600 text-white',
       Icon: FileText,
       onClick: () => onNavigate('reports'),
     },
@@ -247,6 +261,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'support',
       title: 'Support',
       subtitle: 'Service & help',
+      iconBg: 'bg-sky-600 text-white',
       Icon: Headphones,
       onClick: () => onNavigate('support'),
     },
@@ -327,7 +342,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     : 'bg-[#0891B2]/25 text-white border border-[#0891B2]/60'
                 }`}
               >
-                {isAbnormal ? <ShieldAlert size={11} /> : <ShieldCheck size={11} className="text-[#0891B2]" />}
+                {isAbnormal ? <ShieldAlert size={11} className="text-red-500" /> : <ShieldCheck size={11} className="text-emerald-400" />}
                 <span>Device Status: {isAbnormal ? 'Abnormal' : 'Normal'}</span>
               </span>
             </div>
@@ -348,7 +363,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className="relative z-10 w-full mb-3 p-3 rounded-2xl bg-white border-2 border-[#0891B2] text-[#091220] flex items-center justify-between gap-2 shadow-lg cursor-pointer animate-pulse"
             >
               <div className="flex items-center gap-2.5 text-left min-w-0 flex-1">
-                <ShieldAlert size={18} className="shrink-0 text-[#0891B2]" />
+                <ShieldAlert size={18} className="shrink-0 text-red-600" />
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-[12px] font-extrabold text-[#091220] truncate">GAS LEAKAGE DETECTED</p>
                   <p className="text-[10px] font-semibold text-[#0891B2] truncate">
@@ -500,7 +515,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <h2 className="lx-section-title">Connected Hardware</h2>
               <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-bold text-[#0891B2] bg-[#0891B2]/10 border border-[#0891B2]/30 px-2.5 py-0.5 rounded-full">
-                <Battery size={11} className="shrink-0" />
+                <Battery size={11} className="shrink-0 text-emerald-600" />
                 <span>Min {deviceState.batteryPercent}%</span>
               </span>
             </div>
@@ -516,12 +531,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   <div className="w-full flex items-center justify-between z-10">
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        tile.healthy ? 'bg-[#0891B2]' : 'bg-[#091220] animate-pulse'
+                        tile.healthy ? 'bg-emerald-500' : 'bg-red-500 animate-pulse'
                       }`}
                     />
                     <Battery
                       size={11}
-                      className={tile.percent <= 20 ? 'text-[#091220]' : 'text-[#091220]/55'}
+                      className={tile.percent <= 20 ? 'text-red-600' : 'text-emerald-600'}
                     />
                   </div>
 
@@ -574,13 +589,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   >
                     <div className="flex items-center justify-between gap-1.5 w-full">
                       <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                          isInv
-                            ? 'bg-[#0891B2] text-white'
-                            : item.highlighted
-                              ? 'bg-[#0891B2] text-white'
-                              : 'bg-[#08111E] text-white'
-                        }`}
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${item.iconBg}`}
                       >
                         <Icon size={17} />
                       </div>
@@ -639,7 +648,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               <div className="rounded-xl bg-[#08111E] text-white border border-[#0891B2]/50 p-3 text-[11px] space-y-1">
                 {computedIssues.map((issue, idx) => (
                   <p key={idx} className="font-medium flex items-center gap-1.5">
-                    <ShieldAlert size={13} className="shrink-0 text-[#0891B2]" />
+                    <ShieldAlert size={13} className="shrink-0 text-amber-400" />
                     <span>{issue}</span>
                   </p>
                 ))}

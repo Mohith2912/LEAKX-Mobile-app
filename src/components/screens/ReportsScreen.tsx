@@ -720,7 +720,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               >
                 {/* Left Side: Doc Icon and Title Section */}
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center border border-[#0891B2]/35 shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200/75 shrink-0 group-hover:scale-105 transition-transform">
                     <FileText size={20} className="stroke-[2]" />
                   </div>
 
@@ -754,10 +754,10 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                         <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
                       )}
 
-                      <span className="text-white/75">•</span>
+                      <span className="text-[#091220]/45">•</span>
 
                       <span className="flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
-                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#0891B2]" />
+                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         <span>0 Leaks</span>
                       </span>
                     </div>
@@ -812,7 +812,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             {/* Modal Header */}
             <div className="lx-header !rounded-b-[24px] p-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-[#0891B2] shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-400/35 flex items-center justify-center text-violet-300 shrink-0">
                   <FileText size={18} />
                 </div>
                 <div className="min-w-0">

@@ -45,7 +45,7 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-center">
         <div className="lx-card p-5 space-y-4">
           <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-[#0891B2] mb-3.5">
+            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-indigo-600 mb-3.5">
               <Lock size={30} strokeWidth={1.75} />
             </div>
 
@@ -60,14 +60,14 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
 
           {errorMsg && (
             <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
-              <AlertCircle size={15} className="shrink-0" />
+              <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
           )}
 
           {isSuccess ? (
             <div className="lx-card-inset p-6 flex flex-col items-center text-center space-y-2">
-              <CheckCircle2 size={36} className="text-[#0891B2]" />
+              <CheckCircle2 size={36} className="text-emerald-600" />
               <h3 className="font-display text-[15px] font-bold text-[#091220]">
                 Password Updated!
               </h3>

@@ -138,7 +138,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
             <div className="lx-card p-3.5 flex items-center gap-2.5 min-w-0">
               <div
                 className={`w-8 h-8 rounded-2xl flex items-center justify-center text-white shrink-0 ${
-                  allResolved ? 'bg-[#0891B2]' : 'bg-[#091220]'
+                  allResolved ? 'bg-emerald-600' : 'bg-red-600'
                 }`}
               >
                 {allResolved ? <Check size={16} className="stroke-[3]" /> : <AlertTriangle size={14} />}
@@ -237,11 +237,11 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
 
                       <div className="flex flex-wrap gap-2 text-[11px] text-[#091220]">
                         <span className="lx-card-inset !rounded-lg inline-flex items-center gap-1.5 px-2.5 py-1 min-w-0 max-w-full">
-                          <MapPin size={12} className="text-[#0891B2] shrink-0" />
+                          <MapPin size={12} className="text-red-500 shrink-0" />
                           <span className="font-medium truncate">{item.locationLabel}</span>
                         </span>
                         <span className="lx-card-inset !rounded-lg inline-flex items-center gap-1.5 px-2.5 py-1 min-w-0 max-w-full">
-                          <Cpu size={12} className="text-[#0891B2] shrink-0" />
+                          <Cpu size={12} className="text-indigo-600 shrink-0" />
                           <span className="font-medium truncate">{item.reportingDevice}</span>
                         </span>
                       </div>
@@ -250,7 +250,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
                         <div className="flex items-center gap-1.5 min-w-0">
                           <ShieldCheck
                             size={15}
-                            className={`shrink-0 ${item.valveClosureConfirmed ? 'text-[#0891B2]' : 'text-[#091220]'}`}
+                            className={`shrink-0 ${item.valveClosureConfirmed ? 'text-emerald-600' : 'text-red-600'}`}
                           />
                           <span
                             className={`text-xs font-bold truncate ${
@@ -287,7 +287,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
           <div className="lx-card !rounded-[28px] p-5 max-w-sm w-full space-y-4 max-h-[85%] overflow-y-auto">
             <div className="flex items-center justify-between gap-2 border-b border-[#091220]/20 pb-3">
               <div className="flex items-center gap-2 min-w-0">
-                <Activity size={18} className="text-[#091220] shrink-0" />
+                <Activity size={18} className="text-red-600 shrink-0" />
                 <h3 className="font-display text-base font-bold text-[#091220] truncate">Incident Details</h3>
               </div>
               <button

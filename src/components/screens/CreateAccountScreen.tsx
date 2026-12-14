@@ -94,7 +94,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         onBack={onBack}
         rightSlot={
           <span className="lx-header-btn px-2.5 py-1.5 rounded-xl font-mono-tech text-[10px] font-bold text-[#0891B2] inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
-            <ShieldCheck size={12} />
+            <ShieldCheck size={12} className="text-emerald-400" />
             <span>1 / 2</span>
           </span>
         }
@@ -120,7 +120,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         <form onSubmit={handleCreate} className="lx-card p-4 space-y-3.5">
           {errorMsg && (
             <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
-              <AlertCircle size={15} className="shrink-0" />
+              <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
           )}

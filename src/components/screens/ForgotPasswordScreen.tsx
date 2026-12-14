@@ -39,7 +39,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
         {/* Main Recovery Card */}
         <div className="lx-card p-5 space-y-4">
           <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-[#0891B2] mb-3.5">
+            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-sky-600 mb-3.5">
               <Mail size={30} strokeWidth={1.75} />
             </div>
 
@@ -54,7 +54,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
 
           {errorMsg && (
             <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
-              <AlertCircle size={15} className="shrink-0" />
+              <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
           )}
@@ -96,7 +96,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
               onClick={() => onSendOtp(emailOrPhone)}
               className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0"
             >
-              <Shield size={18} className="text-[#0891B2] mb-1.5 shrink-0" />
+              <Shield size={18} className="text-emerald-600 mb-1.5 shrink-0" />
               <span className="font-display text-[10px] font-bold text-[#091220] leading-tight">
                 Verify OTP
               </span>
@@ -107,7 +107,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
               onClick={onGoToBiometric}
               className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0"
             >
-              <Fingerprint size={18} className="text-[#0F2137] mb-1.5 shrink-0" />
+              <Fingerprint size={18} className="text-indigo-600 mb-1.5 shrink-0" />
               <span className="font-display text-[10px] font-bold text-[#091220] leading-tight">
                 Biometric Login
               </span>
@@ -118,7 +118,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
               onClick={onGoToCreatePassword}
               className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0"
             >
-              <KeyRound size={18} className="text-[#0891B2] mb-1.5 shrink-0" />
+              <KeyRound size={18} className="text-amber-600 mb-1.5 shrink-0" />
               <span className="font-display text-[10px] font-bold text-[#091220] leading-tight">
                 Create Password
               </span>

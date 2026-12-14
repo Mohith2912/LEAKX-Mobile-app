@@ -320,7 +320,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </h2>
             <p className="text-[11px] text-[#0891B2] truncate">{userInfo.email}</p>
             <div className="mt-1.5 inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] text-white font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] shadow-[0_0_6px_#34d399]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
               <span>{userInfo.devicesConnected} devices connected</span>
             </div>
           </div>
@@ -341,7 +341,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             className="lx-btn-primary w-full min-h-[52px] px-4 py-3.5 border border-[#0891B2]/35 flex items-center justify-between gap-3 cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-9 h-9 rounded-xl bg-[#0891B2]/20 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
                 <ShieldAlert size={18} />
               </div>
               <div className="text-left min-w-0">
@@ -364,7 +364,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <div className="space-y-3.5">
             {/* FULL NAME */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
                 <User size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -377,7 +377,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* EMAIL */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                 <Mail size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -390,7 +390,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* PHONE */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                 <Phone size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -403,7 +403,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* ADDRESS */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                 <MapPin size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -416,7 +416,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* KITCHEN LABEL */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                 <Home size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -429,7 +429,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* CONSUMER NUMBER & PROVIDER */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
                 <Hash size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -442,7 +442,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* LANGUAGE */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
                 <Globe size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -458,7 +458,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {/* NOTIFICATION PREFERENCES */}
         <div className="lx-card p-4">
           <div className="flex items-center gap-2 mb-3">
-            <Bell size={16} className="text-[#0891B2] shrink-0" />
+            <Bell size={16} className="text-amber-500 shrink-0" />
             <h3 className="lx-section-title">Notification Preferences</h3>
           </div>
           <div className="divide-y divide-slate-200/70">
@@ -501,7 +501,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-10 h-10 rounded-2xl bg-[#08111E]/10 text-[#091220] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                     <User size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -517,7 +517,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCall(contact.name, contact.phone)}
-                  className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] hover:bg-[#0891B2]/10 border border-[#0891B2]/35 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+                  className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                   title={`Call ${contact.name}`}
                   aria-label={`Call ${contact.name}`}
                 >
@@ -599,7 +599,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
                   <HelpCircle size={17} />
                 </div>
                 <div className="min-w-0">
@@ -618,7 +618,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                   <Mail size={17} />
                 </div>
                 <div className="min-w-0">
@@ -637,7 +637,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                   <Shield size={17} />
                 </div>
                 <div className="min-w-0">
@@ -656,7 +656,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                   <Info size={17} />
                 </div>
                 <div className="min-w-0">
@@ -680,7 +680,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             onClick={() => setShowLogoutConfirm(true)}
             className="w-full min-h-[46px] py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 hover:bg-[#08111E]/10 text-[#091220] font-display font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
           >
-            <LogOut size={17} />
+            <LogOut size={17} className="text-red-600" />
             <span>Logout</span>
           </button>
         </div>
@@ -1005,7 +1005,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showLogoutConfirm && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-6 w-full max-w-sm shadow-2xl animate-fade-in text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center mx-auto mb-3">
               <LogOut size={24} />
             </div>
             <h3 className="font-display text-base font-bold text-[#091220]">Logout from LEAKX?</h3>

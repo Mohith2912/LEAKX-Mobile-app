@@ -104,7 +104,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
         {accountCreatedSuccess && (
           <div className="p-3 rounded-[16px] bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] text-[12px] flex items-center gap-2 font-medium">
-            <CheckCircle2 size={16} className="shrink-0" />
+            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span className="leading-snug min-w-0">
               Account created successfully! Enter password to open <strong>Home Dashboard</strong>.
             </span>
@@ -115,7 +115,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         <form onSubmit={handleSubmit} className="lx-card p-4 space-y-3.5">
           {errorMsg && (
             <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
-              <AlertCircle size={15} className="shrink-0" />
+              <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
           )}
@@ -199,7 +199,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 className="lx-btn-secondary min-h-[46px] min-w-0 px-2.5 py-2 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-1 font-display text-[11px] font-bold text-[#091220] min-w-0">
-                  <User size={12} className="text-[#0891B2] shrink-0" />
+                  <User size={12} className="text-sky-600 shrink-0" />
                   <span className="truncate">Standard User</span>
                 </div>
                 <p className="font-mono-tech text-[9px] text-[#091220] truncate mt-0.5">
@@ -212,7 +212,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 className="lx-btn-primary min-h-[46px] min-w-0 px-2.5 py-2 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-1 font-display text-[11px] font-bold text-white min-w-0">
-                  <ShieldCheck size={12} className="text-[#0891B2] shrink-0" />
+                  <ShieldCheck size={12} className="text-emerald-400 shrink-0" />
                   <span className="truncate">Demo Manager</span>
                 </div>
                 <p className="font-mono-tech text-[9px] text-[#0891B2] truncate mt-0.5">

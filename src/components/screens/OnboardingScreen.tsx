@@ -33,35 +33,35 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       subtitle: '01 / 05 • LIVE OVERVIEW',
       description:
         'Monitor exact remaining LPG in kg and percentage, estimated remaining days, and all 3 hardware devices in one glance.',
-      accent: 'from-[#0891B2] to-[#0891B2]',
+      accent: 'from-[#0891B2] to-sky-400',
     },
     {
       title: 'Gas Leakage Detection & Safety',
       subtitle: '02 / 05 • BLE SENSOR GUARD',
       description:
         'Continuous Bluetooth Gas Sensor monitoring detects kitchen LPG leaks early and classifies Low, Medium, or High severity.',
-      accent: 'from-[#091220] to-[#08111E]',
+      accent: 'from-red-500 to-rose-400',
     },
     {
       title: 'Automatic Gas Cut-Off',
       subtitle: '03 / 05 • HARDWARE INTERLOCK',
       description:
         'When a leak is detected, the sensor signals the Smart Gas Regulator to isolate supply automatically and confirm valve closure.',
-      accent: 'from-[#0891B2] to-[#0891B2]',
+      accent: 'from-emerald-500 to-teal-400',
     },
     {
       title: 'LPG Monitoring & Usage Tracking',
       subtitle: '04 / 05 • ANALYTICS & PDF',
       description:
         'Track ON/OFF sessions, daily/weekly/monthly/yearly consumption, INR cost estimates, and export detailed PDF reports.',
-      accent: 'from-[#0891B2] to-[#0891B2]',
+      accent: 'from-indigo-500 to-cyan-400',
     },
     {
       title: 'Smart Notifications & Refill',
       subtitle: '05 / 05 • PREDICT & BOOK',
       description:
         'Get Push & SIM/GSM SMS alerts, smart empty-date predictions, and manual or optional user-authorized refill booking.',
-      accent: 'from-[#091220] to-[#08111E]',
+      accent: 'from-amber-500 to-orange-400',
     },
   ];
 
@@ -88,21 +88,21 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 <span className="font-mono-tech text-sm font-normal text-white/75">9.5 kg</span>
               </p>
             </div>
-            <div className="w-14 h-14 rounded-full border-4 border-[#0891B2]/35 flex items-center justify-center font-mono-tech text-xs font-bold shrink-0">
+            <div className="w-14 h-14 rounded-full border-4 border-emerald-400/80 flex items-center justify-center font-mono-tech text-xs font-bold shrink-0">
               25d
             </div>
           </div>
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[10px]">
             <div className="bg-white/10 rounded-xl p-2 text-center min-w-0">
-              <Wifi size={13} className="mx-auto text-[#0891B2] mb-0.5" />
+              <Wifi size={13} className="mx-auto text-emerald-400 mb-0.5" />
               <span className="truncate block">Internet</span>
             </div>
             <div className="bg-white/10 rounded-xl p-2 text-center min-w-0">
-              <Bluetooth size={13} className="mx-auto text-[#0891B2] mb-0.5" />
+              <Bluetooth size={13} className="mx-auto text-sky-400 mb-0.5" />
               <span className="truncate block">Bluetooth</span>
             </div>
             <div className="bg-white/10 rounded-xl p-2 text-center min-w-0">
-              <Signal size={13} className="mx-auto text-[#0891B2] mb-0.5" />
+              <Signal size={13} className="mx-auto text-amber-400 mb-0.5" />
               <span className="truncate block">SIM/GSM</span>
             </div>
           </div>
@@ -114,8 +114,8 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-[#08111E] border border-white/20 flex items-center justify-center shrink-0">
-                <ShieldAlert size={20} className="text-[#0891B2] animate-pulse" />
+              <div className="w-10 h-10 rounded-2xl bg-red-500/20 border border-red-400/40 flex items-center justify-center shrink-0">
+                <ShieldAlert size={20} className="text-red-400 animate-pulse" />
               </div>
               <div className="min-w-0 text-left">
                 <p className="font-display text-xs font-bold truncate">Kitchen Gas Sensor</p>
@@ -136,18 +136,18 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       return (
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex-1 min-w-0 bg-[#0891B2]/15 border border-[#0891B2]/40 rounded-2xl p-2.5 text-center">
-              <Radio size={18} className="mx-auto text-[#0891B2] mb-1" />
+            <div className="flex-1 min-w-0 bg-rose-500/15 border border-rose-400/35 rounded-2xl p-2.5 text-center">
+              <Radio size={18} className="mx-auto text-rose-400 mb-1" />
               <p className="text-[10px] font-bold text-white truncate">BLE Sensor</p>
             </div>
-            <ArrowRight size={18} className="text-[#0891B2] animate-leakx-signal shrink-0" />
-            <div className="flex-1 min-w-0 bg-[#0891B2]/15 border border-[#0891B2]/40 rounded-2xl p-2.5 text-center">
-              <Sliders size={18} className="mx-auto text-[#0891B2] mb-1" />
+            <ArrowRight size={18} className="text-emerald-400 animate-leakx-signal shrink-0" />
+            <div className="flex-1 min-w-0 bg-sky-500/15 border border-sky-400/35 rounded-2xl p-2.5 text-center">
+              <Sliders size={18} className="mx-auto text-sky-400 mb-1" />
               <p className="text-[10px] font-bold text-white truncate">Regulator</p>
             </div>
           </div>
           <div className="bg-[#0891B2]/20 border border-[#0891B2]/45 rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-white">
-            <CheckCircle2 size={15} className="text-[#0891B2] shrink-0" />
+            <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
             <span className="truncate">Valve Closure Confirmed • Supply Isolated</span>
           </div>
         </div>
@@ -158,7 +158,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <TrendingUp size={18} className="text-[#0891B2] shrink-0" />
+              <TrendingUp size={18} className="text-emerald-400 shrink-0" />
               <span className="font-display text-xs font-bold truncate">Weekly Burn &amp; Cost</span>
             </div>
             <span className="font-mono-tech text-xs font-bold text-[#0891B2] shrink-0">Est. ₹24.16/day</span>
@@ -180,10 +180,10 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Fuel size={18} className="text-[#0891B2] shrink-0" />
+            <Fuel size={18} className="text-amber-400 shrink-0" />
             <span className="font-display text-xs font-bold truncate">Smart Refill Prediction</span>
           </div>
-          <span className="px-2.5 py-0.5 rounded-full bg-[#08111E] text-[#08111E] text-[10px] font-bold shrink-0">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#0891B2] text-white text-[10px] font-bold shrink-0">
             Estimated
           </span>
         </div>

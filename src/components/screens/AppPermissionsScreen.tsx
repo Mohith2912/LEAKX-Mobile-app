@@ -36,24 +36,28 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
     title: string;
     desc: string;
     Icon: typeof MapPin;
+    iconColor: string;
   }> = [
     {
       key: 'location',
       title: 'Location Access',
       desc: 'Device discovery & regional gas supplier data',
       Icon: MapPin,
+      iconColor: 'bg-rose-500/20 border-rose-400/40 text-rose-400',
     },
     {
       key: 'bluetooth',
       title: 'Bluetooth',
       desc: 'Required to detect and pair your LEAKX regulator & sensor',
       Icon: Bluetooth,
+      iconColor: 'bg-sky-500/20 border-sky-400/40 text-sky-400',
     },
     {
       key: 'notifications',
       title: 'Notifications',
       desc: 'Instant safety alerts and gas leak shut-off warnings',
       Icon: Bell,
+      iconColor: 'bg-amber-500/20 border-amber-400/40 text-amber-400',
     },
   ];
 
@@ -95,8 +99,8 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           <div
             className={`w-16 h-16 rounded-2xl flex items-center justify-center border transition-all duration-300 mb-3.5 ${
               allAllowed
-                ? 'bg-[#0891B2]/25 border-[#0891B2] text-white shadow-[0_0_24px_rgba(8,145,178,0.35)]'
-                : 'bg-white/[0.06] border-[#0891B2]/45 text-[#0891B2]'
+                ? 'bg-emerald-500/20 border-emerald-400 text-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.3)]'
+                : 'bg-white/[0.06] border-[#0891B2]/45 text-sky-400'
             }`}
           >
             <Shield size={28} strokeWidth={1.75} />
@@ -111,7 +115,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
 
         {/* Permission Glass Cards */}
         <div className="space-y-3">
-          {items.map(({ key, title, desc, Icon }) => {
+          {items.map(({ key, title, desc, Icon, iconColor }) => {
             const granted = permissions[key];
             return (
               <div
@@ -127,8 +131,8 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                   <div
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-250 ${
                       granted
-                        ? 'bg-[#0891B2] border-[#0891B2] text-white'
-                        : 'bg-white/[0.06] border-[#0891B2]/35 text-[#0891B2]'
+                        ? 'bg-emerald-600 border-emerald-500 text-white'
+                        : iconColor
                     }`}
                   >
                     <Icon size={18} />

@@ -131,7 +131,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
               sensor.bluetoothStatus
             )}`}
           >
-            <Bluetooth className="w-3.5 h-3.5 shrink-0" />
+            <Bluetooth className={`w-3.5 h-3.5 shrink-0 ${sensor.bluetoothStatus === 'Connected' ? 'text-sky-400' : 'text-amber-400'}`} />
             <span>{sensor.bluetoothStatus}</span>
           </span>
         }
@@ -141,14 +141,14 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
         {/* Feedback Banners */}
         {statusMessage && (
           <div className="px-4 py-3 rounded-2xl bg-[#08111E] text-white text-[12px] font-medium flex items-center gap-2 shadow-sm">
-            <CheckCircle2 className="w-4 h-4 text-[#0891B2] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span className="min-w-0 break-words">{statusMessage}</span>
           </div>
         )}
 
         {errorMsg && (
           <div className="px-4 py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] font-medium flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-[#091220] shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
             <span className="min-w-0 break-words">{errorMsg}</span>
           </div>
         )}
@@ -166,12 +166,12 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               <div
-                className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${
                   isLeak
-                    ? 'bg-[#08111E] text-white'
+                    ? 'bg-red-600 text-white'
                     : sensor.sensorState === 'Offline'
-                    ? 'bg-slate-400 text-white'
-                    : 'bg-[#0891B2] text-white'
+                    ? 'bg-amber-500 text-white'
+                    : 'bg-emerald-600 text-white'
                 }`}
               >
                 {isLeak ? (
@@ -294,7 +294,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
         <section className="lx-card p-4">
           <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
             <h2 className="lx-section-title flex items-center gap-1.5 min-w-0">
-              <Zap className="w-4 h-4 text-[#091220] shrink-0" />
+              <Zap className="w-4 h-4 text-amber-500 shrink-0" />
               <span className="truncate">Automatic Leakage Cut-Off Flow</span>
             </h2>
             <span
@@ -316,7 +316,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <Radio className={`w-5 h-5 shrink-0 ${isLeak ? 'text-[#091220]' : 'text-[#0891B2]'}`} />
+                <Radio className={`w-5 h-5 shrink-0 ${isLeak ? 'text-red-600' : 'text-emerald-600'}`} />
                 <div className="min-w-0">
                   <p className="font-display text-[13px] font-bold text-[#091220] truncate">1. Bluetooth Gas Sensor</p>
                   <p className="text-[12px] font-medium text-[#091220]">
@@ -330,7 +330,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
             </div>
 
             <div className="flex justify-center">
-              <ArrowDown className={`w-4 h-4 ${isLeak ? 'text-[#091220]' : 'text-[#091220]'}`} />
+              <ArrowDown className={`w-4 h-4 ${isLeak ? 'text-red-500' : 'text-[#091220]/50'}`} />
             </div>
 
             {/* Step 2: Cut-Off Signal */}
@@ -362,7 +362,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
 
             <div className="flex justify-center">
               <ArrowDown
-                className={`w-4 h-4 ${cutoffConfirmed ? 'text-[#0891B2]' : 'text-[#091220]'}`}
+                className={`w-4 h-4 ${cutoffConfirmed ? 'text-emerald-600' : 'text-[#091220]/50'}`}
               />
             </div>
 

@@ -107,34 +107,34 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const getIconBadge = (item: NotificationItem) => {
     if (isAlertItem(item)) {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#091220] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
           <AlertTriangle size={19} />
         </div>
       );
     }
     if (item.categoryType === 'refill') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#091220] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <Flame size={19} />
         </div>
       );
     }
     if (item.categoryType === 'device') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
           {item.title.toLowerCase().includes('battery') ? <Battery size={19} /> : <Cpu size={19} />}
         </div>
       );
     }
     if (item.categoryType === 'usage') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
           <TrendingUp size={19} />
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-2xl bg-[#08111E] text-[#0891B2] flex items-center justify-center shrink-0 shadow-xs">
+      <div className="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
         <Wrench size={18} />
       </div>
     );
@@ -162,7 +162,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
       {/* Feedback Toast */}
       {actionFeedback && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-2 text-center">
-          <CheckCircle2 size={14} className="text-[#0891B2] shrink-0" />
+          <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
           <span className="break-words">{actionFeedback}</span>
         </div>
       )}
@@ -237,7 +237,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
             <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <ShieldAlert size={18} className="text-white shrink-0" />
+                  <ShieldAlert size={18} className="text-red-400 shrink-0" />
                   <span className="font-display text-xs font-bold uppercase tracking-wider text-white truncate">
                     Active Safety Alert
                   </span>
@@ -264,7 +264,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
         {/* Notification List */}
         {displayNotifications.length === 0 ? (
           <div className="lx-card p-8 text-center space-y-2 mt-4">
-            <BellRing size={28} className="mx-auto text-[#091220]" />
+            <BellRing size={28} className="mx-auto text-indigo-600" />
             <p className="font-display text-sm font-bold text-[#091220]">No notifications here</p>
             <p className="text-[12px] text-[#091220]">
               {onlyUnread ? 'All notifications in this category have been read.' : 'You are completely caught up.'}
@@ -331,7 +331,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
                     {item.locationLabel && (
                       <span className="lx-card-inset px-2.5 py-1 text-[10px] font-semibold text-[#091220] inline-flex items-center gap-1">
-                        <MapPin size={11} className="text-[#0891B2] shrink-0" />
+                        <MapPin size={11} className="text-red-500 shrink-0" />
                         <span>{item.locationLabel}</span>
                       </span>
                     )}

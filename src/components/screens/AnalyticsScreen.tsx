@@ -130,7 +130,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
           <div className="lx-card p-3.5 min-w-0">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="lx-label truncate">Month Used</span>
-              <span className="w-7 h-7 rounded-xl bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
                 <Flame size={14} />
               </span>
             </div>
@@ -146,7 +146,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
           <div className="lx-card p-3.5 min-w-0">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="lx-label truncate">Est. Cost</span>
-              <span className="w-7 h-7 rounded-xl bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
                 <IndianRupee size={14} />
               </span>
             </div>
@@ -164,7 +164,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
               <h2 className="lx-section-title flex items-center gap-1.5 min-w-0">
-                <TrendingUp size={16} className="text-[#0891B2] shrink-0" />
+                <TrendingUp size={16} className="text-emerald-600 shrink-0" />
                 <span className="truncate">
                   {timeframe === 'weekly'
                     ? 'Weekly Sequenced Usage'
