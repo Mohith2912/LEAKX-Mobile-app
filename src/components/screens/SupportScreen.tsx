@@ -105,8 +105,8 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   const [bookingTimeSlot, setBookingTimeSlot] = useState('Morning (9 AM - 12 PM)');
   const [bookingAddress, setBookingAddress] = useState('Flat 4B, Skyview Residency, Chennai');
 
-  // 4. Installation Guide video state
-  const [guideTab, setGuideTab] = useState<'pdf' | 'video'>('pdf');
+  // 4. Installation & Situation-Based Guidance state
+  const [guideTab, setGuideTab] = useState<'pdf' | 'video' | 'situations'>('pdf');
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoProgress] = useState(15); // percent
 
@@ -831,24 +831,33 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Selector Tabs */}
-            <div className="bg-white/90 p-2 flex items-center gap-2 border-b border-[#091220]/20 shrink-0">
+            <div className="bg-white/90 p-2 flex items-center gap-1.5 border-b border-[#091220]/20 shrink-0">
               <button
                 type="button"
                 onClick={() => setGuideTab('pdf')}
-                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-xs font-bold text-center cursor-pointer transition-all ${
+                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-[11px] font-bold text-center cursor-pointer transition-all ${
                   guideTab === 'pdf' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#091220]'
                 }`}
               >
-                📖 PDF Guide
+                Setup Guide
+              </button>
+              <button
+                type="button"
+                onClick={() => setGuideTab('situations')}
+                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-[11px] font-bold text-center cursor-pointer transition-all ${
+                  guideTab === 'situations' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#091220]'
+                }`}
+              >
+                Situation Guide
               </button>
               <button
                 type="button"
                 onClick={() => setGuideTab('video')}
-                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-xs font-bold text-center cursor-pointer transition-all ${
+                className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-[11px] font-bold text-center cursor-pointer transition-all ${
                   guideTab === 'video' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#091220]'
                 }`}
               >
-                🎥 Video Tutorial
+                Video Tutorial
               </button>
             </div>
 
@@ -897,6 +906,37 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                       </p>
                     </div>
                   </div>
+                </div>
+              ) : guideTab === 'situations' ? (
+                <div className="space-y-3">
+                  {[
+                    {
+                      title: 'Gas Smell or Active Leak Alarm',
+                      steps: '1. Do NOT operate switches/flames. 2. Open all kitchen windows & doors. 3. Confirm Emergency Valve OFF or close regulator manually. 4. Evacuate and dial Fire Service (101).',
+                    },
+                    {
+                      title: 'Gas ON Blocked by Safety Interlock',
+                      steps: 'Clear any active sensor leakage reading first and unlock Valve Lock in Remote Control after inspecting kitchen ventilation.',
+                    },
+                    {
+                      title: 'Low Hardware Battery Alert',
+                      steps: 'Connect USB-C charging to Regulator, BLE Sensor, or Cylinder Stand immediately. You can adjust alert thresholds in Settings.',
+                    },
+                    {
+                      title: 'Swapping Empty LPG Cylinder',
+                      steps: 'Turn Gas OFF, place the full cylinder on the Smart Cylinder Stand, then tap Confirm New Cylinder Refill so cycle history stays clean.',
+                    },
+                  ].map((item, idx) => (
+                    <div key={item.title} className="lx-card p-4 space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-tech w-6 h-6 rounded-full bg-amber-100 text-[#091220] border border-amber-300 flex items-center justify-center text-[11px] font-bold shrink-0">
+                          {idx + 1}
+                        </span>
+                        <h4 className="font-display text-xs font-bold text-[#091220]">{item.title}</h4>
+                      </div>
+                      <p className="text-[12px] text-[#091220] leading-relaxed">{item.steps}</p>
+                    </div>
+                  ))}
                 </div>
               ) : (
                 <div className="lx-card p-4 space-y-4 text-center">

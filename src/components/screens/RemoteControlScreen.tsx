@@ -42,6 +42,7 @@ type ValveAction =
   | 'GAS_ON'
   | 'GAS_OFF'
   | 'EMERGENCY_OFF'
+  | 'RESTART_REGULATOR'
   | 'TOGGLE_CHILD_LOCK'
   | 'TOGGLE_VALVE_LOCK'
   | 'CONFIRM_REFILL';
@@ -52,7 +53,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
   onBack,
 }) => {
   const [activeModal, setActiveModal] = useState<'regulator' | 'cylinder-stand' | 'sensor' | null>(null);
-  const [modalAction, setModalAction] = useState<'turn-on' | 'turn-off' | 'emergency' | null>(null);
+  const [modalAction, setModalAction] = useState<'turn-on' | 'turn-off' | 'restart' | 'emergency' | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [commandState, setCommandState] = useState<ValveCommandState>(
     deviceState.regulator?.lastCommandState || 'idle'
@@ -148,6 +149,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
       await executeValveCommand('GAS_ON', 'Smart Regulator valve opened');
     } else if (actionToRun === 'turn-off') {
       await executeValveCommand('GAS_OFF', 'Smart Regulator valve closed');
+    } else if (actionToRun === 'restart') {
+      await executeValveCommand('RESTART_REGULATOR', 'Smart Regulator restarted & synced');
     } else if (actionToRun === 'emergency') {
       await executeValveCommand('EMERGENCY_OFF', 'Emergency Shutoff activated!');
     }
@@ -301,7 +304,11 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 >
                   <div className="lx-label">Valve Closure</div>
                   <div className="font-display text-[13px] font-bold text-[#091220] mt-1">
-                    {valveClosureConfirmed ? 'Confirmed Closed' : 'Valve Open'}
+                    {valveClosureConfirmed
+                      ? 'Gas supply isolated'
+                      : cutoffCommanded
+                        ? 'Cut-off confirmation unavailable'
+                        : 'Valve Open'}
                   </div>
                 </div>
               </div>
@@ -387,14 +394,25 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 </button>
               </div>
 
-              <button
-                disabled={isExecuting}
-                onClick={() => setModalAction('emergency')}
-                className="w-full min-h-[52px] rounded-2xl bg-[#08111E] hover:bg-[#08111E] text-white font-display font-bold uppercase text-xs flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
-              >
-                <AlertTriangle size={18} className="text-red-400" />
-                <span>Emergency Valve Shutoff</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  disabled={isExecuting}
+                  onClick={() => setModalAction('restart')}
+                  className="min-h-[50px] rounded-2xl lx-btn-secondary font-display font-bold uppercase text-[11px] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                >
+                  <RefreshCw size={15} className="text-[#0891B2]" />
+                  <span>Restart</span>
+                </button>
+
+                <button
+                  disabled={isExecuting}
+                  onClick={() => setModalAction('emergency')}
+                  className="min-h-[50px] rounded-2xl bg-[#08111E] hover:bg-[#08111E] text-white font-display font-bold uppercase text-[11px] flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
+                >
+                  <AlertTriangle size={16} className="text-red-400" />
+                  <span>Emergency Off</span>
+                </button>
+              </div>
 
               {/* Safety Locks */}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
@@ -627,10 +645,10 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Scale size={17} className="text-indigo-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Total Weight</span>
+                  <span className="text-[12px] font-medium text-[#091220] truncate">Total / Tare Weight</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
-                  {(deviceState.measuredTotalWeightKg ?? 24.8).toFixed(2)} kg
+                <span className="font-mono-tech text-[12px] font-bold text-[#091220] shrink-0">
+                  {(deviceState.measuredTotalWeightKg ?? 24.8).toFixed(2)} kg / {(deviceState.configuredTareWeightKg ?? 15.3).toFixed(1)} kg
                 </span>
               </div>
 
@@ -641,6 +659,24 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.daysEstimated !== null ? `${deviceState.daysEstimated} Days` : 'Not enough data'}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Clock size={17} className="text-sky-600 shrink-0" />
+                  <span className="text-[12px] font-medium text-[#091220] truncate">Last Weight Reading</span>
+                </div>
+                <span className="font-mono-tech text-[11px] font-bold text-[#091220] shrink-0">
+                  {deviceState.cylinderStand?.lastValidReadingAt
+                    ? new Date(deviceState.cylinderStand.lastValidReadingAt).toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })
+                    : 'Unavailable'}{' '}
+                  <span className="text-[#0891B2]">
+                    ({deviceState.cylinderStand?.isStale ? 'Stale' : 'Fresh'})
+                  </span>
                 </span>
               </div>
 
@@ -996,6 +1032,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             <p className="text-[12px] font-medium text-[#091220] leading-relaxed">
               {modalAction === 'turn-on' && 'Turn ON the gas valve? Gas flow will commence immediately.'}
               {modalAction === 'turn-off' && 'Turn OFF the gas valve? Gas flow will be completely halted.'}
+              {modalAction === 'restart' &&
+                'Restart the Smart Gas Regulator? Telemetry & BLE links will re-sync cleanly.'}
               {modalAction === 'emergency' &&
                 'Activate Emergency Shutoff immediately? Valve will close and lock.'}
             </p>

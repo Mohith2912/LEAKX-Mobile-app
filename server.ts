@@ -191,6 +191,11 @@ interface DbState {
     result: string;
     details: string;
   }>;
+  thresholds?: {
+    lowBatteryPercent: number;
+    calendarLowMaxGrams: number;
+    calendarMedMaxGrams: number;
+  };
 }
 
 function createInitialDb(): DbState {
@@ -452,8 +457,19 @@ function createInitialDb(): DbState {
         details: 'Initial verified device state synchronized across Internet, Bluetooth & SIM/GSM.',
       },
     ],
+    thresholds: {
+      lowBatteryPercent: 20,
+      calendarLowMaxGrams: 300,
+      calendarMedMaxGrams: 600,
+    },
   };
 }
+
+const DEFAULT_THRESHOLDS = {
+  lowBatteryPercent: 20,
+  calendarLowMaxGrams: 300,
+  calendarMedMaxGrams: 600,
+};
 
 function loadDb(): DbState {
   try {
@@ -462,7 +478,11 @@ function loadDb(): DbState {
     }
     if (fs.existsSync(DB_FILE)) {
       const raw = fs.readFileSync(DB_FILE, 'utf-8');
-      return JSON.parse(raw) as DbState;
+      const parsed = JSON.parse(raw) as DbState;
+      if (!parsed.thresholds) {
+        parsed.thresholds = { ...DEFAULT_THRESHOLDS };
+      }
+      return parsed;
     }
   } catch (e) {
     console.warn('Could not read leakx-db.json, initializing fresh DB:', e);
@@ -515,9 +535,12 @@ function computeTelemetryResponse() {
   const gasConsumedKg = Number(Math.max(0, telemetry.ratedFillKg - remainingLpgKg).toFixed(2));
   const daysRunning = Math.max(1, telemetry.dataBasisDays || 14);
 
+  const thresholds = db.thresholds || DEFAULT_THRESHOLDS;
+  const lowBatt = thresholds.lowBatteryPercent ?? 20;
+
   const healthIssues: string[] = [];
   if (
-    telemetry.regulator.batteryPercent <= 15 ||
+    telemetry.regulator.batteryPercent <= lowBatt ||
     telemetry.regulator.connections.internet === 'Unavailable' ||
     telemetry.regulator.valveState === 'Unknown'
   ) {
@@ -527,7 +550,7 @@ function computeTelemetryResponse() {
     !telemetry.sensor.isOn ||
     telemetry.sensor.sensorState === 'Offline' ||
     telemetry.sensor.bluetoothStatus !== 'Connected' ||
-    telemetry.sensor.batteryPercent <= 15 ||
+    telemetry.sensor.batteryPercent <= lowBatt ||
     telemetry.sensor.leakageDetected
   ) {
     healthIssues.push(
@@ -539,10 +562,13 @@ function computeTelemetryResponse() {
   if (
     !telemetry.cylinderStand.isOn ||
     telemetry.cylinderStand.connectionState !== 'Connected' ||
-    telemetry.cylinderStand.batteryPercent <= 15
+    telemetry.cylinderStand.batteryPercent <= lowBatt
   ) {
     healthIssues.push('Smart Cylinder Stand is powered off or disconnected');
   }
+
+  const lastReadingMs = Date.parse(telemetry.cylinderStand.lastValidReadingAt || '');
+  const standIsStale = Number.isNaN(lastReadingMs) ? false : Date.now() - lastReadingMs > 5 * 60 * 1000;
 
   const healthStatus: 'Normal' | 'Abnormal' = healthIssues.length > 0 ? 'Abnormal' : 'Normal';
   const status: 'Normal' | 'Warning' | 'Critical' = telemetry.sensor.leakageDetected
@@ -600,8 +626,9 @@ function computeTelemetryResponse() {
       positionY: telemetry.cylinderStand.positionY ?? 0,
       lastMoveDirection: telemetry.cylinderStand.lastMoveDirection ?? 'CENTER',
       lastValidReadingAt: telemetry.cylinderStand.lastValidReadingAt,
-      isStale: false,
+      isStale: standIsStale,
     },
+    thresholds,
     lastUpdatedAt: new Date().toISOString(),
   };
 }
@@ -834,6 +861,12 @@ app.post('/api/control/valve', (req, res) => {
     if (action === 'EMERGENCY_OFF') {
       telemetry.isValveLocked = true;
     }
+  } else if (action === 'RESTART_REGULATOR') {
+    telemetry.regulator.connections.internet = 'Connected';
+    telemetry.regulator.connections.bluetooth = 'Connected';
+    telemetry.regulator.lastCommandState = 'confirmed';
+    telemetry.regulator.lastCommandMessage = 'Smart Gas Regulator rebooted & diagnostics OK.';
+    telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
   } else if (action === 'TOGGLE_CHILD_LOCK') {
     telemetry.isChildLockActive = !telemetry.isChildLockActive;
   } else if (action === 'TOGGLE_VALVE_LOCK') {
@@ -1123,8 +1156,30 @@ app.get('/api/usage', (_req, res) => {
         { day: 3, label: 'Dec', val: 10410, x: 400, y: 62, estimatedCostInr: Number((10.41 * perKgInr).toFixed(2)) },
       ],
     },
+    thresholds: db.thresholds || DEFAULT_THRESHOLDS,
     telemetry,
   });
+});
+
+app.get('/api/settings/thresholds', (_req, res) => {
+  return res.json({ thresholds: db.thresholds || DEFAULT_THRESHOLDS });
+});
+
+app.put('/api/settings/thresholds', (req, res) => {
+  const { lowBatteryPercent, calendarLowMaxGrams, calendarMedMaxGrams } = req.body || {};
+  const next = { ...(db.thresholds || DEFAULT_THRESHOLDS) };
+  if (typeof lowBatteryPercent === 'number' && lowBatteryPercent >= 10 && lowBatteryPercent <= 40) {
+    next.lowBatteryPercent = Math.round(lowBatteryPercent);
+  }
+  if (typeof calendarLowMaxGrams === 'number' && calendarLowMaxGrams >= 100 && calendarLowMaxGrams <= 800) {
+    next.calendarLowMaxGrams = Math.round(calendarLowMaxGrams);
+  }
+  if (typeof calendarMedMaxGrams === 'number' && calendarMedMaxGrams > next.calendarLowMaxGrams) {
+    next.calendarMedMaxGrams = Math.round(calendarMedMaxGrams);
+  }
+  db.thresholds = next;
+  saveDb(db);
+  return res.json({ success: true, thresholds: db.thresholds });
 });
 
 app.put('/api/usage/pricing', (req, res) => {
@@ -1328,13 +1383,29 @@ app.get('/api/manager/overview', (req, res) => {
   if (role !== 'manager') {
     return res.status(403).json({ error: 'Manager role required to access operations console.' });
   }
+  const perKgInr = Number((db.pricing.cylinderPriceInr / db.pricing.ratedFillKg).toFixed(2));
+  const telemetry = computeTelemetryResponse();
+  const emergencyEvents = db.auditLog
+    .filter((e) => e.action.includes('EMERGENCY') || e.action.includes('SOS'))
+    .slice(0, 10)
+    .map(({ id, timestamp, actor, action, details }) => ({ id, timestamp, actor, action, details }));
+
   return res.json({
     users: db.users.map(({ passwordHash: _, ...u }) => u),
     devices: db.devices,
-    telemetry: computeTelemetryResponse(),
+    telemetry,
     leaks: db.leaks,
     supportTickets: db.supportTickets,
     bookings: db.refill.bookings,
+    consumptionSummary: {
+      monthKg: 10.41,
+      yearTotalKg: 134.81,
+      avgDailyKg: telemetry.averageDailyConsumptionKg,
+      estimatedCostInr: Number((10.41 * perKgInr).toFixed(2)),
+      peakMonth: 'Oct (12.4 kg)',
+      sessionsCount: 58,
+    },
+    emergencyEvents,
     auditLog: db.auditLog.slice(0, 30),
   });
 });

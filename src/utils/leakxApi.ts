@@ -1,4 +1,5 @@
 import {
+  AppThresholds,
   DeviceStatus,
   GasSession,
   HardwareDevice,
@@ -60,7 +61,7 @@ export const leakxApi = {
   // Telemetry & Valve Control
   getTelemetry: () => request<DeviceStatus>('/api/telemetry'),
 
-  controlValve: (action: 'GAS_ON' | 'GAS_OFF' | 'EMERGENCY_OFF' | 'TOGGLE_CHILD_LOCK' | 'TOGGLE_VALVE_LOCK' | 'CONFIRM_REFILL', actor = 'User') =>
+  controlValve: (action: 'GAS_ON' | 'GAS_OFF' | 'EMERGENCY_OFF' | 'RESTART_REGULATOR' | 'TOGGLE_CHILD_LOCK' | 'TOGGLE_VALVE_LOCK' | 'CONFIRM_REFILL', actor = 'User') =>
     request<{ success: boolean; commandState: string; telemetry: DeviceStatus }>('/api/control/valve', {
       method: 'POST',
       body: JSON.stringify({ action, actor }),
@@ -118,8 +119,17 @@ export const leakxApi = {
         '7days' | '30days' | '3months',
         Array<{ day: number; label: string; val: number; x: number; y: number; estimatedCostInr: number }>
       >;
+      thresholds?: AppThresholds;
       telemetry: DeviceStatus;
     }>('/api/usage'),
+
+  getThresholds: () => request<{ thresholds: AppThresholds }>('/api/settings/thresholds'),
+
+  updateThresholds: (payload: Partial<AppThresholds>) =>
+    request<{ success: boolean; thresholds: AppThresholds }>('/api/settings/thresholds', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
 
   updatePricing: (cylinderPriceInr: number, ratedFillKg?: number) =>
     request<{ success: boolean; pricing: { cylinderPriceInr: number; ratedFillKg: number } }>('/api/usage/pricing', {
@@ -204,6 +214,15 @@ export const leakxApi = {
       leaks: LeakIncident[];
       supportTickets: SupportTicket[];
       bookings: RefillBooking[];
+      consumptionSummary?: {
+        monthKg: number;
+        yearTotalKg: number;
+        avgDailyKg: number;
+        estimatedCostInr: number;
+        peakMonth: string;
+        sessionsCount: number;
+      };
+      emergencyEvents?: Array<{ id: string; timestamp: string; actor: string; action: string; details: string }>;
       auditLog: Array<{ id: string; timestamp: string; actor: string; action: string; result: string; details: string }>;
     }>('/api/manager/overview', {
       headers: { 'x-leakx-role': role },

@@ -50,6 +50,15 @@ interface ManagerOverviewData {
   leaks: LeakIncident[];
   supportTickets: SupportTicket[];
   bookings: RefillBooking[];
+  consumptionSummary?: {
+    monthKg: number;
+    yearTotalKg: number;
+    avgDailyKg: number;
+    estimatedCostInr: number;
+    peakMonth: string;
+    sessionsCount: number;
+  };
+  emergencyEvents?: Array<{ id: string; timestamp: string; actor: string; action: string; details: string }>;
   auditLog: AuditEntry[];
 }
 
@@ -264,6 +273,38 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
               </div>
             </div>
 
+            {/* Gas Consumption Reports Summary */}
+            {data.consumptionSummary && (
+              <div className="lx-card p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="lx-section-title">Gas Consumption Reports</h2>
+                  <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-[#0891B2]/10 border border-[#0891B2]/35 px-2 py-0.5 rounded-full">
+                    MTD &amp; Annual
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="lx-card-inset p-2.5 min-w-0">
+                    <p className="lx-label truncate">This Month</p>
+                    <p className="font-mono-tech text-sm font-bold text-[#091220] mt-0.5 truncate">
+                      {data.consumptionSummary.monthKg} kg
+                    </p>
+                    <p className="font-mono-tech text-[10px] text-[#0891B2] truncate">
+                      Est. ₹{data.consumptionSummary.estimatedCostInr}
+                    </p>
+                  </div>
+                  <div className="lx-card-inset p-2.5 min-w-0">
+                    <p className="lx-label truncate">Annual YTD</p>
+                    <p className="font-mono-tech text-sm font-bold text-[#091220] mt-0.5 truncate">
+                      {data.consumptionSummary.yearTotalKg} kg
+                    </p>
+                    <p className="text-[10px] text-[#091220] truncate">
+                      Peak {data.consumptionSummary.peakMonth}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Hardware Devices */}
             <div className="lx-card p-4 space-y-3">
               <h2 className="lx-section-title">
@@ -358,6 +399,33 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                 {data.telemetry.sensor.leakageDetected ? 'Leak Active' : 'Normal'}
               </span>
             </div>
+
+            {data.emergencyEvents && data.emergencyEvents.length > 0 && (
+              <div className="lx-card p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="lx-section-title flex items-center gap-1.5">
+                    <AlertTriangle size={15} className="text-red-600 shrink-0" />
+                    <span>Emergency SOS Events</span>
+                  </h2>
+                  <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                    {data.emergencyEvents.length}
+                  </span>
+                </div>
+                {data.emergencyEvents.map((ev) => (
+                  <div key={ev.id} className="lx-card-inset p-3 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-xs font-bold text-[#091220] truncate">
+                        {ev.action}
+                      </span>
+                      <span className="font-mono-tech text-[10px] text-[#0891B2] shrink-0">
+                        {new Date(ev.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#091220] break-words">{ev.details}</p>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {data.leaks.length === 0 ? (
               <div className="lx-card p-6 text-center text-[12px] text-[#091220]">

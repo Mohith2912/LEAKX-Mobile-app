@@ -48,6 +48,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [darkModeEnabled, setDarkModeEnabled] = useState(true);
   const [language, setLanguage] = useState<UserProfile['language']>('English');
   const [units] = useState('Kg / ₹ INR');
+  const [lowBatteryThreshold, setLowBatteryThreshold] = useState<number>(20);
+  const [calendarLowMaxGrams, setCalendarLowMaxGrams] = useState<number>(300);
+  const [calendarMedMaxGrams, setCalendarMedMaxGrams] = useState<number>(600);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -67,10 +70,51 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         setSmsEnabled(res.user.notificationPrefs?.smsEnabled ?? true);
       })
       .catch(() => {});
+    leakxApi
+      .getThresholds()
+      .then((res) => {
+        if (!active || !res.thresholds) return;
+        setLowBatteryThreshold(res.thresholds.lowBatteryPercent);
+        setCalendarLowMaxGrams(res.thresholds.calendarLowMaxGrams);
+        setCalendarMedMaxGrams(res.thresholds.calendarMedMaxGrams);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
   }, [effectiveEmail]);
+
+  const handleCycleThresholds = async () => {
+    const nextBatt = lowBatteryThreshold === 15 ? 20 : lowBatteryThreshold === 20 ? 25 : 15;
+    setLowBatteryThreshold(nextBatt);
+    try {
+      await leakxApi.updateThresholds({ lowBatteryPercent: nextBatt });
+      showToast(`Low-battery alert threshold set to ${nextBatt}%`);
+    } catch {
+      showToast(`Low-battery alert threshold set to ${nextBatt}% (sync pending)`);
+    }
+  };
+
+  const handleCycleCalendarRange = async () => {
+    const presets = [
+      { low: 250, med: 550 },
+      { low: 300, med: 600 },
+      { low: 350, med: 700 },
+    ];
+    const idx = presets.findIndex((p) => p.low === calendarLowMaxGrams);
+    const next = presets[(idx + 1) % presets.length];
+    setCalendarLowMaxGrams(next.low);
+    setCalendarMedMaxGrams(next.med);
+    try {
+      await leakxApi.updateThresholds({
+        calendarLowMaxGrams: next.low,
+        calendarMedMaxGrams: next.med,
+      });
+      showToast(`Calendar thresholds: Low ≤${next.low}g, Med ≤${next.med}g`);
+    } catch {
+      showToast(`Calendar thresholds updated (sync pending)`);
+    }
+  };
 
   const handleLanguageCycle = async () => {
     const order: UserProfile['language'][] = ['English', 'Tamil', 'Hindi'];
@@ -373,19 +417,49 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
-            {/* Units */}
-            <div className="p-4 flex items-center justify-between gap-3">
+            {/* Units & Thresholds */}
+            <button
+              type="button"
+              onClick={handleCycleThresholds}
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
+            >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-9 h-9 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
                   <Gauge size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">Units</h5>
-                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">{units}</p>
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
+                    Low-Battery Alert Threshold (Tap to change)
+                  </h5>
+                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
+                    {units} · Alert ≤ {lowBatteryThreshold}%
+                  </p>
                 </div>
               </div>
               <ChevronRight size={16} className="text-[#091220] shrink-0" />
-            </div>
+            </button>
+
+            {/* Calendar Consumption Thresholds */}
+            <button
+              type="button"
+              onClick={handleCycleCalendarRange}
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
+            >
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <Gauge size={16} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
+                    Calendar Thresholds (Tap to change)
+                  </h5>
+                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
+                    Low ≤ {calendarLowMaxGrams}g · Med ≤ {calendarMedMaxGrams}g
+                  </p>
+                </div>
+              </div>
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
+            </button>
           </div>
         </div>
 

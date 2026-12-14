@@ -385,7 +385,11 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
                     : 'bg-white/80 text-[#091220]'
                 }`}
               >
-                {cutoffConfirmed ? 'Cut-Off Confirmed' : regulator.valveState}
+                {cutoffConfirmed
+                  ? 'Gas supply isolated'
+                  : regulator.cutoffCommanded
+                    ? 'Cut-off confirmation unavailable'
+                    : regulator.valveState}
               </span>
             </div>
           </div>

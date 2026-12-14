@@ -109,6 +109,12 @@ export interface CylinderStandTelemetry {
   isStale: boolean;
 }
 
+export interface AppThresholds {
+  lowBatteryPercent: number;
+  calendarLowMaxGrams: number;
+  calendarMedMaxGrams: number;
+}
+
 export interface DeviceStatus {
   gasRemainingPercent: number;
   gasRemainingKg: number;
@@ -141,6 +147,7 @@ export interface DeviceStatus {
   regulator: RegulatorTelemetry;
   sensor: SensorTelemetry;
   cylinderStand: CylinderStandTelemetry;
+  thresholds?: AppThresholds;
   lastUpdatedAt: string;
 }
 
