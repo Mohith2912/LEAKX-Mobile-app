@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf';
-import leakxLogoSrc from '../assets/images/regenerated_image_1790693522307.png';
+import leakxMarkSrc from '../assets/images/leakx-mark-transparent.png';
 
 interface ReportItem {
   id: string;
@@ -29,8 +29,7 @@ function preloadLogoDataUrl() {
       canvas.height = img.naturalHeight || 512;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0);
         cachedLogoDataUrl = canvas.toDataURL('image/png');
       }
@@ -38,7 +37,7 @@ function preloadLogoDataUrl() {
       cachedLogoDataUrl = null;
     }
   };
-  img.src = leakxLogoSrc;
+  img.src = leakxMarkSrc;
 }
 preloadLogoDataUrl();
 
@@ -85,18 +84,15 @@ function drawUnifiedHeader(
   doc.setFillColor(...PALETTE.obsidian);
   doc.rect(0, 3, 210, 29, 'F');
 
-  // Crisp White Logo Container (18x18mm)
-  doc.setFillColor(255, 255, 255);
-  doc.roundedRect(15, 8.5, 18, 18, 3, 3, 'F');
-
+  // Subtle Transparent LEAKX Mark directly on Obsidian Header (no harsh white box)
   if (cachedLogoDataUrl) {
-    doc.addImage(cachedLogoDataUrl, 'PNG', 16.2, 9.7, 15.6, 15.6);
+    doc.addImage(cachedLogoDataUrl, 'PNG', 15, 10.5, 16, 14);
   } else {
     // Crisp vector fallback matching LEAKX X-mark if image hasn't loaded yet
     doc.setDrawColor(...PALETTE.cyan);
     doc.setLineWidth(1.6);
-    doc.line(19, 13, 29, 22);
-    doc.line(29, 13, 19, 22);
+    doc.line(17, 13, 27, 22);
+    doc.line(27, 13, 17, 22);
   }
 
   // Brand Title & Tagline next to Logo

@@ -26,7 +26,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
       {/* Centered Subtle Brand Hero */}
       <div className="flex-1 flex flex-col items-center justify-center text-center z-10 py-6">
-        <div className="mb-7 opacity-85 transition-opacity duration-500 ease-out">
+        <div className="mb-7 opacity-75 brightness-95 transition-opacity duration-500 ease-out">
           <LeakXLogo size="lg" showText={false} />
         </div>
 

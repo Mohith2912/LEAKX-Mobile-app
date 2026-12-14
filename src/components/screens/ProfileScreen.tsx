@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import profileAvatarImg from '../../assets/images/regenerated_image_1790740497536.png';
+import { LeakXLogo } from '../common/LeakXLogo';
 import {
   Edit2,
   User,
@@ -310,12 +310,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         }
       >
         <div className="flex items-center gap-3.5 bg-white/10 border border-white/15 rounded-2xl p-3">
-          <div className="w-14 h-14 rounded-2xl bg-white shadow-md flex items-center justify-center p-1.5 border border-white/50 overflow-hidden shrink-0">
-            <img
-              src={profileAvatarImg}
-              alt="LEAKX"
-              className="w-full h-full object-contain select-none"
-            />
+          <div className="w-12 h-12 flex items-center justify-center shrink-0 opacity-85">
+            <LeakXLogo size="sm" showText={false} className="!w-10 !h-10" />
           </div>
 
           <div className="min-w-0 flex-1">

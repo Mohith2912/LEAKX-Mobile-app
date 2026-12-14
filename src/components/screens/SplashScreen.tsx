@@ -130,8 +130,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
             style={{
               left: '50%',
               marginLeft: -31,
-              opacity: 0.9,
-              filter: 'brightness(1.04) saturate(1.02)',
+              opacity: 0.78,
+              filter: 'brightness(0.95) saturate(0.92)',
               transform: isEmerged
                 ? 'translateX(-76px) rotate(0deg) scale(1)'
                 : isRotated

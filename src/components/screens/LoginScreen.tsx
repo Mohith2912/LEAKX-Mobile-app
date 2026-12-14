@@ -89,7 +89,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-4">
         {/* Brand Intro */}
         <div className="lx-card p-3.5 flex items-center gap-3">
-          <div className="shrink-0 opacity-90">
+          <div className="shrink-0 opacity-75">
             <LeakXLogo size="sm" showText={false} />
           </div>
           <div className="min-w-0 flex-1">
