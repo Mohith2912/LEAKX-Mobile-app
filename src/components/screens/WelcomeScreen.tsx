@@ -29,8 +29,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <div
           className="mb-7 transition-transform duration-500 ease-out"
           style={{
-            filter: 'invert(1) hue-rotate(180deg) brightness(0.96) contrast(1.42)',
-            mixBlendMode: 'screen',
+            filter: 'brightness(1.18) saturate(1.12) drop-shadow(0 10px 28px rgba(6,182,212,0.28))',
           }}
         >
           <LeakXLogo size="lg" showText={false} />
