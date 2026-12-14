@@ -24,22 +24,22 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }}
       />
 
-      {/* Centered Subtle Brand Hero */}
+      {/* Centered Clean Brand Hero */}
       <div className="flex-1 flex flex-col items-center justify-center text-center z-10 py-6">
-        <div className="mb-7 opacity-75 brightness-95 transition-opacity duration-500 ease-out">
+        <div className="mb-7 opacity-95 brightness-110 transition-opacity duration-500 ease-out">
           <LeakXLogo size="lg" showText={false} />
         </div>
 
-        <h1 className="font-display text-[28px] font-bold text-white tracking-tight leading-tight mb-3">
+        <h1 className="font-display text-[29px] font-bold text-white tracking-tight leading-tight mb-3">
           Welcome to LEAKX
         </h1>
 
-        <p className="text-[13px] text-slate-300/85 leading-relaxed max-w-[300px]">
+        <p className="text-[13px] text-slate-200/90 leading-relaxed max-w-[305px]">
           Protect your home with intelligent gas leak detection, real-time monitoring, automatic gas shut-off, and smart remote control.
         </p>
       </div>
 
-      {/* Subtle Bottom Action Stack */}
+      {/* Clean High-Contrast Action Stack */}
       <div className="w-full space-y-3 pt-4 z-10">
         <button
           type="button"
@@ -53,7 +53,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <button
           type="button"
           onClick={onSignIn}
-          className="w-full min-h-[48px] py-3 px-6 rounded-full bg-white/[0.04] hover:bg-white/[0.08] active:scale-[0.985] border border-cyan-400/25 text-cyan-100 font-display font-semibold text-[14px] cursor-pointer transition-all duration-200"
+          className="w-full min-h-[48px] py-3 px-6 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:scale-[0.985] border border-cyan-300/35 text-white font-display font-semibold text-[14px] cursor-pointer transition-all duration-200"
         >
           Sign In
         </button>
@@ -61,9 +61,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <button
           type="button"
           onClick={onGuest}
-          className="w-full min-h-[42px] py-2 text-center text-[12px] text-slate-400 hover:text-slate-200 font-medium cursor-pointer transition-colors duration-200"
+          className="w-full min-h-[42px] py-2 text-center text-[12px] text-slate-300 hover:text-white font-medium cursor-pointer transition-colors duration-200"
         >
-          Continue as Guest <span className="text-slate-500">(Limited Features)</span>
+          Continue as Guest <span className="text-slate-400">(Limited Features)</span>
         </button>
       </div>
     </div>

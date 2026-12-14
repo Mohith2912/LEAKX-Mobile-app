@@ -65,9 +65,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       <div
         className="absolute w-72 h-72 rounded-full pointer-events-none transition-opacity duration-700 ease-out"
         style={{
-          opacity: isEmerged ? 0.14 : 0.06,
+          opacity: isEmerged ? 0.28 : 0.14,
           background:
-            'radial-gradient(circle, rgba(0,184,204,0.16) 0%, rgba(0,167,181,0.04) 45%, rgba(4,7,11,0) 75%)',
+            'radial-gradient(circle, rgba(34,211,238,0.22) 0%, rgba(0,167,181,0.07) 48%, rgba(4,7,11,0) 75%)',
         }}
       />
 
@@ -102,6 +102,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
               src={leakxWordmarkImg}
               alt="LEAKX"
               className="w-full h-auto object-contain select-none pointer-events-none"
+              style={{ filter: 'brightness(1.72) contrast(1.12)' }}
             />
           </div>
 
@@ -114,9 +115,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
             style={{
               left: '50%',
               marginLeft: -31,
-              opacity: isRotated ? 0.35 : 0,
+              opacity: isRotated ? 0.42 : 0,
               transform: isRotated ? 'rotate(-18deg) scale(1.06)' : 'rotate(0deg) scale(0.95)',
-              filter: 'brightness(1.02) saturate(0.95)',
+              filter: 'brightness(1.12) saturate(1.08)',
               transition:
                 'opacity 380ms ease-in-out, transform 560ms cubic-bezier(0.45, 0, 0.55, 1)',
             }}
@@ -130,8 +131,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
             style={{
               left: '50%',
               marginLeft: -31,
-              opacity: 0.78,
-              filter: 'brightness(0.95) saturate(0.92)',
+              opacity: 0.96,
+              filter: 'brightness(1.16) saturate(1.1)',
               transform: isEmerged
                 ? 'translateX(-76px) rotate(0deg) scale(1)'
                 : isRotated

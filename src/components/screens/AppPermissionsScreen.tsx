@@ -108,7 +108,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           <h1 className="font-display text-[22px] font-bold text-white tracking-tight">
             App Permissions
           </h1>
-          <p className="text-[12px] text-slate-300/80 leading-relaxed mt-1 max-w-[280px]">
+          <p className="text-[12px] text-slate-200/90 leading-relaxed mt-1 max-w-[280px]">
             Enable essential permissions for continuous LEAKX gas safety monitoring and cut-off protection.
           </p>
         </div>
@@ -139,7 +139,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                     <h2 className="font-display text-[13px] font-bold text-white truncate">
                       {title}
                     </h2>
-                    <p className="text-[11px] text-slate-300/80 leading-snug mt-0.5">
+                    <p className="text-[11px] text-slate-200/85 leading-snug mt-0.5">
                       {desc}
                     </p>
                   </div>

@@ -210,14 +210,14 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           </span>
         </button>
 
-        {/* Claymorphic SOS Orb Centerpiece */}
+        {/* SOS Centerpiece */}
         <div className="flex flex-col items-center justify-center py-3 text-center">
-          <div className="lx-card p-4 rounded-full">
+          <div className="p-3 rounded-full bg-red-500/10 border border-red-200/80">
             <button
               type="button"
               onClick={handleSosTrigger}
               aria-label="Trigger Emergency SOS"
-              className={`surface-clay-dark relative w-40 h-40 rounded-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-200 ${
+              className={`surface-bento-dark relative w-40 h-40 !rounded-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-200 ${
                 isAlarmActive
                   ? 'bg-gradient-to-b from-red-500 to-rose-700 ring-8 ring-red-400/45 animate-pulse'
                   : 'bg-gradient-to-b from-red-500 via-red-600 to-rose-700 hover:brightness-105'
@@ -246,18 +246,18 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           )}
         </div>
 
-        {/* 6 Claymorphic Emergency Action Cards */}
+        {/* 6 Bento Glass Emergency Action Cards */}
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => handleActionCall('Fire Service (101)')}
-            className="surface-clay bg-gradient-to-br from-rose-200 via-red-100 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
+            className="surface-bento !bg-red-50/75 !border-red-200/80 min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Phone size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Fire Service</p>
+              <p className="font-display text-[13px] font-bold text-[#091220] truncate">Fire Service</p>
               <p className="font-mono-tech text-[11px] font-semibold text-red-700 truncate">Dial 101</p>
             </div>
           </button>
@@ -265,63 +265,63 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           <button
             type="button"
             onClick={() => handleActionCall('Emergency Contact')}
-            className="surface-clay bg-gradient-to-br from-amber-100 via-amber-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
+            className="surface-bento !bg-amber-50/70 !border-amber-200/80 min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Phone size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Emergency</p>
-              <p className="text-[11px] font-medium text-[#475569] truncate">Primary contact</p>
+              <p className="font-display text-[13px] font-bold text-[#091220] truncate">Emergency</p>
+              <p className="text-[11px] font-medium text-[#334155] truncate">Primary contact</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Family Contact')}
-            className="surface-clay bg-gradient-to-br from-sky-100 via-sky-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
+            className="surface-bento !bg-sky-50/75 !border-sky-200/80 min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-sm">
               <User size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Family</p>
-              <p className="text-[11px] font-medium text-[#475569] truncate">Alert family</p>
+              <p className="font-display text-[13px] font-bold text-[#091220] truncate">Family</p>
+              <p className="text-[11px] font-medium text-[#334155] truncate">Alert family</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Leakage Support (1800-LEAKX-01)')}
-            className="surface-clay bg-gradient-to-br from-teal-100 via-teal-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
+            className="surface-bento !bg-teal-50/75 !border-teal-200/80 min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Headphones size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Leak Support</p>
-              <p className="text-[11px] font-medium text-[#475569] truncate">24/7 helpline</p>
+              <p className="font-display text-[13px] font-bold text-[#091220] truncate">Leak Support</p>
+              <p className="text-[11px] font-medium text-[#334155] truncate">24/7 helpline</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleActionCall('Service Location Share')}
-            className="surface-clay bg-gradient-to-br from-emerald-100 via-emerald-50 to-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
+            className="surface-bento !bg-emerald-50/75 !border-emerald-200/80 min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Navigation size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Location</p>
-              <p className="text-[11px] font-medium text-[#475569] truncate">Share GPS</p>
+              <p className="font-display text-[13px] font-bold text-[#091220] truncate">Location</p>
+              <p className="text-[11px] font-medium text-[#334155] truncate">Share GPS</p>
             </div>
           </button>
 
           <button
             type="button"
             onClick={handleRemoteValveOff}
-            className="surface-clay-dark bg-gradient-to-br from-[#08111E] to-[#112640] text-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
+            className="surface-bento-dark bg-gradient-to-br from-[#08111E] to-[#112640] text-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
             <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Power size={18} />
@@ -412,7 +412,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             <button
               type="button"
               onClick={handleRemoteValveOff}
-              className="surface-clay-dark w-full min-h-[48px] bg-red-600 hover:bg-red-700 text-white font-display font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="surface-bento-dark w-full min-h-[48px] bg-red-600 hover:bg-red-700 text-white font-display font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <BellRing size={16} />
               <span>Confirm Remote Valve OFF</span>

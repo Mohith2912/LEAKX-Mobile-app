@@ -147,7 +147,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   };
 
   // Large Circular Gauge SVG geometry
-  const gaugeRadius = 58;
+  const gaugeRadius = 64;
   const gaugeCirc = 2 * Math.PI * gaugeRadius;
   const gaugeOffset = gaugeCirc * (1 - Math.min(100, Math.max(0, deviceState.gasRemainingPercent)) / 100);
   const gaugeStroke = isLeakActive ? '#EF4444' : isAbnormal || isLowGas ? '#F59E0B' : '#22C55E';
@@ -198,9 +198,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Remote Control',
       subtitle: 'Valve, stand & sensor',
       badge: deviceState.valveState,
-      badgeTone: deviceState.isValveOpen ? 'bg-emerald-200/85 text-emerald-900' : 'bg-white/90 text-[#475569]',
+      badgeTone: deviceState.isValveOpen ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200',
       iconBg: 'bg-[#0891B2] text-white',
-      cardTone: 'from-sky-100/90 via-sky-50 to-white',
+      cardTone: '!bg-white/95 hover:!bg-sky-50/60',
       Icon: Sliders,
       onClick: () => onNavigate('remote-control'),
     },
@@ -209,9 +209,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Monitoring',
       subtitle: 'Sessions & calendar',
       badge: 'Live',
-      badgeTone: 'bg-cyan-100 text-[#0891B2]',
+      badgeTone: 'bg-cyan-50 text-[#0891B2] border border-cyan-200',
       iconBg: 'bg-[#0D9488] text-white',
-      cardTone: 'from-teal-100/85 via-teal-50 to-white',
+      cardTone: '!bg-white/95 hover:!bg-teal-50/60',
       Icon: Activity,
       onClick: () => onNavigate('usage'),
     },
@@ -220,9 +220,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Cylinder Refill',
       subtitle: deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book',
       badge: `${deviceState.gasRemainingPercent}%`,
-      badgeTone: 'bg-white/90 text-emerald-800',
+      badgeTone: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
       iconBg: 'bg-emerald-600 text-white',
-      cardTone: 'from-emerald-100/90 via-emerald-50 to-white',
+      cardTone: '!bg-white/95 hover:!bg-emerald-50/60',
       Icon: Fuel,
       onClick: () => onNavigate('cylinder-refill'),
     },
@@ -233,7 +233,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       badge: 'SOS',
       badgeTone: 'bg-red-600 text-white',
       iconBg: 'bg-red-600 text-white',
-      cardTone: 'from-rose-200/80 via-red-100/80 to-rose-50',
+      cardTone: '!bg-rose-50/75 !border-red-200/80 hover:!bg-red-50',
       Icon: AlertTriangle,
       onClick: () => onNavigate('emergency'),
     },
@@ -242,7 +242,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Night Mode',
       subtitle: deviceState.isNightModeEnabled ? 'Armed' : 'Off',
       iconBg: 'bg-indigo-600 text-white',
-      cardTone: 'from-indigo-100/75 via-indigo-50/70 to-white',
+      cardTone: '!bg-white/95 hover:!bg-indigo-50/55',
       Icon: Moon,
       onClick: () => onNavigate('night-mode'),
     },
@@ -251,7 +251,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Leak History',
       subtitle: 'Event logs',
       iconBg: 'bg-amber-600 text-white',
-      cardTone: 'from-amber-100/75 via-amber-50/70 to-white',
+      cardTone: '!bg-white/95 hover:!bg-amber-50/55',
       Icon: History,
       onClick: () => onNavigate('leak-history'),
     },
@@ -260,7 +260,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'PDF Reports',
       subtitle: 'Export usage',
       iconBg: 'bg-[#08111E] text-white',
-      cardTone: 'from-slate-200/75 via-slate-100/70 to-white',
+      cardTone: '!bg-white/95 hover:!bg-slate-50',
       Icon: FileText,
       onClick: () => onNavigate('reports'),
     },
@@ -269,7 +269,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Support',
       subtitle: 'Service & help',
       iconBg: 'bg-cyan-700 text-white',
-      cardTone: 'from-cyan-100/75 via-cyan-50/70 to-white',
+      cardTone: '!bg-white/95 hover:!bg-cyan-50/55',
       Icon: Headphones,
       onClick: () => onNavigate('support'),
     },
@@ -286,7 +286,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           {/* Greeting Row */}
           <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="shrink-0 flex items-center justify-center opacity-75">
+              <div className="shrink-0 flex items-center justify-center opacity-90">
                 <LeakXLogo size="sm" showText={false} />
               </div>
               <div className="min-w-0 flex-1">
@@ -424,24 +424,24 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
 
             {/* Large Circular Gauge */}
-            <div className="flex flex-col items-center justify-center my-1">
-              <div className="relative w-36 h-36 flex items-center justify-center">
-                <svg className="w-36 h-36 -rotate-90" viewBox="0 0 144 144">
+            <div className="flex flex-col items-center justify-center my-1.5">
+              <div className="relative w-40 h-40 flex items-center justify-center">
+                <svg className="w-40 h-40 -rotate-90" viewBox="0 0 160 160">
                   <circle
-                    cx="72"
-                    cy="72"
+                    cx="80"
+                    cy="80"
                     r={gaugeRadius}
                     fill="none"
-                    stroke="rgba(255,255,255,0.12)"
-                    strokeWidth="12"
+                    stroke="rgba(255,255,255,0.14)"
+                    strokeWidth="13"
                   />
                   <circle
-                    cx="72"
-                    cy="72"
+                    cx="80"
+                    cy="80"
                     r={gaugeRadius}
                     fill="none"
                     stroke={gaugeStroke}
-                    strokeWidth="12"
+                    strokeWidth="13"
                     strokeLinecap="round"
                     strokeDasharray={gaugeCirc}
                     strokeDashoffset={gaugeOffset}
@@ -449,14 +449,18 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   />
                 </svg>
 
+                <span className="absolute top-1 text-[8px] font-mono-tech text-slate-300/80">50</span>
+                <span className="absolute right-1 text-[8px] font-mono-tech text-slate-300/80">75</span>
+                <span className="absolute left-1 text-[8px] font-mono-tech text-slate-300/80">25</span>
+
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="font-mono-tech text-[34px] font-bold leading-none text-white tracking-tight">
+                  <span className="font-mono-tech text-[38px] font-bold leading-none text-white tracking-tight">
                     {deviceState.gasRemainingPercent}%
                   </span>
-                  <span className="text-[10px] font-medium text-slate-300 mt-1">Gas Remaining</span>
+                  <span className="text-[11px] font-medium text-slate-200 mt-1">Gas Remaining</span>
                   <span
-                    className={`mt-1 inline-flex items-center gap-1 text-[10px] font-bold ${
-                      isAbnormal ? 'text-red-300' : 'text-emerald-300'
+                    className={`mt-1 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      isAbnormal ? 'bg-red-500/20 text-red-200' : 'bg-emerald-500/20 text-emerald-200'
                     }`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full ${isAbnormal ? 'bg-red-400' : 'bg-emerald-400'}`} />
@@ -548,10 +552,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     <img
                       src={tile.img}
                       alt={tile.label}
-                      className="w-12 h-12 object-contain opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-200 select-none pointer-events-none"
+                      className="w-12 h-12 object-contain opacity-35 group-hover:opacity-45 group-hover:scale-105 transition-all duration-200 select-none pointer-events-none"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute font-mono-tech text-[14px] font-extrabold text-[#0B1526] bg-white/80 backdrop-blur-[2px] px-1.5 py-0.5 rounded-lg shadow-xs">
+                    <span className="absolute font-mono-tech text-[14px] font-extrabold text-[#091220] bg-white/90 border border-slate-200/80 px-1.5 py-0.5 rounded-lg shadow-xs">
                       {tile.percent}%
                     </span>
                   </div>
@@ -574,7 +578,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </section>
 
-          {/* COMPLETE QUICK ACCESS GRID (Includes Dedicated Monitoring Shortcut) */}
+          {/* COMPLETE BENTO QUICK ACCESS GRID (No Claymorphism) */}
           <section aria-label="Quick Access">
             <h2 className="lx-section-title mb-2.5">Quick Access</h2>
             <div className="grid grid-cols-2 gap-2.5">
@@ -585,10 +589,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className={`surface-clay bg-gradient-to-br ${item.cardTone} p-3 min-h-[82px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5 transition-all duration-200`}
+                    className={`surface-bento ${item.cardTone} p-3 min-h-[82px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5`}
                   >
                     <div className="flex items-center justify-between gap-1.5 w-full">
-                      <div className={`w-9 h-9 rounded-xl ${item.iconBg} flex items-center justify-center shadow-sm shrink-0`}>
+                      <div className={`w-9 h-9 rounded-xl ${item.iconBg} flex items-center justify-center shadow-xs shrink-0`}>
                         <Icon size={17} />
                       </div>
                       {item.badge && (
@@ -598,8 +602,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       )}
                     </div>
                     <div className="mt-2 min-w-0 w-full">
-                      <p className="font-display text-[12px] font-bold text-[#0B1526] truncate">{item.title}</p>
-                      <p className="text-[10px] font-medium text-[#475569] truncate">{item.subtitle}</p>
+                      <p className="font-display text-[12px] font-bold text-[#091220] truncate">{item.title}</p>
+                      <p className="text-[10px] font-medium text-[#334155] truncate">{item.subtitle}</p>
                     </div>
                   </button>
                 );

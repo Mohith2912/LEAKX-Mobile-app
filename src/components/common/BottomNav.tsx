@@ -39,7 +39,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       <div className="flex-1 flex flex-col items-center justify-center relative">
         <button
           onClick={() => onTabChange('analytics')}
-          className="surface-clay-dark absolute -top-6 w-[58px] h-[58px] rounded-full bg-gradient-to-br from-[#08111E] to-[#112640] p-[3px] cursor-pointer active:scale-95 transition-transform duration-150 flex items-center justify-center focus:outline-none border border-white/25"
+          className="surface-bento-dark absolute -top-6 w-[58px] h-[58px] !rounded-full bg-gradient-to-br from-[#08111E] to-[#112640] p-[3px] cursor-pointer active:scale-95 transition-transform duration-150 flex items-center justify-center focus:outline-none border border-white/25"
           type="button"
           aria-label="Analytics"
         >
