@@ -127,10 +127,10 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-14T04:49:51.346Z",
+      "lastValidReadingAt": "2026-12-14T06:25:46.382Z",
       "positionX": 0,
-      "positionY": 0,
-      "lastMoveDirection": "CENTER"
+      "positionY": 10,
+      "lastMoveDirection": "UP"
     }
   },
   "nightMode": {
@@ -362,6 +362,38 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxmw2h79",
+      "timestamp": "2026-12-14T06:25:46.389Z",
+      "actor": "User",
+      "action": "SENSOR_POWER",
+      "result": "CONFIRMED",
+      "details": "Bluetooth Gas Sensor turned ON."
+    },
+    {
+      "id": "aud-mxmw2h72",
+      "timestamp": "2026-12-14T06:25:46.382Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (0, 10)."
+    },
+    {
+      "id": "aud-mxmw2h6u",
+      "timestamp": "2026-12-14T06:25:46.374Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxmw2h3p",
+      "timestamp": "2026-12-14T06:25:46.261Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
     {
       "id": "aud-mxmsn4ky",
       "timestamp": "2026-12-14T04:49:51.346Z",
