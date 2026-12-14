@@ -138,7 +138,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       {toast && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg border border-white/15 flex items-center gap-1.5 text-center">
-          <Check size={14} className="text-cyan-300 shrink-0" />
+          <Check size={14} className="text-[#0891B2] shrink-0" />
           <span className="break-words">{toast}</span>
         </div>
       )}
@@ -158,23 +158,23 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           className="lx-card w-full p-4 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.99] transition-transform"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#22D3EE] font-display font-bold text-sm flex items-center justify-center shadow-xs shrink-0 border border-cyan-500/30">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#0891B2] font-display font-bold text-sm flex items-center justify-center shadow-xs shrink-0 border border-[#0891B2]/35">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-sm font-bold text-[#0B1526] truncate">
+              <h3 className="font-display text-sm font-bold text-[#091220] truncate">
                 {displayName}
               </h3>
-              <p className="text-[12px] text-[#475569] truncate">{displayEmail}</p>
+              <p className="text-[12px] text-[#091220] truncate">{displayEmail}</p>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0" />
-                <span className="text-[10px] text-[#64748B] font-semibold truncate">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] shrink-0" />
+                <span className="text-[10px] text-[#091220] font-semibold truncate">
                   {isManager ? 'Operations Manager' : 'Premium Member'}
                 </span>
               </div>
             </div>
           </div>
-          <ChevronRight size={18} className="text-[#64748B] shrink-0" />
+          <ChevronRight size={18} className="text-[#091220] shrink-0" />
         </button>
 
         {/* Operations Manager Console (Manager only) */}
@@ -188,22 +188,22 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 showToast('Operations Manager Console is available in manager mode');
               }
             }}
-            className="lx-btn-primary w-full min-h-[52px] px-4 py-3.5 border border-cyan-500/30 flex items-center justify-between gap-3 cursor-pointer"
+            className="lx-btn-primary w-full min-h-[52px] px-4 py-3.5 border border-[#0891B2]/35 flex items-center justify-between gap-3 cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#0891B2]/20 text-[#0891B2] flex items-center justify-center shrink-0">
                 <ShieldAlert size={18} />
               </div>
               <div className="text-left min-w-0">
                 <p className="font-display text-xs font-bold text-white truncate">
                   Operations Manager Console
                 </p>
-                <p className="text-[10px] text-cyan-200/85 font-medium truncate">
+                <p className="text-[10px] text-[#0891B2] font-medium truncate">
                   Users, 3 hardware devices, leaks &amp; audit log
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="text-cyan-300 shrink-0" />
+            <ChevronRight size={18} className="text-[#0891B2] shrink-0" />
           </button>
         )}
 
@@ -214,55 +214,55 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <button
               type="button"
               onClick={onNavigateProfile}
-              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <User size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Profile &amp; Kitchen
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">
+                  <p className="text-[11px] text-[#091220] truncate">
                     {profile?.kitchenLabel || 'Home Kitchen'} · {profile?.preferredProvider || 'Indane'}
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={onNavigateProfile}
-              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
                   <Cpu size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Connected Devices
                   </h5>
-                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">
+                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
                     3 hardware devices
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Home size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Consumer &amp; Address
                   </h5>
-                  <p className="font-mono-tech text-[11px] text-[#64748B] break-words">
+                  <p className="font-mono-tech text-[11px] text-[#091220] break-words">
                     {profile?.consumerNumber || 'IND-8842-901'} ·{' '}
                     <span className="font-body">
                       {profile?.deliveryAddress || 'Chennai, Tamil Nadu'}
@@ -281,14 +281,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             {/* Notifications Toggle */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#08111E]/10 text-[#091220] flex items-center justify-center shrink-0">
                   <Bell size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Push Notifications
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">Manage leak &amp; refill alerts</p>
+                  <p className="text-[11px] text-[#091220] truncate">Manage leak &amp; refill alerts</p>
                 </div>
               </div>
 
@@ -299,21 +299,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   onChange={(e) => handleTogglePush(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+                <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
             {/* SMS Alerts Toggle */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Bell size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     SMS / GSM Alerts
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">Fallback emergency SMS</p>
+                  <p className="text-[11px] text-[#091220] truncate">Fallback emergency SMS</p>
                 </div>
               </div>
 
@@ -324,21 +324,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   onChange={(e) => handleToggleSms(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+                <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
             {/* Dark Mode Toggle */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Moon size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Dark Mode
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">App appearance</p>
+                  <p className="text-[11px] text-[#091220] truncate">App appearance</p>
                 </div>
               </div>
 
@@ -349,7 +349,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   onChange={(e) => setDarkModeEnabled(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+                <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
@@ -357,34 +357,34 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <button
               type="button"
               onClick={handleLanguageCycle}
-              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Globe size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Language (Tap to switch)
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">{language}</p>
+                  <p className="text-[11px] text-[#091220] truncate">{language}</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             {/* Units */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
                   <Gauge size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">Units</h5>
-                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">{units}</p>
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">Units</h5>
+                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">{units}</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </div>
           </div>
         </div>
@@ -395,53 +395,53 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Info size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     About LEAKX
                   </h5>
-                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">
+                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
                     Version 2.4.1
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </div>
 
             <button
               type="button"
               onClick={onNavigateSupport}
-              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 cursor-pointer transition-colors"
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <HelpCircle size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Help &amp; Support
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">FAQ &amp; Contact</p>
+                  <p className="text-[11px] text-[#091220] truncate">FAQ &amp; Contact</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
                   <Shield size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Privacy Policy
                   </h5>
-                  <p className="text-[11px] text-[#64748B] truncate">Data usage</p>
+                  <p className="text-[11px] text-[#091220] truncate">Data usage</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </div>
           </div>
         </div>
@@ -450,7 +450,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <button
           type="button"
           onClick={onLogout}
-          className="w-full min-h-[46px] py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#DC2626] font-display font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
+          className="w-full min-h-[46px] py-3 px-4 rounded-2xl bg-[#08111E]/10 hover:bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] font-display font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
         >
           <LogOut size={16} />
           <span>Logout</span>

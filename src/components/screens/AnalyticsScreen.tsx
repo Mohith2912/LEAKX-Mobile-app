@@ -115,7 +115,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               className={`flex-1 min-w-0 min-h-[36px] px-2 text-xs font-display font-bold rounded-xl transition-all cursor-pointer capitalize truncate ${
                 timeframe === tab
                   ? 'bg-white text-[#08111E] shadow-sm'
-                  : 'text-slate-200 hover:text-white'
+                  : 'text-white/75 hover:text-white'
               }`}
             >
               {tab}
@@ -130,14 +130,14 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
           <div className="lx-card p-3.5 min-w-0">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="lx-label truncate">Month Used</span>
-              <span className="w-7 h-7 rounded-xl bg-cyan-50 border border-cyan-200/70 text-[#0891B2] flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-xl bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] flex items-center justify-center shrink-0">
                 <Flame size={14} />
               </span>
             </div>
-            <p className="font-mono-tech text-xl font-bold text-[#0B1526] truncate">
+            <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
               {summary.totalConsumedThisMonthKg} kg
             </p>
-            <p className="text-[11px] text-[#475569] mt-0.5 truncate">
+            <p className="text-[11px] text-[#091220] mt-0.5 truncate">
               Avg <span className="font-mono-tech font-semibold">{summary.avgDailyKg}</span> kg/day •{' '}
               <span className="font-mono-tech font-semibold">{summary.totalSessionsThisMonth}</span> sessions
             </p>
@@ -146,14 +146,14 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
           <div className="lx-card p-3.5 min-w-0">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="lx-label truncate">Est. Cost</span>
-              <span className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/70 text-[#059669] flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-xl bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] flex items-center justify-center shrink-0">
                 <IndianRupee size={14} />
               </span>
             </div>
-            <p className="font-mono-tech text-xl font-bold text-[#0B1526] truncate">
+            <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
               ₹{summary.totalEstimatedCostThisMonthInr}
             </p>
-            <p className="text-[11px] text-[#059669] font-semibold mt-0.5 truncate">
+            <p className="text-[11px] text-[#0891B2] font-semibold mt-0.5 truncate">
               Est. @ <span className="font-mono-tech">₹{pricing.perKgInr}/kg</span>
             </p>
           </div>
@@ -173,7 +173,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                       : 'Annual Comparison'}
                 </span>
               </h2>
-              <p className="text-[12px] text-[#475569] mt-0.5 truncate">
+              <p className="text-[12px] text-[#091220] mt-0.5 truncate">
                 Bars with trend line • Tap any bar to inspect kg &amp; INR
               </p>
             </div>
@@ -220,8 +220,8 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               <p className="lx-section-title truncate">
                 Cost Estimation Basis (INR)
               </p>
-              <p className="text-[12px] text-[#475569] mt-0.5 truncate">
-                Cylinder: <strong className="font-mono-tech text-[#0B1526]">₹{pricing.cylinderPriceInr}</strong> /{' '}
+              <p className="text-[12px] text-[#091220] mt-0.5 truncate">
+                Cylinder: <strong className="font-mono-tech text-[#091220]">₹{pricing.cylinderPriceInr}</strong> /{' '}
                 <span className="font-mono-tech">{pricing.ratedFillKg} kg</span> (Est.{' '}
                 <span className="font-mono-tech">₹{pricing.perKgInr}/kg</span>)
               </p>
@@ -263,7 +263,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               <Clock size={16} className="text-[#0891B2] shrink-0" />
               <span className="truncate">Confirmed ON/OFF Sessions</span>
             </h2>
-            <span className="font-mono-tech text-[10px] font-bold text-[#64748B] shrink-0">
+            <span className="font-mono-tech text-[10px] font-bold text-[#091220] shrink-0">
               {sessions.length} recent
             </span>
           </div>
@@ -277,22 +277,22 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Calendar size={12} className="text-[#0891B2] shrink-0" />
-                    <span className="font-mono-tech text-[11px] font-bold text-[#0B1526] shrink-0">
+                    <span className="font-mono-tech text-[11px] font-bold text-[#091220] shrink-0">
                       {s.date}
                     </span>
-                    <span className="font-mono-tech text-[10px] text-[#64748B] truncate">
+                    <span className="font-mono-tech text-[10px] text-[#091220] truncate">
                       • {s.startTime} – {s.endTime}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#475569] mt-0.5 truncate">
+                  <p className="text-[11px] text-[#091220] mt-0.5 truncate">
                     Duration: <span className="font-mono-tech font-semibold">{s.durationMinutes} min</span> • Valve ON/OFF Confirmed
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-mono-tech text-xs font-bold text-[#0B1526]">
+                  <p className="font-mono-tech text-xs font-bold text-[#091220]">
                     {s.estimatedConsumedKg} kg
                   </p>
-                  <p className="font-mono-tech text-[10px] font-semibold text-[#059669]">
+                  <p className="font-mono-tech text-[10px] font-semibold text-[#0891B2]">
                     Est. ₹{s.estimatedCostInr}
                   </p>
                 </div>

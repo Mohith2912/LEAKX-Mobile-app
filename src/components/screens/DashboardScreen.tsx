@@ -60,7 +60,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const isLeakActive = Boolean(deviceState.sensor?.leakageDetected || deviceState.status === 'Critical');
   const isLowGas = deviceState.gasRemainingPercent <= 20;
 
-  // Compute aggregate hardware health locally if backend hasn't populated it yet
   const computedIssues: string[] = deviceState.healthIssues ? [...deviceState.healthIssues] : [];
   if (!deviceState.healthIssues) {
     if (
@@ -128,15 +127,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   const renderMiniConnection = (label: string, state: 'Connected' | 'Disconnected' | 'Unavailable', Icon: any) => {
     const isConnected = state === 'Connected';
-    const isDisconnected = state === 'Disconnected';
     return (
       <span
         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors ${
           isConnected
-            ? 'bg-emerald-400/15 border-emerald-400/30 text-emerald-200'
-            : isDisconnected
-              ? 'bg-amber-400/15 border-amber-400/30 text-amber-200'
-              : 'bg-white/10 border-white/15 text-slate-300'
+            ? 'bg-[#0891B2]/20 border-[#0891B2]/45 text-white'
+            : 'bg-white/10 border-white/25 text-white/60'
         }`}
         title={`${label}: ${state}`}
       >
@@ -146,11 +142,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     );
   };
 
-  // Large Circular Gauge SVG geometry
   const gaugeRadius = 64;
   const gaugeCirc = 2 * Math.PI * gaugeRadius;
   const gaugeOffset = gaugeCirc * (1 - Math.min(100, Math.max(0, deviceState.gasRemainingPercent)) / 100);
-  const gaugeStroke = isLeakActive ? '#EF4444' : isAbnormal || isLowGas ? '#F59E0B' : '#22C55E';
+  const gaugeStroke = isLeakActive || isAbnormal ? '#FFFFFF' : '#0891B2';
 
   const hardwareTiles = [
     {
@@ -187,9 +182,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     title: string;
     subtitle: string;
     badge?: string;
-    badgeTone?: string;
-    iconBg: string;
-    cardTone: string;
+    highlighted?: boolean;
+    inverted?: boolean;
     Icon: any;
     onClick: () => void;
   }> = [
@@ -198,9 +192,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Remote Control',
       subtitle: 'Valve, stand & sensor',
       badge: deviceState.valveState,
-      badgeTone: deviceState.isValveOpen ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200',
-      iconBg: 'bg-[#0891B2] text-white',
-      cardTone: '!bg-white/95 hover:!bg-sky-50/60',
+      highlighted: deviceState.isValveOpen,
       Icon: Sliders,
       onClick: () => onNavigate('remote-control'),
     },
@@ -209,9 +201,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Monitoring',
       subtitle: 'Sessions & calendar',
       badge: 'Live',
-      badgeTone: 'bg-cyan-50 text-[#0891B2] border border-cyan-200',
-      iconBg: 'bg-[#0D9488] text-white',
-      cardTone: '!bg-white/95 hover:!bg-teal-50/60',
+      highlighted: true,
       Icon: Activity,
       onClick: () => onNavigate('usage'),
     },
@@ -220,20 +210,15 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Cylinder Refill',
       subtitle: deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book',
       badge: `${deviceState.gasRemainingPercent}%`,
-      badgeTone: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
-      iconBg: 'bg-emerald-600 text-white',
-      cardTone: '!bg-white/95 hover:!bg-emerald-50/60',
       Icon: Fuel,
       onClick: () => onNavigate('cylinder-refill'),
     },
     {
       id: 'emergency',
       title: 'SOS Emergency',
-      subtitle: 'Cut-off & Fire 101',
+      subtitle: 'Cut-off & helpline',
       badge: 'SOS',
-      badgeTone: 'bg-red-600 text-white',
-      iconBg: 'bg-red-600 text-white',
-      cardTone: '!bg-rose-50/75 !border-red-200/80 hover:!bg-red-50',
+      inverted: true,
       Icon: AlertTriangle,
       onClick: () => onNavigate('emergency'),
     },
@@ -241,8 +226,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'night-mode',
       title: 'Night Mode',
       subtitle: deviceState.isNightModeEnabled ? 'Armed' : 'Off',
-      iconBg: 'bg-indigo-600 text-white',
-      cardTone: '!bg-white/95 hover:!bg-indigo-50/55',
       Icon: Moon,
       onClick: () => onNavigate('night-mode'),
     },
@@ -250,8 +233,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'leak-history',
       title: 'Leak History',
       subtitle: 'Event logs',
-      iconBg: 'bg-amber-600 text-white',
-      cardTone: '!bg-white/95 hover:!bg-amber-50/55',
       Icon: History,
       onClick: () => onNavigate('leak-history'),
     },
@@ -259,8 +240,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'reports',
       title: 'PDF Reports',
       subtitle: 'Export usage',
-      iconBg: 'bg-[#08111E] text-white',
-      cardTone: '!bg-white/95 hover:!bg-slate-50',
       Icon: FileText,
       onClick: () => onNavigate('reports'),
     },
@@ -268,8 +247,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'support',
       title: 'Support',
       subtitle: 'Service & help',
-      iconBg: 'bg-cyan-700 text-white',
-      cardTone: '!bg-white/95 hover:!bg-cyan-50/55',
       Icon: Headphones,
       onClick: () => onNavigate('support'),
     },
@@ -278,10 +255,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   return (
     <div className="lx-page w-full h-full min-h-0 flex flex-col select-none relative overflow-hidden">
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col pb-4">
-        {/* Obsidian-Navy Unified Header with Large Circular Hero Gauge */}
+        {/* Obsidian Unified Header */}
         <header className="lx-header relative px-4 pt-4 pb-5 shrink-0 overflow-hidden">
-          <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
+          <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#0891B2]/18 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-[#0891B2]/12 blur-3xl pointer-events-none" />
 
           {/* Greeting Row */}
           <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
@@ -290,7 +267,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 <LeakXLogo size="sm" showText={false} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-medium text-cyan-200/85 leading-tight truncate">{greeting},</p>
+                <p className="text-[11px] font-medium text-[#0891B2] leading-tight truncate">{greeting},</p>
                 <h1 className="font-display text-[16px] font-bold text-white tracking-tight leading-tight truncate">{userName}</h1>
               </div>
             </div>
@@ -312,7 +289,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               >
                 <Bell size={14} />
                 {unreadNotifsCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-red-600 text-white font-mono-tech text-[9px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[#0891B2] text-white font-mono-tech text-[9px] font-bold flex items-center justify-center">
                     {unreadNotifsCount}
                   </span>
                 )}
@@ -336,7 +313,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </div>
 
-          {/* TOP DEVICE STATUS & CONNECTIVITY STRIP (Tappable to see all devices) */}
+          {/* Top Device Status & Connectivity Strip */}
           <button
             type="button"
             onClick={() => setIsDeviceStatusModalOpen(true)}
@@ -344,13 +321,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           >
             <div className="flex items-center gap-2 min-w-0">
               <span
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 ${
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 ${
                   isAbnormal
-                    ? 'bg-red-500/25 text-red-200 border border-red-400/40'
-                    : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35'
+                    ? 'bg-white text-[#091220] border border-white'
+                    : 'bg-[#0891B2]/25 text-white border border-[#0891B2]/60'
                 }`}
               >
-                {isAbnormal ? <ShieldAlert size={11} /> : <ShieldCheck size={11} />}
+                {isAbnormal ? <ShieldAlert size={11} /> : <ShieldCheck size={11} className="text-[#0891B2]" />}
                 <span>Device Status: {isAbnormal ? 'Abnormal' : 'Normal'}</span>
               </span>
             </div>
@@ -359,41 +336,41 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {renderMiniConnection('Net', deviceState.connections.internet, Wifi)}
               {renderMiniConnection('BLE', deviceState.connections.bluetooth, Bluetooth)}
               {renderMiniConnection('SIM', deviceState.connections.simGsm, Signal)}
-              <ChevronRight size={13} className="text-slate-300 ml-0.5" />
+              <ChevronRight size={13} className="text-white/75 ml-0.5" />
             </div>
           </button>
 
-          {/* Active Leakage Alert Banner */}
+          {/* Active Leakage Alert Banner (High-Contrast Inverted White + Cyan) */}
           {isLeakActive && (
             <button
               type="button"
               onClick={() => onNavigate('emergency')}
-              className="relative z-10 w-full mb-3 p-3 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 border border-red-300/40 text-white flex items-center justify-between gap-2 shadow-lg cursor-pointer animate-pulse"
+              className="relative z-10 w-full mb-3 p-3 rounded-2xl bg-white border-2 border-[#0891B2] text-[#091220] flex items-center justify-between gap-2 shadow-lg cursor-pointer animate-pulse"
             >
               <div className="flex items-center gap-2.5 text-left min-w-0 flex-1">
-                <ShieldAlert size={18} className="shrink-0" />
+                <ShieldAlert size={18} className="shrink-0 text-[#0891B2]" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[12px] font-bold truncate">GAS LEAKAGE DETECTED</p>
-                  <p className="text-[10px] font-medium text-red-100 truncate">
+                  <p className="font-display text-[12px] font-extrabold text-[#091220] truncate">GAS LEAKAGE DETECTED</p>
+                  <p className="text-[10px] font-semibold text-[#0891B2] truncate">
                     {deviceState.valveClosureConfirmed
                       ? 'Gas supply isolated • Valve closure confirmed'
                       : 'Tap for Emergency SOS & safety instructions'}
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="shrink-0" />
+              <ChevronRight size={16} className="shrink-0 text-[#091220]" />
             </button>
           )}
 
           {/* Guest Banner */}
           {isGuest && (
-            <div className="relative z-10 mb-3 px-3.5 py-2 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-medium text-amber-100 min-w-0 truncate">Guest preview mode</span>
+            <div className="relative z-10 mb-3 px-3.5 py-2 rounded-2xl bg-white/10 border border-[#0891B2]/50 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium text-white min-w-0 truncate">Guest preview mode</span>
               {onUpgradeFromGuest && (
                 <button
                   type="button"
                   onClick={onUpgradeFromGuest}
-                  className="px-2.5 py-1 rounded-xl bg-amber-400 text-[#0B1526] font-display text-[10px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
+                  className="px-2.5 py-1 rounded-xl bg-[#0891B2] text-white font-display text-[10px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   Create Account
                 </button>
@@ -401,7 +378,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           )}
 
-          {/* ENLARGED CENTERED CIRCULAR GAS DASHBOARD GAUGE */}
+          {/* Enlarged Centered Circular Gas Dashboard Gauge */}
           <div
             role="button"
             tabIndex={0}
@@ -413,11 +390,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               }
             }}
             aria-expanded={isDashboardExpanded}
-            className="relative z-10 w-full surface-glass-dark rounded-[26px] pt-4 pb-3.5 px-4 cursor-pointer transition-all duration-300"
+            className="relative z-10 w-full surface-glass-dark rounded-[24px] pt-4 pb-3.5 px-4 cursor-pointer transition-all duration-300"
           >
-            <div className="flex items-center justify-between text-[10px] font-mono-tech text-cyan-200/80 mb-1">
-              <span>VALVE: <strong className="text-white">{deviceState.valveState.toUpperCase()}</strong></span>
-              <span className="inline-flex items-center gap-1 text-cyan-200">
+            <div className="flex items-center justify-between text-[10px] font-mono-tech text-white/75 mb-1">
+              <span>VALVE: <strong className="text-[#0891B2]">{deviceState.valveState.toUpperCase()}</strong></span>
+              <span className="inline-flex items-center gap-1 text-[#0891B2] font-semibold">
                 <span>{isDashboardExpanded ? 'Hide specs' : 'Tap for specs'}</span>
                 {isDashboardExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
               </span>
@@ -449,48 +426,50 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   />
                 </svg>
 
-                <span className="absolute top-1 text-[8px] font-mono-tech text-slate-300/80">50</span>
-                <span className="absolute right-1 text-[8px] font-mono-tech text-slate-300/80">75</span>
-                <span className="absolute left-1 text-[8px] font-mono-tech text-slate-300/80">25</span>
+                <span className="absolute top-1 text-[8px] font-mono-tech text-white/65">50</span>
+                <span className="absolute right-1 text-[8px] font-mono-tech text-white/65">75</span>
+                <span className="absolute left-1 text-[8px] font-mono-tech text-white/65">25</span>
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                   <span className="font-mono-tech text-[38px] font-bold leading-none text-white tracking-tight">
                     {deviceState.gasRemainingPercent}%
                   </span>
-                  <span className="text-[11px] font-medium text-slate-200 mt-1">Gas Remaining</span>
+                  <span className="text-[11px] font-medium text-white/75 mt-1">Gas Remaining</span>
                   <span
-                    className={`mt-1 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      isAbnormal ? 'bg-red-500/20 text-red-200' : 'bg-emerald-500/20 text-emerald-200'
+                    className={`mt-1 inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      isAbnormal || isLowGas
+                        ? 'bg-white text-[#091220]'
+                        : 'bg-[#0891B2]/25 text-white border border-[#0891B2]/50'
                     }`}
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full ${isAbnormal ? 'bg-red-400' : 'bg-emerald-400'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${isAbnormal ? 'bg-[#091220]' : 'bg-[#0891B2]'}`} />
                     {isAbnormal ? 'Abnormal' : 'Normal'}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* 3 Hero Metrics Under Circular Gauge (Remaining kg | Days Running | Consumed kg) */}
+            {/* 3 Hero Metrics Under Circular Gauge */}
             <div className="mt-2 pt-3 border-t border-white/15 grid grid-cols-3 divide-x divide-white/15 text-center">
               <div className="px-1 min-w-0">
                 <p className="font-mono-tech text-[15px] font-bold text-white leading-tight truncate">
                   {deviceState.gasRemainingKg} kg
                 </p>
-                <p className="text-[10px] text-cyan-200/80 font-medium mt-0.5 truncate">Remaining</p>
+                <p className="text-[10px] text-[#0891B2] font-semibold mt-0.5 truncate">Remaining</p>
               </div>
               <div className="px-1 min-w-0">
                 <p className="font-mono-tech text-[15px] font-bold text-white leading-tight truncate">
                   {daysRunning} days
                 </p>
-                <p className="text-[10px] text-cyan-200/80 font-medium mt-0.5 truncate">
+                <p className="text-[10px] text-[#0891B2] font-semibold mt-0.5 truncate">
                   {deviceState.daysEstimated !== null ? `~${deviceState.daysEstimated}d left` : 'Days Active'}
                 </p>
               </div>
               <div className="px-1 min-w-0">
-                <p className="font-mono-tech text-[15px] font-bold text-cyan-300 leading-tight truncate">
+                <p className="font-mono-tech text-[15px] font-bold text-[#0891B2] leading-tight truncate">
                   {gasConsumedKg} kg
                 </p>
-                <p className="text-[10px] text-cyan-200/80 font-medium mt-0.5 truncate">Consumed</p>
+                <p className="text-[10px] text-white/75 font-medium mt-0.5 truncate">Consumed</p>
               </div>
             </div>
 
@@ -498,13 +477,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             {isDashboardExpanded && (
               <div className="mt-3 pt-3 border-t border-white/15 grid grid-cols-2 gap-2 text-left">
                 <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
-                  <p className="text-[10px] text-cyan-100/75">Stand Total Weight</p>
+                  <p className="text-[10px] text-[#0891B2] font-semibold">Stand Total Weight</p>
                   <p className="font-mono-tech text-xs font-bold text-white">
-                    {deviceState.measuredTotalWeightKg} kg <span className="text-slate-300 font-normal">(Tare {deviceState.configuredTareWeightKg}kg)</span>
+                    {deviceState.measuredTotalWeightKg} kg <span className="text-white/65 font-normal">(Tare {deviceState.configuredTareWeightKg}kg)</span>
                   </p>
                 </div>
                 <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
-                  <p className="text-[10px] text-cyan-100/75">Night Mode</p>
+                  <p className="text-[10px] text-[#0891B2] font-semibold">Night Mode</p>
                   <p className="font-display text-xs font-bold text-white truncate">
                     {deviceState.isNightModeEnabled ? 'Armed' : 'Off'} • <span className="font-mono-tech font-normal">{deviceState.nightModeStart}</span>
                   </p>
@@ -516,11 +495,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
         {/* Main Content */}
         <div className="px-4 py-4 space-y-4 flex-1">
-          {/* COMPACT CONNECTED HARDWARE WITH IMAGE BACKGROUND + CENTERED % + BOTTOM NAME */}
+          {/* Compact Connected Hardware (Product Image Backdrop + Centered % + Bottom Name) */}
           <section aria-label="Connected Hardware Devices">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <h2 className="lx-section-title">Connected Hardware</h2>
-              <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-bold text-[#059669] bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-bold text-[#0891B2] bg-[#0891B2]/10 border border-[#0891B2]/30 px-2.5 py-0.5 rounded-full">
                 <Battery size={11} className="shrink-0" />
                 <span>Min {deviceState.batteryPercent}%</span>
               </span>
@@ -532,22 +511,20 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   key={tile.id}
                   type="button"
                   onClick={tile.onClick}
-                  className="lx-card relative overflow-hidden p-2.5 flex flex-col items-center justify-between min-h-[104px] cursor-pointer active:scale-[0.97] hover:shadow-md transition-all duration-200 group"
+                  className="surface-bento relative overflow-hidden p-2.5 flex flex-col items-center justify-between min-h-[104px] cursor-pointer group"
                 >
-                  {/* Subtle Health Dot + Mini Battery */}
                   <div className="w-full flex items-center justify-between z-10">
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        tile.healthy ? 'bg-emerald-500' : 'bg-red-500 animate-pulse'
+                        tile.healthy ? 'bg-[#0891B2]' : 'bg-[#091220] animate-pulse'
                       }`}
                     />
                     <Battery
                       size={11}
-                      className={tile.percent <= 20 ? 'text-red-500' : 'text-[#64748B]'}
+                      className={tile.percent <= 20 ? 'text-[#091220]' : 'text-[#091220]/55'}
                     />
                   </div>
 
-                  {/* Device Image Background + Centered Percentage Overlay */}
                   <div className="relative w-14 h-12 my-1 flex items-center justify-center">
                     <img
                       src={tile.img}
@@ -555,19 +532,18 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       className="w-12 h-12 object-contain opacity-35 group-hover:opacity-45 group-hover:scale-105 transition-all duration-200 select-none pointer-events-none"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute font-mono-tech text-[14px] font-extrabold text-[#091220] bg-white/90 border border-slate-200/80 px-1.5 py-0.5 rounded-lg shadow-xs">
+                    <span className="absolute font-mono-tech text-[14px] font-extrabold text-[#091220] bg-white/95 border border-[#091220]/15 px-1.5 py-0.5 rounded-lg shadow-xs">
                       {tile.percent}%
                     </span>
                   </div>
 
-                  {/* Device Name & Micro State Bottom */}
                   <div className="w-full text-center z-10 min-w-0">
-                    <p className="font-display text-[11px] font-bold text-[#0B1526] truncate leading-tight">
+                    <p className="font-display text-[11px] font-bold text-[#091220] truncate leading-tight">
                       {tile.label}
                     </p>
                     <p
                       className={`font-mono-tech text-[9px] font-semibold truncate ${
-                        tile.healthy ? 'text-[#059669]' : 'text-red-600'
+                        tile.healthy ? 'text-[#0891B2]' : 'text-[#091220]'
                       }`}
                     >
                       {tile.subLabel}
@@ -578,32 +554,57 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </section>
 
-          {/* COMPLETE BENTO QUICK ACCESS GRID (No Claymorphism) */}
+          {/* Complete Monochrome-Cyan Bento Quick Access Grid */}
           <section aria-label="Quick Access">
             <h2 className="lx-section-title mb-2.5">Quick Access</h2>
             <div className="grid grid-cols-2 gap-2.5">
               {quickAccessItems.map((item) => {
                 const Icon = item.Icon;
+                const isInv = Boolean(item.inverted);
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className={`surface-bento ${item.cardTone} p-3 min-h-[82px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5`}
+                    className={`p-3 min-h-[82px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5 ${
+                      isInv
+                        ? 'surface-bento-dark bg-[#08111E] text-white border-[#0891B2]/50'
+                        : 'surface-bento'
+                    }`}
                   >
                     <div className="flex items-center justify-between gap-1.5 w-full">
-                      <div className={`w-9 h-9 rounded-xl ${item.iconBg} flex items-center justify-center shadow-xs shrink-0`}>
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                          isInv
+                            ? 'bg-[#0891B2] text-white'
+                            : item.highlighted
+                              ? 'bg-[#0891B2] text-white'
+                              : 'bg-[#08111E] text-white'
+                        }`}
+                      >
                         <Icon size={17} />
                       </div>
                       {item.badge && (
-                        <span className={`font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${item.badgeTone}`}>
+                        <span
+                          className={`font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${
+                            isInv
+                              ? 'bg-white text-[#091220]'
+                              : item.highlighted
+                                ? 'bg-[#0891B2]/15 text-[#0891B2] border border-[#0891B2]/30'
+                                : 'bg-[#091220]/8 text-[#091220]/75 border border-[#091220]/15'
+                          }`}
+                        >
                           {item.badge}
                         </span>
                       )}
                     </div>
                     <div className="mt-2 min-w-0 w-full">
-                      <p className="font-display text-[12px] font-bold text-[#091220] truncate">{item.title}</p>
-                      <p className="text-[10px] font-medium text-[#334155] truncate">{item.subtitle}</p>
+                      <p className={`font-display text-[12px] font-bold truncate ${isInv ? 'text-white' : 'text-[#091220]'}`}>
+                        {item.title}
+                      </p>
+                      <p className={`text-[10px] font-medium truncate ${isInv ? 'text-[#0891B2]' : 'text-[#091220]/65'}`}>
+                        {item.subtitle}
+                      </p>
                     </div>
                   </button>
                 );
@@ -613,14 +614,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </div>
       </div>
 
-      {/* Hardware & Health Status Modal (Shows All Connected Devices + Normal/Abnormal Rollup) */}
+      {/* Hardware & Health Status Modal */}
       {isDeviceStatusModalOpen && (
-        <div className="lx-modal-backdrop absolute inset-0 z-50 bg-[#08111E]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div className="lx-modal-backdrop absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
           <div className="lx-modal-panel lx-card w-full max-w-[360px] p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <h3 className="font-display text-[15px] font-bold text-[#0B1526] truncate">All Connected Devices</h3>
-                <p className={`font-display text-[11px] font-bold ${isAbnormal ? 'text-red-600' : 'text-[#059669]'}`}>
+                <h3 className="font-display text-[15px] font-bold text-[#091220] truncate">All Connected Devices</h3>
+                <p className={`font-display text-[11px] font-bold ${isAbnormal ? 'text-[#091220]' : 'text-[#0891B2]'}`}>
                   Overall Health: {healthStatus}
                 </p>
               </div>
@@ -628,17 +629,17 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={() => setIsDeviceStatusModalOpen(false)}
                 aria-label="Close"
-                className="lx-btn-secondary w-9 h-9 rounded-full flex items-center justify-center text-[#475569] cursor-pointer shrink-0"
+                className="lx-btn-secondary w-9 h-9 rounded-full flex items-center justify-center text-[#091220] cursor-pointer shrink-0"
               >
                 <X size={17} />
               </button>
             </div>
 
             {computedIssues.length > 0 && (
-              <div className="rounded-xl bg-red-50 border border-red-200 p-2.5 text-[11px] text-red-800 space-y-1">
+              <div className="rounded-xl bg-[#08111E] text-white border border-[#0891B2]/50 p-3 text-[11px] space-y-1">
                 {computedIssues.map((issue, idx) => (
                   <p key={idx} className="font-medium flex items-center gap-1.5">
-                    <ShieldAlert size={13} className="shrink-0 text-red-600" />
+                    <ShieldAlert size={13} className="shrink-0 text-[#0891B2]" />
                     <span>{issue}</span>
                   </p>
                 ))}
@@ -652,18 +653,18 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('remote-control');
                 }}
-                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-slate-200/70 transition-colors"
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/5 transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <img src={smartRegulatorImg} alt="Smart Regulator" className="w-9 h-9 object-contain shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Gas Regulator</p>
-                    <p className="text-[11px] font-medium text-[#475569] truncate">
+                    <p className="font-display text-[13px] font-bold text-[#091220] truncate">Smart Gas Regulator</p>
+                    <p className="text-[11px] font-medium text-[#091220]/65 truncate">
                       Valve: {deviceState.regulator.valveState} • Net: {deviceState.connections.internet}
                     </p>
                   </div>
                 </div>
-                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${regulatorHealthy ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>
+                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${regulatorHealthy ? 'bg-[#0891B2]/15 text-[#0891B2]' : 'bg-[#08111E] text-white'}`}>
                   {regulatorHealthy ? `${deviceState.regulator.batteryPercent}%` : 'Fault'}
                 </span>
               </button>
@@ -674,18 +675,18 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('bluetooth-sensor');
                 }}
-                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-slate-200/70 transition-colors"
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/5 transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <img src={bluetoothSensorImg} alt="Bluetooth Sensor" className="w-9 h-9 object-contain shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Bluetooth Gas Sensor</p>
-                    <p className="text-[11px] font-medium text-[#475569] truncate">
+                    <p className="font-display text-[13px] font-bold text-[#091220] truncate">Bluetooth Gas Sensor</p>
+                    <p className="text-[11px] font-medium text-[#091220]/65 truncate">
                       {deviceState.sensor.isOn ? `BLE ${deviceState.sensor.bluetoothStatus} • ${deviceState.sensor.sensorState}` : 'Powered OFF'}
                     </p>
                   </div>
                 </div>
-                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${sensorHealthy ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>
+                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${sensorHealthy ? 'bg-[#0891B2]/15 text-[#0891B2]' : 'bg-[#08111E] text-white'}`}>
                   {sensorHealthy ? `${deviceState.sensor.batteryPercent}%` : 'Abnormal'}
                 </span>
               </button>
@@ -696,18 +697,18 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('remote-control');
                 }}
-                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-slate-200/70 transition-colors"
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/5 transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <img src={cylinderStandImg} alt="Cylinder Stand" className="w-9 h-9 object-contain shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-[13px] font-bold text-[#0B1526] truncate">Smart Cylinder Stand</p>
-                    <p className="text-[11px] font-medium text-[#475569] truncate">
+                    <p className="font-display text-[13px] font-bold text-[#091220] truncate">Smart Cylinder Stand</p>
+                    <p className="text-[11px] font-medium text-[#091220]/65 truncate">
                       {deviceState.cylinderStand.isOn ? `${deviceState.measuredTotalWeightKg} kg • Pos (${deviceState.cylinderStand.positionX ?? 0}, ${deviceState.cylinderStand.positionY ?? 0})` : 'Powered OFF'}
                     </p>
                   </div>
                 </div>
-                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${standHealthy ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>
+                <span className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${standHealthy ? 'bg-[#0891B2]/15 text-[#0891B2]' : 'bg-[#08111E] text-white'}`}>
                   {standHealthy ? `${deviceState.cylinderStand.batteryPercent}%` : 'Abnormal'}
                 </span>
               </button>

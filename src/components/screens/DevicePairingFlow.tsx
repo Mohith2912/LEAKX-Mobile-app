@@ -174,8 +174,8 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
         <div
           className={`mx-4 mt-3 p-3 rounded-[16px] border text-[12px] font-medium flex items-center gap-2 shrink-0 ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-[#059669]'
-              : 'bg-red-50 border-red-200 text-[#DC2626]'
+              ? 'bg-[#0891B2]/10 border-[#0891B2]/35 text-[#0891B2]'
+              : 'bg-[#08111E]/10 border-[#091220]/20 text-[#091220]'
           }`}
         >
           {feedback.type === 'success' ? (
@@ -193,17 +193,17 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           <p className="lx-label">Supported Communication Channels</p>
           <div className="grid grid-cols-3 gap-2">
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Wifi size={16} className="text-[#059669] mb-1 shrink-0" />
-              <span className="font-display text-[11px] font-bold text-[#0B1526] truncate max-w-full">
+              <Wifi size={16} className="text-[#0891B2] mb-1 shrink-0" />
+              <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 Internet
               </span>
-              <span className="font-mono-tech text-[9px] font-semibold text-[#059669] truncate max-w-full">
+              <span className="font-mono-tech text-[9px] font-semibold text-[#0891B2] truncate max-w-full">
                 Connected
               </span>
             </div>
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
               <Bluetooth size={16} className="text-[#0891B2] mb-1 shrink-0" />
-              <span className="font-display text-[11px] font-bold text-[#0B1526] truncate max-w-full">
+              <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 Bluetooth
               </span>
               <span className="font-mono-tech text-[9px] font-semibold text-[#0891B2] truncate max-w-full">
@@ -212,10 +212,10 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
             </div>
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
               <Signal size={16} className="text-[#0F2137] mb-1 shrink-0" />
-              <span className="font-display text-[11px] font-bold text-[#0B1526] truncate max-w-full">
+              <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 SIM / GSM
               </span>
-              <span className="font-mono-tech text-[9px] font-semibold text-[#475569] truncate max-w-full">
+              <span className="font-mono-tech text-[9px] font-semibold text-[#091220] truncate max-w-full">
                 Connected
               </span>
             </div>
@@ -225,7 +225,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
         {/* 3 LEAKX Hardware Devices */}
         <div className="space-y-3">
           {loading ? (
-            <div className="lx-card flex flex-col items-center justify-center py-12 text-[#64748B]">
+            <div className="lx-card flex flex-col items-center justify-center py-12 text-[#091220]">
               <Loader2 size={28} className="animate-spin mb-2 text-[#0891B2]" />
               <span className="text-[12px] font-medium">Loading LEAKX hardware registry...</span>
             </div>
@@ -235,30 +235,30 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h2 className="font-display text-[14px] font-bold text-[#0B1526] truncate">
+                      <h2 className="font-display text-[14px] font-bold text-[#091220] truncate">
                         {dev.name}
                       </h2>
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                           dev.isPaired && dev.connectionState === 'Connected'
-                            ? 'bg-emerald-100 text-[#059669]'
+                            ? 'bg-[#0891B2]/10 text-[#0891B2]'
                             : dev.isPaired
-                              ? 'bg-amber-100 text-[#D97706]'
-                              : 'bg-[#E6ECF4] text-[#64748B]'
+                              ? 'bg-[#08111E]/10 text-[#091220]'
+                              : 'bg-[#E6ECF4] text-[#091220]'
                         }`}
                       >
                         {dev.isPaired ? dev.connectionState : 'Unpaired'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#475569] mt-1 break-words">
+                    <p className="text-[11px] text-[#091220] mt-1 break-words">
                       Code:{' '}
-                      <span className="font-mono-tech font-bold text-[#0B1526]">
+                      <span className="font-mono-tech font-bold text-[#091220]">
                         {dev.isPaired ? dev.pairingCode : 'Not set'}
                       </span>{' '}
                       • {dev.locationLabel} •{' '}
                       <span className="font-mono-tech">{dev.firmwareVersion}</span>
                     </p>
-                    <p className="font-mono-tech text-[10px] text-[#64748B] mt-0.5">
+                    <p className="font-mono-tech text-[10px] text-[#091220] mt-0.5">
                       Last seen:{' '}
                       {new Date(dev.lastSeenAt).toLocaleTimeString('en-IN', {
                         hour: '2-digit',
@@ -285,7 +285,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeviceAction(dev, 'disconnect')}
-                          className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#475569] flex items-center gap-1.5 cursor-pointer"
+                          className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#091220] flex items-center gap-1.5 cursor-pointer"
                         >
                           <Link2Off size={13} />
                           <span>Disconnect</span>
@@ -311,7 +311,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeviceAction(dev, 'unpair')}
-                        className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#DC2626] cursor-pointer"
+                        className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#091220] cursor-pointer"
                       >
                         Unpair
                       </button>
@@ -345,12 +345,12 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
             className="w-full max-w-[330px] lx-card p-5 space-y-4"
           >
             <div>
-              <h3 className="font-display text-[17px] font-bold text-[#0B1526]">
+              <h3 className="font-display text-[17px] font-bold text-[#091220]">
                 {actionMode === 'replace' ? 'Replace Device' : 'Pair Device'}
               </h3>
-              <p className="text-[12px] text-[#475569] mt-1 leading-relaxed">
+              <p className="text-[12px] text-[#091220] mt-1 leading-relaxed">
                 Enter the 5-digit pairing code printed on your{' '}
-                <strong className="text-[#0B1526]">{selectedDevice.name}</strong>.
+                <strong className="text-[#091220]">{selectedDevice.name}</strong>.
               </p>
             </div>
 
@@ -366,7 +366,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                 className="lx-input !min-h-[48px] text-center font-mono-tech text-[18px] font-bold tracking-[0.35em]"
                 autoFocus
               />
-              <p className="font-mono-tech text-[10px] text-[#64748B] mt-1.5">
+              <p className="font-mono-tech text-[10px] text-[#091220] mt-1.5">
                 Demo codes: Regulator 48291 • Sensor 73915 • Stand 61402
               </p>
             </div>
@@ -375,8 +375,8 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               <div
                 className={`p-2.5 rounded-[14px] text-[12px] font-medium flex items-center gap-2 ${
                   feedback.type === 'success'
-                    ? 'bg-emerald-50 text-[#059669] border border-emerald-200'
-                    : 'bg-red-50 text-[#DC2626] border border-red-200'
+                    ? 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35'
+                    : 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20'
                 }`}
               >
                 {feedback.type === 'success' ? (

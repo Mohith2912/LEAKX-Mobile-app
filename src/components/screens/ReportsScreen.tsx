@@ -546,7 +546,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       {/* Floating Toast Notification */}
       {toastMessage && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[100] max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 border border-white/15 text-center">
-          <Check size={14} className="text-[#22D3EE] shrink-0" />
+          <Check size={14} className="text-[#0891B2] shrink-0" />
           <span className="break-words">{toastMessage}</span>
         </div>
       )}
@@ -598,10 +598,10 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                   className={`min-w-0 min-h-[36px] px-1.5 py-1.5 rounded-xl text-[11px] font-display font-bold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-95 truncate ${
                     isActive
                       ? 'bg-white text-[#08111E] shadow-sm'
-                      : 'text-slate-200 hover:text-white'
+                      : 'text-white/75 hover:text-white'
                   }`}
                 >
-                  <span className={`shrink-0 ${isActive ? 'text-[#0891B2]' : 'text-cyan-200/85'}`}>{cat.icon}</span>
+                  <span className={`shrink-0 ${isActive ? 'text-[#0891B2]' : 'text-[#0891B2]'}`}>{cat.icon}</span>
                   <span className="truncate">{cat.label}</span>
                 </button>
               );
@@ -620,19 +620,19 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             </div>
 
             <div className="flex items-baseline gap-2 mb-1.5">
-              <span className="font-mono-tech text-5xl font-black text-[#0B1526] tracking-tight">
+              <span className="font-mono-tech text-5xl font-black text-[#091220] tracking-tight">
                 {filteredReports.length}
               </span>
-              <span className="px-2 py-0.5 text-[9px] font-display font-extrabold rounded-md bg-emerald-50 text-[#059669] border border-emerald-200 uppercase tracking-wide">
+              <span className="px-2 py-0.5 text-[9px] font-display font-extrabold rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-wide">
                 Verified
               </span>
             </div>
 
-            <p className="text-[12px] text-[#475569]">
+            <p className="text-[12px] text-[#091220]">
               Continuously logged since January <span className="font-mono-tech font-semibold">{selectedYear}</span>
             </p>
 
-            <div className="w-full h-px bg-slate-200/70 my-4" />
+            <div className="w-full h-px bg-[#091220]/10 my-4" />
 
             {/* Grid Metrics */}
             <div className="lx-card-inset p-3 grid grid-cols-3 gap-2 text-center">
@@ -640,15 +640,15 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                 <span className="lx-label !text-[9px] block truncate">
                   Total Fuel
                 </span>
-                <span className="font-mono-tech text-sm font-black text-[#0B1526] block mt-0.5 tracking-tight truncate">
+                <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 tracking-tight truncate">
                   {totalFuelVal} <span className="text-[#0891B2] font-bold text-[11px]">kg</span>
                 </span>
               </div>
-              <div className="border-x border-slate-300/60 min-w-0 px-1">
+              <div className="border-x border-[#091220]/20 min-w-0 px-1">
                 <span className="lx-label !text-[9px] block truncate">
                   {avgLabel}
                 </span>
-                <span className="font-mono-tech text-sm font-black text-[#0B1526] block mt-0.5 tracking-tight truncate">
+                <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 tracking-tight truncate">
                   {avgFuelVal} <span className="text-[#0891B2] font-bold text-[11px]">{fuelUnit}</span>
                 </span>
               </div>
@@ -656,9 +656,9 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                 <span className="lx-label !text-[9px] block truncate">
                   Incidents
                 </span>
-                <span className="font-mono-tech text-sm font-black text-[#0B1526] block mt-0.5 truncate">
+                <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 truncate">
                   0{' '}
-                  <span className="inline-block px-1 py-0.2 text-[8px] font-display font-black rounded bg-emerald-50 text-[#059669] border border-emerald-200 uppercase tracking-tight align-middle">
+                  <span className="inline-block px-1 py-0.2 text-[8px] font-display font-black rounded bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight align-middle">
                     SAFE
                   </span>
                 </span>
@@ -673,7 +673,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             <h2 className="lx-section-title truncate">
               {activeCategoryLabel} Archive
             </h2>
-            <p className="text-[12px] text-[#475569] mt-0.5 truncate">
+            <p className="text-[12px] text-[#091220] mt-0.5 truncate">
               Download cryptographically signed audits
             </p>
           </div>
@@ -685,8 +685,8 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               onClick={() => setSelectedYear(2025)}
               className={`px-3 py-1 rounded-lg font-mono-tech text-[11px] font-extrabold transition-all cursor-pointer ${
                 selectedYear === 2025
-                  ? 'bg-white text-[#0B1526] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#0B1526]'
+                  ? 'bg-white text-[#091220] shadow-xs'
+                  : 'text-[#091220] hover:text-[#091220]'
               }`}
             >
               2025
@@ -696,8 +696,8 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               onClick={() => setSelectedYear(2026)}
               className={`px-3 py-1 rounded-lg font-mono-tech text-[11px] font-extrabold transition-all cursor-pointer ${
                 selectedYear === 2026
-                  ? 'bg-white text-[#0B1526] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#0B1526]'
+                  ? 'bg-white text-[#091220] shadow-xs'
+                  : 'text-[#091220] hover:text-[#091220]'
               }`}
             >
               2026
@@ -720,44 +720,44 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               >
                 {/* Left Side: Doc Icon and Title Section */}
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center border border-cyan-200/80 shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center border border-[#0891B2]/35 shrink-0 group-hover:scale-105 transition-transform">
                     <FileText size={20} className="stroke-[2]" />
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <h4 className="font-display text-[13px] font-bold text-[#0B1526] leading-tight truncate min-w-0">
+                      <h4 className="font-display text-[13px] font-bold text-[#091220] leading-tight truncate min-w-0">
                         {report.title}
                       </h4>
 
                       {isDecember && (
-                        <span className="px-1.5 py-0.5 text-[8px] font-display font-bold rounded-md bg-cyan-50 text-[#0891B2] border border-cyan-200 uppercase tracking-tight shrink-0">
+                        <span className="px-1.5 py-0.5 text-[8px] font-display font-bold rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight shrink-0">
                           Latest
                         </span>
                       )}
 
                       {isJuly && (
-                        <span className="px-1.5 py-0.5 text-[8px] font-display font-bold rounded-md bg-amber-50 text-[#D97706] border border-amber-200 uppercase tracking-tight shrink-0">
+                        <span className="px-1.5 py-0.5 text-[8px] font-display font-bold rounded-md bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-tight shrink-0">
                           Peak
                         </span>
                       )}
                     </div>
 
                     {/* Weight / Leak Subtitle */}
-                    <div className="text-[12px] text-[#475569] mt-1 font-medium flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
+                    <div className="text-[12px] text-[#091220] mt-1 font-medium flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
                       {isMarch ? (
                         <>
-                          <span className="font-mono-tech font-extrabold text-[#059669]">11.5 kg</span>
-                          <span className="text-[#475569]">consumed (Lowest)</span>
+                          <span className="font-mono-tech font-extrabold text-[#0891B2]">11.5 kg</span>
+                          <span className="text-[#091220]">consumed (Lowest)</span>
                         </>
                       ) : (
                         <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
                       )}
 
-                      <span className="text-slate-300">•</span>
+                      <span className="text-white/75">•</span>
 
-                      <span className="flex items-center gap-1 font-semibold text-[#059669] text-[11px]">
-                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#059669]" />
+                      <span className="flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
+                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#0891B2]" />
                         <span>0 Leaks</span>
                       </span>
                     </div>
@@ -769,7 +769,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                   <button
                     type="button"
                     onClick={() => handleDownload(report)}
-                    className="lx-btn-secondary w-9 h-9 !rounded-full flex items-center justify-center text-[#475569] hover:text-[#0891B2] cursor-pointer"
+                    className="lx-btn-secondary w-9 h-9 !rounded-full flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer"
                     title="Download PDF"
                   >
                     <Download size={15} className="stroke-[2.2]" />
@@ -778,7 +778,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                   <button
                     type="button"
                     onClick={() => handleShare(report)}
-                    className="lx-btn-secondary w-9 h-9 !rounded-full flex items-center justify-center text-[#475569] hover:text-[#0891B2] cursor-pointer"
+                    className="lx-btn-secondary w-9 h-9 !rounded-full flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer"
                     title="Share"
                   >
                     <Share2 size={15} className="stroke-[2.2]" />
@@ -790,8 +790,8 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
         </div>
 
         {/* BOTTOM EXPORT BOX */}
-        <div className="mx-4 my-5 p-5 lx-card border-dashed !border-slate-300 text-center">
-          <p className="text-[12px] text-[#475569] mb-3 font-medium">
+        <div className="mx-4 my-5 p-5 lx-card border-dashed !border-[#091220]/20 text-center">
+          <p className="text-[12px] text-[#091220] mb-3 font-medium">
             Need tax records or consolidated annual insurance proof?
           </p>
           <button
@@ -812,14 +812,14 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             {/* Modal Header */}
             <div className="lx-header !rounded-b-[24px] p-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-[#22D3EE] shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-[#0891B2] shrink-0">
                   <FileText size={18} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-sm font-bold text-white leading-tight truncate">
                     Detailed Report Preview
                   </h3>
-                  <span className="font-mono-tech text-[10px] text-cyan-200/85 block truncate">
+                  <span className="font-mono-tech text-[10px] text-[#0891B2] block truncate">
                     Document ID: LKX-2025-9082
                   </span>
                 </div>
@@ -839,30 +839,30 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             <div className="flex-1 overflow-y-auto p-4 space-y-3.5 no-scrollbar">
               {/* Official Document Banner */}
               <div className="lx-card p-4 relative overflow-hidden">
-                <div className="flex items-start justify-between gap-2 border-b border-slate-200/70 pb-3 mb-3">
+                <div className="flex items-start justify-between gap-2 border-b border-[#091220]/20 pb-3 mb-3">
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     <Building2 className="text-[#0891B2] shrink-0" size={20} />
                     <div className="min-w-0">
-                      <h2 className="font-display text-sm font-black text-[#0B1526] tracking-tight truncate">
+                      <h2 className="font-display text-sm font-black text-[#091220] tracking-tight truncate">
                         LEAKX SMART GAS SAFETY
                       </h2>
-                      <p className="text-[10px] text-[#64748B] truncate">Official Safety &amp; Audit Certificate</p>
+                      <p className="text-[10px] text-[#091220] truncate">Official Safety &amp; Audit Certificate</p>
                     </div>
                   </div>
 
-                  <span className="text-[9px] font-display font-black px-2 py-0.5 rounded-md bg-emerald-50 text-[#059669] border border-emerald-200 uppercase tracking-wider shrink-0">
+                  <span className="text-[9px] font-display font-black px-2 py-0.5 rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-wider shrink-0">
                     {previewReport.status}
                   </span>
                 </div>
 
-                <h3 className="font-display text-base font-bold text-[#0B1526] leading-tight">
+                <h3 className="font-display text-base font-bold text-[#091220] leading-tight">
                   {previewReport.title}
                 </h3>
-                <p className="font-mono-tech text-[11px] text-[#64748B] mt-1">
+                <p className="font-mono-tech text-[11px] text-[#091220] mt-1">
                   Issued On: {previewReport.date} • Serial: LKX-9820-2025
                 </p>
 
-                <div className="mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5 flex items-center gap-2.5 text-[#059669]">
+                <div className="mt-3 bg-[#0891B2]/10 border border-[#0891B2]/35 rounded-2xl p-2.5 flex items-center gap-2.5 text-[#0891B2]">
                   <CheckCircle2 size={18} className="shrink-0" />
                   <div className="text-[11px] font-semibold leading-tight">
                     Digitally Sealed &amp; Verified by LEAKX Automated Safety Engine
@@ -873,7 +873,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               {/* Executive Summary Box */}
               <div className="lx-card p-4 space-y-1.5">
                 <h4 className="lx-label">Executive Audit Summary</h4>
-                <p className="text-[12px] text-[#475569] leading-relaxed">
+                <p className="text-[12px] text-[#091220] leading-relaxed">
                   {previewReport.summaryText}
                 </p>
               </div>
@@ -888,8 +888,8 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                       key={m.label}
                       className="lx-card-inset p-2.5 flex items-center justify-between gap-2 text-[12px]"
                     >
-                      <span className="text-[#475569] font-medium truncate">{m.label}</span>
-                      <span className="font-mono-tech font-bold text-[#0B1526] shrink-0">{m.value}</span>
+                      <span className="text-[#091220] font-medium truncate">{m.label}</span>
+                      <span className="font-mono-tech font-bold text-[#091220] shrink-0">{m.value}</span>
                     </div>
                   ))}
                 </div>
@@ -899,7 +899,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               <div className="lx-card p-4 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
                   <span className="lx-label !text-[9px] block">Audit Inspector</span>
-                  <span className="font-display font-bold text-[#0B1526] truncate block mt-0.5">
+                  <span className="font-display font-bold text-[#091220] truncate block mt-0.5">
                     System AI Engine v3.4
                   </span>
                 </div>
@@ -913,7 +913,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Modal Bottom Action Bar */}
-            <div className="bg-white/90 border-t border-slate-200/80 p-4 flex items-center justify-between shrink-0 gap-2.5">
+            <div className="bg-white/90 border-t border-[#091220]/20 p-4 flex items-center justify-between shrink-0 gap-2.5">
               <button
                 type="button"
                 onClick={() => setPreviewReport(null)}

@@ -117,7 +117,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
         >
           <svg viewBox="0 0 120 100" className="w-full h-full drop-shadow-md">
             <circle cx="60" cy="50" r="34" fill="none" stroke="#1e293b" strokeWidth="12" />
-            <circle cx="60" cy="50" r="34" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="4 3" />
+            <circle cx="60" cy="50" r="34" fill="none" stroke="#091220" strokeWidth="2" strokeDasharray="4 3" />
             <rect x="20" y="44" width="12" height="12" rx="2" fill="#fbbf24" stroke="#b45309" strokeWidth="1.5" />
             <rect x="88" y="44" width="12" height="12" rx="2" fill="#fbbf24" stroke="#b45309" strokeWidth="1.5" />
           </svg>
@@ -174,7 +174,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
     default:
       return (
-        <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 font-bold text-xs">
+        <div className="w-12 h-12 rounded-xl bg-[#F2F5FA] flex items-center justify-center text-[#091220]/70 font-bold text-xs">
           {type}
         </div>
       );

@@ -33,35 +33,35 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       subtitle: '01 / 05 • LIVE OVERVIEW',
       description:
         'Monitor exact remaining LPG in kg and percentage, estimated remaining days, and all 3 hardware devices in one glance.',
-      accent: 'from-[#0891B2] to-[#22D3EE]',
+      accent: 'from-[#0891B2] to-[#0891B2]',
     },
     {
       title: 'Gas Leakage Detection & Safety',
       subtitle: '02 / 05 • BLE SENSOR GUARD',
       description:
         'Continuous Bluetooth Gas Sensor monitoring detects kitchen LPG leaks early and classifies Low, Medium, or High severity.',
-      accent: 'from-[#DC2626] to-rose-400',
+      accent: 'from-[#091220] to-[#08111E]',
     },
     {
       title: 'Automatic Gas Cut-Off',
       subtitle: '03 / 05 • HARDWARE INTERLOCK',
       description:
         'When a leak is detected, the sensor signals the Smart Gas Regulator to isolate supply automatically and confirm valve closure.',
-      accent: 'from-[#059669] to-teal-400',
+      accent: 'from-[#0891B2] to-[#0891B2]',
     },
     {
       title: 'LPG Monitoring & Usage Tracking',
       subtitle: '04 / 05 • ANALYTICS & PDF',
       description:
         'Track ON/OFF sessions, daily/weekly/monthly/yearly consumption, INR cost estimates, and export detailed PDF reports.',
-      accent: 'from-[#0891B2] to-sky-400',
+      accent: 'from-[#0891B2] to-[#0891B2]',
     },
     {
       title: 'Smart Notifications & Refill',
       subtitle: '05 / 05 • PREDICT & BOOK',
       description:
         'Get Push & SIM/GSM SMS alerts, smart empty-date predictions, and manual or optional user-authorized refill booking.',
-      accent: 'from-[#D97706] to-amber-400',
+      accent: 'from-[#091220] to-[#08111E]',
     },
   ];
 
@@ -82,27 +82,27 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-mono-tech text-[10px] text-cyan-300 tracking-wider">CYLINDER STAND</p>
+              <p className="font-mono-tech text-[10px] text-[#0891B2] tracking-wider">CYLINDER STAND</p>
               <p className="font-display text-3xl font-bold leading-tight">
                 <span className="font-mono-tech">67%</span>{' '}
-                <span className="font-mono-tech text-sm font-normal text-slate-300">9.5 kg</span>
+                <span className="font-mono-tech text-sm font-normal text-white/75">9.5 kg</span>
               </p>
             </div>
-            <div className="w-14 h-14 rounded-full border-4 border-emerald-400/80 flex items-center justify-center font-mono-tech text-xs font-bold shrink-0">
+            <div className="w-14 h-14 rounded-full border-4 border-[#0891B2]/35 flex items-center justify-center font-mono-tech text-xs font-bold shrink-0">
               25d
             </div>
           </div>
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[10px]">
             <div className="bg-white/10 rounded-xl p-2 text-center min-w-0">
-              <Wifi size={13} className="mx-auto text-emerald-400 mb-0.5" />
+              <Wifi size={13} className="mx-auto text-[#0891B2] mb-0.5" />
               <span className="truncate block">Internet</span>
             </div>
             <div className="bg-white/10 rounded-xl p-2 text-center min-w-0">
-              <Bluetooth size={13} className="mx-auto text-cyan-300 mb-0.5" />
+              <Bluetooth size={13} className="mx-auto text-[#0891B2] mb-0.5" />
               <span className="truncate block">Bluetooth</span>
             </div>
             <div className="bg-white/10 rounded-xl p-2 text-center min-w-0">
-              <Signal size={13} className="mx-auto text-sky-300 mb-0.5" />
+              <Signal size={13} className="mx-auto text-[#0891B2] mb-0.5" />
               <span className="truncate block">SIM/GSM</span>
             </div>
           </div>
@@ -114,20 +114,20 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-red-500/25 border border-red-400/40 flex items-center justify-center shrink-0">
-                <ShieldAlert size={20} className="text-red-400 animate-pulse" />
+              <div className="w-10 h-10 rounded-2xl bg-[#08111E] border border-white/20 flex items-center justify-center shrink-0">
+                <ShieldAlert size={20} className="text-[#0891B2] animate-pulse" />
               </div>
               <div className="min-w-0 text-left">
                 <p className="font-display text-xs font-bold truncate">Kitchen Gas Sensor</p>
-                <p className="font-mono-tech text-[10px] text-red-300 truncate">ALERT • HIGH SEVERITY</p>
+                <p className="font-mono-tech text-[10px] text-white/80 truncate">ALERT • HIGH SEVERITY</p>
               </div>
             </div>
-            <span className="font-mono-tech text-sm font-bold text-red-300 shrink-0">1450 ppm</span>
+            <span className="font-mono-tech text-sm font-bold text-white shrink-0">1450 ppm</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5 text-[10px] font-bold text-center">
-            <div className="py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300">Low</div>
-            <div className="py-1.5 rounded-xl bg-amber-500/20 text-amber-300">Medium</div>
-            <div className="py-1.5 rounded-xl bg-[#DC2626] text-white">High</div>
+            <div className="py-1.5 rounded-xl bg-[#0891B2]/20 border border-[#0891B2]/40 text-white">Low</div>
+            <div className="py-1.5 rounded-xl bg-[#08111E] border border-white/25 text-white/85">Medium</div>
+            <div className="py-1.5 rounded-xl bg-[#0891B2] text-white">High</div>
           </div>
         </div>
       );
@@ -136,18 +136,18 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       return (
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex-1 min-w-0 bg-cyan-500/20 border border-cyan-400/40 rounded-2xl p-2.5 text-center">
-              <Radio size={18} className="mx-auto text-cyan-300 mb-1" />
-              <p className="text-[10px] font-bold truncate">BLE Sensor</p>
+            <div className="flex-1 min-w-0 bg-[#0891B2]/15 border border-[#0891B2]/40 rounded-2xl p-2.5 text-center">
+              <Radio size={18} className="mx-auto text-[#0891B2] mb-1" />
+              <p className="text-[10px] font-bold text-white truncate">BLE Sensor</p>
             </div>
-            <ArrowRight size={18} className="text-emerald-400 animate-leakx-signal shrink-0" />
-            <div className="flex-1 min-w-0 bg-emerald-500/20 border border-emerald-400/40 rounded-2xl p-2.5 text-center">
-              <Sliders size={18} className="mx-auto text-emerald-300 mb-1" />
-              <p className="text-[10px] font-bold truncate">Regulator</p>
+            <ArrowRight size={18} className="text-[#0891B2] animate-leakx-signal shrink-0" />
+            <div className="flex-1 min-w-0 bg-[#0891B2]/15 border border-[#0891B2]/40 rounded-2xl p-2.5 text-center">
+              <Sliders size={18} className="mx-auto text-[#0891B2] mb-1" />
+              <p className="text-[10px] font-bold text-white truncate">Regulator</p>
             </div>
           </div>
-          <div className="bg-emerald-500/20 border border-emerald-400/30 rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-emerald-200">
-            <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+          <div className="bg-[#0891B2]/20 border border-[#0891B2]/45 rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-white">
+            <CheckCircle2 size={15} className="text-[#0891B2] shrink-0" />
             <span className="truncate">Valve Closure Confirmed • Supply Isolated</span>
           </div>
         </div>
@@ -158,16 +158,16 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <TrendingUp size={18} className="text-cyan-300 shrink-0" />
+              <TrendingUp size={18} className="text-[#0891B2] shrink-0" />
               <span className="font-display text-xs font-bold truncate">Weekly Burn &amp; Cost</span>
             </div>
-            <span className="font-mono-tech text-xs font-bold text-amber-300 shrink-0">Est. ₹24.16/day</span>
+            <span className="font-mono-tech text-xs font-bold text-[#0891B2] shrink-0">Est. ₹24.16/day</span>
           </div>
           <div className="flex items-end justify-between h-16 gap-2 px-1">
             {[45, 70, 55, 90, 60, 75, 50].map((h, i) => (
               <div key={i} className="flex-1 bg-white/10 rounded-t-lg overflow-hidden h-full flex items-end">
                 <div
-                  className="w-full rounded-t-lg bg-gradient-to-t from-[#0891B2] to-[#22D3EE]"
+                  className="w-full rounded-t-lg bg-gradient-to-t from-[#0891B2] to-[#0891B2]"
                   style={{ height: `${h}%` }}
                 />
               </div>
@@ -180,15 +180,15 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       <div className="w-full surface-glass-dark rounded-[20px] p-4 text-white space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Fuel size={18} className="text-amber-300 shrink-0" />
+            <Fuel size={18} className="text-[#0891B2] shrink-0" />
             <span className="font-display text-xs font-bold truncate">Smart Refill Prediction</span>
           </div>
-          <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#08111E] text-[10px] font-bold shrink-0">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#08111E] text-[#08111E] text-[10px] font-bold shrink-0">
             Estimated
           </span>
         </div>
         <div className="bg-white/10 rounded-2xl p-3 text-left">
-          <p className="text-[11px] text-slate-200 leading-relaxed">
+          <p className="text-[11px] text-white/75 leading-relaxed">
             Empty around <strong className="font-mono-tech text-white">04 Jan 2027</strong>. Ready for manual booking with Indane, Bharatgas, or HP Gas.
           </p>
         </div>
@@ -225,14 +225,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           <ChevronLeft size={20} />
         </button>
 
-        <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#64748B] truncate px-1">
+        <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#091220] truncate px-1">
           {currentSlide.subtitle}
         </span>
 
         <button
           type="button"
           onClick={onSkip}
-          className="min-h-[44px] px-3 text-[12px] font-bold text-[#0891B2] hover:text-[#0B1526] shrink-0 cursor-pointer transition-colors"
+          className="min-h-[44px] px-3 text-[12px] font-bold text-[#0891B2] hover:text-[#091220] shrink-0 cursor-pointer transition-colors"
         >
           Skip
         </button>
@@ -245,11 +245,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           {renderVisualDemo()}
         </div>
 
-        <h2 className="font-display text-[22px] font-bold text-[#0B1526] tracking-tight leading-snug mb-2 max-w-[300px]">
+        <h2 className="font-display text-[22px] font-bold text-[#091220] tracking-tight leading-snug mb-2 max-w-[300px]">
           {currentSlide.title}
         </h2>
 
-        <p className="text-[12px] text-[#475569] leading-relaxed max-w-[305px]">
+        <p className="text-[12px] text-[#091220] leading-relaxed max-w-[305px]">
           {currentSlide.description}
         </p>
       </div>
@@ -264,7 +264,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               aria-label={`Slide ${idx + 1}`}
               onClick={() => setStep(idx)}
               className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
-                idx === step ? 'w-7 bg-[#0891B2]' : 'w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]'
+                idx === step ? 'w-7 bg-[#0891B2]' : 'w-2 bg-[#091220] hover:bg-[#091220]'
               }`}
             />
           ))}

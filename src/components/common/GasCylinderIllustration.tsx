@@ -41,7 +41,7 @@ export const GasCylinderIllustration: React.FC<GasCylinderProps> = ({
         className="w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] transition-transform duration-300"
       />
       {showFlowAnimation && (
-        <div className="absolute top-2 w-8 h-8 rounded-full border-2 border-cyan-400 animate-ping opacity-75 pointer-events-none" />
+        <div className="absolute top-2 w-8 h-8 rounded-full border-2 border-[#0891B2]/35 animate-ping opacity-75 pointer-events-none" />
       )}
     </div>
   );

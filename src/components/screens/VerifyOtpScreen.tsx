@@ -96,12 +96,12 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="font-display text-[18px] font-bold text-[#0B1526] tracking-tight">
+            <h2 className="font-display text-[18px] font-bold text-[#091220] tracking-tight">
               Enter 6-Digit Code
             </h2>
-            <p className="text-[12px] text-[#475569] leading-relaxed">
+            <p className="text-[12px] text-[#091220] leading-relaxed">
               Verification code sent to{' '}
-              <span className="font-mono-tech font-bold text-[#0B1526] block mt-0.5">
+              <span className="font-mono-tech font-bold text-[#091220] block mt-0.5">
                 {targetPhone}
               </span>
             </p>
@@ -125,14 +125,14 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-[14px] bg-red-50 border border-red-200 text-[#DC2626] text-[12px] flex items-center justify-center gap-2 font-medium">
+            <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center justify-center gap-2 font-medium">
               <AlertCircle size={15} className="shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {resendNotice && (
-            <div className="p-2.5 rounded-[14px] bg-emerald-50 border border-emerald-200 text-[#059669] text-[12px] flex items-center justify-center gap-2 font-medium">
+            <div className="p-2.5 rounded-[14px] bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] text-[12px] flex items-center justify-center gap-2 font-medium">
               <CheckCircle2 size={15} className="shrink-0" />
               <span>{resendNotice}</span>
             </div>
@@ -151,7 +151,7 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
           {/* Resend Timer */}
           <div className="pt-1 text-center">
             {timeLeft > 0 ? (
-              <p className="text-[11px] text-[#64748B]">
+              <p className="text-[11px] text-[#091220]">
                 Resend OTP in{' '}
                 <span className="font-mono-tech text-[#0891B2] font-bold">
                   {formatTimer(timeLeft)}

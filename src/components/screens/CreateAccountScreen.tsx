@@ -93,7 +93,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         subtitle="Step 1 of 2 • Home Safety Profile"
         onBack={onBack}
         rightSlot={
-          <span className="lx-header-btn px-2.5 py-1.5 rounded-xl font-mono-tech text-[10px] font-bold text-cyan-200 inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
+          <span className="lx-header-btn px-2.5 py-1.5 rounded-xl font-mono-tech text-[10px] font-bold text-[#0891B2] inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
             <ShieldCheck size={12} />
             <span>1 / 2</span>
           </span>
@@ -107,10 +107,10 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
             <LeakXLogo size="sm" showText={false} />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[15px] font-bold text-[#0B1526] truncate">
+            <h2 className="font-display text-[15px] font-bold text-[#091220] truncate">
               Register LEAKX Account
             </h2>
-            <p className="text-[11px] text-[#64748B] truncate">
+            <p className="text-[11px] text-[#091220] truncate">
               Protect your home with smart gas safety
             </p>
           </div>
@@ -119,7 +119,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         {/* Form Fields */}
         <form onSubmit={handleCreate} className="lx-card p-4 space-y-3.5">
           {errorMsg && (
-            <div className="p-2.5 rounded-[14px] bg-red-50 border border-red-200 text-[#DC2626] text-[12px] flex items-center gap-2 font-medium">
+            <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
               <AlertCircle size={15} className="shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
@@ -129,7 +129,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
           <div className="space-y-1.5">
             <label className="lx-label block">Full Name</label>
             <div className="relative flex items-center">
-              <User size={15} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+              <User size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
               <input
                 type="text"
                 value={fullName}
@@ -145,7 +145,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
           <div className="space-y-1.5">
             <label className="lx-label block">Mobile Number</label>
             <div className="relative flex items-center">
-              <Phone size={15} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+              <Phone size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
               <input
                 type="tel"
                 value={phone}
@@ -161,7 +161,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
           <div className="space-y-1.5">
             <label className="lx-label block">Email Address</label>
             <div className="relative flex items-center">
-              <Mail size={15} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+              <Mail size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
               <input
                 type="email"
                 value={email}
@@ -178,7 +178,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
             <div className="space-y-1.5 min-w-0">
               <label className="lx-label block truncate">Password</label>
               <div className="relative flex items-center">
-                <Lock size={14} className="absolute left-3 text-[#64748B] pointer-events-none" />
+                <Lock size={14} className="absolute left-3 text-[#091220] pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -191,7 +191,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2 text-[#64748B] hover:text-[#0B1526] p-1 cursor-pointer"
+                  className="absolute right-2 text-[#091220] hover:text-[#091220] p-1 cursor-pointer"
                 >
                   {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
@@ -201,7 +201,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
             <div className="space-y-1.5 min-w-0">
               <label className="lx-label block truncate">Confirm</label>
               <div className="relative flex items-center">
-                <Lock size={14} className="absolute left-3 text-[#64748B] pointer-events-none" />
+                <Lock size={14} className="absolute left-3 text-[#091220] pointer-events-none" />
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={confirmPassword}
@@ -214,7 +214,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                  className="absolute right-2 text-[#64748B] hover:text-[#0B1526] p-1 cursor-pointer"
+                  className="absolute right-2 text-[#091220] hover:text-[#091220] p-1 cursor-pointer"
                 >
                   {showConfirmPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
@@ -223,12 +223,12 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
           </div>
 
           {/* Terms Agreement Checkbox */}
-          <label className="flex items-start gap-2.5 pt-1 text-[#475569] cursor-pointer">
+          <label className="flex items-start gap-2.5 pt-1 text-[#091220] cursor-pointer">
             <input
               type="checkbox"
               checked={agreeTerms}
               onChange={(e) => setAgreeTerms(e.target.checked)}
-              className="w-4 h-4 mt-0.5 rounded border-[#CBD5E1] accent-[#0891B2] shrink-0"
+              className="w-4 h-4 mt-0.5 rounded border-[#091220] accent-[#0891B2] shrink-0"
             />
             <span className="text-[11px] leading-snug">
               I agree to the LEAKX{' '}
@@ -255,7 +255,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         </form>
 
         {/* Footer Link to Login */}
-        <div className="text-center pb-2 text-[11px] text-[#64748B]">
+        <div className="text-center pb-2 text-[11px] text-[#091220]">
           Already have an account?{' '}
           <button
             type="button"

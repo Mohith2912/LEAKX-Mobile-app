@@ -38,11 +38,11 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-between gap-4">
         {/* Sensor Card */}
         <div className="lx-card p-6 flex-1 flex flex-col items-center justify-center text-center">
-          <h2 className="font-display text-[18px] font-bold text-[#0B1526] mb-1.5 tracking-tight">
+          <h2 className="font-display text-[18px] font-bold text-[#091220] mb-1.5 tracking-tight">
             Touch Sensor to Unlock
           </h2>
 
-          <p className="text-[12px] text-[#475569] max-w-[250px] leading-relaxed mb-8">
+          <p className="text-[12px] text-[#091220] max-w-[250px] leading-relaxed mb-8">
             Use your fingerprint or Face ID for quick and secure access.
           </p>
 
@@ -55,16 +55,16 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
             <div
               className={`absolute inset-0 rounded-full border transition-all duration-700 ${
                 isAuthenticated
-                  ? 'border-[#059669]/50 bg-emerald-500/10'
+                  ? 'border-[#0891B2]/50 bg-[#0891B2]'
                   : isScanning
                   ? 'border-[#0891B2]/60 bg-[#0891B2]/15 animate-ping'
-                  : 'border-[#CBD5E1] bg-[#E6ECF4]/70'
+                  : 'border-[#091220] bg-[#E6ECF4]/70'
               }`}
             />
             <div
               className={`absolute inset-4 rounded-full border transition-all duration-500 ${
                 isAuthenticated
-                  ? 'border-[#059669]/60 bg-emerald-500/15'
+                  ? 'border-[#0891B2]/60 bg-[#0891B2]'
                   : isScanning
                   ? 'border-[#0891B2] animate-pulse'
                   : 'border-[#0891B2]/35 bg-white/60'
@@ -72,7 +72,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
             />
             <div
               className={`absolute inset-8 rounded-full border ${
-                isAuthenticated ? 'border-[#059669]' : 'border-[#0891B2]/50'
+                isAuthenticated ? 'border-[#0891B2]' : 'border-[#0891B2]/50'
               }`}
             />
 
@@ -83,10 +83,10 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
                 strokeWidth={1.75}
                 className={`transition-colors duration-300 ${
                   isAuthenticated
-                    ? 'text-[#059669]'
+                    ? 'text-[#0891B2]'
                     : isScanning
                     ? 'text-[#0891B2] animate-pulse'
-                    : 'text-[#0891B2] group-hover:text-[#0B1526]'
+                    : 'text-[#0891B2] group-hover:text-[#091220]'
                 }`}
               />
             </div>
@@ -95,12 +95,12 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
           {/* State label */}
           <div className="mt-7">
             {isAuthenticated ? (
-              <div className="lx-card-inset inline-flex items-center gap-2 text-[#059669] text-[12px] font-bold px-4 py-2">
+              <div className="lx-card-inset inline-flex items-center gap-2 text-[#0891B2] text-[12px] font-bold px-4 py-2">
                 <CheckCircle2 size={15} className="shrink-0" />
                 <span>Authentication Successful</span>
               </div>
             ) : (
-              <p className="text-[12px] text-[#64748B] font-medium">
+              <p className="text-[12px] text-[#091220] font-medium">
                 {isScanning ? 'Scanning fingerprint...' : 'Touch the sensor to authenticate'}
               </p>
             )}
@@ -121,7 +121,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
           <button
             type="button"
             onClick={onSkip}
-            className="lx-btn-secondary w-full min-h-[46px] text-[12px] text-[#475569] cursor-pointer"
+            className="lx-btn-secondary w-full min-h-[46px] text-[12px] text-[#091220] cursor-pointer"
           >
             Skip for now
           </button>

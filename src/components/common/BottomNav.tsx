@@ -13,12 +13,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 }) => {
   const navItemClass = (active: boolean) =>
     `flex-1 min-h-[48px] flex flex-col items-center justify-center py-1 focus:outline-none cursor-pointer transition-all duration-150 active:scale-95 ${
-      active ? 'text-[#08111E]' : 'text-[#64748B] hover:text-[#0B1526]'
+      active ? 'text-[#0891B2]' : 'text-[#091220]/55 hover:text-[#091220]'
     }`;
 
   const labelClass = (active: boolean) =>
     `font-display text-[10px] leading-none ${
-      active ? 'font-bold text-[#08111E]' : 'font-medium text-[#64748B]'
+      active ? 'font-bold text-[#0891B2]' : 'font-medium text-[#091220]/60'
     }`;
 
   return (

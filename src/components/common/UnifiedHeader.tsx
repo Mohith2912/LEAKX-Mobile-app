@@ -25,11 +25,7 @@ export const UnifiedHeader: React.FC<UnifiedHeaderProps> = ({
       }`}
     >
       {/* Subtle Ambient Glow */}
-      <div
-        className={`absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl pointer-events-none ${
-          variant === 'danger' ? 'bg-rose-400/20' : 'bg-cyan-400/15'
-        }`}
-      />
+      <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl pointer-events-none bg-[#0891B2]/20" />
 
       <div className="relative z-10 flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -48,11 +44,7 @@ export const UnifiedHeader: React.FC<UnifiedHeaderProps> = ({
               {title}
             </h1>
             {subtitle && (
-              <p
-                className={`text-[11px] font-medium leading-tight mt-0.5 truncate ${
-                  variant === 'danger' ? 'text-rose-100/90' : 'text-cyan-200/85'
-                }`}
-              >
+              <p className="text-[11px] font-medium leading-tight mt-0.5 truncate text-[#0891B2]">
                 {subtitle}
               </p>
             )}

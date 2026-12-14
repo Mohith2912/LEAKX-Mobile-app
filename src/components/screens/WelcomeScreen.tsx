@@ -14,13 +14,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   onGuest,
 }) => {
   return (
-    <div className="w-full h-full min-h-0 bg-gradient-to-b from-[#060B18] via-[#091326] to-[#0B172E] text-white flex flex-col justify-between px-6 py-8 select-none relative overflow-y-auto no-scrollbar">
-      {/* Subtle Ambient Radial Glow */}
+    <div className="w-full h-full min-h-0 bg-gradient-to-b from-[#060B18] via-[#08111E] to-[#0B172A] text-white flex flex-col justify-between px-6 py-8 select-none relative overflow-y-auto no-scrollbar">
+      {/* Subtle Ambient Cyan Glow */}
       <div
         className="absolute top-12 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle, rgba(34,211,238,0.14) 0%, rgba(8,145,178,0.06) 45%, rgba(6,11,24,0) 75%)',
+            'radial-gradient(circle, rgba(8,145,178,0.18) 0%, rgba(8,145,178,0.05) 48%, rgba(8,17,30,0) 75%)',
         }}
       />
 
@@ -34,17 +34,17 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           Welcome to LEAKX
         </h1>
 
-        <p className="text-[13px] text-slate-200/90 leading-relaxed max-w-[305px]">
+        <p className="text-[13px] text-white/80 leading-relaxed max-w-[305px]">
           Protect your home with intelligent gas leak detection, real-time monitoring, automatic gas shut-off, and smart remote control.
         </p>
       </div>
 
-      {/* Clean High-Contrast Action Stack */}
+      {/* Clean 2-Color-Plus-Black Action Stack */}
       <div className="w-full space-y-3 pt-4 z-10">
         <button
           type="button"
           onClick={onGetStarted}
-          className="w-full min-h-[50px] py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] hover:brightness-110 active:scale-[0.985] text-white font-display font-bold text-[14px] flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 shadow-[0_10px_28px_-6px_rgba(6,182,212,0.45)]"
+          className="w-full min-h-[50px] py-3.5 px-6 rounded-full bg-[#0891B2] hover:brightness-110 active:scale-[0.985] text-white font-display font-bold text-[14px] flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 shadow-[0_10px_28px_-6px_rgba(8,145,178,0.45)]"
         >
           <span>Get Started</span>
           <ArrowRight size={17} className="shrink-0" />
@@ -53,7 +53,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <button
           type="button"
           onClick={onSignIn}
-          className="w-full min-h-[48px] py-3 px-6 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:scale-[0.985] border border-cyan-300/35 text-white font-display font-semibold text-[14px] cursor-pointer transition-all duration-200"
+          className="w-full min-h-[48px] py-3 px-6 rounded-full bg-white/[0.07] hover:bg-white/[0.13] active:scale-[0.985] border border-[#0891B2]/50 text-white font-display font-semibold text-[14px] cursor-pointer transition-all duration-200"
         >
           Sign In
         </button>
@@ -61,9 +61,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <button
           type="button"
           onClick={onGuest}
-          className="w-full min-h-[42px] py-2 text-center text-[12px] text-slate-300 hover:text-white font-medium cursor-pointer transition-colors duration-200"
+          className="w-full min-h-[42px] py-2 text-center text-[12px] text-[#0891B2] hover:text-white font-semibold cursor-pointer transition-colors duration-200"
         >
-          Continue as Guest <span className="text-slate-400">(Limited Features)</span>
+          Continue as Guest <span className="text-white/60 font-normal">(Limited Features)</span>
         </button>
       </div>
     </div>

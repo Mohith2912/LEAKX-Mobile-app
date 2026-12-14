@@ -264,7 +264,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* Toast Notification */}
       {toastMessage && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 animate-fade-in border border-white/15 text-center">
-          <Check size={14} className="text-cyan-300 shrink-0" />
+          <Check size={14} className="text-[#0891B2] shrink-0" />
           <span className="break-words">{toastMessage}</span>
         </div>
       )}
@@ -318,9 +318,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <h2 className="font-display text-base font-bold text-white tracking-tight truncate">
               {userInfo.fullName}
             </h2>
-            <p className="text-[11px] text-cyan-200/85 truncate">{userInfo.email}</p>
+            <p className="text-[11px] text-[#0891B2] truncate">{userInfo.email}</p>
             <div className="mt-1.5 inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] text-white font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] shadow-[0_0_6px_#34d399]" />
               <span>{userInfo.devicesConnected} devices connected</span>
             </div>
           </div>
@@ -338,22 +338,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 showToast('Operations Manager Console is available in manager mode');
               }
             }}
-            className="lx-btn-primary w-full min-h-[52px] px-4 py-3.5 border border-cyan-500/30 flex items-center justify-between gap-3 cursor-pointer"
+            className="lx-btn-primary w-full min-h-[52px] px-4 py-3.5 border border-[#0891B2]/35 flex items-center justify-between gap-3 cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#0891B2]/20 text-[#0891B2] flex items-center justify-center shrink-0">
                 <ShieldAlert size={18} />
               </div>
               <div className="text-left min-w-0">
                 <p className="font-display text-xs font-bold text-white truncate">
                   Operations Manager Console
                 </p>
-                <p className="text-[10px] text-cyan-200/85 font-medium truncate">
+                <p className="text-[10px] text-[#0891B2] font-medium truncate">
                   Fleet devices, leaks, bookings &amp; audit log
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="text-cyan-300 shrink-0" />
+            <ChevronRight size={18} className="text-[#0891B2] shrink-0" />
           </button>
         )}
 
@@ -364,12 +364,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <div className="space-y-3.5">
             {/* FULL NAME */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <User size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Full Name</p>
-                <p className="text-xs font-bold text-[#0B1526] mt-0.5 break-words">
+                <p className="text-xs font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.fullName}
                 </p>
               </div>
@@ -377,12 +377,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* EMAIL */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <Mail size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Email</p>
-                <p className="text-xs font-bold text-[#0B1526] mt-0.5 break-all">
+                <p className="text-xs font-bold text-[#091220] mt-0.5 break-all">
                   {userInfo.email}
                 </p>
               </div>
@@ -390,12 +390,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* PHONE */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <Phone size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Phone</p>
-                <p className="font-mono-tech text-xs font-bold text-[#0B1526] mt-0.5 break-words">
+                <p className="font-mono-tech text-xs font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.phone}
                 </p>
               </div>
@@ -403,12 +403,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* ADDRESS */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <MapPin size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Delivery Address</p>
-                <p className="text-xs font-bold text-[#0B1526] mt-0.5 break-words">
+                <p className="text-xs font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.address}
                 </p>
               </div>
@@ -416,12 +416,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* KITCHEN LABEL */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <Home size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Kitchen Label</p>
-                <p className="text-xs font-bold text-[#0B1526] mt-0.5 break-words">
+                <p className="text-xs font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.kitchenLabel}
                 </p>
               </div>
@@ -429,12 +429,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* CONSUMER NUMBER & PROVIDER */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <Hash size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">LPG Consumer · Provider</p>
-                <p className="font-mono-tech text-xs font-bold text-[#0B1526] mt-0.5 break-words">
+                <p className="font-mono-tech text-xs font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.consumerNumber} · <span className="font-body">{userInfo.preferredProvider}</span>
                 </p>
               </div>
@@ -442,12 +442,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* LANGUAGE */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                 <Globe size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Language</p>
-                <p className="text-xs font-bold text-[#0B1526] mt-0.5">
+                <p className="text-xs font-bold text-[#091220] mt-0.5">
                   {userInfo.language}
                 </p>
               </div>
@@ -470,13 +470,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               ] as const
             ).map((item) => (
               <div key={item.key} className="flex items-center justify-between gap-2 py-2.5 text-[12px]">
-                <span className="text-[#475569] font-medium truncate">{item.label}</span>
+                <span className="text-[#091220] font-medium truncate">{item.label}</span>
                 <button
                   type="button"
                   onClick={() => handleToggleNotifPref(item.key)}
                   aria-label={`Toggle ${item.label}`}
                   className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
-                    userInfo.notificationPrefs[item.key] ? 'bg-[#0891B2]' : 'bg-slate-300'
+                    userInfo.notificationPrefs[item.key] ? 'bg-[#0891B2]' : 'bg-[#091220]/10'
                   }`}
                 >
                   <div
@@ -501,14 +501,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-10 h-10 rounded-2xl bg-rose-50 text-[#DC2626] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#08111E]/10 text-[#091220] flex items-center justify-center shrink-0">
                     <User size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                    <h4 className="font-display text-xs font-bold text-[#091220] truncate">
                       {contact.name}
                     </h4>
-                    <p className="font-mono-tech text-[11px] text-[#64748B] mt-0.5 truncate">
+                    <p className="font-mono-tech text-[11px] text-[#091220] mt-0.5 truncate">
                       {contact.relation} · {contact.phone}
                     </p>
                   </div>
@@ -517,7 +517,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCall(contact.name, contact.phone)}
-                  className="w-10 h-10 rounded-2xl bg-emerald-50 text-[#059669] hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+                  className="w-10 h-10 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] hover:bg-[#0891B2]/10 border border-[#0891B2]/35 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                   title={`Call ${contact.name}`}
                   aria-label={`Call ${contact.name}`}
                 >
@@ -529,7 +529,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <button
               type="button"
               onClick={() => setIsAddContactModalOpen(true)}
-              className="mt-1 w-full min-h-[44px] py-2.5 rounded-2xl border-2 border-dashed border-[#0891B2]/45 hover:border-[#0891B2] text-[#0891B2] hover:bg-cyan-50/70 flex items-center justify-center gap-1.5 font-display text-xs font-bold transition-all cursor-pointer"
+              className="mt-1 w-full min-h-[44px] py-2.5 rounded-2xl border-2 border-dashed border-[#0891B2]/45 hover:border-[#0891B2] text-[#0891B2] hover:bg-[#0891B2]/10 flex items-center justify-center gap-1.5 font-display text-xs font-bold transition-all cursor-pointer"
             >
               <Plus size={16} />
               <span>Add Contact</span>
@@ -539,7 +539,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         {/* CARD 3: AUTO BOOKING */}
         <div className="lx-card p-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200/70">
+          <div className="flex items-center justify-between pb-3 border-b border-[#091220]/20">
             <h3 className="lx-section-title">Auto Booking</h3>
 
             <button
@@ -550,7 +550,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 showToast(next ? 'Auto Booking enabled' : 'Auto Booking disabled');
               }}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
-                autoBookingEnabled ? 'bg-[#0891B2]' : 'bg-slate-300'
+                autoBookingEnabled ? 'bg-[#0891B2]' : 'bg-[#091220]/10'
               }`}
               title="Toggle Auto Booking"
               aria-label="Toggle Auto Booking"
@@ -565,23 +565,23 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
           <div className="divide-y divide-slate-200/70">
             <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#475569]">Preferred Supplier</span>
-              <span className="font-display font-bold text-[#0B1526]">{preferredSupplier}</span>
+              <span className="text-[#091220]">Preferred Supplier</span>
+              <span className="font-display font-bold text-[#091220]">{preferredSupplier}</span>
             </div>
 
             <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#475569]">Trigger Level</span>
-              <span className="font-mono-tech font-bold text-[#0B1526]">{triggerLevel}</span>
+              <span className="text-[#091220]">Trigger Level</span>
+              <span className="font-mono-tech font-bold text-[#091220]">{triggerLevel}</span>
             </div>
 
             <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#475569]">Advance Notice</span>
-              <span className="font-mono-tech font-bold text-[#0B1526]">{advanceNotice}</span>
+              <span className="text-[#091220]">Advance Notice</span>
+              <span className="font-mono-tech font-bold text-[#091220]">{advanceNotice}</span>
             </div>
 
             <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#475569]">Auto-confirm</span>
-              <span className="font-display font-bold text-[#0B1526]">
+              <span className="text-[#091220]">Auto-confirm</span>
+              <span className="font-display font-bold text-[#091220]">
                 {autoBookingEnabled ? autoConfirm : 'Disabled'}
               </span>
             </div>
@@ -596,79 +596,79 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <button
               type="button"
               onClick={() => setIsFaqModalOpen(true)}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-slate-50 rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <HelpCircle size={17} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
                     Help &amp; FAQs
                   </h4>
-                  <p className="text-[11px] text-[#64748B] truncate">Common questions</p>
+                  <p className="text-[11px] text-[#091220] truncate">Common questions</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={() => showToast('Opening support mail: support@leakx.in')}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-slate-50 rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-cyan-50 text-[#0891B2] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Mail size={17} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
                     Contact Support
                   </h4>
-                  <p className="text-[11px] text-[#64748B] truncate">support@leakx.in</p>
+                  <p className="text-[11px] text-[#091220] truncate">support@leakx.in</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={() => setIsPrivacyModalOpen(true)}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-slate-50 rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
                   <Shield size={17} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
                     Privacy Policy
                   </h4>
-                  <p className="text-[11px] text-[#64748B] truncate">Data &amp; security</p>
+                  <p className="text-[11px] text-[#091220] truncate">Data &amp; security</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={() => showToast('LEAKX v2.5.0 - Running latest build')}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-slate-50 rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-slate-100 text-[#475569] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#F2F5FA] text-[#091220] flex items-center justify-center shrink-0">
                   <Info size={17} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
                     App Version
                   </h4>
-                  <p className="font-mono-tech text-[11px] text-[#64748B] truncate">
+                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
                     v2.5.0 (latest)
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#64748B] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
           </div>
         </div>
@@ -678,7 +678,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            className="w-full min-h-[46px] py-3 rounded-2xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-[#DC2626] font-display font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
+            className="w-full min-h-[46px] py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 hover:bg-[#08111E]/10 text-[#091220] font-display font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
           >
             <LogOut size={17} />
             <span>Logout</span>
@@ -692,13 +692,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {isEditUserModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in max-h-[85%] overflow-y-auto no-scrollbar">
-            <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/70">
-              <h3 className="font-display text-base font-bold text-[#0B1526]">Edit User Profile</h3>
+            <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#091220]/20">
+              <h3 className="font-display text-base font-bold text-[#091220]">Edit User Profile</h3>
               <button
                 type="button"
                 onClick={() => setIsEditUserModalOpen(false)}
                 aria-label="Close edit profile modal"
-                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#64748B] hover:bg-slate-200 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#F2F5FA] flex items-center justify-center text-[#091220] hover:bg-[#091220]/10 cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -824,15 +824,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {isAddContactModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in">
-            <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/70">
-              <h3 className="font-display text-base font-bold text-[#0B1526]">
+            <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#091220]/20">
+              <h3 className="font-display text-base font-bold text-[#091220]">
                 Add Emergency Contact
               </h3>
               <button
                 type="button"
                 onClick={() => setIsAddContactModalOpen(false)}
                 aria-label="Close add contact modal"
-                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#64748B] hover:bg-slate-200 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#F2F5FA] flex items-center justify-center text-[#091220] hover:bg-[#091220]/10 cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -900,30 +900,30 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {isPrivacyModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in space-y-4 max-h-[80vh] overflow-y-auto no-scrollbar">
-            <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/70">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#091220]/20">
               <div className="flex items-center gap-2 text-[#0891B2] font-display font-bold">
                 <Shield size={18} />
-                <h3 className="text-base text-[#0B1526]">Privacy &amp; Security</h3>
+                <h3 className="text-base text-[#091220]">Privacy &amp; Security</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPrivacyModalOpen(false)}
                 aria-label="Close privacy modal"
-                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#64748B] hover:bg-slate-200 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#F2F5FA] flex items-center justify-center text-[#091220] hover:bg-[#091220]/10 cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="space-y-3 text-[12px] text-[#475569] leading-relaxed">
+            <div className="space-y-3 text-[12px] text-[#091220] leading-relaxed">
               <p>
-                <strong className="text-[#0B1526]">End-to-End Encryption:</strong> All gas telemetry, valve lock commands, and emergency triggers are encrypted using AES-256 standards.
+                <strong className="text-[#091220]">End-to-End Encryption:</strong> All gas telemetry, valve lock commands, and emergency triggers are encrypted using AES-256 standards.
               </p>
               <p>
-                <strong className="text-[#0B1526]">Emergency Contact Access:</strong> Automated SOS alerts and siren dispatches are shared only with your designated emergency contacts and local services.
+                <strong className="text-[#091220]">Emergency Contact Access:</strong> Automated SOS alerts and siren dispatches are shared only with your designated emergency contacts and local services.
               </p>
               <p>
-                <strong className="text-[#0B1526]">Local Storage:</strong> Your device pairing tokens and sensor readings stay securely stored on your device.
+                <strong className="text-[#091220]">Local Storage:</strong> Your device pairing tokens and sensor readings stay securely stored on your device.
               </p>
             </div>
 
@@ -944,24 +944,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {isFaqModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in space-y-4 max-h-[80vh] overflow-y-auto no-scrollbar">
-            <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/70">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#091220]/20">
               <div className="flex items-center gap-2 text-[#0891B2] font-display font-bold">
                 <HelpCircle size={18} />
-                <h3 className="text-base text-[#0B1526]">Help &amp; FAQs</h3>
+                <h3 className="text-base text-[#091220]">Help &amp; FAQs</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsFaqModalOpen(false)}
                 aria-label="Close FAQs modal"
-                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#64748B] hover:bg-slate-200 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#F2F5FA] flex items-center justify-center text-[#091220] hover:bg-[#091220]/10 cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="space-y-3 text-[12px] text-[#475569] leading-relaxed">
+            <div className="space-y-3 text-[12px] text-[#091220] leading-relaxed">
               <div>
-                <h5 className="font-display font-bold text-[#0B1526]">
+                <h5 className="font-display font-bold text-[#091220]">
                   How does Auto Booking work?
                 </h5>
                 <p className="mt-0.5">
@@ -970,7 +970,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
 
               <div>
-                <h5 className="font-display font-bold text-[#0B1526]">
+                <h5 className="font-display font-bold text-[#091220]">
                   What happens during a gas leak?
                 </h5>
                 <p className="mt-0.5">
@@ -979,7 +979,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
 
               <div>
-                <h5 className="font-display font-bold text-[#0B1526]">
+                <h5 className="font-display font-bold text-[#091220]">
                   How do I test the siren?
                 </h5>
                 <p className="mt-0.5">
@@ -1005,11 +1005,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showLogoutConfirm && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-6 w-full max-w-sm shadow-2xl animate-fade-in text-center">
-            <div className="w-14 h-14 rounded-2xl bg-rose-50 text-[#DC2626] border border-rose-200 flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 rounded-2xl bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 flex items-center justify-center mx-auto mb-3">
               <LogOut size={24} />
             </div>
-            <h3 className="font-display text-base font-bold text-[#0B1526]">Logout from LEAKX?</h3>
-            <p className="text-[12px] text-[#475569] mt-1 mb-5 leading-relaxed">
+            <h3 className="font-display text-base font-bold text-[#091220]">Logout from LEAKX?</h3>
+            <p className="text-[12px] text-[#091220] mt-1 mb-5 leading-relaxed">
               You will need to sign in again to access live telemetry and remote valve controls.
             </p>
 
@@ -1031,7 +1031,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     showToast('Logged out successfully');
                   }
                 }}
-                className="flex-1 min-h-[44px] py-2.5 rounded-2xl bg-[#DC2626] hover:bg-rose-700 text-white font-display text-xs font-bold shadow-sm cursor-pointer"
+                className="flex-1 min-h-[44px] py-2.5 rounded-2xl bg-[#091220] hover:bg-[#08111E] text-white font-display text-xs font-bold shadow-sm cursor-pointer"
               >
                 Confirm Logout
               </button>

@@ -5,15 +5,15 @@
   --lx-header: #08111E;
   --lx-header-mid: #0F2137;
   --lx-surface: rgba(255, 255, 255, 0.96);
-  --lx-surface-inset: #EFF3F8;
+  --lx-surface-inset: #EBF0F6;
   --lx-ink: #091220;
-  --lx-ink-secondary: #334155;
-  --lx-ink-muted: #475569;
+  --lx-ink-secondary: rgba(9, 18, 32, 0.72);
+  --lx-ink-muted: rgba(9, 18, 32, 0.56);
   --lx-accent: #0891B2;
-  --lx-accent-light: #22D3EE;
-  --lx-success: #059669;
-  --lx-warning: #D97706;
-  --lx-danger: #DC2626;
+  --lx-accent-light: #0891B2;
+  --lx-success: #0891B2;
+  --lx-warning: #08111E;
+  --lx-danger: #08111E;
 }
 
 /* Universal Scrollbar Removal across all browsers and devices */
@@ -90,11 +90,12 @@ section::-webkit-scrollbar {
   }
 
   .lx-header-danger {
-    background: linear-gradient(155deg, #450A0A 0%, #991B1B 55%, #450A0A 100%);
+    background: linear-gradient(155deg, #050911 0%, #0F2137 55%, #08111E 100%);
     color: #FFFFFF;
+    border-bottom: 2px solid #0891B2;
     border-bottom-left-radius: 28px;
     border-bottom-right-radius: 28px;
-    box-shadow: 0 14px 34px -12px rgba(127, 29, 29, 0.52);
+    box-shadow: 0 14px 34px -12px rgba(8, 17, 30, 0.58);
   }
 
   .lx-header-btn {
@@ -169,8 +170,8 @@ section::-webkit-scrollbar {
     min-height: 46px;
     padding: 0 14px;
     border-radius: 15px;
-    background-color: #F8FAFC;
-    border: 1px solid #CBD5E1;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(9, 18, 32, 0.16);
     color: var(--lx-ink);
     font-size: 13px;
     font-weight: 500;
@@ -356,8 +357,8 @@ body,
 
 body {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: #050911;
-  color: #0B1526;
+  background-color: #08111E;
+  color: #091220;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;

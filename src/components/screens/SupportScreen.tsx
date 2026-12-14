@@ -248,56 +248,56 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       title: 'Live Chat',
       subtitle: 'Avg reply: 2 min',
       icon: MessageSquare,
-      iconBg: 'bg-cyan-50 text-[#0891B2] border border-cyan-200/70',
+      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
     },
     {
       id: 'whatsapp',
       title: 'WhatsApp',
       subtitle: 'Available 24/7',
       icon: MessageCircle,
-      iconBg: 'bg-emerald-50 text-[#059669] border border-emerald-200/70',
+      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
     },
     {
       id: 'phone-support',
       title: 'Phone Support',
       subtitle: '1800-LEAKX-01',
       icon: Phone,
-      iconBg: 'bg-[#08111E] text-cyan-300 border border-slate-700',
+      iconBg: 'bg-[#08111E] text-[#0891B2] border border-[#091220]/20',
     },
     {
       id: 'book-technician',
       title: 'Service Booking',
       subtitle: 'Next: Tomorrow',
       icon: Calendar,
-      iconBg: 'bg-amber-50 text-[#D97706] border border-amber-200/70',
+      iconBg: 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20',
     },
     {
       id: 'installation-guide',
       title: 'Safety Guidance',
       subtitle: 'PDF + Video',
       icon: FileText,
-      iconBg: 'bg-sky-50 text-[#0891B2] border border-sky-200/70',
+      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
     },
     {
       id: 'faqs',
       title: 'FAQs',
       subtitle: 'Safety & Device',
       icon: HelpCircle,
-      iconBg: 'bg-cyan-50 text-[#0891B2] border border-cyan-200/70',
+      iconBg: 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35',
     },
     {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
       icon: AlertTriangle,
-      iconBg: 'bg-rose-50 text-[#DC2626] border border-rose-200/70',
+      iconBg: 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20',
     },
     {
       id: 'feedback',
       title: 'Technical Feedback',
       subtitle: 'Rate experience',
       icon: Star,
-      iconBg: 'bg-amber-50 text-[#D97706] border border-amber-200/70',
+      iconBg: 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20',
     },
   ] as const;
 
@@ -325,7 +325,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* Toast popup */}
       {toastMessage && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[150] max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/15 animate-fade-in text-center">
-          <Check size={14} className="text-cyan-300 shrink-0" />
+          <Check size={14} className="text-[#0891B2] shrink-0" />
           <span className="break-words">{toastMessage}</span>
         </div>
       )}
@@ -354,10 +354,10 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 >
                   <Icon size={21} className="stroke-[2]" />
                 </div>
-                <h4 className="font-display text-xs font-bold text-[#0B1526] leading-tight truncate w-full">
+                <h4 className="font-display text-xs font-bold text-[#091220] leading-tight truncate w-full">
                   {tile.title}
                 </h4>
-                <p className="text-[11px] text-[#64748B] mt-1 font-medium truncate w-full">
+                <p className="text-[11px] text-[#091220] mt-1 font-medium truncate w-full">
                   {tile.subtitle}
                 </p>
               </button>
@@ -381,16 +381,16 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     <div className="font-display text-[10px] font-bold text-[#0891B2] uppercase tracking-wider truncate">
                       {t.type}
                     </div>
-                    <h4 className="font-display text-xs font-bold text-[#0B1526] truncate mt-0.5">
+                    <h4 className="font-display text-xs font-bold text-[#091220] truncate mt-0.5">
                       {t.subject}
                     </h4>
-                    <p className="text-[12px] text-[#475569] mt-0.5 line-clamp-1">{t.description}</p>
-                    <p className="font-mono-tech text-[10px] text-[#64748B] mt-1">
+                    <p className="text-[12px] text-[#091220] mt-0.5 line-clamp-1">{t.description}</p>
+                    <p className="font-mono-tech text-[10px] text-[#091220] mt-1">
                       {new Date(t.createdAt).toLocaleDateString()}
                       {t.preferredDate ? ` • Preferred: ${t.preferredDate}` : ''}
                     </p>
                   </div>
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-[#D97706] border border-amber-200 uppercase tracking-wider shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-wider shrink-0">
                     {t.status}
                   </span>
                 </div>
@@ -410,24 +410,24 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 className="lx-card p-4 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1">
-                  <h4 className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
                     {item.title}
                   </h4>
-                  <p className="font-mono-tech text-[11px] text-[#64748B] mt-0.5 truncate">
+                  <p className="font-mono-tech text-[11px] text-[#091220] mt-0.5 truncate">
                     {item.date} • {item.engineer}
                   </p>
                 </div>
 
                 {item.status === 'DONE' ? (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 uppercase tracking-wider shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-wider shrink-0">
                     DONE
                   </span>
                 ) : item.status === 'SCHEDULED' ? (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-[#D97706] border border-amber-200 uppercase tracking-wider animate-pulse shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-wider animate-pulse shrink-0">
                     SCHEDULED
                   </span>
                 ) : (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-[#DC2626] border border-rose-200 uppercase tracking-wider shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-wider shrink-0">
                     PENDING
                   </span>
                 )}
@@ -447,13 +447,13 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <MessageSquare size={17} className="text-cyan-300" />
+                  <MessageSquare size={17} className="text-[#0891B2]" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-sm font-bold text-white leading-tight truncate">
                     Live Support Assistant
                   </h3>
-                  <span className="text-[10px] text-cyan-200/85 font-medium block truncate">
+                  <span className="text-[10px] text-[#0891B2] font-medium block truncate">
                     LEAKX Automated System
                   </span>
                 </div>
@@ -481,12 +481,12 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     className={`p-3 rounded-2xl text-[12px] font-medium leading-relaxed shadow-2xs ${
                       msg.sender === 'user'
                         ? 'bg-[#08111E] text-white rounded-tr-none'
-                        : 'lx-card text-[#0B1526] rounded-tl-none'
+                        : 'lx-card text-[#091220] rounded-tl-none'
                     }`}
                   >
                     {msg.text}
                   </div>
-                  <span className="font-mono-tech text-[10px] text-[#64748B] mt-1 px-1">
+                  <span className="font-mono-tech text-[10px] text-[#091220] mt-1 px-1">
                     {msg.time}
                   </span>
                 </div>
@@ -502,14 +502,14 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Quick Helper Questions */}
-            <div className="px-4 py-2 bg-white/80 border-t border-slate-200/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <div className="px-4 py-2 bg-white/80 border-t border-[#091220]/20 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setChatInput('Is there a gas leak?');
                   showToast('Click Send to report gas leak');
                 }}
-                className="px-2.5 py-1.5 bg-rose-50 text-[#DC2626] text-[10px] font-display font-bold border border-rose-200 rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 bg-[#08111E]/10 text-[#091220] text-[10px] font-display font-bold border border-[#091220]/20 rounded-full shrink-0 cursor-pointer"
               >
                 🚨 Leak Emergency
               </button>
@@ -518,7 +518,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 onClick={() => {
                   setChatInput('How do I pair my smart regulator?');
                 }}
-                className="px-2.5 py-1.5 bg-cyan-50 text-[#0891B2] text-[10px] font-display font-bold border border-cyan-200 rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 bg-[#0891B2]/10 text-[#0891B2] text-[10px] font-display font-bold border border-[#0891B2]/35 rounded-full shrink-0 cursor-pointer"
               >
                 ⚙️ Device Pairing
               </button>
@@ -527,14 +527,14 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 onClick={() => {
                   setChatInput('Battery specifications');
                 }}
-                className="px-2.5 py-1.5 bg-slate-100 text-[#475569] text-[10px] font-display font-bold border border-slate-200 rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 bg-[#F2F5FA] text-[#091220] text-[10px] font-display font-bold border border-[#091220]/20 rounded-full shrink-0 cursor-pointer"
               >
                 🔋 Battery life
               </button>
             </div>
 
             {/* Chat Input Bar */}
-            <div className="p-3 bg-white border-t border-slate-200/70 flex items-center gap-2 shrink-0">
+            <div className="p-3 bg-white border-t border-[#091220]/20 flex items-center gap-2 shrink-0">
               <input
                 type="text"
                 placeholder="Type your safety question..."
@@ -564,15 +564,15 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'whatsapp' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-emerald-50 text-[#059669] border border-emerald-200 rounded-2xl flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 rounded-2xl flex items-center justify-center mx-auto">
               <MessageCircle size={26} />
             </div>
 
             <div>
-              <h3 className="font-display text-base font-bold text-[#0B1526]">
+              <h3 className="font-display text-base font-bold text-[#091220]">
                 WhatsApp Business Support
               </h3>
-              <p className="text-[12px] text-[#475569] mt-1 leading-relaxed">
+              <p className="text-[12px] text-[#091220] mt-1 leading-relaxed">
                 Connect directly with our 24/7 localized safety helpdesk on WhatsApp.
               </p>
             </div>
@@ -582,7 +582,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
               <div className="bg-[#08111E] text-white p-2.5 rounded-xl rounded-tr-none text-[11px] max-w-[85%] ml-auto font-medium">
                 Hi, I am facing an issue with my LEAKX smart cylinder stand. Can a technician help?
               </div>
-              <div className="bg-white text-[#0B1526] p-2.5 rounded-xl rounded-tl-none text-[11px] max-w-[85%] mr-auto font-medium border border-slate-200/70">
+              <div className="bg-white text-[#091220] p-2.5 rounded-xl rounded-tl-none text-[11px] max-w-[85%] mr-auto font-medium border border-[#091220]/20">
                 Sure! We are available. Tap &quot;Chat on WhatsApp&quot; below to open the official support channel.
               </div>
             </div>
@@ -595,7 +595,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   setActiveFeature(null);
                   showToast('Redirected to official WhatsApp Chat');
                 }}
-                className="min-h-[44px] py-3 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-display font-bold text-xs shadow-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                className="min-h-[44px] py-3 rounded-2xl bg-[#0891B2] hover:bg-[#0891B2] text-white font-display font-bold text-xs shadow-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
                 <MessageCircle size={15} />
                 <span>Chat on WhatsApp</span>
@@ -619,16 +619,16 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'phone-support' && (
         <div className="absolute inset-0 z-50 bg-[#08111E] text-white flex flex-col p-6 animate-fade-in">
           <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4 pt-10">
-            <div className="w-24 h-24 bg-cyan-500/15 text-[#22D3EE] border-2 border-cyan-400/40 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+            <div className="w-24 h-24 bg-[#0891B2]/20 text-white border-2 border-[#0891B2] rounded-full flex items-center justify-center animate-pulse shadow-lg">
               <Phone size={42} className="stroke-[2]" />
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold tracking-tight">Dialing Helpline</h2>
-              <span className="font-mono-tech text-sm font-bold text-[#22D3EE] tracking-widest block mt-1">
+              <span className="font-mono-tech text-sm font-bold text-[#0891B2] tracking-widest block mt-1">
                 1-800-LEAKX-01
               </span>
-              <p className="text-[12px] text-slate-300 font-medium mt-2">
+              <p className="text-[12px] text-white/75 font-medium mt-2">
                 Connecting securely via cellular network...
               </p>
             </div>
@@ -664,7 +664,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   setActiveFeature(null);
                   showToast('Helpline call triggered');
                 }}
-                className="min-h-[46px] py-3 rounded-2xl bg-[#0891B2] hover:bg-cyan-700 text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
+                className="min-h-[46px] py-3 rounded-2xl bg-[#0891B2] hover:bg-[#0891B2] text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
               >
                 Call Natively
               </button>
@@ -672,7 +672,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={() => setActiveFeature(null)}
-                className="min-h-[46px] py-3 rounded-2xl bg-[#DC2626] hover:bg-rose-700 text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
+                className="min-h-[46px] py-3 rounded-2xl bg-[#091220] hover:bg-[#08111E] text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
               >
                 Disconnect Helpline
               </button>
@@ -691,7 +691,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <Calendar size={17} className="text-cyan-300" />
+                  <Calendar size={17} className="text-[#0891B2]" />
                 </div>
                 <h3 className="font-display text-sm font-bold text-white truncate">
                   Book Gas Technician
@@ -750,8 +750,8 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                           onClick={() => setBookingTimeSlot(slot)}
                           className={`p-2.5 rounded-xl cursor-pointer transition-all min-w-0 ${
                             isSelected
-                              ? 'bg-cyan-50 border border-[#0891B2] text-[#0891B2] font-bold'
-                              : 'lx-card-inset text-[#475569] font-semibold'
+                              ? 'bg-[#0891B2]/10 border border-[#0891B2] text-[#0891B2] font-bold'
+                              : 'lx-card-inset text-[#091220] font-semibold'
                           }`}
                         >
                           {slot}
@@ -775,7 +775,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 </div>
               </div>
 
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-2.5 text-[11px] text-[#059669]">
+              <div className="p-3 bg-[#0891B2]/10 border border-[#0891B2]/35 rounded-2xl flex items-center gap-2.5 text-[11px] text-[#0891B2]">
                 <CheckCircle2 size={16} className="shrink-0" />
                 <span className="font-semibold">
                   Certified Safety &amp; Background-Verified Engineers only.
@@ -784,7 +784,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 bg-white border-t border-slate-200/70 flex items-center gap-2.5 shrink-0">
+            <div className="p-4 bg-white border-t border-[#091220]/20 flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveFeature(null)}
@@ -814,7 +814,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <FileText size={17} className="text-cyan-300" />
+                  <FileText size={17} className="text-[#0891B2]" />
                 </div>
                 <h3 className="font-display text-sm font-bold text-white truncate">
                   Installation &amp; Setup Guide
@@ -831,12 +831,12 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Selector Tabs */}
-            <div className="bg-white/90 p-2 flex items-center gap-2 border-b border-slate-200/70 shrink-0">
+            <div className="bg-white/90 p-2 flex items-center gap-2 border-b border-[#091220]/20 shrink-0">
               <button
                 type="button"
                 onClick={() => setGuideTab('pdf')}
                 className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-xs font-bold text-center cursor-pointer transition-all ${
-                  guideTab === 'pdf' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#475569]'
+                  guideTab === 'pdf' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#091220]'
                 }`}
               >
                 📖 PDF Guide
@@ -845,7 +845,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 type="button"
                 onClick={() => setGuideTab('video')}
                 className={`flex-1 min-h-[38px] py-2 rounded-xl font-display text-xs font-bold text-center cursor-pointer transition-all ${
-                  guideTab === 'video' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#475569]'
+                  guideTab === 'video' ? 'bg-[#08111E] text-white shadow-xs' : 'text-[#091220]'
                 }`}
               >
                 🎥 Video Tutorial
@@ -856,43 +856,43 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="flex-1 min-h-0 overflow-y-auto p-4 no-scrollbar">
               {guideTab === 'pdf' ? (
                 <div className="lx-card p-4 space-y-4">
-                  <div className="flex items-start gap-3 pb-3 border-b border-slate-200/70">
-                    <span className="font-mono-tech w-6 h-6 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 flex items-center justify-center text-xs font-bold shrink-0">
+                  <div className="flex items-start gap-3 pb-3 border-b border-[#091220]/20">
+                    <span className="font-mono-tech w-6 h-6 rounded-full bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 flex items-center justify-center text-xs font-bold shrink-0">
                       1
                     </span>
                     <div className="text-[12px] leading-relaxed min-w-0">
-                      <h4 className="font-display font-bold text-[#0B1526] text-xs">
+                      <h4 className="font-display font-bold text-[#091220] text-xs">
                         Mount Smart Regulator
                       </h4>
-                      <p className="mt-1 text-[#475569]">
+                      <p className="mt-1 text-[#091220]">
                         Insert your LPG cylinder valve into the LEAKX collar and lock securely. Push down until the safety lock ring clicks into place.
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 pb-3 border-b border-slate-200/70">
-                    <span className="font-mono-tech w-6 h-6 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 flex items-center justify-center text-xs font-bold shrink-0">
+                  <div className="flex items-start gap-3 pb-3 border-b border-[#091220]/20">
+                    <span className="font-mono-tech w-6 h-6 rounded-full bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 flex items-center justify-center text-xs font-bold shrink-0">
                       2
                     </span>
                     <div className="text-[12px] leading-relaxed min-w-0">
-                      <h4 className="font-display font-bold text-[#0B1526] text-xs">
+                      <h4 className="font-display font-bold text-[#091220] text-xs">
                         Place Cylinder Stand
                       </h4>
-                      <p className="mt-1 text-[#475569]">
+                      <p className="mt-1 text-[#091220]">
                         Roll the cylinder stand on level floor and lift the LPG cylinder onto it, securing with correct weight calibrations.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span className="font-mono-tech w-6 h-6 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 flex items-center justify-center text-xs font-bold shrink-0">
+                    <span className="font-mono-tech w-6 h-6 rounded-full bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 flex items-center justify-center text-xs font-bold shrink-0">
                       3
                     </span>
                     <div className="text-[12px] leading-relaxed min-w-0">
-                      <h4 className="font-display font-bold text-[#0B1526] text-xs">
+                      <h4 className="font-display font-bold text-[#091220] text-xs">
                         Calibrate wireless MQ-4 Sensor
                       </h4>
-                      <p className="mt-1 text-[#475569]">
+                      <p className="mt-1 text-[#091220]">
                         Mount the sensor onto the kitchen wall (12-18 inches above the floor level for LPG). Power on using the Type-C USB socket.
                       </p>
                     </div>
@@ -900,9 +900,9 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 </div>
               ) : (
                 <div className="lx-card p-4 space-y-4 text-center">
-                  <div className="relative aspect-video rounded-2xl bg-[#08111E] border border-slate-700 flex flex-col items-center justify-center overflow-hidden shadow-md">
+                  <div className="relative aspect-video rounded-2xl bg-[#08111E] border border-[#091220]/20 flex flex-col items-center justify-center overflow-hidden shadow-md">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3 text-left">
-                      <span className="font-display text-[10px] text-cyan-300 font-bold uppercase tracking-wider">
+                      <span className="font-display text-[10px] text-[#0891B2] font-bold uppercase tracking-wider">
                         Chapter 2: Solenoid Calibration
                       </span>
                       <p className="text-[11px] text-white font-semibold truncate mt-0.5">
@@ -924,18 +924,18 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     </button>
 
                     <div className="absolute bottom-10 left-3 right-3 h-1 bg-white/20 rounded-full overflow-hidden flex items-center">
-                      <div className="bg-[#22D3EE] h-full rounded-full" style={{ width: `${videoProgress}%` }} />
+                      <div className="bg-[#0891B2] h-full rounded-full" style={{ width: `${videoProgress}%` }} />
                     </div>
                   </div>
 
-                  <p className="text-[12px] text-[#475569] leading-relaxed">
+                  <p className="text-[12px] text-[#091220] leading-relaxed">
                     Watch our 4-minute comprehensive setup video to link your smart safety suite.
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="p-4 bg-white border-t border-slate-200/70 flex justify-end shrink-0">
+            <div className="p-4 bg-white border-t border-[#091220]/20 flex justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -961,7 +961,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <HelpCircle size={17} className="text-cyan-300" />
+                  <HelpCircle size={17} className="text-[#0891B2]" />
                 </div>
                 <h3 className="font-display text-sm font-bold text-white truncate">
                   Frequently Asked Questions
@@ -986,17 +986,17 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     <button
                       type="button"
                       onClick={() => setExpandedFaq(isOpen ? null : index)}
-                      className="w-full p-4 flex items-center justify-between gap-2 text-left font-display text-xs font-bold text-[#0B1526] cursor-pointer"
+                      className="w-full p-4 flex items-center justify-between gap-2 text-left font-display text-xs font-bold text-[#091220] cursor-pointer"
                     >
                       <span className="leading-snug">{faq.q}</span>
                       {isOpen ? (
                         <ChevronUp size={16} className="text-[#0891B2] shrink-0" />
                       ) : (
-                        <ChevronDown size={16} className="text-[#64748B] shrink-0" />
+                        <ChevronDown size={16} className="text-[#091220] shrink-0" />
                       )}
                     </button>
                     {isOpen && (
-                      <div className="px-4 pb-4 pt-2 text-[12px] text-[#475569] leading-relaxed border-t border-slate-200/70 animate-fade-in">
+                      <div className="px-4 pb-4 pt-2 text-[12px] text-[#091220] leading-relaxed border-t border-[#091220]/20 animate-fade-in">
                         {faq.a}
                       </div>
                     )}
@@ -1018,7 +1018,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <AlertTriangle size={17} className="text-rose-300" />
+                  <AlertTriangle size={17} className="text-white" />
                 </div>
                 <h3 className="font-display text-sm font-bold text-white truncate">
                   Raise Support Ticket
@@ -1091,7 +1091,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 bg-white border-t border-slate-200/70 flex items-center gap-2.5 shrink-0">
+            <div className="p-4 bg-white border-t border-[#091220]/20 flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveFeature(null)}
@@ -1117,15 +1117,15 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'feedback' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-amber-50 text-[#D97706] border border-amber-200 rounded-2xl flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 rounded-2xl flex items-center justify-center mx-auto">
               <Star size={26} className="fill-current" />
             </div>
 
             <div>
-              <h3 className="font-display text-base font-bold text-[#0B1526]">
+              <h3 className="font-display text-base font-bold text-[#091220]">
                 Rate your experience
               </h3>
-              <p className="text-[12px] text-[#475569] mt-1">
+              <p className="text-[12px] text-[#091220] mt-1">
                 Your reviews direct our safety updates.
               </p>
             </div>
@@ -1137,11 +1137,11 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   key={star}
                   onClick={() => setRatingStars(star)}
                   aria-label={`Rate ${star} stars`}
-                  className="transition-transform hover:scale-110 active:scale-95 cursor-pointer text-amber-400"
+                  className="transition-transform hover:scale-110 active:scale-95 cursor-pointer text-[#091220]"
                 >
                   <Star
                     size={28}
-                    className={`stroke-[2] ${star <= ratingStars ? 'fill-current' : 'text-slate-300'}`}
+                    className={`stroke-[2] ${star <= ratingStars ? 'fill-current' : 'text-white/75'}`}
                   />
                 </button>
               ))}

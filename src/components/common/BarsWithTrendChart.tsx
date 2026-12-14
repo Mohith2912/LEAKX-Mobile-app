@@ -43,7 +43,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
 
   if (!points || points.length === 0) {
     return (
-      <div className="py-6 text-center text-xs text-[#64748B]">
+      <div className="py-6 text-center text-xs text-[#091220]/60">
         No usage data available.
       </div>
     );
@@ -104,25 +104,25 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
       <div className="flex items-start justify-between gap-3 pt-1">
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-[#0B1526] tracking-tight leading-none">
+            <span className="font-display text-2xl font-bold text-[#091220] tracking-tight leading-none">
               {activePoint.unitLabel}
             </span>
             <span
               className={`text-[11px] font-semibold whitespace-nowrap ${
-                deltaPct > 0 ? 'text-[#D97706]' : 'text-[#059669]'
+                deltaPct > 0 ? 'text-[#091220]/70' : 'text-[#0891B2]'
               }`}
             >
               {deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`} vs avg
             </span>
           </div>
-          <p className="text-[11px] text-[#64748B] font-medium mt-1 truncate">
+          <p className="text-[11px] text-[#091220]/65 font-medium mt-1 truncate">
             {periodLabel}
             {activePoint.secondaryLabel ? ` · ${activePoint.secondaryLabel}` : ''}
           </p>
         </div>
 
         {allowModeToggle && (
-          <div className="flex items-center bg-[#EDF1F7] p-0.5 rounded-lg shrink-0">
+          <div className="flex items-center bg-[#EBF0F6] p-0.5 rounded-lg shrink-0">
             {(
               [
                 { id: 'both', label: 'Both' },
@@ -136,8 +136,8 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                 onClick={() => setViewMode(m.id)}
                 className={`px-2 py-1 rounded-md text-[10px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   viewMode === m.id
-                    ? 'bg-white text-[#0B1526] shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0B1526]'
+                    ? 'bg-white text-[#091220] shadow-2xs'
+                    : 'text-[#091220]/60 hover:text-[#091220]'
                 }`}
               >
                 {m.label}
@@ -152,7 +152,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
         <div className="flex gap-2.5">
           {/* Y-Axis Scale */}
           <div
-            className={`flex flex-col justify-between text-[10px] text-[#64748B] pb-6 shrink-0 tabular-nums ${heightClass}`}
+            className={`flex flex-col justify-between text-[10px] text-[#091220]/60 pb-6 shrink-0 tabular-nums ${heightClass}`}
           >
             <span>{maxVal}{unitSuffix}</span>
             <span>{midVal}{unitSuffix}</span>
@@ -164,9 +164,9 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
             <div className={`relative w-full ${heightClass} pb-6`}>
               {/* Clean Hairline Gridlines */}
               <div className="absolute inset-x-0 top-1 bottom-6 flex flex-col justify-between pointer-events-none">
-                <div className="border-b border-dashed border-slate-200 w-full" />
-                <div className="border-b border-dashed border-slate-200 w-full" />
-                <div className="border-b border-slate-200 w-full" />
+                <div className="border-b border-dashed border-[#091220]/12 w-full" />
+                <div className="border-b border-dashed border-[#091220]/12 w-full" />
+                <div className="border-b border-[#091220]/15 w-full" />
               </div>
 
               {/* Subtle Cursor Hairline + Minimal Callout */}
@@ -177,7 +177,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                     style={{ left: `${((activeIdx + 0.5) / n) * 100}%` }}
                   />
                   <div
-                    className="absolute -top-5 -translate-x-1/2 bg-white text-[#0B1526] px-2 py-0.5 rounded-md shadow-sm border border-slate-200 pointer-events-none z-40 whitespace-nowrap text-[10px] font-semibold"
+                    className="absolute -top-5 -translate-x-1/2 bg-white text-[#091220] px-2 py-0.5 rounded-md shadow-sm border border-[#091220]/15 pointer-events-none z-40 whitespace-nowrap text-[10px] font-semibold"
                     style={{
                       left: `${Math.min(Math.max(((activeIdx + 0.5) / n) * 100, 16), 84)}%`,
                     }}
@@ -208,7 +208,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                             className={`w-full max-w-[14px] rounded-t-sm transition-all duration-200 ${
                               isActive
                                 ? 'bg-[#0891B2]'
-                                : 'bg-slate-200 group-hover:bg-cyan-200'
+                                : 'bg-[#091220]/15 group-hover:bg-[#0891B2]/45'
                             }`}
                             style={{ height: `${pct}%` }}
                           />
@@ -236,7 +236,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                   <path
                     d={trendPath}
                     fill="none"
-                    stroke="#0B1526"
+                    stroke="#091220"
                     strokeWidth="1.8"
                     vectorEffect="non-scaling-stroke"
                     strokeLinecap="round"
@@ -259,8 +259,8 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                         }}
                         className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-150 ${
                           isActive
-                            ? 'w-2.5 h-2.5 bg-[#0B1526] ring-2 ring-white shadow-xs'
-                            : 'w-1.5 h-1.5 bg-white border border-[#0B1526]'
+                            ? 'w-2.5 h-2.5 bg-[#091220] ring-2 ring-white shadow-xs'
+                            : 'w-1.5 h-1.5 bg-white border border-[#091220]'
                         }`}
                       />
                     );
@@ -282,7 +282,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                       style={{ left: `${((idx + 0.5) / n) * 100}%` }}
                       className={`absolute bottom-0.5 -translate-x-1/2 tabular-nums whitespace-nowrap leading-none ${
                         n >= 12 ? 'text-[9px]' : 'text-[10px]'
-                      } ${isActive ? 'font-bold text-[#0B1526]' : 'text-[#64748B]'}`}
+                      } ${isActive ? 'font-bold text-[#091220]' : 'text-[#091220]/55'}`}
                     >
                       {pt.label}
                     </span>
@@ -296,16 +296,16 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
 
       {/* Inline Drilldown Row (Appears smoothly on bar click) */}
       {isExpandedDataOpen && onOpenDetail && (
-        <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-3">
+        <div className="pt-2.5 border-t border-[#091220]/10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-[#0B1526] truncate">
+            <p className="text-xs font-semibold text-[#091220] truncate">
               {activePoint.detailHint || `${activePoint.label} · ${activePoint.unitLabel}`}
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenDetail(activePoint.id)}
-            className="text-xs font-bold text-[#0891B2] hover:text-[#0E7490] inline-flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap py-1"
+            className="text-xs font-bold text-[#0891B2] hover:opacity-80 inline-flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap py-1"
           >
             <span>{openDetailLabel ? openDetailLabel(activePoint) : `View ${activePoint.label}`}</span>
             <ArrowRight size={13} />

@@ -54,7 +54,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
         {step === 'choose-account' ? (
           <div className="space-y-4">
             <div className="px-1">
-              <h2 className="font-display text-[17px] font-bold text-[#0B1526]">
+              <h2 className="font-display text-[17px] font-bold text-[#091220]">
                 Choose an account
               </h2>
               <p className="text-[12px] text-[#0891B2] font-semibold mt-0.5">
@@ -74,15 +74,15 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
                     A
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[13px] font-bold text-[#0B1526] truncate">
+                    <h3 className="font-display text-[13px] font-bold text-[#091220] truncate">
                       Aadhithya S
                     </h3>
-                    <p className="text-[11px] text-[#64748B] truncate">
+                    <p className="text-[11px] text-[#091220] truncate">
                       aadhithya.s@gmail.com
                     </p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-[#64748B] shrink-0" />
+                <ChevronRight size={18} className="text-[#091220] shrink-0" />
               </button>
 
               {/* Account 2 */}
@@ -96,27 +96,27 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
                     A
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[13px] font-bold text-[#0B1526] truncate">
+                    <h3 className="font-display text-[13px] font-bold text-[#091220] truncate">
                       Aadhithya Work
                     </h3>
-                    <p className="text-[11px] text-[#64748B] truncate">
+                    <p className="text-[11px] text-[#091220] truncate">
                       aadhithya.work@gmail.com
                     </p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-[#64748B] shrink-0" />
+                <ChevronRight size={18} className="text-[#091220] shrink-0" />
               </button>
 
               {/* Use another account */}
               <button
                 type="button"
                 onClick={() => handleAccountSelect('new.user@gmail.com')}
-                className="lx-card-inset w-full p-4 flex items-center gap-3 text-[#0B1526] active:scale-[0.98] transition-transform cursor-pointer"
+                className="lx-card-inset w-full p-4 flex items-center gap-3 text-[#091220] active:scale-[0.98] transition-transform cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-2xl bg-white/80 flex items-center justify-center text-[#475569] shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-white/80 flex items-center justify-center text-[#091220] shrink-0">
                   <UserPlus size={18} />
                 </div>
-                <span className="font-display text-[13px] font-bold text-[#0B1526] truncate">
+                <span className="font-display text-[13px] font-bold text-[#091220] truncate">
                   Use another account
                 </span>
               </button>
@@ -126,7 +126,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
           <div className="space-y-4">
             {/* Selected Account Pill */}
             <div className="flex justify-center">
-              <div className="lx-card-inset inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[12px] text-[#0B1526] max-w-full">
+              <div className="lx-card-inset inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[12px] text-[#091220] max-w-full">
                 <span className="w-5 h-5 rounded-full bg-[#0891B2] text-[10px] text-white font-bold flex items-center justify-center shrink-0">
                   A
                 </span>
@@ -138,10 +138,10 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
               <div className="opacity-75">
                 <LeakXLogo size="md" showText={false} />
               </div>
-              <span className="font-mono-tech text-[11px] text-[#64748B] font-medium">
+              <span className="font-mono-tech text-[11px] text-[#091220] font-medium">
                 leakx.app
               </span>
-              <p className="font-display text-[14px] font-bold text-[#0B1526]">
+              <p className="font-display text-[14px] font-bold text-[#091220]">
                 LEAKX wants access to your Google account
               </p>
             </div>
@@ -149,14 +149,14 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
             {/* Permissions List */}
             <div className="lx-card p-4 space-y-2.5">
               <p className="lx-label">Requested Permissions</p>
-              <div className="lx-card-inset p-3 flex items-center gap-3 text-[12px] font-medium text-[#0B1526]">
+              <div className="lx-card-inset p-3 flex items-center gap-3 text-[12px] font-medium text-[#091220]">
                 <div className="w-6 h-6 rounded-full bg-[#0891B2]/15 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Check size={14} />
                 </div>
                 <span className="min-w-0">See your name, email, and profile picture</span>
               </div>
 
-              <div className="lx-card-inset p-3 flex items-center gap-3 text-[12px] font-medium text-[#0B1526]">
+              <div className="lx-card-inset p-3 flex items-center gap-3 text-[12px] font-medium text-[#091220]">
                 <div className="w-6 h-6 rounded-full bg-[#0891B2]/15 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Check size={14} />
                 </div>
@@ -164,7 +164,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
               </div>
             </div>
 
-            <p className="text-[11px] text-[#64748B] leading-relaxed text-center px-2">
+            <p className="text-[11px] text-[#091220] leading-relaxed text-center px-2">
               Make sure you trust LEAKX. You may be sharing sensitive info with this app.{' '}
               <span className="text-[#0891B2] font-semibold underline cursor-pointer">
                 Learn more about how this data will be handled.

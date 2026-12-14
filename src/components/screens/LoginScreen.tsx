@@ -93,17 +93,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <LeakXLogo size="sm" showText={false} />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[15px] font-bold text-[#0B1526] truncate">
+            <h2 className="font-display text-[15px] font-bold text-[#091220] truncate">
               Welcome Back
             </h2>
-            <p className="text-[11px] text-[#64748B] truncate">
+            <p className="text-[11px] text-[#091220] truncate">
               Sign in to monitor your 3-device LPG system
             </p>
           </div>
         </div>
 
         {accountCreatedSuccess && (
-          <div className="p-3 rounded-[16px] bg-emerald-50 border border-emerald-200 text-[#059669] text-[12px] flex items-center gap-2 font-medium">
+          <div className="p-3 rounded-[16px] bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] text-[12px] flex items-center gap-2 font-medium">
             <CheckCircle2 size={16} className="shrink-0" />
             <span className="leading-snug min-w-0">
               Account created successfully! Enter password to open <strong>Home Dashboard</strong>.
@@ -114,7 +114,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="lx-card p-4 space-y-3.5">
           {errorMsg && (
-            <div className="p-2.5 rounded-[14px] bg-red-50 border border-red-200 text-[#DC2626] text-[12px] flex items-center gap-2 font-medium">
+            <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
               <AlertCircle size={15} className="shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
@@ -124,7 +124,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <div className="space-y-1.5">
             <label className="lx-label block">Email or Mobile Number</label>
             <div className="relative flex items-center">
-              <Mail size={16} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+              <Mail size={16} className="absolute left-3.5 text-[#091220] pointer-events-none" />
               <input
                 type="text"
                 value={emailOrPhone}
@@ -140,7 +140,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <div className="space-y-1.5">
             <label className="lx-label block">Password</label>
             <div className="relative flex items-center">
-              <Lock size={16} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+              <Lock size={16} className="absolute left-3.5 text-[#091220] pointer-events-none" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
@@ -153,7 +153,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 text-[#64748B] hover:text-[#0B1526] p-1.5 shrink-0 cursor-pointer"
+                className="absolute right-2.5 text-[#091220] hover:text-[#091220] p-1.5 shrink-0 cursor-pointer"
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
@@ -162,12 +162,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
           {/* Remember me & Forgot Password */}
           <div className="flex items-center justify-between gap-2 flex-wrap pt-0.5">
-            <label className="flex items-center gap-2 text-[#475569] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#091220] cursor-pointer">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-[#CBD5E1] accent-[#0891B2]"
+                className="w-4 h-4 rounded border-[#091220] accent-[#0891B2]"
               />
               <span className="text-[12px] font-medium">Remember me</span>
             </label>
@@ -198,11 +198,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 onClick={fillDemoUser}
                 className="lx-btn-secondary min-h-[46px] min-w-0 px-2.5 py-2 text-left cursor-pointer"
               >
-                <div className="flex items-center gap-1 font-display text-[11px] font-bold text-[#0B1526] min-w-0">
+                <div className="flex items-center gap-1 font-display text-[11px] font-bold text-[#091220] min-w-0">
                   <User size={12} className="text-[#0891B2] shrink-0" />
                   <span className="truncate">Standard User</span>
                 </div>
-                <p className="font-mono-tech text-[9px] text-[#64748B] truncate mt-0.5">
+                <p className="font-mono-tech text-[9px] text-[#091220] truncate mt-0.5">
                   aadhi@email.com
                 </p>
               </button>
@@ -212,10 +212,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 className="lx-btn-primary min-h-[46px] min-w-0 px-2.5 py-2 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-1 font-display text-[11px] font-bold text-white min-w-0">
-                  <ShieldCheck size={12} className="text-cyan-300 shrink-0" />
+                  <ShieldCheck size={12} className="text-[#0891B2] shrink-0" />
                   <span className="truncate">Demo Manager</span>
                 </div>
-                <p className="font-mono-tech text-[9px] text-cyan-200/80 truncate mt-0.5">
+                <p className="font-mono-tech text-[9px] text-[#0891B2] truncate mt-0.5">
                   manager@leakx.in
                 </p>
               </button>
@@ -226,7 +226,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Social & Biometric Logins */}
         <div className="lx-card p-4 space-y-2.5">
           <div className="relative flex items-center justify-center pb-1">
-            <div className="border-t border-[#CBD5E1]/70 w-full" />
+            <div className="border-t border-[#091220]/70 w-full" />
             <span className="lx-label bg-[#FAFBFD] px-2.5 shrink-0">
               or continue with
             </span>
@@ -263,7 +263,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             onClick={() => onSignInSuccess()}
             className="lx-btn-secondary w-full min-h-[46px] px-4 text-[12px] flex items-center justify-center gap-2 cursor-pointer"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className="text-[#0B1526] shrink-0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className="text-[#091220] shrink-0">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-1 .04-2.14.67-2.8 1.44-.58.67-1.1 1.76-.96 2.82 1.11.09 2.16-.54 2.8-1.31z" />
             </svg>
             <span>Continue with Apple</span>
@@ -280,7 +280,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="text-center pb-2 text-[11px] text-[#64748B]">
+        <div className="text-center pb-2 text-[11px] text-[#091220]">
           Don&apos;t have an account?{' '}
           <button
             type="button"
@@ -289,7 +289,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           >
             Create Account
           </button>
-          <div className="text-[10px] text-[#64748B] mt-2 space-x-2">
+          <div className="text-[10px] text-[#091220] mt-2 space-x-2">
             <span>Terms &amp; Conditions</span>
             <span>•</span>
             <span>Privacy Policy</span>

@@ -45,21 +45,21 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-center">
         <div className="lx-card p-5 space-y-4">
           <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-[#059669] mb-3.5">
+            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-[#0891B2] mb-3.5">
               <Lock size={30} strokeWidth={1.75} />
             </div>
 
-            <h2 className="font-display text-[18px] font-bold text-[#0B1526] tracking-tight mb-1.5">
+            <h2 className="font-display text-[18px] font-bold text-[#091220] tracking-tight mb-1.5">
               Set New Password
             </h2>
 
-            <p className="text-[12px] text-[#475569] max-w-[260px] leading-relaxed">
+            <p className="text-[12px] text-[#091220] max-w-[260px] leading-relaxed">
               Your new password must be different from previous passwords.
             </p>
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-[14px] bg-red-50 border border-red-200 text-[#DC2626] text-[12px] flex items-center gap-2 font-medium">
+            <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
               <AlertCircle size={15} className="shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
@@ -67,11 +67,11 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
 
           {isSuccess ? (
             <div className="lx-card-inset p-6 flex flex-col items-center text-center space-y-2">
-              <CheckCircle2 size={36} className="text-[#059669]" />
-              <h3 className="font-display text-[15px] font-bold text-[#0B1526]">
+              <CheckCircle2 size={36} className="text-[#0891B2]" />
+              <h3 className="font-display text-[15px] font-bold text-[#091220]">
                 Password Updated!
               </h3>
-              <p className="text-[12px] text-[#059669] font-medium">
+              <p className="text-[12px] text-[#0891B2] font-medium">
                 Your new password has been set. Redirecting to Login...
               </p>
             </div>
@@ -81,7 +81,7 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
               <div className="space-y-1.5">
                 <label className="lx-label block">New Password</label>
                 <div className="relative flex items-center">
-                  <Lock size={15} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+                  <Lock size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={newPassword}
@@ -96,7 +96,7 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2.5 text-[#64748B] hover:text-[#0B1526] p-1.5 cursor-pointer"
+                    className="absolute right-2.5 text-[#091220] hover:text-[#091220] p-1.5 cursor-pointer"
                   >
                     {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -107,7 +107,7 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
               <div className="space-y-1.5">
                 <label className="lx-label block">Confirm Password</label>
                 <div className="relative flex items-center">
-                  <Lock size={15} className="absolute left-3.5 text-[#64748B] pointer-events-none" />
+                  <Lock size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
@@ -123,10 +123,10 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
 
               {/* Password strength meter */}
               <div className="lx-card-inset p-3 space-y-1.5">
-                <div className="w-full h-1.5 bg-[#CBD5E1]/60 rounded-full overflow-hidden flex">
-                  <div className="w-2/3 h-full bg-[#059669] rounded-full" />
+                <div className="w-full h-1.5 bg-[#091220]/60 rounded-full overflow-hidden flex">
+                  <div className="w-2/3 h-full bg-[#0891B2] rounded-full" />
                 </div>
-                <p className="text-[11px] text-[#059669] font-semibold">
+                <p className="text-[11px] text-[#0891B2] font-semibold">
                   Strong password — verified
                 </p>
               </div>

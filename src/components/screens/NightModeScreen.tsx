@@ -169,22 +169,22 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
           onBack={() => setEditingTarget(null)}
           rightSlot={
             <div className="lx-header-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
-              {isStart ? <Moon size={17} className="text-cyan-300" /> : <Sun size={17} className="text-cyan-300" />}
+              {isStart ? <Moon size={17} className="text-[#0891B2]" /> : <Sun size={17} className="text-[#0891B2]" />}
             </div>
           }
         />
 
         <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-24 flex flex-col justify-between gap-4 no-scrollbar">
           <div className="space-y-4">
-            <p className="text-[12px] text-[#475569] text-center leading-relaxed px-2">
+            <p className="text-[12px] text-[#091220] text-center leading-relaxed px-2">
               {isStart ? (
                 <>
-                  Gas valve will <span className="text-[#DC2626] font-bold">turn OFF</span> automatically at this time.
+                  Gas valve will <span className="text-[#091220] font-bold">turn OFF</span> automatically at this time.
                 </>
               ) : (
                 <>
                   Night window ends at this time.{' '}
-                  <span className="text-[#D97706] font-bold">
+                  <span className="text-[#091220] font-bold">
                     Gas is NEVER auto-restored to ON without safety check &amp; user authorization.
                   </span>
                 </>
@@ -205,22 +205,22 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     type="button"
                     onClick={() => handleHourStep(-1)}
                     aria-label="Previous hour"
-                    className="p-1.5 text-[#64748B] hover:text-[#0B1526] transition cursor-pointer"
+                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
                   >
                     <ChevronUp size={18} className="stroke-[2.5]" />
                   </button>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#64748B] select-none">
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
                     {prevHour} {selectedPeriod}
                   </div>
 
-                  <div className="bg-cyan-50 border border-[#0891B2]/45 rounded-2xl px-4 py-2 my-1 text-center shadow-2xs">
-                    <span className="font-mono-tech text-2xl font-bold text-[#0B1526] tracking-tight">
+                  <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-4 py-2 my-1 text-center shadow-2xs">
+                    <span className="font-mono-tech text-2xl font-bold text-[#091220] tracking-tight">
                       {selectedHour} {selectedPeriod}
                     </span>
                   </div>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#64748B] select-none">
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
                     {nextHour} {selectedPeriod}
                   </div>
 
@@ -228,14 +228,14 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     type="button"
                     onClick={() => handleHourStep(1)}
                     aria-label="Next hour"
-                    className="p-1.5 text-[#64748B] hover:text-[#0B1526] transition cursor-pointer"
+                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
                   >
                     <ChevronDown size={18} className="stroke-[2.5]" />
                   </button>
                 </div>
 
                 {/* Colon Separator */}
-                <div className="font-mono-tech text-2xl font-bold text-[#64748B] pb-1">:</div>
+                <div className="font-mono-tech text-2xl font-bold text-[#091220] pb-1">:</div>
 
                 {/* Right Column: Minutes */}
                 <div className="flex flex-col items-center">
@@ -243,22 +243,22 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     type="button"
                     onClick={() => handleMinuteStep(-5)}
                     aria-label="Previous minute"
-                    className="p-1.5 text-[#64748B] hover:text-[#0B1526] transition cursor-pointer"
+                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
                   >
                     <ChevronUp size={18} className="stroke-[2.5]" />
                   </button>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#64748B] select-none">
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
                     {prevMinute < 10 ? `0${prevMinute}` : prevMinute}
                   </div>
 
-                  <div className="bg-cyan-50 border border-[#0891B2]/45 rounded-2xl px-5 py-2 my-1 text-center shadow-2xs">
-                    <span className="font-mono-tech text-2xl font-bold text-[#0B1526] tracking-tight">
+                  <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-5 py-2 my-1 text-center shadow-2xs">
+                    <span className="font-mono-tech text-2xl font-bold text-[#091220] tracking-tight">
                       {selectedMinute < 10 ? `0${selectedMinute}` : selectedMinute}
                     </span>
                   </div>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#64748B] select-none">
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
                     {nextMinute < 10 ? `0${nextMinute}` : nextMinute}
                   </div>
 
@@ -266,7 +266,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     type="button"
                     onClick={() => handleMinuteStep(5)}
                     aria-label="Next minute"
-                    className="p-1.5 text-[#64748B] hover:text-[#0B1526] transition cursor-pointer"
+                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
                   >
                     <ChevronDown size={18} className="stroke-[2.5]" />
                   </button>
@@ -276,7 +276,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
             {/* Selected Time Banner */}
             <div className="bg-gradient-to-br from-[#08111E] via-[#0F2137] to-[#08111E] rounded-[22px] p-5 text-center shadow-md border border-white/10">
-              <span className="font-display text-[10px] uppercase font-bold tracking-widest text-cyan-200/85 block mb-1">
+              <span className="font-display text-[10px] uppercase font-bold tracking-widest text-[#0891B2] block mb-1">
                 Selected Time
               </span>
               <div className="font-mono-tech text-3xl font-bold text-white tracking-wide">
@@ -300,7 +300,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                       className={`min-h-[42px] py-2 px-1 font-mono-tech text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all ${
                         isActive
                           ? 'lx-btn-primary text-white'
-                          : 'lx-btn-secondary text-[#475569]'
+                          : 'lx-btn-secondary text-[#091220]'
                       }`}
                     >
                       {preset}
@@ -337,8 +337,8 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
           <span
             className={`font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0 whitespace-nowrap ${
               isNightModeEnabled
-                ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
-                : 'bg-white/10 text-slate-200 border-white/20'
+                ? 'bg-[#0891B2]/20 text-white border-[#0891B2]/45'
+                : 'bg-white/10 text-white/75 border-white/20'
             }`}
           >
             {isNightModeEnabled ? 'ACTIVE' : 'OFF'}
@@ -350,14 +350,14 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         {/* Hero Status + Enable Switch Card */}
         <div className="lx-card p-4 space-y-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#22D3EE] flex items-center justify-center shrink-0 shadow-sm border border-cyan-400/20">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#0891B2] flex items-center justify-center shrink-0 shadow-sm border border-[#0891B2]/35">
               <Moon size={22} />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="font-display text-[15px] font-bold text-[#0B1526] leading-tight truncate">
+              <h2 className="font-display text-[15px] font-bold text-[#091220] leading-tight truncate">
                 Overnight Valve Isolation
               </h2>
-              <p className="text-[12px] text-[#475569] mt-0.5 leading-snug">
+              <p className="text-[12px] text-[#091220] mt-0.5 leading-snug">
                 Automatic gas valve shut-off while you sleep
               </p>
             </div>
@@ -365,12 +365,12 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
           <div className="lx-card-inset p-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-xs font-bold text-[#0B1526] truncate">
+              <h3 className="font-display text-xs font-bold text-[#091220] truncate">
                 Enable Night Mode
               </h3>
               <p
                 className={`text-[11px] mt-0.5 truncate ${
-                  isNightModeEnabled ? 'text-[#059669] font-semibold' : 'text-[#64748B] font-medium'
+                  isNightModeEnabled ? 'text-[#0891B2] font-semibold' : 'text-[#091220] font-medium'
                 }`}
               >
                 {isNightModeEnabled ? 'Active — valve OFF during schedule' : 'Currently disabled'}
@@ -384,7 +384,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 onChange={(e) => handleToggleEnabled(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+              <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
             </label>
           </div>
         </div>
@@ -396,8 +396,8 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             <span
               className={`font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 border ${
                 isNightModeEnabled
-                  ? 'text-[#059669] bg-emerald-50 border-emerald-200'
-                  : 'text-[#64748B] bg-slate-100 border-slate-200'
+                  ? 'text-[#0891B2] bg-[#0891B2]/10 border-[#0891B2]/35'
+                  : 'text-[#091220] bg-[#F2F5FA] border-[#091220]/20'
               }`}
             >
               {isNightModeEnabled ? 'Active' : 'Paused'}
@@ -415,10 +415,10 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 <Clock size={12} className="text-[#0891B2] shrink-0" />
                 <span>Start</span>
               </div>
-              <div className="font-mono-tech text-lg font-bold text-[#0B1526] tracking-tight mt-1 truncate">
+              <div className="font-mono-tech text-lg font-bold text-[#091220] tracking-tight mt-1 truncate">
                 {startTime}
               </div>
-              <p className="text-[10px] text-[#64748B] mt-0.5 truncate">
+              <p className="text-[10px] text-[#091220] mt-0.5 truncate">
                 Valve OFF · Tap to edit
               </p>
             </button>
@@ -433,27 +433,27 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 <Sun size={12} className="text-[#0891B2] shrink-0" />
                 <span>End</span>
               </div>
-              <div className="font-mono-tech text-lg font-bold text-[#0B1526] tracking-tight mt-1 truncate">
+              <div className="font-mono-tech text-lg font-bold text-[#091220] tracking-tight mt-1 truncate">
                 {endTime}
               </div>
-              <p className="text-[10px] text-[#64748B] mt-0.5 truncate">
+              <p className="text-[10px] text-[#091220] mt-0.5 truncate">
                 Window ends (no auto-ON)
               </p>
             </button>
           </div>
 
           {/* Info Badge */}
-          <div className="lx-card-inset flex items-center gap-2 text-[11px] text-[#475569] px-3 py-2.5">
+          <div className="lx-card-inset flex items-center gap-2 text-[11px] text-[#091220] px-3 py-2.5">
             <Check size={14} className="text-[#0891B2] shrink-0" />
             <span className="font-medium leading-snug">
-              Gas valve OFF from <span className="font-mono-tech font-bold text-[#0B1526]">{startTime}</span> to{' '}
-              <span className="font-mono-tech font-bold text-[#0B1526]">{endTime}</span> (default 9:00 PM – 6:00 AM)
+              Gas valve OFF from <span className="font-mono-tech font-bold text-[#091220]">{startTime}</span> to{' '}
+              <span className="font-mono-tech font-bold text-[#091220]">{endTime}</span> (default 9:00 PM – 6:00 AM)
             </span>
           </div>
 
           {/* Explicit Safety Notice */}
-          <div className="flex items-start gap-2 text-[11px] px-3 py-2.5 rounded-2xl border text-amber-900 bg-amber-50 border-amber-200">
-            <ShieldAlert size={15} className="text-[#D97706] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 text-[11px] px-3 py-2.5 rounded-2xl border text-[#091220] bg-[#08111E]/10 border-[#091220]/20">
+            <ShieldAlert size={15} className="text-[#091220] shrink-0 mt-0.5" />
             <span className="font-medium leading-relaxed">
               Safety Policy: Gas is NEVER auto-restored to ON at end time without a safety check and explicit user authorization.
             </span>
@@ -471,7 +471,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             <span>Authorize Safety Check &amp; Restore Gas</span>
           </button>
           {restoreFeedback && (
-            <div className="text-[12px] font-medium px-3.5 py-2.5 rounded-2xl bg-cyan-50 text-[#0B1526] border border-cyan-200">
+            <div className="text-[12px] font-medium px-3.5 py-2.5 rounded-2xl bg-[#0891B2]/10 text-[#091220] border border-[#0891B2]/35">
               {restoreFeedback}
             </div>
           )}
@@ -481,7 +481,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         <div className="lx-card p-4">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="lx-section-title truncate">Last Night — Gas Usage</span>
-            <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full text-[#059669] bg-emerald-50 border border-emerald-200 shrink-0">
+            <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full text-[#0891B2] bg-[#0891B2]/10 border border-[#0891B2]/35 shrink-0">
               0 kg Used
             </span>
           </div>
@@ -507,7 +507,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
               </defs>
             </svg>
           </div>
-          <p className="text-[11px] text-[#64748B] text-center mt-1.5 font-medium">
+          <p className="text-[11px] text-[#091220] text-center mt-1.5 font-medium">
             Zero gas consumed during scheduled night window
           </p>
         </div>
@@ -519,26 +519,26 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="lx-card p-3.5 min-w-0">
               <Moon size={16} className="text-[#0891B2] mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#0B1526] truncate">28</div>
-              <div className="text-[11px] text-[#64748B] truncate">Total Sessions</div>
+              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">28</div>
+              <div className="text-[11px] text-[#091220] truncate">Total Sessions</div>
             </div>
 
             <div className="lx-card p-3.5 min-w-0">
               <Sparkles size={16} className="text-[#0891B2] mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#0B1526] truncate">3.2 kg</div>
-              <div className="text-[11px] text-[#64748B] truncate">Gas Saved</div>
+              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">3.2 kg</div>
+              <div className="text-[11px] text-[#091220] truncate">Gas Saved</div>
             </div>
 
             <div className="lx-card p-3.5 min-w-0">
               <Clock size={16} className="text-[#0891B2] mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#0B1526] truncate">8h 3m</div>
-              <div className="text-[11px] text-[#64748B] truncate">Avg Duration</div>
+              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">8h 3m</div>
+              <div className="text-[11px] text-[#091220] truncate">Avg Duration</div>
             </div>
 
             <div className="lx-card p-3.5 min-w-0">
               <IndianRupee size={16} className="text-[#0891B2] mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#0B1526] truncate">₹256</div>
-              <div className="text-[11px] text-[#64748B] truncate">Amount Saved</div>
+              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">₹256</div>
+              <div className="text-[11px] text-[#091220] truncate">Amount Saved</div>
             </div>
           </div>
         </div>
@@ -554,16 +554,16 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 className="lx-card p-3.5 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="font-display text-xs font-bold text-[#0B1526] truncate">
+                  <div className="font-display text-xs font-bold text-[#091220] truncate">
                     {item.date}
                   </div>
-                  <div className="font-mono-tech text-[11px] text-[#64748B] mt-0.5 truncate">
+                  <div className="font-mono-tech text-[11px] text-[#091220] mt-0.5 truncate">
                     {item.time}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="font-mono-tech text-xs font-bold text-[#059669]">{item.usage}</div>
-                  <div className="font-display text-[9px] uppercase font-bold tracking-wider text-[#64748B]">
+                  <div className="font-mono-tech text-xs font-bold text-[#0891B2]">{item.usage}</div>
+                  <div className="font-display text-[9px] uppercase font-bold tracking-wider text-[#091220]">
                     {item.status}
                   </div>
                 </div>
@@ -576,7 +576,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
       {/* SCHEDULE UPDATED TOAST OVERLAY */}
       {showSuccessToast && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-          <div className="w-20 h-20 rounded-full bg-emerald-950/60 border-2 border-emerald-500/60 flex items-center justify-center text-emerald-400 mb-5 shadow-[0_0_40px_rgba(16,185,129,0.45)]">
+          <div className="w-20 h-20 rounded-full bg-[#0891B2]/20 border-2 border-[#0891B2] flex items-center justify-center text-white mb-5 shadow-[0_0_32px_rgba(8,145,178,0.35)]">
             <CheckCircle2 size={44} strokeWidth={2.2} />
           </div>
 
@@ -584,11 +584,11 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             Schedule Updated!
           </h2>
 
-          <p className="font-mono-tech text-xs text-cyan-300 font-semibold mb-1">
+          <p className="font-mono-tech text-xs text-[#0891B2] font-semibold mb-1">
             Night mode schedule set: {startTime} – {endTime}
           </p>
 
-          <p className="text-[12px] text-slate-300 font-normal">
+          <p className="text-[12px] text-white/75 font-normal">
             Gas valve will turn OFF during this window
           </p>
         </div>

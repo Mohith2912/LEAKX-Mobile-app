@@ -107,14 +107,14 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const getIconBadge = (item: NotificationItem) => {
     if (isAlertItem(item)) {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#DC2626] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-[#091220] text-white flex items-center justify-center shrink-0 shadow-xs">
           <AlertTriangle size={19} />
         </div>
       );
     }
     if (item.categoryType === 'refill') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-[#091220] text-white flex items-center justify-center shrink-0 shadow-xs">
           <Flame size={19} />
         </div>
       );
@@ -128,13 +128,13 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
     }
     if (item.categoryType === 'usage') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-[#059669] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white flex items-center justify-center shrink-0 shadow-xs">
           <TrendingUp size={19} />
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-2xl bg-[#08111E] text-cyan-300 flex items-center justify-center shrink-0 shadow-xs">
+      <div className="w-10 h-10 rounded-2xl bg-[#08111E] text-[#0891B2] flex items-center justify-center shrink-0 shadow-xs">
         <Wrench size={18} />
       </div>
     );
@@ -162,7 +162,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
       {/* Feedback Toast */}
       {actionFeedback && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100%-2rem)] bg-[#08111E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-2 text-center">
-          <CheckCircle2 size={14} className="text-cyan-300 shrink-0" />
+          <CheckCircle2 size={14} className="text-[#0891B2] shrink-0" />
           <span className="break-words">{actionFeedback}</span>
         </div>
       )}
@@ -175,7 +175,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
         rightSlot={
           <div className="flex items-center gap-1.5 shrink-0">
             {unreadCount > 0 && (
-              <span className="font-mono-tech px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold shrink-0 whitespace-nowrap">
+              <span className="font-mono-tech px-2 py-0.5 rounded-full bg-[#091220] text-white text-[10px] font-bold shrink-0 whitespace-nowrap">
                 {unreadCount}
               </span>
             )}
@@ -185,7 +185,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
               aria-label="Toggle unread filter"
               className={`min-h-[40px] px-2.5 rounded-2xl text-[11px] font-display font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 ${
                 onlyUnread
-                  ? 'bg-[#0891B2] text-white border border-cyan-300/40 shadow-sm'
+                  ? 'bg-[#0891B2] text-white border border-[#0891B2]/35 shadow-sm'
                   : 'lx-header-btn'
               }`}
             >
@@ -217,9 +217,9 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl font-display text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-all ${
                   active
                     ? isAlertTab
-                      ? 'bg-[#DC2626] text-white shadow-sm'
+                      ? 'bg-[#091220] text-white shadow-sm'
                       : 'bg-[#0891B2] text-white shadow-sm'
-                    : 'bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10'
+                    : 'bg-white/10 text-white/75 hover:bg-white/15 border border-white/10'
                 }`}
               >
                 {tab.icon}
@@ -237,22 +237,22 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
             <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <ShieldAlert size={18} className="text-rose-200 shrink-0" />
-                  <span className="font-display text-xs font-bold uppercase tracking-wider text-rose-100 truncate">
+                  <ShieldAlert size={18} className="text-white shrink-0" />
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-white truncate">
                     Active Safety Alert
                   </span>
                 </div>
                 {criticalAlert.cutoffStatus && (
-                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold shrink-0 whitespace-nowrap">
+                  <span className="font-mono-tech px-2 py-0.5 rounded-full bg-[#0891B2]/25 border border-[#0891B2]/50 text-white text-[10px] font-bold shrink-0 whitespace-nowrap">
                     Cut-off: {criticalAlert.cutoffStatus}
                   </span>
                 )}
               </div>
-              <p className="text-[12px] text-rose-50 leading-relaxed">{criticalAlert.message}</p>
+              <p className="text-[12px] text-white leading-relaxed">{criticalAlert.message}</p>
               <button
                 type="button"
                 onClick={onEmergencyClick}
-                className="w-full min-h-[42px] rounded-xl bg-white text-rose-900 font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform"
+                className="w-full min-h-[42px] rounded-xl bg-white text-[#091220] font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform"
               >
                 <span>Open Emergency SOS</span>
                 <ArrowRight size={14} />
@@ -264,9 +264,9 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
         {/* Notification List */}
         {displayNotifications.length === 0 ? (
           <div className="lx-card p-8 text-center space-y-2 mt-4">
-            <BellRing size={28} className="mx-auto text-[#64748B]" />
-            <p className="font-display text-sm font-bold text-[#0B1526]">No notifications here</p>
-            <p className="text-[12px] text-[#475569]">
+            <BellRing size={28} className="mx-auto text-[#091220]" />
+            <p className="font-display text-sm font-bold text-[#091220]">No notifications here</p>
+            <p className="text-[12px] text-[#091220]">
               {onlyUnread ? 'All notifications in this category have been read.' : 'You are completely caught up.'}
             </p>
           </div>
@@ -280,8 +280,8 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                 className={`lx-card p-4 space-y-2.5 cursor-pointer transition-opacity ${
                   !item.isRead
                     ? alert
-                      ? 'border-rose-300'
-                      : 'border-cyan-300'
+                      ? 'border-[#091220]/20'
+                      : 'border-[#0891B2]/35'
                     : 'opacity-90'
                 }`}
               >
@@ -290,25 +290,25 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                     {getIconBadge(item)}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <h2 className="font-display text-[13px] font-bold text-[#0B1526] leading-snug">
+                        <h2 className="font-display text-[13px] font-bold text-[#091220] leading-snug">
                           {item.title}
                         </h2>
                         {!item.isRead && (
-                          <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-[#0891B2] border border-cyan-200 text-[9px] font-bold shrink-0">
+                          <span className="px-2 py-0.5 rounded-full bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 text-[9px] font-bold shrink-0">
                             Unread
                           </span>
                         )}
                         <span
                           className={`px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
                             alert
-                              ? 'bg-rose-50 text-[#DC2626] border border-rose-200'
-                              : 'bg-slate-100 text-[#475569] border border-slate-200'
+                              ? 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20'
+                              : 'bg-[#F2F5FA] text-[#091220] border border-[#091220]/20'
                           }`}
                         >
                           {item.categoryLabel || item.category}
                         </span>
                       </div>
-                      <p className="font-mono-tech text-[10px] text-[#64748B] mt-0.5 truncate">
+                      <p className="font-mono-tech text-[10px] text-[#091220] mt-0.5 truncate">
                         {item.time}
                       </p>
                     </div>
@@ -318,30 +318,30 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                     type="button"
                     onClick={(e) => removeNotification(item.id, e)}
                     aria-label="Dismiss notification"
-                    className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-[#64748B] hover:text-[#0B1526] shrink-0 cursor-pointer"
+                    className="w-8 h-8 rounded-full hover:bg-[#091220]/10 flex items-center justify-center text-[#091220] hover:text-[#091220] shrink-0 cursor-pointer"
                   >
                     <X size={15} />
                   </button>
                 </div>
 
-                <p className="text-[12px] text-[#475569] leading-relaxed">{item.message}</p>
+                <p className="text-[12px] text-[#091220] leading-relaxed">{item.message}</p>
 
                 {/* Metadata chips (Location, Device Source, Cut-Off Status) */}
                 {(item.locationLabel || item.deviceSource || item.cutoffStatus) && (
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
                     {item.locationLabel && (
-                      <span className="lx-card-inset px-2.5 py-1 text-[10px] font-semibold text-[#475569] inline-flex items-center gap-1">
+                      <span className="lx-card-inset px-2.5 py-1 text-[10px] font-semibold text-[#091220] inline-flex items-center gap-1">
                         <MapPin size={11} className="text-[#0891B2] shrink-0" />
                         <span>{item.locationLabel}</span>
                       </span>
                     )}
                     {item.deviceSource && (
-                      <span className="lx-card-inset px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#475569]">
+                      <span className="lx-card-inset px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#091220]">
                         {item.deviceSource}
                       </span>
                     )}
                     {item.cutoffStatus && (
-                      <span className="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-[#059669] text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-xl bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] text-[10px] font-bold">
                         Cut-off: {item.cutoffStatus}
                       </span>
                     )}
@@ -355,7 +355,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                       onClick={(e) => handleNotificationAction(item, e)}
                       className={`min-h-[40px] px-3.5 py-2 text-xs font-display font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                         alert
-                          ? 'rounded-2xl bg-[#DC2626] hover:bg-rose-700 text-white shadow-sm'
+                          ? 'rounded-2xl bg-[#091220] hover:bg-[#08111E] text-white shadow-sm'
                           : 'lx-btn-secondary'
                       }`}
                     >

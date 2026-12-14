@@ -36,39 +36,35 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
     title: string;
     desc: string;
     Icon: typeof MapPin;
-    tint: string;
   }> = [
     {
       key: 'location',
       title: 'Location Access',
       desc: 'Device discovery & regional gas supplier data',
       Icon: MapPin,
-      tint: 'text-cyan-300 bg-cyan-500/15 border-cyan-400/25',
     },
     {
       key: 'bluetooth',
       title: 'Bluetooth',
       desc: 'Required to detect and pair your LEAKX regulator & sensor',
       Icon: Bluetooth,
-      tint: 'text-indigo-300 bg-indigo-500/15 border-indigo-400/25',
     },
     {
       key: 'notifications',
       title: 'Notifications',
       desc: 'Instant safety alerts and gas leak shut-off warnings',
       Icon: Bell,
-      tint: 'text-amber-300 bg-amber-500/15 border-amber-400/25',
     },
   ];
 
   return (
-    <div className="w-full h-full min-h-0 bg-gradient-to-b from-[#060B18] via-[#091326] to-[#0B172E] text-white flex flex-col select-none relative overflow-hidden">
+    <div className="w-full h-full min-h-0 bg-gradient-to-b from-[#060B18] via-[#08111E] to-[#0B172A] text-white flex flex-col select-none relative overflow-hidden">
       {/* Subtle Top Ambient Halo */}
       <div
         className="absolute -top-12 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle, rgba(34,211,238,0.16) 0%, rgba(37,99,235,0.06) 50%, rgba(6,11,24,0) 75%)',
+            'radial-gradient(circle, rgba(8,145,178,0.18) 0%, rgba(8,145,178,0.05) 50%, rgba(8,17,30,0) 75%)',
         }}
       />
 
@@ -79,7 +75,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
             type="button"
             onClick={onBack}
             aria-label="Back"
-            className="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-white cursor-pointer transition-all duration-150 active:scale-95"
+            className="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 flex items-center justify-center text-white cursor-pointer transition-all duration-150 active:scale-95"
           >
             <ChevronLeft size={18} />
           </button>
@@ -87,7 +83,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           <div className="w-9" />
         )}
 
-        <span className="font-mono-tech text-[11px] font-semibold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-cyan-200">
+        <span className="font-mono-tech text-[11px] font-semibold px-3 py-1 rounded-full bg-white/[0.06] border border-[#0891B2]/40 text-[#0891B2]">
           {allowedCount}/3 Enabled
         </span>
       </div>
@@ -99,8 +95,8 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           <div
             className={`w-16 h-16 rounded-2xl flex items-center justify-center border transition-all duration-300 mb-3.5 ${
               allAllowed
-                ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,0.28)]'
-                : 'bg-cyan-500/15 border-cyan-400/30 text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.18)]'
+                ? 'bg-[#0891B2]/25 border-[#0891B2] text-white shadow-[0_0_24px_rgba(8,145,178,0.35)]'
+                : 'bg-white/[0.06] border-[#0891B2]/45 text-[#0891B2]'
             }`}
           >
             <Shield size={28} strokeWidth={1.75} />
@@ -108,14 +104,14 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           <h1 className="font-display text-[22px] font-bold text-white tracking-tight">
             App Permissions
           </h1>
-          <p className="text-[12px] text-slate-200/90 leading-relaxed mt-1 max-w-[280px]">
+          <p className="text-[12px] text-white/80 leading-relaxed mt-1 max-w-[280px]">
             Enable essential permissions for continuous LEAKX gas safety monitoring and cut-off protection.
           </p>
         </div>
 
         {/* Permission Glass Cards */}
         <div className="space-y-3">
-          {items.map(({ key, title, desc, Icon, tint }) => {
+          {items.map(({ key, title, desc, Icon }) => {
             const granted = permissions[key];
             return (
               <div
@@ -123,14 +119,16 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                 onClick={() => togglePermission(key)}
                 className={`surface-glass-dark rounded-[20px] p-4 flex items-center justify-between gap-3 cursor-pointer transition-all duration-250 ${
                   granted
-                    ? '!border-emerald-400/45 shadow-[0_8px_24px_-8px_rgba(16,185,129,0.25)]'
-                    : 'hover:border-cyan-400/35'
+                    ? '!border-[#0891B2] shadow-[0_8px_22px_-8px_rgba(8,145,178,0.28)]'
+                    : 'hover:border-[#0891B2]/50'
                 }`}
               >
                 <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-250 ${
-                      granted ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300' : tint
+                      granted
+                        ? 'bg-[#0891B2] border-[#0891B2] text-white'
+                        : 'bg-white/[0.06] border-[#0891B2]/35 text-[#0891B2]'
                     }`}
                   >
                     <Icon size={18} />
@@ -139,7 +137,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                     <h2 className="font-display text-[13px] font-bold text-white truncate">
                       {title}
                     </h2>
-                    <p className="text-[11px] text-slate-200/85 leading-snug mt-0.5">
+                    <p className="text-[11px] text-white/75 leading-snug mt-0.5">
                       {desc}
                     </p>
                   </div>
@@ -153,8 +151,8 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                   }}
                   className={`min-h-[34px] px-3.5 rounded-full text-[11px] font-display font-bold cursor-pointer transition-all duration-200 shrink-0 flex items-center gap-1 ${
                     granted
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/60'
-                      : 'bg-white/[0.06] text-cyan-200 border border-cyan-400/35 hover:bg-cyan-500/20'
+                      ? 'bg-[#0891B2] text-white border border-[#0891B2]'
+                      : 'bg-white/[0.06] text-[#0891B2] border border-[#0891B2]/45 hover:bg-[#0891B2]/20 hover:text-white'
                   }`}
                 >
                   {granted ? (
@@ -175,7 +173,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           <button
             type="button"
             onClick={allowAll}
-            className="mt-4 mx-auto inline-flex items-center gap-1.5 text-[11px] font-display font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer transition-colors"
+            className="mt-4 mx-auto inline-flex items-center gap-1.5 text-[11px] font-display font-semibold text-[#0891B2] hover:text-white cursor-pointer transition-colors"
           >
             <Sparkles size={13} />
             <span>Allow All Safety Permissions</span>
@@ -191,17 +189,17 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           disabled={!allAllowed}
           className={`w-full min-h-[50px] px-6 rounded-full font-display font-bold text-[14px] flex items-center justify-center gap-2 transition-all duration-250 ${
             allAllowed
-              ? 'bg-gradient-to-r from-[#2563EB] to-[#06B6D4] hover:brightness-110 active:scale-[0.985] text-white cursor-pointer shadow-[0_10px_28px_-6px_rgba(6,182,212,0.45)]'
-              : 'bg-white/[0.06] border border-white/10 text-slate-400 cursor-not-allowed'
+              ? 'bg-[#0891B2] hover:brightness-110 active:scale-[0.985] text-white cursor-pointer shadow-[0_10px_28px_-6px_rgba(8,145,178,0.45)]'
+              : 'bg-white/[0.06] border border-white/15 text-white/50 cursor-not-allowed'
           }`}
         >
           <span>{allAllowed ? 'Continue' : `Continue (${allowedCount}/3 Allowed)`}</span>
           <ArrowRight size={17} className="shrink-0" />
         </button>
 
-        <p className="text-[11px] text-center mt-2.5 text-slate-400">
+        <p className="text-[11px] text-center mt-2.5 text-white/70">
           {allAllowed ? (
-            <span className="text-emerald-300 font-semibold">
+            <span className="text-[#0891B2] font-semibold">
               All required permissions enabled
             </span>
           ) : (
