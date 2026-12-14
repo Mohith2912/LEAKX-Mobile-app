@@ -135,7 +135,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
             </div>
 
             <div className="lx-card p-5 flex flex-col items-center text-center space-y-2.5">
-              <div className="lx-card-inset p-3">
+              <div className="opacity-90">
                 <LeakXLogo size="md" showText={false} />
               </div>
               <span className="font-mono-tech text-[11px] text-[#64748B] font-medium">

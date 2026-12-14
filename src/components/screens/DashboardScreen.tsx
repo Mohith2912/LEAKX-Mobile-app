@@ -286,7 +286,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           {/* Greeting Row */}
           <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="bg-white p-1 rounded-xl shadow-sm w-9 h-9 flex items-center justify-center shrink-0">
+              <div className="shrink-0 flex items-center justify-center opacity-90">
                 <LeakXLogo size="sm" showText={false} />
               </div>
               <div className="min-w-0 flex-1">

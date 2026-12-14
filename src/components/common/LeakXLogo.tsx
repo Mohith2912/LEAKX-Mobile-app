@@ -41,7 +41,7 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
         src={src || fallbackSrc || defaultAsset}
         alt={alt}
         onError={handleImageError}
-        className={`${sizeClasses[size]} object-contain filter drop-shadow-[0_8px_22px_rgba(0,167,181,0.28)] transition-transform duration-300`}
+        className={`${sizeClasses[size]} object-contain transition-all duration-300`}
       />
     </div>
   );

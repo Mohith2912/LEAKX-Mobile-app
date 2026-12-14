@@ -103,7 +103,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-4">
         {/* Compact Brand Card */}
         <div className="lx-card p-3.5 flex items-center gap-3">
-          <div className="lx-card-inset p-2 shrink-0">
+          <div className="shrink-0 opacity-90">
             <LeakXLogo size="sm" showText={false} />
           </div>
           <div className="min-w-0 flex-1">

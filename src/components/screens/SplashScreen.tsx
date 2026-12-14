@@ -61,13 +61,13 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
         opacity: isExiting ? 0 : 1,
       }}
     >
-      {/* Subtle Ambient Teal Glow (matching Welcome backdrop for seamless handoff) */}
+      {/* Subtle Ambient Teal Mist */}
       <div
         className="absolute w-72 h-72 rounded-full pointer-events-none transition-opacity duration-700 ease-out"
         style={{
-          opacity: isEmerged ? 0.35 : 0.14,
+          opacity: isEmerged ? 0.14 : 0.06,
           background:
-            'radial-gradient(circle, rgba(0,184,204,0.22) 0%, rgba(0,167,181,0.06) 45%, rgba(4,7,11,0) 75%)',
+            'radial-gradient(circle, rgba(0,184,204,0.16) 0%, rgba(0,167,181,0.04) 45%, rgba(4,7,11,0) 75%)',
         }}
       />
 
@@ -114,9 +114,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
             style={{
               left: '50%',
               marginLeft: -31,
-              opacity: isRotated ? 0.42 : 0,
+              opacity: isRotated ? 0.35 : 0,
               transform: isRotated ? 'rotate(-18deg) scale(1.06)' : 'rotate(0deg) scale(0.95)',
-              filter: 'brightness(1.18) saturate(1.15)',
+              filter: 'brightness(1.02) saturate(0.95)',
               transition:
                 'opacity 380ms ease-in-out, transform 560ms cubic-bezier(0.45, 0, 0.55, 1)',
             }}
@@ -130,7 +130,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
             style={{
               left: '50%',
               marginLeft: -31,
-              filter: 'brightness(1.2) saturate(1.15) drop-shadow(0 0 14px rgba(34,211,238,0.28))',
+              opacity: 0.9,
+              filter: 'brightness(1.04) saturate(1.02)',
               transform: isEmerged
                 ? 'translateX(-76px) rotate(0deg) scale(1)'
                 : isRotated
