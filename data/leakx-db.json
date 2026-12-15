@@ -104,7 +104,7 @@
         "smsDeliveryStatus": "Confirmed"
       },
       "lastCommandState": "confirmed",
-      "lastCommandMessage": "Gas ON confirmed by Smart Gas Regulator."
+      "lastCommandMessage": "Smart Gas Regulator rebooted & diagnostics OK."
     },
     "sensor": {
       "sensorState": "Monitoring",
@@ -127,7 +127,7 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-14T06:25:46.382Z",
+      "lastValidReadingAt": "2026-12-14T13:45:15.487Z",
       "positionX": 0,
       "positionY": 10,
       "lastMoveDirection": "UP"
@@ -363,6 +363,14 @@
   ],
   "auditLog": [
     {
+      "id": "aud-mxnbrnq7",
+      "timestamp": "2026-12-14T13:45:15.487Z",
+      "actor": "Verify",
+      "action": "RESTART_REGULATOR",
+      "result": "CONFIRMED",
+      "details": "Smart Gas Regulator rebooted & diagnostics OK."
+    },
+    {
       "id": "aud-mxmw2h79",
       "timestamp": "2026-12-14T06:25:46.389Z",
       "actor": "User",
@@ -554,5 +562,10 @@
       "result": "OK",
       "details": "Initial verified device state synchronized across Internet, Bluetooth & SIM/GSM."
     }
-  ]
+  ],
+  "thresholds": {
+    "lowBatteryPercent": 20,
+    "calendarLowMaxGrams": 300,
+    "calendarMedMaxGrams": 600
+  }
 }
