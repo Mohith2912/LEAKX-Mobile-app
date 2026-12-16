@@ -86,6 +86,15 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
     }
   };
 
+  const passwordScore =
+    (password.length >= 8 ? 1 : 0) +
+    (/[A-Z]/.test(password) ? 1 : 0) +
+    (/[0-9]/.test(password) ? 1 : 0) +
+    (/[^A-Za-z0-9]/.test(password) ? 1 : 0);
+  const strengthLabel =
+    password.length === 0 ? 'Enter password' : passwordScore <= 1 ? 'Weak' : passwordScore === 2 ? 'Fair' : passwordScore === 3 ? 'Good' : 'Strong';
+  const passwordsMatch = confirmPassword.length > 0 && password === confirmPassword;
+
   return (
     <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       <UnifiedHeader
@@ -100,18 +109,18 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         }
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-4">
-        {/* Compact Brand Card */}
-        <div className="lx-card p-3.5 flex items-center gap-3">
-          <div className="shrink-0 opacity-75">
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-3.5">
+        {/* Compact Brand Strip */}
+        <div className="lx-card-inset px-3.5 py-2.5 flex items-center gap-3">
+          <div className="shrink-0 opacity-85">
             <LeakXLogo size="sm" showText={false} />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[15px] font-bold text-[#091220] truncate">
-              Register LEAKX Account
+            <h2 className="font-display text-[13px] font-bold text-[#091220] truncate">
+              Register Your LEAKX Safety Profile
             </h2>
-            <p className="text-[11px] text-[#091220] truncate">
-              Protect your home with smart gas safety
+            <p className="text-[11px] text-[#091220]/68 truncate">
+              Used for gas alerts, regulator control, and refill reminders
             </p>
           </div>
         </div>
@@ -173,50 +182,80 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
             </div>
           </div>
 
-          {/* Password & Confirm */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="space-y-1.5 min-w-0">
-              <label className="lx-label block truncate">Password</label>
+          {/* Full-width stacked Password & Confirm + Live Strength Bar */}
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="lx-label">Password</label>
+                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                  {strengthLabel}
+                </span>
+              </div>
               <div className="relative flex items-center">
-                <Lock size={14} className="absolute left-3 text-[#091220] pointer-events-none" />
+                <Lock size={15} className="absolute left-3.5 text-[#091220]/68 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••"
-                  className="lx-input pl-8 pr-8 min-w-0"
+                  placeholder="Create strong password"
+                  className="lx-input pl-10 pr-10"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2 text-[#091220] hover:text-[#091220] p-1 cursor-pointer"
+                  className="absolute right-2 text-[#091220]/70 hover:text-[#091220] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                 >
-                  {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+                {[1, 2, 3, 4].map((seg) => (
+                  <div
+                    key={seg}
+                    className={`h-1 rounded-full transition-colors ${
+                      passwordScore >= seg
+                        ? passwordScore <= 1
+                          ? 'bg-red-500'
+                          : passwordScore === 2
+                            ? 'bg-amber-500'
+                            : passwordScore === 3
+                              ? 'bg-[#0891B2]'
+                              : 'bg-emerald-500'
+                        : 'bg-[#091220]/10'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
 
-            <div className="space-y-1.5 min-w-0">
-              <label className="lx-label block truncate">Confirm</label>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="lx-label">Confirm Password</label>
+                {confirmPassword.length > 0 && (
+                  <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                    {passwordsMatch ? 'Matched' : 'Mismatch'}
+                  </span>
+                )}
+              </div>
               <div className="relative flex items-center">
-                <Lock size={14} className="absolute left-3 text-[#091220] pointer-events-none" />
+                <Lock size={15} className="absolute left-3.5 text-[#091220]/68 pointer-events-none" />
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="••••••"
-                  className="lx-input pl-8 pr-8 min-w-0"
+                  placeholder="Re-enter password"
+                  className="lx-input pl-10 pr-10"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                  className="absolute right-2 text-[#091220] hover:text-[#091220] p-1 cursor-pointer"
+                  className="absolute right-2 text-[#091220]/70 hover:text-[#091220] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                 >
-                  {showConfirmPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
             </div>

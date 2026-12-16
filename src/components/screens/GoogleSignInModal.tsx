@@ -14,11 +14,15 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
 }) => {
   const [step, setStep] = useState<'choose-account' | 'consent'>('choose-account');
   const [selectedEmail, setSelectedEmail] = useState('aadhithya.s@gmail.com');
+  const [customEmailOpen, setCustomEmailOpen] = useState(false);
+  const [customEmail, setCustomEmail] = useState('');
 
   const handleAccountSelect = (email: string) => {
     setSelectedEmail(email);
     setStep('consent');
   };
+
+  const avatarInitial = (selectedEmail.trim()[0] || 'A').toUpperCase();
 
   return (
     <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
@@ -107,20 +111,61 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
                 <ChevronRight size={18} className="text-[#091220] shrink-0" />
               </button>
 
-              {/* Use another account */}
-              <button
-                type="button"
-                onClick={() => handleAccountSelect('new.user@gmail.com')}
-                className="lx-card-inset w-full p-4 flex items-center gap-3 text-[#091220] active:scale-[0.98] transition-transform cursor-pointer"
-              >
-                <div className="w-10 h-10 rounded-2xl bg-white/80 flex items-center justify-center text-[#091220] shrink-0">
-                  <UserPlus size={18} />
-                </div>
-                <span className="font-display text-[13px] font-bold text-[#091220] truncate">
-                  Use another account
-                </span>
-              </button>
+              {/* Use another account (Figma dashed card + inline email entry) */}
+              {!customEmailOpen ? (
+                <button
+                  type="button"
+                  onClick={() => setCustomEmailOpen(true)}
+                  className="w-full p-4 rounded-[20px] border border-dashed border-[#091220]/25 bg-white/60 hover:bg-white flex items-center gap-3 text-[#091220] active:scale-[0.985] transition-all cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0">
+                    <UserPlus size={18} />
+                  </div>
+                  <span className="font-display text-[13px] font-bold text-[#091220] truncate">
+                    Use another account
+                  </span>
+                </button>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (customEmail.trim().includes('@')) {
+                      handleAccountSelect(customEmail.trim());
+                    }
+                  }}
+                  className="lx-card p-3.5 space-y-2.5"
+                >
+                  <label className="lx-label block">Enter Google Email</label>
+                  <input
+                    type="email"
+                    value={customEmail}
+                    onChange={(e) => setCustomEmail(e.target.value)}
+                    placeholder="name@gmail.com"
+                    className="lx-input"
+                    required
+                  />
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCustomEmailOpen(false)}
+                      className="lx-btn-secondary flex-1 min-h-[40px] text-[12px] cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="lx-btn-primary flex-1 min-h-[40px] text-[12px] cursor-pointer"
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
+
+            <p className="text-[11px] text-[#091220]/68 leading-relaxed px-1 pt-1">
+              To continue, Google will share your name, email address, language preference, and profile picture with LEAKX.
+            </p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -128,7 +173,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
             <div className="flex justify-center">
               <div className="lx-card-inset inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[12px] text-[#091220] max-w-full">
                 <span className="w-5 h-5 rounded-full bg-[#0891B2] text-[10px] text-white font-bold flex items-center justify-center shrink-0">
-                  A
+                  {avatarInitial}
                 </span>
                 <span className="font-semibold truncate">{selectedEmail}</span>
               </div>
