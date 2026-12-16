@@ -8,11 +8,46 @@ import {
   Edit3,
   Check,
   Calendar,
+  X,
+  ShieldCheck,
+  Gauge,
+  ChevronRight,
 } from 'lucide-react';
 import { GasSession, Screen } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
 import { BarsWithTrendChart } from '../common/BarsWithTrendChart';
+
+const FALLBACK_WEEKLY = [
+  { label: 'Mon', consumedKg: 0.34, estimatedCostInr: 21.6, sessionsCount: 2 },
+  { label: 'Tue', consumedKg: 0.41, estimatedCostInr: 26.1, sessionsCount: 3 },
+  { label: 'Wed', consumedKg: 0.29, estimatedCostInr: 18.4, sessionsCount: 2 },
+  { label: 'Thu', consumedKg: 0.46, estimatedCostInr: 29.3, sessionsCount: 3 },
+  { label: 'Fri', consumedKg: 0.38, estimatedCostInr: 24.2, sessionsCount: 2 },
+  { label: 'Sat', consumedKg: 0.52, estimatedCostInr: 33.1, sessionsCount: 4 },
+  { label: 'Sun', consumedKg: 0.36, estimatedCostInr: 22.9, sessionsCount: 2 },
+];
+
+const FALLBACK_MONTHLY = [
+  { month: 'Jan', consumedKg: 11.4, estimatedCostInr: 725, sessionsCount: 58 },
+  { month: 'Feb', consumedKg: 10.2, estimatedCostInr: 649, sessionsCount: 52 },
+  { month: 'Mar', consumedKg: 11.8, estimatedCostInr: 750, sessionsCount: 60 },
+  { month: 'Apr', consumedKg: 10.9, estimatedCostInr: 693, sessionsCount: 55 },
+  { month: 'May', consumedKg: 12.1, estimatedCostInr: 770, sessionsCount: 62 },
+  { month: 'Jun', consumedKg: 11.0, estimatedCostInr: 700, sessionsCount: 56 },
+  { month: 'Jul', consumedKg: 10.6, estimatedCostInr: 674, sessionsCount: 54 },
+  { month: 'Aug', consumedKg: 11.5, estimatedCostInr: 731, sessionsCount: 58 },
+  { month: 'Sep', consumedKg: 10.8, estimatedCostInr: 687, sessionsCount: 54 },
+  { month: 'Oct', consumedKg: 12.4, estimatedCostInr: 789, sessionsCount: 63 },
+  { month: 'Nov', consumedKg: 11.7, estimatedCostInr: 744, sessionsCount: 59 },
+  { month: 'Dec', consumedKg: 10.41, estimatedCostInr: 662, sessionsCount: 58 },
+];
+
+const FALLBACK_YEARLY = [
+  { year: '2024', consumedKg: 132.5, estimatedCostInr: 8427 },
+  { year: '2025', consumedKg: 138.2, estimatedCostInr: 8790 },
+  { year: '2026 YTD', consumedKg: 134.81, estimatedCostInr: 8574 },
+];
 
 interface AnalyticsScreenProps {
   onBack?: () => void;
@@ -25,9 +60,9 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
   const [pricing, setPricing] = useState({ cylinderPriceInr: 903, ratedFillKg: 14.2, perKgInr: 63.59 });
   const [editingPrice, setEditingPrice] = useState(false);
   const [priceInput, setPriceInput] = useState('903');
-  const [weeklySeries, setWeeklySeries] = useState<Array<{ label: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>>([]);
-  const [monthlySeries, setMonthlySeries] = useState<Array<{ month: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>>([]);
-  const [yearlySeries, setYearlySeries] = useState<Array<{ year: string; consumedKg: number; estimatedCostInr: number }>>([]);
+  const [weeklySeries, setWeeklySeries] = useState(FALLBACK_WEEKLY);
+  const [monthlySeries, setMonthlySeries] = useState(FALLBACK_MONTHLY);
+  const [yearlySeries, setYearlySeries] = useState(FALLBACK_YEARLY);
   const [sessions, setSessions] = useState<GasSession[]>([]);
   const [summary, setSummary] = useState({
     totalConsumedThisMonthKg: 10.41,
@@ -110,7 +145,13 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               type="button"
               onClick={() => {
                 setTimeframe(tab);
-                setSelectedIndex(tab === 'monthly' ? 11 : 0);
+                setSelectedIndex(
+                  tab === 'weekly'
+                    ? Math.max(0, weeklySeries.length - 1)
+                    : tab === 'monthly'
+                      ? Math.max(0, monthlySeries.length - 1)
+                      : Math.max(0, yearlySeries.length - 1)
+                );
               }}
               className={`flex-1 min-w-0 min-h-[36px] px-2 text-xs font-display font-bold rounded-xl transition-all cursor-pointer capitalize truncate ${
                 timeframe === tab
@@ -125,37 +166,51 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
       </UnifiedHeader>
 
       <div className="px-4 pt-4 space-y-4">
-        {/* Top KPI Cards */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="lx-card p-3.5 min-w-0">
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="lx-label truncate">Month Used</span>
-              <span className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
-                <Flame size={14} />
-              </span>
+        {/* Top KPI Cards + Reserve Strip */}
+        <div className="space-y-2.5">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="lx-card p-3.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="lx-label truncate">Month Used</span>
+                <span className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
+                  <Flame size={14} />
+                </span>
+              </div>
+              <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
+                {summary.totalConsumedThisMonthKg} kg
+              </p>
+              <p className="text-[11px] text-[#091220]/70 mt-0.5 truncate">
+                Avg <span className="font-mono-tech font-semibold text-[#091220]">{summary.avgDailyKg}</span> kg/day •{' '}
+                <span className="font-mono-tech font-semibold text-[#091220]">{summary.totalSessionsThisMonth}</span> sessions
+              </p>
             </div>
-            <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
-              {summary.totalConsumedThisMonthKg} kg
-            </p>
-            <p className="text-[11px] text-[#091220] mt-0.5 truncate">
-              Avg <span className="font-mono-tech font-semibold">{summary.avgDailyKg}</span> kg/day •{' '}
-              <span className="font-mono-tech font-semibold">{summary.totalSessionsThisMonth}</span> sessions
-            </p>
+
+            <div className="lx-card p-3.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="lx-label truncate">Est. Cost</span>
+                <span className="w-7 h-7 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+                  <IndianRupee size={14} />
+                </span>
+              </div>
+              <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
+                ₹{summary.totalEstimatedCostThisMonthInr}
+              </p>
+              <p className="text-[11px] text-[#0891B2] font-semibold mt-0.5 truncate">
+                Est. @ <span className="font-mono-tech">₹{pricing.perKgInr}/kg</span>
+              </p>
+            </div>
           </div>
 
-          <div className="lx-card p-3.5 min-w-0">
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="lx-label truncate">Est. Cost</span>
-              <span className="w-7 h-7 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
-                <IndianRupee size={14} />
-              </span>
+          <div className="lx-card-inset px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="lx-label">Tank Reserve</p>
+              <p className="font-mono-tech text-xs font-bold text-[#091220] truncate">
+                {summary.remainingKg} kg ({summary.remainingPercent}%) left
+              </p>
             </div>
-            <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
-              ₹{summary.totalEstimatedCostThisMonthInr}
-            </p>
-            <p className="text-[11px] text-[#0891B2] font-semibold mt-0.5 truncate">
-              Est. @ <span className="font-mono-tech">₹{pricing.perKgInr}/kg</span>
-            </p>
+            <span className="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/12 text-[#0891B2] shrink-0">
+              ~{summary.estimatedRemainingDays ?? 25} days left
+            </span>
           </div>
         </div>
 
@@ -213,6 +268,106 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
           />
         </section>
 
+        {/* Figma 03a-c Consumption Forecast Dual-Series Card & Efficiency Score */}
+        {(() => {
+          const avgAnnualKg = monthlySeries.length
+            ? monthlySeries.reduce((s, m) => s + m.consumedKg, 0) / monthlySeries.length
+            : 11.2;
+          const consistencyScore = Math.max(60, Math.min(98, Math.round(96 - Math.abs(summary.totalConsumedThisMonthKg - avgAnnualKg) * 5)));
+          const daysLeft = summary.estimatedRemainingDays ?? 25;
+          const efficiencyScore = Math.min(99, Math.round(consistencyScore * 0.6 + Math.min(40, daysLeft * 1.4)));
+          const spikeCount = weeklySeries.filter((w) => w.consumedKg > summary.avgDailyKg * 1.35).length;
+
+          return (
+            <div className="space-y-4">
+              {/* Consumption Forecast (Actual vs Projected dotted) */}
+              <section className="lx-card p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="lx-label">Depletion Horizon</p>
+                    <h2 className="lx-section-title truncate">Consumption Forecast</h2>
+                  </div>
+                  <span className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#08111E] text-white shrink-0">
+                    Est. {daysLeft}d Empty
+                  </span>
+                </div>
+
+                <div className="lx-card-inset p-3 space-y-2">
+                  <svg className="w-full h-24 overflow-visible" viewBox="0 0 280 76" fill="none">
+                    <line x1="0" y1="68" x2="280" y2="68" stroke="rgba(9,18,32,0.10)" strokeWidth="1" />
+                    <line x1="140" y1="6" x2="140" y2="68" stroke="#0891B2" strokeWidth="1" strokeDasharray="3 3" strokeOpacity="0.45" />
+                    <path
+                      d="M 8 18 C 52 24, 96 34, 140 42"
+                      stroke="#0891B2"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M 140 42 C 186 50, 232 58, 272 67"
+                      stroke="#0891B2"
+                      strokeWidth="2.2"
+                      strokeDasharray="5 4"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="140" cy="42" r="4.5" fill="#08111E" stroke="#0891B2" strokeWidth="2" />
+                    <circle cx="272" cy="67" r="4" fill="#FFFFFF" stroke="#0891B2" strokeWidth="2" />
+                  </svg>
+                  <div className="flex items-center justify-between text-[10px] font-mono-tech text-[#091220]/70 pt-1">
+                    <span>Start ({pricing.ratedFillKg} kg)</span>
+                    <span className="font-bold text-[#0891B2]">Today ({summary.remainingKg} kg)</span>
+                    <span>Empty (+{daysLeft}d)</span>
+                  </div>
+                </div>
+              </section>
+
+              {/* Forecast & Efficiency 3-Row Card */}
+              <section className="lx-card p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="lx-section-title flex items-center gap-1.5">
+                    <Gauge size={16} className="text-[#0891B2] shrink-0" />
+                    <span>Forecast &amp; Efficiency</span>
+                  </h2>
+                  <span className="font-mono-tech text-xs font-black px-2.5 py-0.5 rounded-full bg-[#0891B2]/12 text-[#0891B2]">
+                    {efficiencyScore} / 100
+                  </span>
+                </div>
+
+                <div className="space-y-2.5 text-xs">
+                  <div className="lx-card-inset p-3 flex items-center justify-between gap-2">
+                    <span className="font-medium text-[#091220]">Predicted Refill Window</span>
+                    <span className="font-mono-tech font-bold text-[#0891B2]">~{daysLeft} days</span>
+                  </div>
+
+                  <div className="lx-card-inset p-3 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#091220]">Month vs Annual Baseline</span>
+                      <span className="font-mono-tech font-bold text-[#091220]">
+                        {summary.totalConsumedThisMonthKg} / {avgAnnualKg.toFixed(1)} kg
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-[#091220]/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#0891B2]"
+                        style={{ width: `${Math.min(100, Math.round((summary.totalConsumedThisMonthKg / Math.max(1, avgAnnualKg)) * 80))}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lx-card-inset p-3 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 font-medium text-[#091220]">
+                      <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
+                      <span>Outlier &amp; Safety Check</span>
+                    </span>
+                    <span className="font-mono-tech font-bold text-[#0891B2]">
+                      {spikeCount > 0 ? `${spikeCount} peak day${spikeCount > 1 ? 's' : ''}` : 'Steady Burn'}
+                    </span>
+                  </div>
+                </div>
+              </section>
+            </div>
+          );
+        })()}
+
         {/* Configurable Cylinder Price Basis (INR) */}
         <section className="lx-card p-4">
           <div className="flex items-center justify-between gap-2">
@@ -220,7 +375,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               <p className="lx-section-title truncate">
                 Cost Estimation Basis (INR)
               </p>
-              <p className="text-[12px] text-[#091220] mt-0.5 truncate">
+              <p className="text-[12px] text-[#091220]/75 mt-0.5 truncate">
                 Cylinder: <strong className="font-mono-tech text-[#091220]">₹{pricing.cylinderPriceInr}</strong> /{' '}
                 <span className="font-mono-tech">{pricing.ratedFillKg} kg</span> (Est.{' '}
                 <span className="font-mono-tech">₹{pricing.perKgInr}/kg</span>)
@@ -241,6 +396,17 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                   className="lx-btn-primary w-[38px] min-h-[38px] flex items-center justify-center cursor-pointer shrink-0"
                 >
                   <Check size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPriceInput(String(pricing.cylinderPriceInr));
+                    setEditingPrice(false);
+                  }}
+                  aria-label="Cancel price edit"
+                  className="lx-btn-secondary w-[38px] min-h-[38px] flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  <X size={15} />
                 </button>
               </div>
             ) : (
@@ -263,16 +429,18 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               <Clock size={16} className="text-[#0891B2] shrink-0" />
               <span className="truncate">Confirmed ON/OFF Sessions</span>
             </h2>
-            <span className="font-mono-tech text-[10px] font-bold text-[#091220] shrink-0">
+            <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
               {sessions.length} recent
             </span>
           </div>
 
           <div className="space-y-2.5">
             {sessions.map((s) => (
-              <div
+              <button
                 key={s.id}
-                className="lx-card-inset p-3 flex items-center justify-between gap-2"
+                type="button"
+                onClick={() => onNavigate?.('session-detail')}
+                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2 text-left cursor-pointer hover:border-[#0891B2]/40 transition-colors"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 min-w-0">
@@ -280,23 +448,26 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                     <span className="font-mono-tech text-[11px] font-bold text-[#091220] shrink-0">
                       {s.date}
                     </span>
-                    <span className="font-mono-tech text-[10px] text-[#091220] truncate">
+                    <span className="font-mono-tech text-[10px] text-[#091220]/70 truncate">
                       • {s.startTime} – {s.endTime}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#091220] mt-0.5 truncate">
-                    Duration: <span className="font-mono-tech font-semibold">{s.durationMinutes} min</span> • Valve ON/OFF Confirmed
+                  <p className="text-[11px] text-[#091220]/75 mt-0.5 truncate">
+                    Duration: <span className="font-mono-tech font-semibold text-[#091220]">{s.durationMinutes} min</span> • Valve ON/OFF Confirmed
                   </p>
                 </div>
-                <div className="text-right shrink-0">
-                  <p className="font-mono-tech text-xs font-bold text-[#091220]">
-                    {s.estimatedConsumedKg} kg
-                  </p>
-                  <p className="font-mono-tech text-[10px] font-semibold text-[#0891B2]">
-                    Est. ₹{s.estimatedCostInr}
-                  </p>
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="text-right">
+                    <p className="font-mono-tech text-xs font-bold text-[#091220]">
+                      {s.estimatedConsumedKg} kg
+                    </p>
+                    <p className="font-mono-tech text-[10px] font-semibold text-[#0891B2]">
+                      Est. ₹{s.estimatedCostInr}
+                    </p>
+                  </div>
+                  <ChevronRight size={14} className="text-[#091220]/40 shrink-0" />
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </section>
