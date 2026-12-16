@@ -47,7 +47,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
               Recover Access
             </h2>
 
-            <p className="text-[12px] text-[#091220] max-w-[260px] leading-relaxed">
+            <p className="text-[12px] text-[#091220]/70 max-w-[260px] leading-relaxed">
               Enter your email or mobile number to receive a 6-digit verification code.
             </p>
           </div>
@@ -94,7 +94,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
             <button
               type="button"
               onClick={() => onSendOtp(emailOrPhone)}
-              className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0"
+              className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0 border border-[#091220]/8"
             >
               <Shield size={18} className="text-emerald-600 mb-1.5 shrink-0" />
               <span className="font-display text-[10px] font-bold text-[#091220] leading-tight">
@@ -105,7 +105,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
             <button
               type="button"
               onClick={onGoToBiometric}
-              className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0"
+              className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0 border border-[#091220]/8"
             >
               <Fingerprint size={18} className="text-indigo-600 mb-1.5 shrink-0" />
               <span className="font-display text-[10px] font-bold text-[#091220] leading-tight">
@@ -116,7 +116,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
             <button
               type="button"
               onClick={onGoToCreatePassword}
-              className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0"
+              className="lx-card-inset min-h-[78px] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform min-w-0 border border-[#091220]/8"
             >
               <KeyRound size={18} className="text-amber-600 mb-1.5 shrink-0" />
               <span className="font-display text-[10px] font-bold text-[#091220] leading-tight">

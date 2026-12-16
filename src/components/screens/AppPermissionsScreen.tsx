@@ -127,7 +127,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                     : 'hover:border-[#0891B2]/50'
                 }`}
               >
-                <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-250 ${
                       granted
@@ -174,19 +174,21 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
         </div>
 
         {!allAllowed && (
-          <button
-            type="button"
-            onClick={allowAll}
-            className="mt-4 mx-auto inline-flex items-center gap-1.5 text-[11px] font-display font-semibold text-[#0891B2] hover:text-white cursor-pointer transition-colors"
-          >
-            <Sparkles size={13} />
-            <span>Allow All Safety Permissions</span>
-          </button>
+          <div className="flex justify-center mt-4">
+            <button
+              type="button"
+              onClick={allowAll}
+              className="min-h-[38px] px-4 rounded-full bg-[#0891B2]/12 border border-[#0891B2]/35 inline-flex items-center gap-1.5 text-[11px] font-display font-semibold text-[#0891B2] hover:bg-[#0891B2]/20 hover:text-white cursor-pointer transition-colors"
+            >
+              <Sparkles size={13} />
+              <span>Allow All Safety Permissions</span>
+            </button>
+          </div>
         )}
       </div>
 
-      {/* Bottom CTA */}
-      <div className="px-5 pb-6 pt-2 shrink-0 flex flex-col items-center z-10">
+      {/* Bottom CTA with frosted Obsidian fade */}
+      <div className="px-5 pb-6 pt-3 bg-gradient-to-t from-[#08111E] via-[#08111E]/95 to-transparent shrink-0 flex flex-col items-center z-10">
         <button
           type="button"
           onClick={() => allAllowed && onContinue()}

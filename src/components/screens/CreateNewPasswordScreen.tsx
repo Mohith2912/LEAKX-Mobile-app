@@ -53,7 +53,7 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
               Set New Password
             </h2>
 
-            <p className="text-[12px] text-[#091220] max-w-[260px] leading-relaxed">
+            <p className="text-[12px] text-[#091220]/70 max-w-[260px] leading-relaxed">
               Your new password must be different from previous passwords.
             </p>
           </div>
@@ -121,15 +121,55 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
                 </div>
               </div>
 
-              {/* Password strength meter */}
-              <div className="lx-card-inset p-3 space-y-1.5">
-                <div className="w-full h-1.5 bg-[#091220]/60 rounded-full overflow-hidden flex">
-                  <div className="w-2/3 h-full bg-[#0891B2] rounded-full" />
-                </div>
-                <p className="text-[11px] text-[#0891B2] font-semibold">
-                  Strong password — verified
-                </p>
-              </div>
+              {/* Live Password strength & match meter */}
+              {(() => {
+                const score =
+                  (newPassword.length >= 8 ? 1 : 0) +
+                  (/[A-Z]/.test(newPassword) ? 1 : 0) +
+                  (/[0-9]/.test(newPassword) ? 1 : 0) +
+                  (/[^A-Za-z0-9]/.test(newPassword) ? 1 : 0);
+                const statusText =
+                  newPassword.length === 0
+                    ? 'Enter a new password'
+                    : score <= 1
+                      ? 'Weak — add 8+ chars and symbols'
+                      : score === 2
+                        ? 'Fair — add uppercase or digits'
+                        : score === 3
+                          ? 'Good strength'
+                          : 'Strong password — verified';
+                const matches = confirmPassword.length > 0 && newPassword === confirmPassword;
+                return (
+                  <div className="lx-card-inset p-3 space-y-2">
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {[1, 2, 3, 4].map((seg) => (
+                        <div
+                          key={seg}
+                          className={`h-1.5 rounded-full transition-colors ${
+                            score >= seg
+                              ? score <= 1
+                                ? 'bg-red-500'
+                                : score === 2
+                                  ? 'bg-amber-500'
+                                  : score === 3
+                                    ? 'bg-[#0891B2]'
+                                    : 'bg-emerald-500'
+                              : 'bg-[#091220]/10'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                      <span className="text-[#0891B2] truncate">{statusText}</span>
+                      {confirmPassword.length > 0 && (
+                        <span className="font-mono-tech text-[#091220] shrink-0">
+                          {matches ? 'Match' : 'Mismatch'}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Reset Password Button */}
               <button

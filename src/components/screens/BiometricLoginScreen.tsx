@@ -42,32 +42,35 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
             Touch Sensor to Unlock
           </h2>
 
-          <p className="text-[12px] text-[#091220] max-w-[250px] leading-relaxed mb-8">
+          <p className="text-[12px] text-[#091220]/70 max-w-[250px] leading-relaxed mb-8">
             Use your fingerprint or Face ID for quick and secure access.
           </p>
 
-          {/* Fingerprint sensor graphic with ripple animation */}
-          <div
+          {/* Fingerprint sensor graphic with crisp translucent concentric rings */}
+          <button
+            type="button"
             onClick={handleScan}
-            className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform"
+            disabled={isScanning || isAuthenticated}
+            aria-label="Touch fingerprint sensor to authenticate"
+            className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform rounded-full focus:outline-none"
           >
             {/* Concentric rings */}
             <div
               className={`absolute inset-0 rounded-full border transition-all duration-700 ${
                 isAuthenticated
-                  ? 'border-[#0891B2]/50 bg-[#0891B2]'
+                  ? 'border-[#0891B2]/55 bg-[#0891B2]/12'
                   : isScanning
                   ? 'border-[#0891B2]/60 bg-[#0891B2]/15 animate-ping'
-                  : 'border-[#091220] bg-[#E6ECF4]/70'
+                  : 'border-[#091220]/15 bg-white/45'
               }`}
             />
             <div
               className={`absolute inset-4 rounded-full border transition-all duration-500 ${
                 isAuthenticated
-                  ? 'border-[#0891B2]/60 bg-[#0891B2]'
+                  ? 'border-[#0891B2]/75 bg-[#0891B2]/20'
                   : isScanning
                   ? 'border-[#0891B2] animate-pulse'
-                  : 'border-[#0891B2]/35 bg-white/60'
+                  : 'border-[#0891B2]/35 bg-white/65'
               }`}
             />
             <div
@@ -90,7 +93,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
                 }`}
               />
             </div>
-          </div>
+          </button>
 
           {/* State label */}
           <div className="mt-7">

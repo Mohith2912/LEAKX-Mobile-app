@@ -16,6 +16,15 @@ import {
 import { HardwareDevice } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import smartRegulatorImg from '../../assets/images/regenerated_image_1790746925963.png';
+import cylinderStandImg from '../../assets/images/regenerated_image_1790746929204.png';
+import bluetoothSensorImg from '../../assets/images/regenerated_image_1790749358138.png';
+
+const DEVICE_THUMBNAIL: Record<HardwareDevice['type'], string> = {
+  regulator: smartRegulatorImg,
+  sensor: bluetoothSensorImg,
+  stand: cylinderStandImg,
+};
 
 interface DevicePairingFlowProps {
   onComplete: () => void;
@@ -215,12 +224,26 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 SIM / GSM
               </span>
-              <span className="font-mono-tech text-[9px] font-semibold text-[#091220] truncate max-w-full">
+              <span className="font-mono-tech text-[9px] font-semibold text-[#0891B2] truncate max-w-full">
                 Connected
               </span>
             </div>
           </div>
         </div>
+
+        {pairedCount === 3 && !loading && (
+          <div className="lx-card-inset px-3.5 py-2.5 flex items-center justify-between gap-2 border border-[#0891B2]/35 bg-[#0891B2]/[0.07]">
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
+              <span className="font-display text-[12px] font-bold text-[#091220] truncate">
+                All 3 Hardware Units Ready
+              </span>
+            </div>
+            <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
+              3 / 3 ONLINE
+            </span>
+          </div>
+        )}
 
         {/* 3 LEAKX Hardware Devices */}
         <div className="space-y-3">
@@ -232,25 +255,32 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           ) : (
             devices.map((dev) => (
               <div key={dev.id} className="lx-card p-4 space-y-3">
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-3">
+                  <div className="w-12 h-12 rounded-2xl bg-[#08111E] border border-white/10 p-1.5 flex items-center justify-center shrink-0">
+                    <img
+                      src={DEVICE_THUMBNAIL[dev.type]}
+                      alt={dev.name}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex items-center justify-between gap-2">
                       <h2 className="font-display text-[14px] font-bold text-[#091220] truncate">
                         {dev.name}
                       </h2>
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                           dev.isPaired && dev.connectionState === 'Connected'
-                            ? 'bg-[#0891B2]/10 text-[#0891B2]'
+                            ? 'bg-[#0891B2]/12 text-[#0891B2]'
                             : dev.isPaired
                               ? 'bg-[#08111E]/10 text-[#091220]'
-                              : 'bg-[#E6ECF4] text-[#091220]'
+                              : 'bg-[#E6ECF4] text-[#091220]/70'
                         }`}
                       >
                         {dev.isPaired ? dev.connectionState : 'Unpaired'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#091220] mt-1 break-words">
+                    <p className="text-[11px] text-[#091220]/75 mt-1 break-words">
                       Code:{' '}
                       <span className="font-mono-tech font-bold text-[#091220]">
                         {dev.isPaired ? dev.pairingCode : 'Not set'}
@@ -258,7 +288,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                       • {dev.locationLabel} •{' '}
                       <span className="font-mono-tech">{dev.firmwareVersion}</span>
                     </p>
-                    <p className="font-mono-tech text-[10px] text-[#091220] mt-0.5">
+                    <p className="font-mono-tech text-[10px] text-[#091220]/68 mt-0.5">
                       Last seen:{' '}
                       {new Date(dev.lastSeenAt).toLocaleTimeString('en-IN', {
                         hour: '2-digit',
@@ -269,55 +299,53 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {!dev.isPaired ? (
+                {!dev.isPaired ? (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenPairModal(dev, 'pair')}
+                    className="lx-btn-primary w-full min-h-[46px] px-3 text-[12px] flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <KeyRound size={14} />
+                    <span>Enter 5-Digit Code</span>
+                  </button>
+                ) : (
+                  <div className="grid grid-cols-3 gap-2 pt-1">
+                    {dev.connectionState === 'Connected' ? (
+                      <button
+                        type="button"
+                        onClick={() => handleDeviceAction(dev, 'disconnect')}
+                        className="lx-btn-secondary min-h-[42px] px-2 text-[11px] text-[#091220] flex items-center justify-center gap-1 cursor-pointer min-w-0"
+                      >
+                        <Link2Off size={12} className="shrink-0" />
+                        <span className="truncate">Disconnect</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleDeviceAction(dev, 'reconnect')}
+                        className="lx-btn-primary min-h-[42px] px-2 text-[11px] flex items-center justify-center gap-1 cursor-pointer min-w-0"
+                      >
+                        <RefreshCw size={12} className="shrink-0" />
+                        <span className="truncate">Reconnect</span>
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => handleOpenPairModal(dev, 'pair')}
-                      className="lx-btn-primary flex-1 min-h-[48px] px-3 text-[12px] flex items-center justify-center gap-1.5 cursor-pointer"
+                      onClick={() => handleOpenPairModal(dev, 'replace')}
+                      className="lx-btn-secondary min-h-[42px] px-2 text-[11px] text-[#0891B2] flex items-center justify-center gap-1 cursor-pointer min-w-0"
                     >
-                      <KeyRound size={14} />
-                      <span>Enter 5-Digit Code</span>
+                      <Repeat size={12} className="shrink-0" />
+                      <span className="truncate">Replace</span>
                     </button>
-                  ) : (
-                    <>
-                      {dev.connectionState === 'Connected' ? (
-                        <button
-                          type="button"
-                          onClick={() => handleDeviceAction(dev, 'disconnect')}
-                          className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#091220] flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <Link2Off size={13} />
-                          <span>Disconnect</span>
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleDeviceAction(dev, 'reconnect')}
-                          className="lx-btn-primary min-h-[48px] px-3 text-[12px] flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <RefreshCw size={13} />
-                          <span>Reconnect</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleOpenPairModal(dev, 'replace')}
-                        className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#0891B2] flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Repeat size={13} />
-                        <span>Replace</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeviceAction(dev, 'unpair')}
-                        className="lx-btn-secondary min-h-[46px] px-3 text-[12px] text-[#091220] cursor-pointer"
-                      >
-                        Unpair
-                      </button>
-                    </>
-                  )}
-                </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeviceAction(dev, 'unpair')}
+                      className="lx-btn-secondary min-h-[42px] px-2 text-[11px] text-[#091220]/75 flex items-center justify-center cursor-pointer min-w-0"
+                    >
+                      <span className="truncate">Unpair</span>
+                    </button>
+                  </div>
+                )}
               </div>
             ))
           )}
@@ -366,9 +394,23 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                 className="lx-input !min-h-[48px] text-center font-mono-tech text-[18px] font-bold tracking-[0.35em]"
                 autoFocus
               />
-              <p className="font-mono-tech text-[10px] text-[#091220] mt-1.5">
-                Demo codes: Regulator 48291 • Sensor 73915 • Stand 61402
-              </p>
+              <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                <span className="font-mono-tech text-[10px] text-[#091220]/68 mr-0.5">Tap to fill:</span>
+                {[
+                  { label: 'Regulator', code: '48291' },
+                  { label: 'Sensor', code: '73915' },
+                  { label: 'Stand', code: '61402' },
+                ].map((preset) => (
+                  <button
+                    key={preset.code}
+                    type="button"
+                    onClick={() => setPairingCode(preset.code)}
+                    className="px-2 py-1 rounded-lg bg-[#0891B2]/10 hover:bg-[#0891B2]/20 font-mono-tech text-[10px] font-bold text-[#0891B2] cursor-pointer"
+                  >
+                    {preset.label} {preset.code}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {feedback && (

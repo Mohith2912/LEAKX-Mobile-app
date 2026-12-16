@@ -31,17 +31,35 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
 
   const handleDigitChange = (index: number, val: string) => {
     if (errorMsg) setErrorMsg('');
-    if (val.length > 1) {
-      val = val.slice(-1);
+    const numeric = val.replace(/\D/g, '');
+    if (numeric.length > 1) {
+      const next = [...digits];
+      for (let k = 0; k < 6 && index + k < 6 && k < numeric.length; k++) {
+        next[index + k] = numeric[k];
+      }
+      setDigits(next);
+      const focusIdx = Math.min(5, index + numeric.length - 1);
+      document.getElementById(`otp-input-${focusIdx}`)?.focus();
+      return;
     }
     const copy = [...digits];
-    copy[index] = val;
+    copy[index] = numeric;
     setDigits(copy);
 
-    if (val && index < 5) {
+    if (numeric && index < 5) {
       const nextInput = document.getElementById(`otp-input-${index + 1}`);
       nextInput?.focus();
     }
+  };
+
+  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+    if (!pasted) return;
+    e.preventDefault();
+    setErrorMsg('');
+    const next = Array.from({ length: 6 }, (_, i) => pasted[i] || '');
+    setDigits(next);
+    document.getElementById(`otp-input-${Math.min(5, pasted.length - 1)}`)?.focus();
   };
 
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -99,7 +117,7 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
             <h2 className="font-display text-[18px] font-bold text-[#091220] tracking-tight">
               Enter 6-Digit Code
             </h2>
-            <p className="text-[12px] text-[#091220] leading-relaxed">
+            <p className="text-[12px] text-[#091220]/70 leading-relaxed">
               Verification code sent to{' '}
               <span className="font-mono-tech font-bold text-[#091220] block mt-0.5">
                 {targetPhone}
@@ -115,11 +133,15 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
                 id={`otp-input-${i}`}
                 type="text"
                 inputMode="numeric"
-                maxLength={1}
+                maxLength={6}
+                aria-label={`OTP digit ${i + 1}`}
                 value={digit}
                 onChange={(e) => handleDigitChange(i, e.target.value)}
+                onPaste={handlePaste}
                 onKeyDown={(e) => handleKeyDown(i, e)}
-                className="lx-input !px-0 !min-h-[48px] flex-1 min-w-0 max-w-[46px] h-12 text-center font-mono-tech text-[18px] font-bold"
+                className={`lx-input !px-0 !min-h-[48px] flex-1 min-w-0 max-w-[46px] h-12 text-center font-mono-tech text-[18px] font-bold transition-colors ${
+                  digit ? '!border-[#0891B2]/60 !bg-[#0891B2]/[0.05]' : ''
+                }`}
               />
             ))}
           </div>
@@ -151,7 +173,7 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
           {/* Resend Timer */}
           <div className="pt-1 text-center">
             {timeLeft > 0 ? (
-              <p className="text-[11px] text-[#091220]">
+              <p className="text-[11px] text-[#091220]/70">
                 Resend OTP in{' '}
                 <span className="font-mono-tech text-[#0891B2] font-bold">
                   {formatTimer(timeLeft)}
