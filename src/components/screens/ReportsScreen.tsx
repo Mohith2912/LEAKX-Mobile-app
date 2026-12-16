@@ -3,6 +3,7 @@ import {
   Download,
   Share2,
   FileText,
+  FileSpreadsheet,
   Check,
   Calendar,
   CalendarDays,
@@ -32,14 +33,33 @@ interface ReportItem {
   status: 'VERIFIED' | 'PASSED' | 'OPTIMAL' | 'CERTIFIED';
   metrics: { label: string; value: string }[];
   summaryText: string;
+  consumedKgNum?: number;
 }
 
+const MONTH_FULL_NAMES = [
+  'December',
+  'November',
+  'October',
+  'September',
+  'August',
+  'July',
+  'June',
+  'May',
+  'April',
+  'March',
+  'February',
+  'January',
+];
+
 export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
-  const [selectedYear, setSelectedYear] = useState<number>(2025);
+  const [selectedYear, setSelectedYear] = useState<number>(2026);
   const [activeCategory, setActiveCategory] = useState<CategoryType>('monthly');
   const [previewReport, setPreviewReport] = useState<ReportItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [cylinderPriceInr, setCylinderPriceInr] = useState<number>(950);
+  const [cylinderPriceInr, setCylinderPriceInr] = useState<number>(903);
+  const [liveMonthlySeries, setLiveMonthlySeries] = useState<
+    Array<{ month: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>
+  >([]);
 
   useEffect(() => {
     leakxApi
@@ -47,6 +67,9 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       .then((res) => {
         if (res.pricing?.cylinderPriceInr) {
           setCylinderPriceInr(res.pricing.cylinderPriceInr);
+        }
+        if (res.monthlySeries?.length) {
+          setLiveMonthlySeries(res.monthlySeries);
         }
       })
       .catch(() => {});
@@ -226,214 +249,132 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       ],
     },
 
-    // 3. MONTHLY CATEGORY
-    {
-      id: 'm-dec',
-      category: 'monthly',
-      title: `December ${selectedYear} Report`,
-      subtitle: '13.8 kg consumed • 0 Leaks',
-      date: `Dec 31, ${selectedYear}`,
-      fileSize: '1.4 MB',
-      status: 'VERIFIED',
-      summaryText: `December ${selectedYear} monthly statement. Total LPG gas consumed: 13.8 kg. No leakage anomalies or sensor warnings registered during December cooking sessions.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '13.8 kg' },
-        { label: 'Total Sessions', value: '142 Sessions' },
-        { label: 'Avg Daily Burn', value: '445 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-nov',
-      category: 'monthly',
-      title: `November ${selectedYear} Report`,
-      subtitle: '12.1 kg consumed • 0 Leaks',
-      date: `Nov 30, ${selectedYear}`,
-      fileSize: '1.3 MB',
-      status: 'VERIFIED',
-      summaryText: `November ${selectedYear} statement. System maintained 100% stability. Low fuel levels managed efficiently.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '12.1 kg' },
-        { label: 'Total Sessions', value: '128 Sessions' },
-        { label: 'Avg Daily Burn', value: '403 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-oct',
-      category: 'monthly',
-      title: `October ${selectedYear} Report`,
-      subtitle: '13.2 kg consumed • 0 Leaks',
-      date: `Oct 31, ${selectedYear}`,
-      fileSize: '1.4 MB',
-      status: 'VERIFIED',
-      summaryText: `October ${selectedYear} statement. All automatic pressure relief diagnostic tests completed successfully.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '13.2 kg' },
-        { label: 'Total Sessions', value: '140 Sessions' },
-        { label: 'Avg Daily Burn', value: '425 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-sep',
-      category: 'monthly',
-      title: `September ${selectedYear} Report`,
-      subtitle: '14.6 kg consumed • 0 Leaks',
-      date: `Sep 30, ${selectedYear}`,
-      fileSize: '1.5 MB',
-      status: 'VERIFIED',
-      summaryText: `September ${selectedYear} monthly audit. Sensor parameters calibrated accurately within safe operational standards.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '14.6 kg' },
-        { label: 'Total Sessions', value: '152 Sessions' },
-        { label: 'Avg Daily Burn', value: '486 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-aug',
-      category: 'monthly',
-      title: `August ${selectedYear} Report`,
-      subtitle: '17.8 kg consumed • 0 Leaks',
-      date: `Aug 31, ${selectedYear}`,
-      fileSize: '1.7 MB',
-      status: 'VERIFIED',
-      summaryText: `August ${selectedYear} statement. Usage spike of holiday sessions successfully handled with active thermal control.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '17.8 kg' },
-        { label: 'Total Sessions', value: '176 Sessions' },
-        { label: 'Avg Daily Burn', value: '574 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-jul',
-      category: 'monthly',
-      title: `July ${selectedYear} Report`,
-      subtitle: '18.5 kg consumed • 0 Leaks',
-      date: `Jul 31, ${selectedYear}`,
-      fileSize: '1.8 MB',
-      status: 'OPTIMAL',
-      summaryText: `July ${selectedYear} peak consumption report. Total 18.5 kg consumed across summer holiday sessions. Burner thermal footprint optimal.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '18.5 kg' },
-        { label: 'Total Sessions', value: '185 Sessions' },
-        { label: 'Avg Daily Burn', value: '596 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-jun',
-      category: 'monthly',
-      title: `June ${selectedYear} Report`,
-      subtitle: '16.2 kg consumed • 0 Leaks',
-      date: `Jun 30, ${selectedYear}`,
-      fileSize: '1.6 MB',
-      status: 'VERIFIED',
-      summaryText: `June ${selectedYear} statement. Gas consumption remains in normal limits with high burner stability coefficients.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '16.2 kg' },
-        { label: 'Total Sessions', value: '168 Sessions' },
-        { label: 'Avg Daily Burn', value: '540 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-may',
-      category: 'monthly',
-      title: `May ${selectedYear} Report`,
-      subtitle: '15.4 kg consumed • 0 Leaks',
-      date: `May 31, ${selectedYear}`,
-      fileSize: '1.5 MB',
-      status: 'VERIFIED',
-      summaryText: `May ${selectedYear} monthly report. All automatic cut-off valve modules operated securely without false alarms.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '15.4 kg' },
-        { label: 'Total Sessions', value: '160 Sessions' },
-        { label: 'Avg Daily Burn', value: '496 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-apr',
-      category: 'monthly',
-      title: `April ${selectedYear} Report`,
-      subtitle: '13.1 kg consumed • 0 Leaks',
-      date: `Apr 30, ${selectedYear}`,
-      fileSize: '1.4 MB',
-      status: 'VERIFIED',
-      summaryText: `April ${selectedYear} telemetry log. Continuous real-time Wi-Fi connectivity and automatic server status reports maintained.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '13.1 kg' },
-        { label: 'Total Sessions', value: '138 Sessions' },
-        { label: 'Avg Daily Burn', value: '436 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-mar',
-      category: 'monthly',
-      title: `March ${selectedYear} Report`,
-      subtitle: '11.5 kg consumed • 0 Leaks',
-      date: `Mar 31, ${selectedYear}`,
-      fileSize: '1.3 MB',
-      status: 'OPTIMAL',
-      summaryText: `March ${selectedYear} statement. Minimal gas utilization achieved through optimized low-pressure flame sessions.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '11.5 kg' },
-        { label: 'Total Sessions', value: '120 Sessions' },
-        { label: 'Avg Daily Burn', value: '370 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-feb',
-      category: 'monthly',
-      title: `February ${selectedYear} Report`,
-      subtitle: '12.8 kg consumed • 0 Leaks',
-      date: `Feb 28, ${selectedYear}`,
-      fileSize: '1.2 MB',
-      status: 'VERIFIED',
-      summaryText: `February ${selectedYear} report. Efficient gas vaporization rate and stable pressure telemetry archives.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '12.8 kg' },
-        { label: 'Total Sessions', value: '132 Sessions' },
-        { label: 'Avg Daily Burn', value: '457 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
-    {
-      id: 'm-jan',
-      category: 'monthly',
-      title: `January ${selectedYear} Report`,
-      subtitle: '14.2 kg consumed • 0 Leaks',
-      date: `Jan 31, ${selectedYear}`,
-      fileSize: '1.4 MB',
-      status: 'VERIFIED',
-      summaryText: `January ${selectedYear} monthly audit log. Start of annual cylinder cycle tracking with zero threshold warnings.`,
-      metrics: [
-        { label: 'Gas Consumed', value: '14.2 kg' },
-        { label: 'Total Sessions', value: '148 Sessions' },
-        { label: 'Avg Daily Burn', value: '458 grams' },
-        { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
-      ],
-    },
+    // 3. MONTHLY CATEGORY (Synced with live telemetry series when available for 2026)
+    ...(liveMonthlySeries.length > 0 && selectedYear === 2026
+      ? [...liveMonthlySeries].reverse().map((m, idx) => {
+          const fullMonth = MONTH_FULL_NAMES[idx] || m.month;
+          const shortKey = m.month.toLowerCase();
+          const daysInMonth = fullMonth === 'February' ? 28 : ['April', 'June', 'September', 'November'].includes(fullMonth) ? 30 : 31;
+          const avgGrams = Math.round((m.consumedKg * 1000) / daysInMonth);
+          return {
+            id: `m-${shortKey}`,
+            category: 'monthly' as const,
+            title: `${fullMonth} ${selectedYear} Report`,
+            subtitle: `${m.consumedKg.toFixed(1)} kg consumed • 0 Leaks`,
+            date: `${m.month} ${daysInMonth}, ${selectedYear}`,
+            fileSize: '1.4 MB',
+            status: (idx === 0 ? 'OPTIMAL' : 'VERIFIED') as ReportItem['status'],
+            consumedKgNum: m.consumedKg,
+            summaryText: `${fullMonth} ${selectedYear} monthly telemetry statement. Total ${m.consumedKg.toFixed(1)} kg LPG consumed across ${m.sessionsCount} confirmed sessions with 0 leaks.`,
+            metrics: [
+              { label: 'Gas Consumed', value: `${m.consumedKg.toFixed(1)} kg` },
+              { label: 'Total Sessions', value: `${m.sessionsCount} Sessions` },
+              { label: 'Avg Daily Burn', value: `${avgGrams} grams` },
+              { label: 'Estimated Gas Cost', value: `₹${Math.round(m.estimatedCostInr)}` },
+            ],
+          };
+        })
+      : [
+          {
+            id: 'm-dec',
+            category: 'monthly' as const,
+            title: `December ${selectedYear} Report`,
+            subtitle: '10.4 kg consumed • 0 Leaks',
+            date: `Dec 31, ${selectedYear}`,
+            fileSize: '1.4 MB',
+            status: 'VERIFIED' as const,
+            consumedKgNum: 10.41,
+            summaryText: `December ${selectedYear} monthly statement. Total LPG gas consumed: 10.4 kg. Zero leakage anomalies registered.`,
+            metrics: [
+              { label: 'Gas Consumed', value: '10.4 kg' },
+              { label: 'Total Sessions', value: '58 Sessions' },
+              { label: 'Avg Daily Burn', value: '336 grams' },
+              { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
+            ],
+          },
+          {
+            id: 'm-nov',
+            category: 'monthly' as const,
+            title: `November ${selectedYear} Report`,
+            subtitle: '11.7 kg consumed • 0 Leaks',
+            date: `Nov 30, ${selectedYear}`,
+            fileSize: '1.3 MB',
+            status: 'VERIFIED' as const,
+            consumedKgNum: 11.7,
+            summaryText: `November ${selectedYear} statement. System maintained 100% stability across 59 cooking sessions.`,
+            metrics: [
+              { label: 'Gas Consumed', value: '11.7 kg' },
+              { label: 'Total Sessions', value: '59 Sessions' },
+              { label: 'Avg Daily Burn', value: '390 grams' },
+              { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
+            ],
+          },
+          {
+            id: 'm-oct',
+            category: 'monthly' as const,
+            title: `October ${selectedYear} Report`,
+            subtitle: '12.4 kg consumed • 0 Leaks',
+            date: `Oct 31, ${selectedYear}`,
+            fileSize: '1.4 MB',
+            status: 'OPTIMAL' as const,
+            consumedKgNum: 12.4,
+            summaryText: `October ${selectedYear} statement. All automatic pressure relief diagnostic tests completed cleanly.`,
+            metrics: [
+              { label: 'Gas Consumed', value: '12.4 kg' },
+              { label: 'Total Sessions', value: '63 Sessions' },
+              { label: 'Avg Daily Burn', value: '400 grams' },
+              { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
+            ],
+          },
+          {
+            id: 'm-mar',
+            category: 'monthly' as const,
+            title: `March ${selectedYear} Report`,
+            subtitle: '11.8 kg consumed • 0 Leaks',
+            date: `Mar 31, ${selectedYear}`,
+            fileSize: '1.3 MB',
+            status: 'OPTIMAL' as const,
+            consumedKgNum: 11.8,
+            summaryText: `March ${selectedYear} statement. Minimal gas utilization achieved through steady burner control.`,
+            metrics: [
+              { label: 'Gas Consumed', value: '11.8 kg' },
+              { label: 'Total Sessions', value: '60 Sessions' },
+              { label: 'Avg Daily Burn', value: '381 grams' },
+              { label: 'Estimated Refill Cost', value: `₹${cylinderPriceInr}` },
+            ],
+          },
+        ]),
 
     // 4. YEARLY CATEGORY
+    {
+      id: 'y-2026',
+      category: 'yearly',
+      title: `Annual Audit Report 2026`,
+      subtitle: '134.8 kg consumed • 0 Leaks',
+      date: `Dec 31, 2026`,
+      fileSize: '3.1 MB',
+      status: 'CERTIFIED',
+      summaryText: 'Consolidated 2026 annual telemetry statement with 100% zero-leak safety compliance across connected home devices.',
+      metrics: [
+        { label: 'Annual Fuel Total', value: '134.8 kg' },
+        { label: 'Total Cylinders', value: '9.5 Refills' },
+        { label: 'Cylinder Unit Price', value: `₹${cylinderPriceInr}` },
+        { label: 'Safety Compliance', value: '100% Certified' },
+      ],
+    },
     {
       id: 'y-2025',
       category: 'yearly',
       title: `Annual Audit Report 2025`,
-      subtitle: '174.6 kg consumed • 0 Leaks',
+      subtitle: '138.2 kg consumed • 0 Leaks',
       date: `Dec 31, 2025`,
       fileSize: '3.2 MB',
       status: 'CERTIFIED',
-      summaryText: 'Complete 2025 annual telemetry statement. 174.6 kg LPG consumed across 1,720 cooking sessions with 100% zero-leak safety certified.',
+      summaryText: 'Complete 2025 annual telemetry statement. 138.2 kg LPG consumed with 100% zero-leak safety certified.',
       metrics: [
-        { label: 'Annual Fuel Total', value: '174.6 kg' },
-        { label: 'Total Cylinders', value: '12.3 Refills' },
-        { label: 'Estimated Annual Refill Cost', value: '₹11,685' },
+        { label: 'Annual Fuel Total', value: '138.2 kg' },
+        { label: 'Total Cylinders', value: '9.7 Refills' },
+        { label: 'Estimated Annual Refill Cost', value: '₹8,790' },
         { label: 'Safety Compliance', value: '100% Certified' },
       ],
     },
@@ -441,31 +382,15 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       id: 'y-2024',
       category: 'yearly',
       title: `Annual Audit Report 2024`,
-      subtitle: '168.2 kg consumed • 0 Leaks',
+      subtitle: '132.5 kg consumed • 0 Leaks',
       date: `Dec 31, 2024`,
       fileSize: '3.0 MB',
       status: 'CERTIFIED',
       summaryText: 'Consolidated 2024 annual gas audit. Optimal burner maintenance and zero sensor warning violations.',
       metrics: [
-        { label: 'Annual Fuel Total', value: '168.2 kg' },
-        { label: 'Total Cylinders', value: '11.8 Refills' },
-        { label: 'Estimated Annual Refill Cost', value: '₹11,210' },
-        { label: 'Safety Compliance', value: '100% Certified' },
-      ],
-    },
-    {
-      id: 'y-2023',
-      category: 'yearly',
-      title: `Annual Audit Report 2023`,
-      subtitle: '162.0 kg consumed • 0 Leaks',
-      date: `Dec 31, 2023`,
-      fileSize: '2.8 MB',
-      status: 'CERTIFIED',
-      summaryText: 'Consolidated 2023 annual gas audit. System commissioning and initial baseline sensor calibration verified.',
-      metrics: [
-        { label: 'Annual Fuel Total', value: '162.0 kg' },
-        { label: 'Total Cylinders', value: '11.4 Refills' },
-        { label: 'Estimated Annual Refill Cost', value: '₹10,830' },
+        { label: 'Annual Fuel Total', value: '132.5 kg' },
+        { label: 'Total Cylinders', value: '9.3 Refills' },
+        { label: 'Estimated Annual Refill Cost', value: '₹8,427' },
         { label: 'Safety Compliance', value: '100% Certified' },
       ],
     },
@@ -474,30 +399,35 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   // Filter reports by active category tab
   const filteredReports = allReports.filter((r) => r.category === activeCategory);
 
-  // Dynamic calculations based on active category / state
-  let totalFuelVal = '174.6';
-  let avgFuelVal = '14.5';
+  // Accurate calculations synced directly with displayed filtered list
+  let totalFuelVal = '0';
+  let avgFuelVal = '0';
   let avgLabel = 'Monthly Avg';
   let fuelUnit = 'kg';
 
   if (activeCategory === 'daily') {
-    totalFuelVal = '3.5';
-    avgFuelVal = '497';
+    const gramsList = [480, 520, 410, 610, 490, 440];
+    const totalGrams = gramsList.reduce((sum, g) => sum + g, 0);
+    totalFuelVal = (totalGrams / 1000).toFixed(2);
+    avgFuelVal = String(Math.round(totalGrams / gramsList.length));
     avgLabel = 'Daily Avg';
     fuelUnit = 'g';
   } else if (activeCategory === 'weekly') {
-    totalFuelVal = '17.5';
-    avgFuelVal = '3.5';
+    const totalKg = 3.48 + 3.2 + 3.65 + 3.4;
+    totalFuelVal = totalKg.toFixed(2);
+    avgFuelVal = (totalKg / 4).toFixed(2);
     avgLabel = 'Weekly Avg';
     fuelUnit = 'kg';
   } else if (activeCategory === 'monthly') {
-    totalFuelVal = '174.6';
-    avgFuelVal = '14.5';
+    const monthlySum = filteredReports.reduce((sum, r) => sum + (r.consumedKgNum ?? 11.5), 0);
+    totalFuelVal = monthlySum.toFixed(1);
+    avgFuelVal = (monthlySum / Math.max(1, filteredReports.length)).toFixed(1);
     avgLabel = 'Monthly Avg';
     fuelUnit = 'kg';
-  } else if (activeCategory === 'yearly') {
-    totalFuelVal = '504.8';
-    avgFuelVal = '168.2';
+  } else {
+    const annualSum = 134.8 + 138.2 + 132.5;
+    totalFuelVal = annualSum.toFixed(1);
+    avgFuelVal = (annualSum / 3).toFixed(1);
     avgLabel = 'Annual Avg';
     fuelUnit = 'kg';
   }
@@ -531,6 +461,35 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
     }, 600);
   };
 
+  const handleDownloadCsv = () => {
+    const csvRows = [
+      ['Report ID', 'Category', 'Title', 'Date', 'Summary', 'Status'],
+      ...filteredReports.map((r) => [
+        r.id.toUpperCase(),
+        r.category.toUpperCase(),
+        r.title,
+        r.date,
+        r.subtitle,
+        r.status,
+      ]),
+    ];
+    const csvContent =
+      '\uFEFF' +
+      csvRows
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `LEAKX_${activeCategory}_${selectedYear}_Report.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${filteredReports.length} ${activeCategory} records to CSV`);
+  };
+
   const handleShare = (report: ReportItem) => {
     showToast(`🔗 Share link for ${report.title} copied!`);
   };
@@ -559,30 +518,11 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
           rightSlot={
             <button
               type="button"
-              onClick={() => {
-                const currentIdx = categories.findIndex((c) => c.id === activeCategory);
-                const nextIdx = (currentIdx + 1) % categories.length;
-                setActiveCategory(categories[nextIdx].id);
-                showToast(`Switched Category: ${categories[nextIdx].label}`);
-              }}
-              className="lx-header-btn w-10 h-10 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
-              title="Switch category"
-              aria-label="Switch category"
+              onClick={() => setSelectedYear((y) => (y === 2026 ? 2025 : 2026))}
+              className="lx-header-btn px-3 h-10 rounded-2xl font-mono-tech text-xs font-bold text-white flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              aria-label="Toggle report year"
             >
-              <div className="flex flex-col space-y-1 items-center justify-center">
-                <div className="flex items-center space-x-0.5 w-4 justify-start">
-                  <span className="w-1 h-1 rounded-full bg-white"></span>
-                  <span className="w-2.5 h-[1.5px] bg-white rounded-full"></span>
-                </div>
-                <div className="flex items-center space-x-0.5 w-4 justify-end">
-                  <span className="w-2.5 h-[1.5px] bg-white rounded-full"></span>
-                  <span className="w-1 h-1 rounded-full bg-white"></span>
-                </div>
-                <div className="flex items-center space-x-0.5 w-4 justify-center">
-                  <span className="w-1 h-1 rounded-full bg-white"></span>
-                  <span className="w-2.5 h-[1.5px] bg-white rounded-full"></span>
-                </div>
-              </div>
+              {selectedYear}
             </button>
           }
         >
@@ -789,30 +729,51 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
           })}
         </div>
 
-        {/* BOTTOM EXPORT BOX */}
-        <div className="mx-4 my-5 p-5 lx-card border-dashed !border-[#091220]/20 text-center">
-          <p className="text-[12px] text-[#091220] mb-3 font-medium">
-            Need tax records or consolidated annual insurance proof?
+        {/* Figma 01b ANNUAL EXPORT BUNDLE CARD (PDF + CSV / Excel + Share) */}
+        <div className="mx-4 my-5 p-4 lx-card space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="lx-label">Annual Report Export</p>
+              <h3 className="font-display text-[14px] font-bold text-[#091220]">
+                {selectedYear} Consolidated Bundle
+              </h3>
+            </div>
+            <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-[#0891B2]/10 px-2.5 py-0.5 rounded-full">
+              PDF + CSV
+            </span>
+          </div>
+          <p className="text-[11px] text-[#091220]/70 leading-relaxed">
+            Download a cryptographically formatted audit PDF or Excel-compatible CSV spreadsheet.
           </p>
-          <button
-            type="button"
-            onClick={handleDownloadComprehensive}
-            className="lx-btn-primary w-full min-h-[44px] px-4 text-xs flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Download size={14} className="stroke-[2.5]" />
-            <span>Export {selectedYear} Annual Bundle (PDF)</span>
-          </button>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={handleDownloadComprehensive}
+              className="lx-btn-primary min-h-[44px] px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Download size={14} className="stroke-[2.5]" />
+              <span>Export PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadCsv}
+              className="lx-btn-secondary min-h-[44px] px-3 text-xs font-bold text-[#091220] flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <FileSpreadsheet size={14} className="text-[#0891B2]" />
+              <span>Export CSV</span>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* DETAILED REPORT PREVIEW MODAL */}
       {previewReport && (
-        <div className="absolute inset-0 z-[120] bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-3 animate-fade-in">
-          <div className="lx-page w-full max-w-md h-[90vh] max-h-[780px] rounded-[30px] shadow-2xl flex flex-col overflow-hidden border border-white/20">
+        <div className="lx-modal-backdrop absolute inset-0 z-[120] bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-3 animate-fade-in">
+          <div className="lx-modal-panel lx-page w-full max-w-md h-[90vh] max-h-[780px] rounded-[30px] shadow-2xl flex flex-col overflow-hidden border border-white/20">
             {/* Modal Header */}
             <div className="lx-header !rounded-b-[24px] p-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-400/35 flex items-center justify-center text-violet-300 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0891B2]/20 border border-[#0891B2]/40 flex items-center justify-center text-[#0891B2] shrink-0">
                   <FileText size={18} />
                 </div>
                 <div className="min-w-0">
@@ -820,7 +781,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                     Detailed Report Preview
                   </h3>
                   <span className="font-mono-tech text-[10px] text-[#0891B2] block truncate">
-                    Document ID: LKX-2025-9082
+                    Document ID: LKX-{selectedYear}-{previewReport.id.toUpperCase()}
                   </span>
                 </div>
               </div>
