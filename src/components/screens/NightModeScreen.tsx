@@ -197,38 +197,38 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 Scroll To Set Time
               </span>
 
-              {/* Time Picker Stepper / Wheels */}
-              <div className="flex items-center justify-center gap-5 py-1">
-                {/* Left Column: Hour + Period */}
+              {/* Time Picker Stepper / Wheels + AM/PM Segmented Switcher */}
+              <div className="flex items-center justify-center gap-4 py-1">
+                {/* Left Column: Hour */}
                 <div className="flex flex-col items-center">
                   <button
                     type="button"
                     onClick={() => handleHourStep(-1)}
                     aria-label="Previous hour"
-                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
                     <ChevronUp size={18} className="stroke-[2.5]" />
                   </button>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
-                    {prevHour} {selectedPeriod}
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
+                    {prevHour}
                   </div>
 
                   <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-4 py-2 my-1 text-center shadow-2xs">
                     <span className="font-mono-tech text-2xl font-bold text-[#091220] tracking-tight">
-                      {selectedHour} {selectedPeriod}
+                      {selectedHour}
                     </span>
                   </div>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
-                    {nextHour} {selectedPeriod}
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
+                    {nextHour}
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleHourStep(1)}
                     aria-label="Next hour"
-                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
                     <ChevronDown size={18} className="stroke-[2.5]" />
                   </button>
@@ -237,28 +237,28 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 {/* Colon Separator */}
                 <div className="font-mono-tech text-2xl font-bold text-[#091220] pb-1">:</div>
 
-                {/* Right Column: Minutes */}
+                {/* Middle Column: Minutes */}
                 <div className="flex flex-col items-center">
                   <button
                     type="button"
                     onClick={() => handleMinuteStep(-5)}
                     aria-label="Previous minute"
-                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
                     <ChevronUp size={18} className="stroke-[2.5]" />
                   </button>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
                     {prevMinute < 10 ? `0${prevMinute}` : prevMinute}
                   </div>
 
-                  <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-5 py-2 my-1 text-center shadow-2xs">
+                  <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-4 py-2 my-1 text-center shadow-2xs">
                     <span className="font-mono-tech text-2xl font-bold text-[#091220] tracking-tight">
                       {selectedMinute < 10 ? `0${selectedMinute}` : selectedMinute}
                     </span>
                   </div>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220] select-none">
+                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
                     {nextMinute < 10 ? `0${nextMinute}` : nextMinute}
                   </div>
 
@@ -266,10 +266,28 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     type="button"
                     onClick={() => handleMinuteStep(5)}
                     aria-label="Next minute"
-                    className="p-1.5 text-[#091220] hover:text-[#091220] transition cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
                     <ChevronDown size={18} className="stroke-[2.5]" />
                   </button>
+                </div>
+
+                {/* Right Column: Interactive AM | PM Switcher */}
+                <div className="lx-card-inset p-1 flex flex-col gap-1">
+                  {(['AM', 'PM'] as const).map((period) => (
+                    <button
+                      key={period}
+                      type="button"
+                      onClick={() => setSelectedPeriod(period)}
+                      className={`min-h-[42px] px-3 rounded-xl font-mono-tech text-xs font-bold cursor-pointer transition-all ${
+                        selectedPeriod === period
+                          ? 'bg-[#08111E] text-white shadow-xs'
+                          : 'text-[#091220]/70 hover:text-[#091220]'
+                      }`}
+                    >
+                      {period}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -486,19 +504,11 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             </span>
           </div>
 
-          <div className="w-full h-16 flex items-end">
-            <svg className="w-full h-full" viewBox="0 0 200 60" fill="none">
-              <path
-                d="M0 50 Q 50 50, 100 50 T 170 50 T 200 20"
-                stroke="#0891B2"
-                strokeWidth="2.5"
-                fill="none"
-              />
-              <path
-                d="M0 50 Q 50 50, 100 50 T 170 50 T 200 20 L 200 60 L 0 60 Z"
-                fill="url(#nightUsageGrad)"
-                opacity="0.28"
-              />
+          <div className="w-full h-14 flex items-end">
+            <svg className="w-full h-full" viewBox="0 0 200 50" fill="none">
+              <line x1="0" y1="38" x2="200" y2="38" stroke="#0891B2" strokeWidth="2.5" />
+              <line x1="0" y1="20" x2="200" y2="20" stroke="rgba(9,18,32,0.10)" strokeWidth="1" strokeDasharray="3 3" />
+              <rect x="0" y="38" width="200" height="12" fill="url(#nightUsageGrad)" opacity="0.24" />
               <defs>
                 <linearGradient id="nightUsageGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#0891B2" />

@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   ShieldAlert,
 } from 'lucide-react';
+import { DeviceStatus } from '../../types';
 import { audioAlert } from '../../utils/audioAlert';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
@@ -21,18 +22,35 @@ import { UnifiedHeader } from '../common/UnifiedHeader';
 interface EmergencyScreenProps {
   onBack: () => void;
   onShutoffValve: () => void;
+  deviceState?: DeviceStatus;
 }
 
 export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
   onBack,
   onShutoffValve,
+  deviceState,
 }) => {
-  const [isGasLeaking, setIsGasLeaking] = useState(true);
-  const [gasConcentration, setGasConcentration] = useState(2340);
+  const liveLeak =
+    Boolean(deviceState?.sensor?.leakageDetected) ||
+    deviceState?.sensor?.sensorState === 'Leak Detected';
+  const livePpm = deviceState?.sensor?.ppmReading ?? 18;
+  const [isGasLeaking, setIsGasLeaking] = useState<boolean>(liveLeak);
+  const [gasConcentration, setGasConcentration] = useState<number>(liveLeak ? Math.max(livePpm, 450) : livePpm);
   const [isAlarmActive, setIsAlarmActive] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [showCriticalLeakModal, setShowCriticalLeakModal] = useState(false);
   const [activeCallNotice, setActiveCallNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!deviceState?.sensor) return;
+    const active =
+      Boolean(deviceState.sensor.leakageDetected) ||
+      deviceState.sensor.sensorState === 'Leak Detected';
+    setIsGasLeaking(active);
+    if (typeof deviceState.sensor.ppmReading === 'number') {
+      setGasConcentration(deviceState.sensor.ppmReading);
+    }
+  }, [deviceState?.sensor?.leakageDetected, deviceState?.sensor?.sensorState, deviceState?.sensor?.ppmReading]);
 
   const triggerHaptic = (pattern: number | number[]) => {
     if (typeof window !== 'undefined' && 'vibrate' in navigator) {
@@ -384,15 +402,15 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
                 {gasConcentration.toLocaleString()} ppm
               </span>
             </div>
-            <div className="w-full h-2.5 bg-[#08111E] rounded-full overflow-hidden flex">
-              <div className="w-1/3 h-full bg-[#0891B2]" />
-              <div className="w-1/3 h-full bg-[#08111E]" />
-              <div className="w-1/3 h-full bg-[#08111E]" />
+            <div className="w-full h-2.5 bg-white/10 rounded-full overflow-hidden flex gap-0.5">
+              <div className="w-1/3 h-full bg-emerald-500 rounded-l-full" />
+              <div className={`w-1/3 h-full transition-opacity ${gasConcentration > 300 ? 'bg-amber-400' : 'bg-white/10'}`} />
+              <div className={`w-1/3 h-full rounded-r-full transition-opacity ${gasConcentration > 1000 ? 'bg-red-500' : 'bg-white/10'}`} />
             </div>
-            <div className="flex justify-between text-[10px] text-[#091220]/70">
+            <div className="flex justify-between text-[10px] text-white/75">
               <span>Safe</span>
               <span>Caution</span>
-              <span className="text-[#091220] font-bold">Danger</span>
+              <span className="text-white font-bold">Danger</span>
             </div>
           </div>
 
@@ -412,7 +430,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             <button
               type="button"
               onClick={handleRemoteValveOff}
-              className="surface-bento-dark w-full min-h-[48px] bg-[#08111E] hover:bg-[#08111E] text-white font-display font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[48px] rounded-full bg-[#0891B2] hover:brightness-110 active:scale-[0.985] text-white font-display font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-[0_10px_24px_-6px_rgba(8,145,178,0.45)]"
             >
               <BellRing size={16} />
               <span>Confirm Remote Valve OFF</span>

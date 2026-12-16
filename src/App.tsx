@@ -204,7 +204,7 @@ export default function App() {
   };
 
   // Every screen except light Onboarding uses the obsidian #08111E frame base so Splash -> Welcome blends seamlessly
-  const isDarkScreen = currentScreen === 'splash' || currentScreen === 'welcome' || currentScreen === 'app-permissions' || currentScreen === 'emergency';
+  const isDarkScreen = currentScreen === 'splash' || currentScreen === 'welcome' || currentScreen === 'app-permissions';
 
   // Bottom Navigation visibility
   const showBottomNav = [
@@ -440,6 +440,7 @@ export default function App() {
 
           {currentScreen === 'emergency' && (
             <EmergencyScreen
+              deviceState={deviceState}
               onBack={() => handleNavigate('dashboard')}
               onShutoffValve={() => {
                 updateDeviceState({ isValveOpen: false, gasFlowRate: 0.0 });

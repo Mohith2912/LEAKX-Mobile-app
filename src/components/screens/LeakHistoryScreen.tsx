@@ -21,7 +21,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
   const [leaks, setLeaks] = useState<LeakIncident[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [selectedFilter, setSelectedFilter] = useState<'All' | 'High' | 'Medium' | 'Low'>('All');
+  const [selectedFilter, setSelectedFilter] = useState<'All' | 'High' | 'Medium' | 'Low' | 'AutoShutoff'>('All');
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [selectedIncident, setSelectedIncident] = useState<LeakIncident | null>(null);
 
@@ -45,6 +45,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
 
   const filteredIncidents = leaks.filter((item) => {
     if (selectedFilter === 'All') return true;
+    if (selectedFilter === 'AutoShutoff') return Boolean(item.cutoffCommanded);
     return item.severity === selectedFilter;
   });
 
@@ -55,13 +56,19 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
   const getSeverityBadgeStyle = (severity: LeakIncident['severity']) => {
     switch (severity) {
       case 'High':
-        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20';
+        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/25';
       case 'Medium':
-        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20';
+        return 'bg-[#0891B2]/12 text-[#0891B2] border-[#0891B2]/35';
       case 'Low':
       default:
-        return 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35';
+        return 'bg-white text-[#091220] border-[#091220]/15';
     }
+  };
+
+  const getSeverityDotClass = (severity: LeakIncident['severity']) => {
+    if (severity === 'High') return 'bg-red-500';
+    if (severity === 'Medium') return 'bg-amber-500';
+    return 'bg-emerald-500';
   };
 
   const getCutoffStatusLabel = (item: LeakIncident) => {
@@ -91,53 +98,56 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
         />
 
         <div className="px-4 pt-4 space-y-4">
-          {/* 4 Summary Stat Cards */}
+          {/* 4 Uniform Summary Stat Cards */}
           <div className="grid grid-cols-2 gap-2.5">
-            <div
+            <button
+              type="button"
               onClick={() => setSelectedFilter('All')}
-              className={`lx-card p-3.5 transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
-                selectedFilter === 'All' ? 'ring-2 ring-[#091220]/30 !border-[#091220]/20' : ''
+              className={`lx-card min-h-[68px] p-3 text-left transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
+                selectedFilter === 'All' ? 'ring-2 ring-[#0891B2]/50' : ''
               }`}
             >
-              <span className="font-mono-tech text-2xl font-black text-[#091220] tracking-tight shrink-0">
-                {leaks.length}
-              </span>
+              <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0">
+                <span className="font-mono-tech text-base font-black">{leaks.length}</span>
+              </div>
               <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">
                 Total Leaks
               </span>
-            </div>
+            </button>
 
-            <div
+            <button
+              type="button"
               onClick={() => setSelectedFilter(selectedFilter === 'High' ? 'All' : 'High')}
-              className={`lx-card p-3.5 transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
-                selectedFilter === 'High' ? 'ring-2 ring-[#091220]/35 !border-[#091220]/20' : ''
+              className={`lx-card min-h-[68px] p-3 text-left transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
+                selectedFilter === 'High' ? 'ring-2 ring-[#08111E]/45' : ''
               }`}
             >
-              <div className="w-9 h-9 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-2xl bg-[#08111E]/10 flex items-center justify-center shrink-0">
                 <span className="font-mono-tech text-base font-black text-[#091220]">{highCount}</span>
               </div>
               <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">
                 High Severity
               </span>
-            </div>
+            </button>
 
-            <div
-              onClick={() => setSelectedFilter(selectedFilter === 'Medium' ? 'All' : 'Medium')}
-              className={`lx-card p-3.5 transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
-                selectedFilter === 'Medium' ? 'ring-2 ring-[#091220]/35 !border-[#091220]/20' : ''
+            <button
+              type="button"
+              onClick={() => setSelectedFilter(selectedFilter === 'AutoShutoff' ? 'All' : 'AutoShutoff')}
+              className={`lx-card min-h-[68px] p-3 text-left transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
+                selectedFilter === 'AutoShutoff' ? 'ring-2 ring-[#0891B2]/50' : ''
               }`}
             >
-              <span className="font-mono-tech text-2xl font-black text-[#091220] tracking-tight shrink-0">
-                {autoShutoffCount}
-              </span>
+              <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/12 flex items-center justify-center shrink-0">
+                <span className="font-mono-tech text-base font-black text-[#0891B2]">{autoShutoffCount}</span>
+              </div>
               <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">
                 Auto-shutoffs
               </span>
-            </div>
+            </button>
 
-            <div className="lx-card p-3.5 flex items-center gap-2.5 min-w-0">
+            <div className="lx-card min-h-[68px] p-3 flex items-center gap-2.5 min-w-0">
               <div
-                className={`w-8 h-8 rounded-2xl flex items-center justify-center text-white shrink-0 ${
+                className={`w-9 h-9 rounded-2xl flex items-center justify-center text-white shrink-0 ${
                   allResolved ? 'bg-emerald-600' : 'bg-red-600'
                 }`}
               >
@@ -147,8 +157,8 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
                 <div className="font-display text-xs font-bold text-[#091220] leading-tight truncate">
                   {allResolved ? 'All Resolved' : 'Active Alert'}
                 </div>
-                <div className="text-[11px] text-[#091220] font-medium mt-0.5 truncate">
-                  {allResolved ? 'All Systems Normal' : 'Check Incident'}
+                <div className="text-[10px] text-[#091220]/70 font-medium mt-0.5 truncate">
+                  {allResolved ? 'Systems Normal' : 'Check Incident'}
                 </div>
               </div>
             </div>
@@ -156,30 +166,38 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
 
           {/* Filter Controls Row */}
           <div className="flex items-center justify-between px-1 pt-0.5">
-            <span className="text-[12px] text-[#091220] font-medium">
+            <span className="text-[12px] text-[#091220]/75 font-medium">
               Showing <span className="font-mono-tech font-bold text-[#091220]">{filteredIncidents.length}</span> of{' '}
               <span className="font-mono-tech font-bold text-[#091220]">{leaks.length}</span> incidents
             </span>
-            <span className="lx-label text-[#0891B2]">{selectedFilter}</span>
+            <span className="lx-label text-[#0891B2]">
+              {selectedFilter === 'AutoShutoff' ? 'Auto-shutoffs' : selectedFilter}
+            </span>
           </div>
 
           {showFilterModal && (
             <div className="lx-card p-3 flex flex-wrap gap-1.5">
-              {(['All', 'High', 'Medium', 'Low'] as const).map((sev) => (
+              {([
+                { id: 'All', label: 'All' },
+                { id: 'High', label: 'High' },
+                { id: 'Medium', label: 'Medium' },
+                { id: 'Low', label: 'Low' },
+                { id: 'AutoShutoff', label: 'Auto-shutoffs' },
+              ] as const).map((sev) => (
                 <button
-                  key={sev}
+                  key={sev.id}
                   type="button"
                   onClick={() => {
-                    setSelectedFilter(sev);
+                    setSelectedFilter(sev.id);
                     setShowFilterModal(false);
                   }}
-                  className={`px-3.5 py-1.5 !rounded-full text-xs cursor-pointer transition-all ${
-                    selectedFilter === sev
+                  className={`px-3 py-1.5 !rounded-full text-xs cursor-pointer transition-all ${
+                    selectedFilter === sev.id
                       ? 'lx-btn-primary'
                       : 'lx-btn-secondary text-[#091220]'
                   }`}
                 >
-                  {sev}
+                  {sev.label}
                 </button>
               ))}
             </div>
@@ -227,11 +245,12 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
                           </p>
                         </div>
                         <span
-                          className={`font-display text-[11px] font-bold px-3 py-1 rounded-full border shrink-0 whitespace-nowrap ${getSeverityBadgeStyle(
+                          className={`font-display text-[11px] font-bold px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${getSeverityBadgeStyle(
                             item.severity
                           )}`}
                         >
-                          {item.severity}
+                          <span className={`w-1.5 h-1.5 rounded-full ${getSeverityDotClass(item.severity)}`} />
+                          <span>{item.severity}</span>
                         </span>
                       </div>
 
