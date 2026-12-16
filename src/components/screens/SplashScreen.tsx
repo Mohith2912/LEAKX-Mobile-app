@@ -27,14 +27,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     onFinishRef.current();
   };
 
-  // Exact Figma Flow 8 (1117:1247 -> 1117:1248 -> 2133:2 -> 1151:1126) Smart Animate Timeline
+  // Smooth Figma Flow 8 (1117:1247 -> 1117:1248 -> 2133:2 -> 1151:1126) Smart Animate Timeline (2100ms)
   useEffect(() => {
     const t0 = requestAnimationFrame(() => setIsVisible(true));
-    const tMorph = setTimeout(() => setPhase('morph'), 480);
-    const tSettle = setTimeout(() => setPhase('settle'), 1120);
-    const tEmerge = setTimeout(() => setPhase('emerge'), 1580);
-    const tExit = setTimeout(() => setPhase('exit'), 2580);
-    const tFinish = setTimeout(() => triggerFinish(), 3020);
+    const tMorph = setTimeout(() => setPhase('morph'), 320);
+    const tSettle = setTimeout(() => setPhase('settle'), 780);
+    const tEmerge = setTimeout(() => setPhase('emerge'), 1060);
+    const tExit = setTimeout(() => setPhase('exit'), 1740);
+    const tFinish = setTimeout(() => triggerFinish(), 2100);
 
     return () => {
       cancelAnimationFrame(t0);
@@ -61,95 +61,96 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
         opacity: isExiting ? 0 : 1,
       }}
     >
-      {/* Subtle Ambient Teal Mist */}
+      {/* Subtle Ambient Teal Mist + Concentric Signal Halo */}
       <div
-        className="absolute w-72 h-72 rounded-full pointer-events-none transition-opacity duration-700 ease-out"
+        aria-hidden="true"
+        className="absolute w-72 h-72 rounded-full pointer-events-none transition-opacity duration-500 ease-out"
         style={{
-          opacity: isEmerged ? 0.28 : 0.14,
+          opacity: isEmerged ? 0.34 : 0.18,
           background:
-            'radial-gradient(circle, rgba(34,211,238,0.22) 0%, rgba(0,167,181,0.07) 48%, rgba(4,7,11,0) 75%)',
+            'radial-gradient(circle, rgba(8,145,178,0.28) 0%, rgba(8,145,178,0.08) 46%, rgba(4,7,11,0) 74%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute w-44 h-44 rounded-full border border-[#0891B2]/25 pointer-events-none transition-all duration-700 ease-out"
+        style={{
+          opacity: isEmerged ? 0 : isRotated ? 0.65 : 0.3,
+          transform: isEmerged ? 'scale(1.35)' : isRotated ? 'scale(1.12)' : 'scale(0.92)',
         }}
       />
 
-      {/* Centered Lockup Stage */}
-      <div className="relative z-10 flex items-center justify-center w-full px-6">
+      {/* Centered Flex Lockup Stage */}
+      <div className="relative z-10 flex flex-col items-center justify-center w-full px-6">
         <div
-          className="relative flex items-center justify-center"
+          className="relative flex items-center justify-center gap-3"
           style={{
-            height: 76,
-            width: 240,
+            height: 72,
             opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'scale(1)' : 'scale(0.84)',
+            transform: isVisible ? 'scale(1)' : 'scale(0.88)',
             transition:
-              'opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
+              'opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {/* Emerging LEAKX Wordmark (masked & gliding right out from behind X) */}
+          {/* Official LEAKX "X" Emblem (Rotates +90deg -> 0deg -> Slides cleanly into flex lockup) */}
           <div
-            className="absolute flex items-center"
+            className="relative w-[56px] h-[50px] shrink-0 flex items-center justify-center"
             style={{
-              left: 84,
-              width: 146,
-              height: 44,
+              transform: isEmerged
+                ? 'translateX(0px) rotate(0deg) scale(1)'
+                : isRotated
+                  ? 'translateX(66px) rotate(90deg) scale(1.06)'
+                  : 'translateX(66px) rotate(0deg) scale(1)',
+              transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
+            <img
+              src={leakxMarkImg}
+              alt="LEAKX X Mark"
+              className="w-full h-full object-contain pointer-events-none select-none"
+              style={{ filter: 'brightness(1.18) saturate(1.12)' }}
+            />
+          </div>
+
+          {/* Emerging LEAKX Wordmark */}
+          <div
+            className="flex items-center overflow-hidden shrink-0"
+            style={{
+              width: 132,
+              height: 40,
               opacity: isEmerged ? 1 : 0,
-              transform: isEmerged ? 'translateX(0px)' : 'translateX(-34px)',
+              transform: isEmerged ? 'translateX(0px)' : 'translateX(-18px)',
               clipPath: isEmerged ? 'inset(0% 0% 0% 0%)' : 'inset(0% 100% 0% 0%)',
               transition:
-                'opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, clip-path 620ms cubic-bezier(0.22, 1, 0.36, 1) 40ms',
+                'opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) 60ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 30ms, clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1) 30ms',
             }}
           >
             <img
               src={leakxWordmarkImg}
               alt="LEAKX"
               className="w-full h-auto object-contain select-none pointer-events-none"
-              style={{ filter: 'brightness(1.72) contrast(1.12)' }}
+              style={{ filter: 'brightness(1.78) contrast(1.12)' }}
             />
           </div>
-
-          {/* Faint Counter-Rotating Ghost Echo during Figma 90deg Cross-Rotate Morph */}
-          <img
-            src={leakxMarkImg}
-            alt=""
-            aria-hidden="true"
-            className="absolute w-[62px] h-[54px] object-contain pointer-events-none select-none"
-            style={{
-              left: '50%',
-              marginLeft: -31,
-              opacity: isRotated ? 0.42 : 0,
-              transform: isRotated ? 'rotate(-18deg) scale(1.06)' : 'rotate(0deg) scale(0.95)',
-              filter: 'brightness(1.12) saturate(1.08)',
-              transition:
-                'opacity 380ms ease-in-out, transform 560ms cubic-bezier(0.45, 0, 0.55, 1)',
-            }}
-          />
-
-          {/* Primary Official LEAKX "X" Emblem (Rotates +90deg -> Back to 0deg -> Slides Left) */}
-          <img
-            src={leakxMarkImg}
-            alt="LEAKX X Mark"
-            className="absolute w-[62px] h-[54px] object-contain pointer-events-none select-none"
-            style={{
-              left: '50%',
-              marginLeft: -31,
-              opacity: 0.96,
-              filter: 'brightness(1.16) saturate(1.1)',
-              transform: isEmerged
-                ? 'translateX(-76px) rotate(0deg) scale(1)'
-                : isRotated
-                  ? 'translateX(0px) rotate(90deg) scale(1.06)'
-                  : 'translateX(0px) rotate(0deg) scale(1)',
-              transition:
-                'transform 580ms cubic-bezier(0.25, 1, 0.35, 1), filter 400ms ease',
-            }}
-          />
         </div>
+
+        <p
+          className="font-mono-tech text-[10px] tracking-[0.22em] text-[#0891B2] uppercase mt-3"
+          style={{
+            opacity: isEmerged ? 0.95 : 0,
+            transform: isEmerged ? 'translateY(0px)' : 'translateY(6px)',
+            transition: 'opacity 420ms ease 140ms, transform 420ms ease 140ms',
+          }}
+        >
+          SMART LPG SAFETY ECOSYSTEM
+        </p>
       </div>
 
       {/* Minimal Skip Button */}
       <button
         type="button"
         onClick={triggerFinish}
-        className="absolute bottom-7 right-6 z-20 px-4 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-[#0891B2]/35 text-white/80 hover:text-white text-[11px] font-display font-semibold cursor-pointer active:scale-95 transition-all"
+        className="absolute bottom-7 right-6 z-20 min-h-[38px] px-4 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#0891B2]/40 text-white/85 hover:text-white text-[11px] font-display font-semibold cursor-pointer active:scale-95 transition-transform"
       >
         Skip
       </button>
