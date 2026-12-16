@@ -173,7 +173,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
               {hoveredId !== null && (
                 <>
                   <div
-                    className="absolute top-1 bottom-6 w-px bg-[#0891B2]/35 pointer-events-none z-10 transition-all duration-100"
+                    className="absolute top-1 bottom-6 w-px bg-[#0891B2]/35 pointer-events-none z-10 transition-opacity duration-150"
                     style={{ left: `${((activeIdx + 0.5) / n) * 100}%` }}
                   />
                   <div

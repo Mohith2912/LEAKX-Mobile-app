@@ -204,7 +204,7 @@ export default function App() {
   };
 
   // Every screen except light Onboarding uses the obsidian #08111E frame base so Splash -> Welcome blends seamlessly
-  const isDarkScreen = currentScreen !== 'onboarding';
+  const isDarkScreen = currentScreen === 'splash' || currentScreen === 'welcome' || currentScreen === 'biometric-login' || currentScreen === 'emergency';
 
   // Bottom Navigation visibility
   const showBottomNav = [

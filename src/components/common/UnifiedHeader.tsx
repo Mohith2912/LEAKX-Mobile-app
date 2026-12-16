@@ -24,8 +24,12 @@ export const UnifiedHeader: React.FC<UnifiedHeaderProps> = ({
         variant === 'danger' ? 'lx-header-danger' : 'lx-header'
       }`}
     >
-      {/* Subtle Ambient Glow */}
-      <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl pointer-events-none bg-[#0891B2]/20" />
+      {/* Lightweight Radial Glow (no GPU blur pass) */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-12 -right-12 w-44 h-44 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(8, 145, 178, 0.22) 0%, transparent 70%)' }}
+      />
 
       <div className="relative z-10 flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -34,7 +38,7 @@ export const UnifiedHeader: React.FC<UnifiedHeaderProps> = ({
               type="button"
               onClick={onBack}
               aria-label="Go back"
-              className="lx-header-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
+              className="lx-header-btn w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
             >
               <ChevronLeft size={20} />
             </button>

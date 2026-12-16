@@ -38,7 +38,7 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
   return (
     <div className={`inline-flex flex-col items-center justify-center select-none ${className}`}>
       <img
-        src={src || fallbackSrc || defaultAsset}
+        src={fallbackSrc || src || defaultAsset}
         alt={alt}
         onError={handleImageError}
         className={`${sizeClasses[size]} object-contain transition-all duration-300`}
