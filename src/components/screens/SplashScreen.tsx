@@ -7,11 +7,11 @@ interface SplashScreenProps {
 }
 
 type IntroPhase =
-  | 'enter'      // Stage 1: Centered X fades/scales in
-  | 'morph'      // Stage 2: Smooth +90deg Smart Animate cross-rotation morph
-  | 'settle'     // Stage 3: Rotates smoothly back to upright X
-  | 'emerge'     // Stage 4: X slides left while LEAKX emerges smoothly to the right
-  | 'exit';      // Stage 5: Smooth transition into Welcome screen
+  | 'enter'      // Stage 1: Centered X appears rotated
+  | 'morph'      // Stage 2: Smooth clockwise cross-rotation morph
+  | 'emerge'     // Stage 3: X straightens & shifts left while LEAKX emerges right
+  | 'stack'      // Stage 4: Settles into centered stacked X + LEAKX lockup
+  | 'exit';      // Stage 5: Smooth fade transition into Welcome screen
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
   const onFinishRef = useRef(onFinish);
@@ -27,27 +27,28 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     onFinishRef.current();
   };
 
-  // Smooth Figma Flow 8 (1117:1247 -> 1117:1248 -> 2133:2 -> 1151:1126) Smart Animate Timeline (2100ms)
+  // Intro choreography matching client MP4 reference (rotated X -> flip -> [X] LEAKX -> stacked lockup -> fade)
   useEffect(() => {
     const t0 = requestAnimationFrame(() => setIsVisible(true));
-    const tMorph = setTimeout(() => setPhase('morph'), 320);
-    const tSettle = setTimeout(() => setPhase('settle'), 780);
-    const tEmerge = setTimeout(() => setPhase('emerge'), 1060);
-    const tExit = setTimeout(() => setPhase('exit'), 1740);
-    const tFinish = setTimeout(() => triggerFinish(), 2100);
+    const tMorph = setTimeout(() => setPhase('morph'), 360);
+    const tEmerge = setTimeout(() => setPhase('emerge'), 880);
+    const tStack = setTimeout(() => setPhase('stack'), 1580);
+    const tExit = setTimeout(() => setPhase('exit'), 2320);
+    const tFinish = setTimeout(() => triggerFinish(), 2740);
 
     return () => {
       cancelAnimationFrame(t0);
       clearTimeout(tMorph);
-      clearTimeout(tSettle);
       clearTimeout(tEmerge);
+      clearTimeout(tStack);
       clearTimeout(tExit);
       clearTimeout(tFinish);
     };
   }, []);
 
-  const isRotated = phase === 'morph';
-  const isEmerged = phase === 'emerge' || phase === 'exit';
+  const isMorphing = phase === 'morph';
+  const isEmerged = phase === 'emerge';
+  const isStacked = phase === 'stack' || phase === 'exit';
   const isExiting = phase === 'exit';
 
   return (
@@ -56,94 +57,77 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       style={{
         background: isExiting
           ? 'linear-gradient(180deg, #060B18 0%, #091326 55%, #0B172E 100%)'
-          : '#04070B',
+          : '#000000',
         transition: 'background 450ms ease-out, opacity 420ms ease-out',
         opacity: isExiting ? 0 : 1,
       }}
     >
-      {/* Subtle Ambient Teal Mist + Concentric Signal Halo */}
+      {/* Subtle Pure Cyan Radial Glow (zero circular ring outlines) */}
       <div
         aria-hidden="true"
         className="absolute w-72 h-72 rounded-full pointer-events-none transition-opacity duration-500 ease-out"
         style={{
-          opacity: isEmerged ? 0.34 : 0.18,
+          opacity: isEmerged || isStacked ? 0.26 : 0.14,
           background:
-            'radial-gradient(circle, rgba(8,145,178,0.28) 0%, rgba(8,145,178,0.08) 46%, rgba(4,7,11,0) 74%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute w-44 h-44 rounded-full border border-[#0891B2]/25 pointer-events-none transition-all duration-700 ease-out"
-        style={{
-          opacity: isEmerged ? 0 : isRotated ? 0.65 : 0.3,
-          transform: isEmerged ? 'scale(1.35)' : isRotated ? 'scale(1.12)' : 'scale(0.92)',
+            'radial-gradient(circle, rgba(8,145,178,0.22) 0%, rgba(8,145,178,0.06) 45%, rgba(0,0,0,0) 74%)',
         }}
       />
 
-      {/* Centered Flex Lockup Stage */}
-      <div className="relative z-10 flex flex-col items-center justify-center w-full px-6">
+      {/* Centered Animated Lockup Stage */}
+      <div className="relative z-10 flex items-center justify-center w-full px-6">
         <div
-          className="relative flex items-center justify-center gap-3"
+          className="relative flex items-center justify-center w-[240px] h-[140px]"
           style={{
-            height: 72,
             opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'scale(1)' : 'scale(0.88)',
+            transform: isVisible ? 'scale(1)' : 'scale(0.86)',
             transition:
               'opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {/* Official LEAKX "X" Emblem (Rotates +90deg -> 0deg -> Slides cleanly into flex lockup) */}
-          <div
-            className="relative w-[56px] h-[50px] shrink-0 flex items-center justify-center"
+          {/* Official LEAKX "X" Emblem (rotates -> shifts left as wordmark emerges -> settles centered above wordmark) */}
+          <img
+            src={leakxMarkImg}
+            alt="LEAKX X Mark"
+            className="absolute w-[66px] h-[58px] object-contain pointer-events-none select-none"
             style={{
-              transform: isEmerged
-                ? 'translateX(0px) rotate(0deg) scale(1)'
-                : isRotated
-                  ? 'translateX(66px) rotate(90deg) scale(1.06)'
-                  : 'translateX(66px) rotate(0deg) scale(1)',
-              transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+              filter: 'brightness(1.18) saturate(1.1)',
+              transform: isStacked
+                ? 'translate(0px, -24px) rotate(0deg) scale(1.04)'
+                : isEmerged
+                  ? 'translate(-66px, 0px) rotate(0deg) scale(1)'
+                  : isMorphing
+                    ? 'translate(0px, 0px) rotate(90deg) scale(1.04)'
+                    : 'translate(0px, 0px) rotate(-32deg) scale(1)',
+              transition: 'transform 560ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-          >
-            <img
-              src={leakxMarkImg}
-              alt="LEAKX X Mark"
-              className="w-full h-full object-contain pointer-events-none select-none"
-              style={{ filter: 'brightness(1.18) saturate(1.12)' }}
-            />
-          </div>
+          />
 
-          {/* Emerging LEAKX Wordmark */}
+          {/* Pure-White LEAKX Wordmark (emerges right of X, then glides centered below X) */}
           <div
-            className="flex items-center overflow-hidden shrink-0"
+            className="absolute flex items-center justify-center overflow-hidden"
             style={{
-              width: 132,
-              height: 40,
-              opacity: isEmerged ? 1 : 0,
-              transform: isEmerged ? 'translateX(0px)' : 'translateX(-18px)',
-              clipPath: isEmerged ? 'inset(0% 0% 0% 0%)' : 'inset(0% 100% 0% 0%)',
+              width: 136,
+              height: 34,
+              opacity: isEmerged || isStacked ? 1 : 0,
+              transform: isStacked
+                ? 'translate(0px, 32px) scale(1.06)'
+                : isEmerged
+                  ? 'translate(42px, 0px) scale(1)'
+                  : 'translate(14px, 0px) scale(0.96)',
+              clipPath:
+                isEmerged || isStacked ? 'inset(0% 0% 0% 0%)' : 'inset(0% 100% 0% 0%)',
               transition:
-                'opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) 60ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 30ms, clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1) 30ms',
+                'opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
             <img
               src={leakxWordmarkImg}
               alt="LEAKX"
               className="w-full h-auto object-contain select-none pointer-events-none"
-              style={{ filter: 'brightness(1.78) contrast(1.12)' }}
+              style={{ filter: 'brightness(0) invert(1)' }}
             />
           </div>
         </div>
-
-        <p
-          className="font-mono-tech text-[10px] tracking-[0.22em] text-[#0891B2] uppercase mt-3"
-          style={{
-            opacity: isEmerged ? 0.95 : 0,
-            transform: isEmerged ? 'translateY(0px)' : 'translateY(6px)',
-            transition: 'opacity 420ms ease 140ms, transform 420ms ease 140ms',
-          }}
-        >
-          SMART LPG SAFETY ECOSYSTEM
-        </p>
       </div>
 
       {/* Minimal Skip Button */}

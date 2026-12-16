@@ -24,35 +24,19 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }}
       />
 
-      {/* Centered Clean Brand Hero with Figma Concentric Mark Halo */}
+      {/* Centered Clean Brand Hero (Matches Figma 1151:1126 without rings or middle comms pill) */}
       <div className="flex-1 flex flex-col items-center justify-center text-center z-10 py-6">
-        <div className="relative mb-7 flex items-center justify-center">
-          <div
-            aria-hidden="true"
-            className="w-[128px] h-[128px] rounded-full border border-[#0891B2]/30 bg-white/[0.03] flex items-center justify-center shadow-[0_0_40px_-8px_rgba(8,145,178,0.35)]"
-          >
-            <div className="w-[98px] h-[98px] rounded-full border border-[#0891B2]/20 bg-[#0891B2]/[0.07] flex items-center justify-center">
-              <div className="opacity-95 brightness-115">
-                <LeakXLogo size="lg" showText={false} />
-              </div>
-            </div>
-          </div>
+        <div className="mb-7 opacity-95 brightness-110 transition-opacity duration-500 ease-out">
+          <LeakXLogo size="lg" showText={false} />
         </div>
 
-        <h1 className="font-display text-[29px] font-bold text-white tracking-tight leading-tight mb-2.5">
+        <h1 className="font-display text-[29px] font-bold text-white tracking-tight leading-tight mb-3">
           Welcome to LEAKX
         </h1>
 
-        <p className="text-[13px] text-white/80 leading-relaxed max-w-[305px] mb-5">
+        <p className="text-[13px] text-white/80 leading-relaxed max-w-[305px]">
           Protect your home with intelligent gas leak detection, real-time monitoring, automatic gas shut-off, and smart remote control.
         </p>
-
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2]" />
-          <span className="font-mono-tech text-[10px] font-semibold tracking-wider text-white/80">
-            INTERNET • BLUETOOTH • SIM/GSM
-          </span>
-        </div>
       </div>
 
       {/* Clean Specular Action Stack */}
