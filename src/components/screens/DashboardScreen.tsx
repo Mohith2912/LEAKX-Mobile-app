@@ -320,18 +320,26 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col pb-5">
         {/* Obsidian Unified Hero Canopy */}
         <header className="lx-header relative px-4 pt-4 pb-5 shrink-0 overflow-hidden">
-          <div className="absolute -top-12 -right-10 w-48 h-48 rounded-full bg-[#0891B2]/20 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-[#0891B2]/12 blur-3xl pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="absolute -top-12 -right-10 w-52 h-52 rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(8, 145, 178, 0.22) 0%, transparent 70%)' }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(8, 145, 178, 0.14) 0%, transparent 70%)' }}
+          />
 
-          {/* Greeting & Action Cluster */}
+          {/* Greeting & 3-Button Action Cluster */}
           <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="shrink-0 flex items-center justify-center opacity-90">
+              <div className="shrink-0 flex items-center justify-center opacity-95">
                 <LeakXLogo size="sm" showText={false} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-medium text-[#0891B2] leading-tight truncate">{greeting},</p>
-                <h1 className="font-display text-[17px] font-bold text-white tracking-tight leading-tight truncate">
+                <h1 className="font-display text-[18px] font-bold text-white tracking-tight leading-tight truncate">
                   {userName}
                 </h1>
               </div>
@@ -342,17 +350,17 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={handleRefresh}
                 aria-label="Refresh telemetry"
-                className="lx-header-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
+                <RefreshCw size={15} className={isRefreshing ? 'animate-spin' : ''} />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('notifications')}
                 aria-label="Notifications"
-                className="lx-header-btn relative w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn relative w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Bell size={15} />
+                <Bell size={16} />
                 {unreadNotifsCount > 0 && (
                   <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0891B2] text-white font-mono-tech text-[9px] font-bold flex items-center justify-center shadow-xs">
                     {unreadNotifsCount}
@@ -363,41 +371,27 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={() => onNavigate('settings')}
                 aria-label="Settings"
-                className="lx-header-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Settings size={15} />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('profile')}
-                aria-label="Profile"
-                className="lx-header-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
-              >
-                <User size={15} />
+                <Settings size={16} />
               </button>
             </div>
           </div>
 
-          {/* Sleek Device Status & 3-Method Comms Strip */}
+          {/* Flat Single-Tier Comms & Health Bar */}
           <button
             type="button"
             onClick={() => setIsDeviceStatusModalOpen(true)}
-            className="relative z-10 w-full mb-3 px-3 py-2 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/15 flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 active:scale-[0.99]"
+            className="relative z-10 w-full mb-3 px-3 py-2 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] border border-white/12 flex items-center justify-between gap-2 cursor-pointer transition-colors active:scale-[0.99]"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 ${
-                  isAbnormal
-                    ? 'bg-white text-[#091220] border border-white'
-                    : 'bg-[#0891B2]/25 text-white border border-[#0891B2]/60'
-                }`}
-              >
-                {isAbnormal ? (
-                  <ShieldAlert size={11} className="text-red-500" />
-                ) : (
-                  <ShieldCheck size={11} className="text-emerald-400" />
-                )}
-                <span>Status: {isAbnormal ? 'Abnormal' : 'Normal'}</span>
+              {isAbnormal ? (
+                <ShieldAlert size={13} className="text-red-400 shrink-0" />
+              ) : (
+                <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
+              )}
+              <span className="font-display text-[11px] font-bold text-white truncate">
+                System: {isAbnormal ? 'Attention' : 'Normal'}
               </span>
             </div>
 
@@ -461,7 +455,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               }
             }}
             aria-expanded={isDashboardExpanded}
-            className="relative z-10 w-full rounded-[24px] bg-white/[0.06] hover:bg-white/[0.08] border border-white/15 backdrop-blur-md pt-3.5 pb-3.5 px-3.5 cursor-pointer transition-all duration-300"
+            className="relative z-10 w-full rounded-[22px] bg-white/[0.05] hover:bg-white/[0.08] border border-white/12 pt-3 pb-3.5 px-3.5 cursor-pointer transition-colors"
           >
             {/* Top Telemetry Header Row */}
             <div className="flex items-center justify-between text-[10px] font-mono-tech text-white/80 mb-2">
@@ -599,7 +593,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </div>
             </div>
 
-            {/* 3 Glassmorphic Hero KPI Pills */}
+            {/* 3 Glassmorphic Hero KPI Pills (Remaining | Est. Days Left | Consumed) */}
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-2xl bg-white/[0.07] border border-white/10 py-2 px-1.5 min-w-0">
                 <p className="font-mono-tech text-[14px] font-bold text-white leading-tight truncate">
@@ -609,10 +603,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </div>
               <div className="rounded-2xl bg-white/[0.07] border border-white/10 py-2 px-1.5 min-w-0">
                 <p className="font-mono-tech text-[14px] font-bold text-white leading-tight truncate">
-                  {daysRunning} days
+                  {deviceState.daysEstimated !== null ? `~${deviceState.daysEstimated} days` : `${daysRunning} days`}
                 </p>
                 <p className="text-[10px] text-[#0891B2] font-semibold mt-0.5 truncate">
-                  {deviceState.daysEstimated !== null ? `~${deviceState.daysEstimated}d left` : 'Days Active'}
+                  {deviceState.daysEstimated !== null ? `${daysRunning}d active` : 'Days Active'}
                 </p>
               </div>
               <div className="rounded-2xl bg-white/[0.07] border border-white/10 py-2 px-1.5 min-w-0">
@@ -693,22 +687,18 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                           style={{ width: `${Math.min(100, Math.max(8, tile.percent))}%` }}
                         />
                       </div>
-                      <Battery
-                        size={11}
-                        className={`shrink-0 ${isLow ? 'text-red-600' : 'text-emerald-600'}`}
-                      />
+                      <span className="font-mono-tech text-[10px] font-bold text-[#091220] shrink-0">
+                        {tile.percent}%
+                      </span>
                     </div>
 
-                    <div className="relative w-14 h-12 my-1 flex items-center justify-center">
+                    <div className="relative w-12 h-12 my-1 rounded-2xl bg-[#08111E] border border-[#091220]/10 p-1.5 flex items-center justify-center shadow-xs">
                       <img
                         src={tile.img}
                         alt={tile.label}
-                        className="w-12 h-12 object-contain opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-200 select-none pointer-events-none"
+                        className="w-full h-full object-contain opacity-100 group-hover:scale-105 transition-transform duration-200 select-none pointer-events-none"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute font-mono-tech text-[13px] font-extrabold text-[#091220] bg-white/92 backdrop-blur-xs border border-[#091220]/12 px-2 py-0.5 rounded-lg shadow-xs">
-                        {tile.percent}%
-                      </span>
                     </div>
 
                     <div className="w-full text-center z-10 min-w-0">
@@ -753,7 +743,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onOpenDetail={() => onNavigate('usage')}
               openDetailLabel={() => 'Open Full Usage'}
               unitSuffix="g"
-              heightClass="h-32"
+              heightClass="h-28"
               activeSummaryTitle="Recent 7-Day Window"
             />
           </section>
@@ -815,6 +805,53 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   </button>
                 );
               })}
+            </div>
+          </section>
+
+          {/* 4. Architectural Telemetry & Refill Intelligence Brief */}
+          <section
+            aria-label="Telemetry and Refill Brief"
+            className="lx-card p-4 space-y-2.5 border border-[#0891B2]/20"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="lx-label">Safety &amp; Burn Summary</p>
+                <h2 className="font-display text-[14px] font-bold text-[#091220] truncate">
+                  {isLeakActive
+                    ? 'Active Gas Hazard Detected'
+                    : deviceState.daysEstimated !== null && deviceState.daysEstimated <= 5
+                      ? 'Refill Recommended Soon'
+                      : 'Steady Household Consumption'}
+                </h2>
+              </div>
+              <span className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 text-[#0891B2] shrink-0">
+                {deviceState.averageDailyConsumptionKg} kg/day
+              </span>
+            </div>
+
+            <p className="text-[11px] text-[#091220]/70 leading-relaxed">
+              Valve is{' '}
+              <strong className="text-[#091220]">{deviceState.valveState}</strong> with{' '}
+              <strong className="text-[#091220]">{deviceState.sensor.ppmReading ?? 12} ppm</strong>{' '}
+              air quality ({deviceState.sensor.airQuality}). At your current daily burn, empty date is predicted around{' '}
+              <strong className="text-[#0891B2]">{deviceState.estimatedEmptyDate || '~25 days'}</strong>.
+            </p>
+
+            <div className="grid grid-cols-2 gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('analytics')}
+                className="lx-btn-secondary min-h-[40px] px-3 text-[11px] font-bold text-[#091220] cursor-pointer"
+              >
+                Forecast &amp; Trends
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('cylinder-refill')}
+                className="lx-btn-primary min-h-[40px] px-3 text-[11px] font-bold cursor-pointer"
+              >
+                Refill Planner
+              </button>
             </div>
           </section>
         </div>
