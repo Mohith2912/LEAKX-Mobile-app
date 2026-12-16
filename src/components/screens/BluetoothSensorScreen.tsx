@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
-  ArrowDown,
   Battery,
   Bluetooth,
   CheckCircle2,
@@ -248,40 +247,43 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
 
           <div className="grid grid-cols-3 gap-2">
             {/* PPM Reading */}
-            <div className="lx-card-inset p-2.5 min-w-0">
-              <p className="lx-label mb-1 truncate">Gas PPM</p>
+            <div className="lx-card-inset p-3 flex flex-col justify-between min-h-[88px] min-w-0">
+              <p className="lx-label truncate">Gas PPM</p>
               <p className="font-mono-tech text-lg font-bold text-[#091220] truncate">
                 {sensor.ppmReading !== null ? `${sensor.ppmReading}` : '--'}
               </p>
-              <p className="font-mono-tech text-[11px] font-semibold text-[#091220]">PPM</p>
+              <p className="font-mono-tech text-[10px] font-semibold text-[#0891B2]">PPM Level</p>
             </div>
 
             {/* Air Quality */}
-            <div className="lx-card-inset p-2.5 min-w-0">
-              <div className="flex items-center gap-1 lx-label mb-1">
+            <div className="lx-card-inset p-3 flex flex-col justify-between min-h-[88px] min-w-0">
+              <div className="flex items-center gap-1 lx-label">
                 <Wind className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">Air</span>
               </div>
+              <p className="font-display text-base font-bold text-[#091220] truncate">
+                {sensor.airQuality}
+              </p>
               <span
-                className={`inline-block px-2 py-0.5 rounded-md font-display text-[11px] font-bold border ${getAirQualityBadge(
+                className={`inline-block self-start px-2 py-0.5 rounded-md font-mono-tech text-[9px] font-bold border ${getAirQualityBadge(
                   sensor.airQuality
                 )}`}
               >
-                {sensor.airQuality}
+                Ambient
               </span>
             </div>
 
             {/* Battery Percent */}
-            <div className="lx-card-inset p-2.5 min-w-0">
-              <div className="flex items-center gap-1 lx-label mb-1">
+            <div className="lx-card-inset p-3 flex flex-col justify-between min-h-[88px] min-w-0">
+              <div className="flex items-center gap-1 lx-label">
                 <Battery className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">Battery</span>
               </div>
               <p className="font-mono-tech text-lg font-bold text-[#091220]">{sensor.batteryPercent}%</p>
-              <div className="w-full h-1.5 bg-[#091220]/10 rounded-full overflow-hidden mt-1">
+              <div className="w-full h-1.5 bg-[#091220]/10 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full ${
-                    sensor.batteryPercent <= 20 ? 'bg-[#08111E]' : 'bg-[#0891B2]'
+                    sensor.batteryPercent <= 20 ? 'bg-red-500' : 'bg-[#0891B2]'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(0, sensor.batteryPercent))}%` }}
                 />
@@ -308,87 +310,72 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
             </span>
           </div>
 
-          <div className="space-y-2">
+          <div className="relative pl-5 border-l-2 border-[#0891B2]/30 space-y-3 ml-2">
             {/* Step 1: Bluetooth Gas Sensor */}
-            <div
-              className={`lx-card-inset p-3 flex items-center justify-between gap-2 ${
-                isLeak ? 'border-[#091220]/20' : ''
-              }`}
-            >
+            <div className="relative lx-card-inset p-3 flex items-center justify-between gap-2">
+              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${isLeak ? 'bg-red-600' : 'bg-[#0891B2]'}`}>
+                1
+              </span>
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <Radio className={`w-5 h-5 shrink-0 ${isLeak ? 'text-red-600' : 'text-emerald-600'}`} />
+                <Radio className={`w-4 h-4 shrink-0 ${isLeak ? 'text-red-600' : 'text-emerald-600'}`} />
                 <div className="min-w-0">
-                  <p className="font-display text-[13px] font-bold text-[#091220] truncate">1. Bluetooth Gas Sensor</p>
-                  <p className="text-[12px] font-medium text-[#091220]">
+                  <p className="font-display text-[12px] font-bold text-[#091220] truncate">Bluetooth Gas Sensor</p>
+                  <p className="text-[11px] font-medium text-[#091220]/70 truncate">
                     {isLeak
-                      ? `Leak detected (${sensor.severity} severity • ${sensor.ppmReading ?? '--'} PPM)`
+                      ? `Leak detected (${sensor.severity} • ${sensor.ppmReading ?? '--'} PPM)`
                       : 'Monitoring ambient LPG concentration'}
                   </p>
                 </div>
               </div>
-              <span className="font-mono-tech text-[11px] font-bold text-[#091220] shrink-0 text-right">{sensor.sensorState}</span>
-            </div>
-
-            <div className="flex justify-center">
-              <ArrowDown className={`w-4 h-4 ${isLeak ? 'text-red-500' : 'text-[#091220]/50'}`} />
+              <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">{sensor.sensorState}</span>
             </div>
 
             {/* Step 2: Cut-Off Signal */}
-            <div
-              className={`lx-card-inset p-3 flex items-center justify-between gap-2 ${
-                sensor.lastSignalToRegulator || regulator.cutoffCommanded
-                  ? 'border-[#091220]/20'
-                  : ''
-              }`}
-            >
+            <div className="relative lx-card-inset p-3 flex items-center justify-between gap-2">
+              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${regulator.cutoffCommanded ? 'bg-[#08111E]' : 'bg-[#0891B2]'}`}>
+                2
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-[13px] font-bold text-[#091220] truncate">
-                  2. Sensor-to-Regulator Cut-Off Signal
+                <p className="font-display text-[12px] font-bold text-[#091220] truncate">
+                  Sensor-to-Regulator Signal
                 </p>
-                <p className="text-[12px] font-medium text-[#091220]">
+                <p className="text-[11px] font-medium text-[#091220]/70 truncate">
                   {sensor.lastSignalToRegulator
-                    ? `Last signal: ${sensor.lastSignalToRegulator.severity} at ${new Date(
+                    ? `Dispatched (${sensor.lastSignalToRegulator.severity}) at ${new Date(
                         sensor.lastSignalToRegulator.timestamp
-                      ).toLocaleTimeString()}`
+                      ).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
                     : regulator.cutoffCommanded
                     ? 'Automatic cut-off signal dispatched'
-                    : 'Standby — auto-triggers on leak detection'}
+                    : 'Standby — auto-triggers on leak'}
                 </p>
               </div>
-              <span className="font-mono-tech text-[11px] font-bold text-[#091220] shrink-0">
+              <span className="font-mono-tech text-[10px] font-bold text-[#091220] shrink-0">
                 {regulator.cutoffCommanded ? 'Commanded' : 'Ready'}
               </span>
             </div>
 
-            <div className="flex justify-center">
-              <ArrowDown
-                className={`w-4 h-4 ${cutoffConfirmed ? 'text-emerald-600' : 'text-[#091220]/50'}`}
-              />
-            </div>
-
             {/* Step 3: Smart Regulator Valve */}
-            <div
-              className={`lx-card-inset p-3 flex items-center justify-between gap-2 ${
-                regulator.valveState === 'Closed' ? 'border-[#0891B2]/35' : ''
-              }`}
-            >
+            <div className="relative lx-card-inset p-3 flex items-center justify-between gap-2">
+              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${cutoffConfirmed ? 'bg-emerald-600' : 'bg-[#0891B2]'}`}>
+                3
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-[13px] font-bold text-[#091220] truncate">3. Smart Regulator Valve</p>
-                <p className="text-[12px] font-medium text-[#091220]">
+                <p className="font-display text-[12px] font-bold text-[#091220] truncate">Smart Regulator Valve</p>
+                <p className="text-[11px] font-medium text-[#091220]/70 truncate">
                   Valve: {regulator.valveState} • Supply: {regulator.gasSupplyState}
                 </p>
               </div>
               <span
-                className={`px-2.5 py-1 rounded-full font-display text-[10px] font-bold shrink-0 whitespace-nowrap ${
+                className={`px-2 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 whitespace-nowrap ${
                   cutoffConfirmed
-                    ? 'bg-[#0891B2]/20 text-[#0891B2]'
-                    : 'bg-white/80 text-[#091220]'
+                    ? 'bg-[#0891B2]/15 text-[#0891B2]'
+                    : 'bg-white text-[#091220]'
                 }`}
               >
                 {cutoffConfirmed
-                  ? 'Gas supply isolated'
+                  ? 'Isolated'
                   : regulator.cutoffCommanded
-                    ? 'Cut-off confirmation unavailable'
+                    ? 'Pending'
                     : regulator.valveState}
               </span>
             </div>
@@ -400,26 +387,25 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
           <h2 className="lx-section-title mb-1">
             Hardware Leak Test &amp; Interlock Verification
           </h2>
-          <p className="text-[12px] font-medium text-[#091220] mb-3">
-            Simulate a sensor leak event to verify the automatic sensor-to-regulator shut-off
-            interlock.
+          <p className="text-[12px] font-medium text-[#091220]/70 mb-3">
+            Simulate a sensor leak event to verify automatic sensor-to-regulator shut-off.
           </p>
 
           <div className="mb-3">
             <label className="lx-label block mb-1.5">
               Test Severity
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="lx-card-inset p-1 grid grid-cols-3 gap-1">
               {(['Low', 'Medium', 'High'] as const).map((sev) => (
                 <button
                   key={sev}
                   type="button"
                   disabled={isTesting}
                   onClick={() => setTestSeverity(sev)}
-                  className={`min-h-[44px] text-xs cursor-pointer transition ${
+                  className={`min-h-[38px] rounded-xl font-display font-bold text-xs cursor-pointer transition-all ${
                     testSeverity === sev
-                      ? 'lx-btn-primary'
-                      : 'lx-btn-secondary'
+                      ? 'bg-[#08111E] text-white shadow-xs'
+                      : 'text-[#091220]/70 hover:text-[#091220]'
                   }`}
                 >
                   {sev}
@@ -433,7 +419,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
               type="button"
               disabled={isTesting}
               onClick={() => handleLeakTest(true)}
-              className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#08111E] text-white font-display text-xs font-bold hover:bg-[#08111E] active:scale-[0.98] transition disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#08111E] hover:bg-[#102036] text-white font-display text-xs font-bold active:scale-[0.98] transition disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>{isTesting ? 'Running Test...' : 'Trigger Hardware Leak Test'}</span>
