@@ -284,7 +284,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
         }
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-10">
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-24">
         {/* Toast Notification */}
         {toastMsg && (
           <div className="mx-4 mt-3 px-4 py-3 rounded-2xl bg-[#08111E] text-white text-[12px] font-medium flex items-center gap-2 shadow-lg">
@@ -390,8 +390,8 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                 <p className="font-mono-tech text-lg font-bold text-[#091220]">
                   {prediction.remainingKg.toFixed(2)} kg
                 </p>
-                <p className="font-mono-tech text-[11px] font-semibold text-[#091220] mt-0.5">
-                  {Math.round(prediction.remainingPercent)}% remaining
+                <p className="font-mono-tech text-[10px] font-semibold text-[#0891B2] mt-0.5 truncate">
+                  {Math.round(prediction.remainingPercent)}% • Tare load verified
                 </p>
               </div>
 

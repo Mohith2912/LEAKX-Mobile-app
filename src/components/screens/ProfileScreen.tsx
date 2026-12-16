@@ -96,8 +96,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     },
   ]);
 
-  // Auto Booking state
-  const [autoBookingEnabled, setAutoBookingEnabled] = useState(true);
+  // Auto Booking state (defaults OFF per safety & user-authorization policy)
+  const [autoBookingEnabled, setAutoBookingEnabled] = useState(false);
   const [preferredSupplier, setPreferredSupplier] = useState('Indane');
   const [triggerLevel] = useState('Below 20%');
   const [advanceNotice] = useState('3 days');
@@ -309,19 +309,37 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
         }
       >
-        <div className="flex items-center gap-3.5 bg-white/10 border border-white/15 rounded-2xl p-3">
-          <div className="w-12 h-12 flex items-center justify-center shrink-0 opacity-85">
-            <LeakXLogo size="sm" showText={false} className="!w-10 !h-10" />
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-3.5 bg-white/10 border border-white/15 rounded-2xl p-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#0891B2] text-white font-display font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">
+              {(userInfo.fullName.trim()[0] || 'A').toUpperCase()}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-base font-bold text-white tracking-tight truncate">
+                {userInfo.fullName}
+              </h2>
+              <p className="text-[11px] text-[#0891B2] truncate">{userInfo.email}</p>
+              <div className="mt-1.5 inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] text-white font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                <span>{userInfo.devicesConnected} devices connected</span>
+              </div>
+            </div>
           </div>
 
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-base font-bold text-white tracking-tight truncate">
-              {userInfo.fullName}
-            </h2>
-            <p className="text-[11px] text-[#0891B2] truncate">{userInfo.email}</p>
-            <div className="mt-1.5 inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] text-white font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
-              <span>{userInfo.devicesConnected} devices connected</span>
+          {/* Figma 03a Profile Quick Annual Snapshot */}
+          <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
+              <p className="font-mono-tech text-xs font-bold text-white truncate">134.8 kg</p>
+              <p className="text-[9px] font-semibold text-[#0891B2] truncate">Annual Used</p>
+            </div>
+            <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
+              <p className="font-mono-tech text-xs font-bold text-white truncate">12 mo</p>
+              <p className="text-[9px] font-semibold text-[#0891B2] truncate">Logged</p>
+            </div>
+            <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
+              <p className="font-mono-tech text-xs font-bold text-[#0891B2] truncate">₹8,574</p>
+              <p className="text-[9px] font-medium text-white/75 truncate">Est. Spend</p>
             </div>
           </div>
         </div>

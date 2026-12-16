@@ -17,13 +17,14 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { sampleNotifications } from '../../data/mockData';
-import { NotificationItem, NotificationCategoryType } from '../../types';
+import { NotificationItem, NotificationCategoryType, Screen } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
 
 interface NotificationsScreenProps {
   onBack: () => void;
   onEmergencyClick: () => void;
+  onNavigate?: (screen: Screen) => void;
 }
 
 const CATEGORY_TABS: Array<{
@@ -42,6 +43,7 @@ const CATEGORY_TABS: Array<{
 export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   onBack,
   onEmergencyClick,
+  onNavigate,
 }) => {
   const [notifications, setNotifications] = useState<NotificationItem[]>(sampleNotifications);
   const [selectedCategory, setSelectedCategory] = useState<NotificationCategoryType>('all');
@@ -90,9 +92,13 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
     if (item.actionType === 'leak_alert') {
       onEmergencyClick();
     } else if (item.actionType === 'refill') {
-      triggerFeedback(`Refill action ready for ${item.title}`);
-    } else if (item.actionType === 'battery') {
-      triggerFeedback('Check device battery status in Dashboard');
+      onNavigate?.('cylinder-refill');
+    } else if (item.actionType === 'battery' || item.actionType === 'connectivity') {
+      onNavigate?.('remote-control');
+    } else if (item.actionType === 'night_mode') {
+      onNavigate?.('night-mode');
+    } else if (item.actionType === 'usage') {
+      onNavigate?.('usage');
     } else {
       triggerFeedback(`Updated ${item.title}`);
     }

@@ -108,7 +108,21 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   // 4. Installation & Situation-Based Guidance state
   const [guideTab, setGuideTab] = useState<'pdf' | 'video' | 'situations'>('pdf');
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [videoProgress] = useState(15); // percent
+  const [videoProgress, setVideoProgress] = useState(15); // percent
+
+  useEffect(() => {
+    if (!videoPlaying) return;
+    const id = window.setInterval(() => {
+      setVideoProgress((p) => {
+        if (p >= 100) {
+          setVideoPlaying(false);
+          return 100;
+        }
+        return Math.min(100, p + 5);
+      });
+    }, 400);
+    return () => clearInterval(id);
+  }, [videoPlaying]);
 
   // 5. FAQs Expand state
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -952,7 +966,12 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
 
                     <button
                       type="button"
-                      onClick={() => setVideoPlaying(!videoPlaying)}
+                      onClick={() => {
+                        if (!videoPlaying && videoProgress >= 100) {
+                          setVideoProgress(0);
+                        }
+                        setVideoPlaying(!videoPlaying);
+                      }}
                       aria-label={videoPlaying ? 'Pause video' : 'Play video'}
                       className="w-12 h-12 rounded-full bg-[#0891B2] text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-10 cursor-pointer shadow-md"
                     >
@@ -979,12 +998,29 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={() => {
-                  window.open('https://www.orimi.com/pdf-test.pdf', '_blank');
-                  showToast('Opened Installation Manual PDF');
+                  const guideText = [
+                    'LEAKX SMART LPG SAFETY ECOSYSTEM — INSTALLATION & SITUATION GUIDE',
+                    '=================================================================',
+                    '1. Smart Cylinder Stand: Place flat beneath cylinder and note tare weight.',
+                    '2. Smart Gas Regulator: Lock regulator nozzle onto valve and verify 5-digit pairing code.',
+                    '3. Bluetooth Gas Sensor: Mount within 1.5m of stove burner, pair via BLE.',
+                    '4. Comms Channels: Internet (primary), Bluetooth (local), SIM/GSM (backup alerts).',
+                    '5. Safety Check: Never auto-restore gas after Night Mode without kitchen inspection.',
+                  ].join('\n');
+                  const blob = new Blob([guideText], { type: 'text/plain;charset=utf-8' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = 'LEAKX_Installation_Guide.txt';
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(url);
+                  showToast('Downloaded LEAKX Installation Guide');
                 }}
                 className="lx-btn-primary w-full min-h-[44px] py-3 text-xs cursor-pointer text-center"
               >
-                Download Full Manual PDF
+                Download Full Setup Guide
               </button>
             </div>
           </div>

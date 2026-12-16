@@ -45,7 +45,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [smsEnabled, setSmsEnabled] = useState(true);
-  const [darkModeEnabled, setDarkModeEnabled] = useState(true);
   const [language, setLanguage] = useState<UserProfile['language']>('English');
   const [units] = useState('Kg / ₹ INR');
   const [lowBatteryThreshold, setLowBatteryThreshold] = useState<number>(20);
@@ -372,29 +371,23 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               </label>
             </div>
 
-            {/* Dark Mode Toggle */}
+            {/* Visual Theme Info */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Moon size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h5 className="font-display text-xs font-bold text-[#091220] truncate">
-                    Dark Mode
+                    App Appearance
                   </h5>
-                  <p className="text-[11px] text-[#091220] truncate">App appearance</p>
+                  <p className="text-[11px] text-[#091220]/70 truncate">Obsidian Header + Light Bento</p>
                 </div>
               </div>
 
-              <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                <input
-                  type="checkbox"
-                  checked={darkModeEnabled}
-                  onChange={(e) => setDarkModeEnabled(e.target.checked)}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
-              </label>
+              <span className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 text-[#0891B2] shrink-0">
+                Active
+              </span>
             </div>
 
             {/* Language */}
@@ -467,7 +460,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <div>
           <h4 className="lx-label mb-2 px-1">Support</h4>
           <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
-            <div className="p-4 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => showToast('LEAKX v2.5.0 • Connected Safety Platform')}
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
+            >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                   <Info size={16} />
@@ -476,13 +473,15 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     About LEAKX
                   </h5>
-                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
-                    Version 2.4.1
+                  <p className="font-mono-tech text-[11px] text-[#091220]/70 truncate">
+                    Version 2.5.0
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#091220] shrink-0" />
-            </div>
+              <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0891B2]/10 text-[#0891B2] shrink-0">
+                Latest
+              </span>
+            </button>
 
             <button
               type="button"
@@ -497,13 +496,17 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Help &amp; Support
                   </h5>
-                  <p className="text-[11px] text-[#091220] truncate">FAQ &amp; Contact</p>
+                  <p className="text-[11px] text-[#091220]/70 truncate">FAQ &amp; Contact</p>
                 </div>
               </div>
               <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
-            <div className="p-4 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => showToast('Privacy Policy: Zero third-party telemetry sharing')}
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
+            >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-9 h-9 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                   <Shield size={16} />
@@ -512,11 +515,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   <h5 className="font-display text-xs font-bold text-[#091220] truncate">
                     Privacy Policy
                   </h5>
-                  <p className="text-[11px] text-[#091220] truncate">Data usage</p>
+                  <p className="text-[11px] text-[#091220]/70 truncate">Local &amp; encrypted safety logs</p>
                 </div>
               </div>
               <ChevronRight size={16} className="text-[#091220] shrink-0" />
-            </div>
+            </button>
           </div>
         </div>
 

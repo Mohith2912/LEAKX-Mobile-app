@@ -207,7 +207,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
 
         {data && activeTab === 'overview' && (
           <>
-            {/* Top KPI Cards */}
+            {/* Top 2×2 Fleet KPI Bento Grid */}
             <div className="grid grid-cols-2 gap-3">
               <div className="lx-card p-3.5 min-w-0">
                 <div className="flex items-center justify-between gap-1">
@@ -218,29 +218,55 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                   <span className="font-mono-tech text-xl font-bold text-[#091220]">
                     {data.telemetry.gasRemainingPercent}%
                   </span>
-                  <span className="font-mono-tech text-xs text-[#091220] font-semibold">
+                  <span className="font-mono-tech text-xs text-[#091220]/70 font-semibold">
                     ({data.telemetry.gasRemainingKg.toFixed(1)} kg)
                   </span>
                 </div>
-                <p className="text-[11px] text-[#091220] mt-1 truncate">
+                <p className="text-[11px] text-[#0891B2] font-semibold mt-1 truncate">
                   Valve: <strong className="text-[#091220]">{data.telemetry.valveState}</strong>
                 </p>
               </div>
 
               <div className="lx-card p-3.5 min-w-0">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="lx-label truncate">Fleet Health</span>
+                  <span className="lx-label truncate">Fleet Units</span>
                   <Users size={15} className="text-indigo-600 shrink-0" />
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
                   <span className="font-mono-tech text-xl font-bold text-[#091220]">
                     {data.devices.length}
                   </span>
-                  <span className="text-xs text-[#091220] font-semibold">Devices</span>
+                  <span className="text-xs text-[#091220]/70 font-semibold">Devices</span>
                 </div>
-                <p className="text-[11px] text-[#091220] mt-1 truncate">
+                <p className="text-[11px] text-[#091220]/70 mt-1 truncate">
                   <span className="font-mono-tech font-bold text-[#091220]">{data.users.length}</span>{' '}
                   registered {data.users.length === 1 ? 'user' : 'users'}
+                </p>
+              </div>
+
+              <div className="lx-card p-3.5 min-w-0">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="lx-label truncate">Safety Events</span>
+                  <AlertTriangle size={15} className="text-red-500 shrink-0" />
+                </div>
+                <p className="font-mono-tech text-xl font-bold text-[#091220] mt-1.5">
+                  {data.leaks.length}
+                </p>
+                <p className="text-[11px] text-[#0891B2] font-semibold mt-1 truncate">
+                  {data.leaks.filter((l) => !l.isResolved).length} open
+                </p>
+              </div>
+
+              <div className="lx-card p-3.5 min-w-0">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="lx-label truncate">Tickets &amp; Refills</span>
+                  <MessageSquare size={15} className="text-[#0891B2] shrink-0" />
+                </div>
+                <p className="font-mono-tech text-xl font-bold text-[#091220] mt-1.5">
+                  {data.supportTickets.length}
+                </p>
+                <p className="text-[11px] text-[#091220]/70 mt-1 truncate">
+                  {data.bookings.length} booking requests
                 </p>
               </div>
             </div>

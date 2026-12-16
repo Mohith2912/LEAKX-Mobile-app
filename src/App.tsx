@@ -509,6 +509,7 @@ export default function App() {
                 handleNavigate('dashboard');
               }}
               onEmergencyClick={() => handleNavigate('emergency')}
+              onNavigate={handleNavigate}
             />
           )}
 
