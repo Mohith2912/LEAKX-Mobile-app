@@ -152,7 +152,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
         <div className="flex gap-2.5">
           {/* Y-Axis Scale */}
           <div
-            className={`flex flex-col justify-between text-[10px] text-[#091220]/60 pb-6 shrink-0 tabular-nums ${heightClass}`}
+            className={`flex flex-col justify-between text-[10px] text-[#091220]/68 pb-6 shrink-0 tabular-nums ${heightClass}`}
           >
             <span>{maxVal}{unitSuffix}</span>
             <span>{midVal}{unitSuffix}</span>
@@ -198,6 +198,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                       type="button"
                       onMouseEnter={() => setHoveredId(pt.id)}
                       onFocus={() => setHoveredId(pt.id)}
+                      onBlur={() => setHoveredId(null)}
                       onClick={() => handleBarClick(pt.id)}
                       aria-label={`${pt.label}: ${pt.unitLabel}`}
                       className="flex-1 min-w-0 h-full flex flex-col items-center justify-end cursor-pointer group focus:outline-none px-[1.5px]"
