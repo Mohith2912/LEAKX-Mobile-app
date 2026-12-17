@@ -915,43 +915,44 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               </div>
             </div>
 
-            {/* Horizontal Architectural Bento Hardware Hub Cards */}
+            {/* Full-Bleed Silver Showcase Hardware Hub Cards (Zero Dark Square Boxes) */}
             <div className="space-y-3">
               {/* CARD 1: Smart Regulator */}
               <button
                 type="button"
                 onClick={() => setActiveModal('regulator')}
-                className="lx-card w-full p-3.5 flex items-center gap-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
               >
-                <div className="w-16 h-16 rounded-2xl bg-[#08111E] p-1.5 flex items-center justify-center shrink-0">
-                  <img
-                    src={smartRegulatorImg}
-                    alt="Smart Regulator"
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
+                <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Smart Regulator
                     </h3>
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
-                      {deviceState.regulator?.batteryPercent ?? deviceState.batteryPercent}%
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-white/90 px-2 py-0.5 rounded-full">
+                        {deviceState.regulator?.batteryPercent ?? deviceState.batteryPercent}%
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center">
+                        <ChevronRight size={15} />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-center py-1">
+                    <img
+                      src={smartRegulatorImg}
+                      alt="Smart Regulator"
+                      className="h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="bg-white/90 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
+                    <span className="text-[11px] text-[#091220]/75 truncate">
+                      Solenoid valve, child lock &amp; safety interlock
+                    </span>
+                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
+                      {deviceState.valveState}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#091220]/70 truncate mt-0.5">
-                    Valve control, child lock &amp; safety interlock
-                  </p>
-                  <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${deviceState.isValveOpen ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase truncate">
-                      Valve {deviceState.valveState} • {deviceState.connections?.internet || 'Connected'}
-                    </span>
-                  </div>
-                </div>
-                <div className="w-9 h-9 rounded-full bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
-                  <ChevronRight size={17} />
                 </div>
               </button>
 
@@ -959,37 +960,38 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveModal('cylinder-stand')}
-                className="lx-card w-full p-3.5 flex items-center gap-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
               >
-                <div className="w-16 h-16 rounded-2xl bg-[#08111E] p-1.5 flex items-center justify-center shrink-0">
-                  <img
-                    src={cylinderStandImg}
-                    alt="Cylinder Stand"
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
+                <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Cylinder Stand
                     </h3>
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
-                      {deviceState.gasRemainingKg} kg
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-white/90 px-2 py-0.5 rounded-full">
+                        {deviceState.gasRemainingKg} kg
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center">
+                        <ChevronRight size={15} />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-center py-1">
+                    <img
+                      src={cylinderStandImg}
+                      alt="Cylinder Stand"
+                      className="h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="bg-white/90 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
+                    <span className="text-[11px] text-[#091220]/75 truncate">
+                      Load-cell weight &amp; XYZ motor positioner
+                    </span>
+                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
+                      {deviceState.cylinderStand?.batteryPercent ?? 91}%
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#091220]/70 truncate mt-0.5">
-                    Load-cell weight &amp; XYZ motor positioner
-                  </p>
-                  <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] animate-pulse" />
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase truncate">
-                      {deviceState.cylinderStand?.connectionState || 'Connected'} • {deviceState.cylinderStand?.batteryPercent ?? 91}%
-                    </span>
-                  </div>
-                </div>
-                <div className="w-9 h-9 rounded-full bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
-                  <ChevronRight size={17} />
                 </div>
               </button>
 
@@ -997,37 +999,38 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveModal('sensor')}
-                className="lx-card w-full p-3.5 flex items-center gap-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
               >
-                <div className="w-16 h-16 rounded-2xl bg-[#08111E] p-1.5 flex items-center justify-center shrink-0">
-                  <img
-                    src={bluetoothSensorImg}
-                    alt="Bluetooth Sensor"
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
+                <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Bluetooth Sensor
                     </h3>
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
-                      {deviceState.sensor?.ppmReading ?? 12} ppm
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-white/90 px-2 py-0.5 rounded-full">
+                        {deviceState.sensor?.ppmReading ?? 12} ppm
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center">
+                        <ChevronRight size={15} />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-center py-1">
+                    <img
+                      src={bluetoothSensorImg}
+                      alt="Bluetooth Sensor"
+                      className="h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="bg-white/90 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
+                    <span className="text-[11px] text-[#091220]/75 truncate">
+                      BLE leak detection &amp; auto regulator cut-off
+                    </span>
+                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
+                      {deviceState.sensor?.airQuality || 'Good'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#091220]/70 truncate mt-0.5">
-                    BLE gas leak detection &amp; auto shut-off
-                  </p>
-                  <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] animate-pulse" />
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase truncate">
-                      {deviceState.sensor?.bluetoothStatus || 'Connected'} • {deviceState.sensor?.airQuality || 'Good'}
-                    </span>
-                  </div>
-                </div>
-                <div className="w-9 h-9 rounded-full bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
-                  <ChevronRight size={17} />
                 </div>
               </button>
             </div>
