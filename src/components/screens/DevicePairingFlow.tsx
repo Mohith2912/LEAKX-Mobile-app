@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Bluetooth,
-  Wifi,
-  Signal,
   CheckCircle2,
   AlertCircle,
   ArrowRight,
@@ -13,6 +10,11 @@ import {
   ShieldCheck,
   KeyRound,
 } from 'lucide-react';
+import {
+  SculptedWifiEmblem,
+  SculptedBluetoothEmblem,
+  SculptedSignalEmblem,
+} from '../common/BrandIcons';
 import { HardwareDevice } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
@@ -202,7 +204,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           <p className="lx-label">Supported Communication Channels</p>
           <div className="grid grid-cols-3 gap-2">
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Wifi size={16} className="text-emerald-600 mb-1 shrink-0" />
+              <SculptedWifiEmblem className="w-7 h-7 mb-1 shrink-0" />
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 Internet
               </span>
@@ -211,7 +213,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               </span>
             </div>
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Bluetooth size={16} className="text-sky-600 mb-1 shrink-0" />
+              <SculptedBluetoothEmblem className="w-7 h-7 mb-1 shrink-0" />
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 Bluetooth
               </span>
@@ -220,7 +222,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
               </span>
             </div>
             <div className="lx-card-inset p-2.5 flex flex-col items-center text-center min-w-0">
-              <Signal size={16} className="text-amber-600 mb-1 shrink-0" />
+              <SculptedSignalEmblem className="w-7 h-7 mb-1 shrink-0" />
               <span className="font-display text-[11px] font-bold text-[#091220] truncate max-w-full">
                 SIM / GSM
               </span>
@@ -254,48 +256,45 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
             </div>
           ) : (
             devices.map((dev) => (
-              <div key={dev.id} className="lx-card p-4 space-y-3">
-                <div className="flex items-start gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#08111E] border border-white/10 p-1.5 flex items-center justify-center shrink-0">
+              <div key={dev.id} className="lx-card p-3.5 space-y-3 overflow-hidden">
+                {/* Light Silver Full-Stage Product Banner (zero black box) */}
+                <div className="relative rounded-2xl bg-gradient-to-br from-white via-[#F5F9FD] to-[#E6EFF8] border border-white p-3 flex flex-col justify-between min-h-[124px] overflow-hidden">
+                  <div className="flex items-center justify-between gap-2 relative z-10">
+                    <h2 className="font-display text-[14px] font-bold text-[#091220] truncate bg-white/85 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
+                      {dev.name}
+                    </h2>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                        dev.isPaired && dev.connectionState === 'Connected'
+                          ? 'bg-[#0891B2] text-white'
+                          : dev.isPaired
+                            ? 'bg-white text-[#091220]'
+                            : 'bg-white/85 text-[#091220]/70'
+                      }`}
+                    >
+                      {dev.isPaired ? dev.connectionState : 'Unpaired'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-center py-2">
                     <img
                       src={DEVICE_THUMBNAIL[dev.type]}
                       alt={dev.name}
-                      className="w-full h-full object-contain"
+                      className="h-20 w-auto object-contain drop-shadow-sm"
                     />
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-display text-[14px] font-bold text-[#091220] truncate">
-                        {dev.name}
-                      </h2>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
-                          dev.isPaired && dev.connectionState === 'Connected'
-                            ? 'bg-[#0891B2]/12 text-[#0891B2]'
-                            : dev.isPaired
-                              ? 'bg-[#08111E]/10 text-[#091220]'
-                              : 'bg-[#E6ECF4] text-[#091220]/70'
-                        }`}
-                      >
-                        {dev.isPaired ? dev.connectionState : 'Unpaired'}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#091220]/75 mt-1 break-words">
+
+                  <div className="flex items-center justify-between gap-2 text-[10px] bg-white/88 backdrop-blur-xs rounded-xl px-2.5 py-1.5 border border-[#091220]/8 relative z-10">
+                    <span className="text-[#091220]/75 truncate">
                       Code:{' '}
-                      <span className="font-mono-tech font-bold text-[#091220]">
+                      <strong className="font-mono-tech text-[#091220]">
                         {dev.isPaired ? dev.pairingCode : 'Not set'}
-                      </span>{' '}
-                      • {dev.locationLabel} •{' '}
-                      <span className="font-mono-tech">{dev.firmwareVersion}</span>
-                    </p>
-                    <p className="font-mono-tech text-[10px] text-[#091220]/68 mt-0.5">
-                      Last seen:{' '}
-                      {new Date(dev.lastSeenAt).toLocaleTimeString('en-IN', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}{' '}
-                      • Battery {dev.batteryPercent ?? '--'}%
-                    </p>
+                      </strong>{' '}
+                      • <span className="font-mono-tech">{dev.firmwareVersion}</span>
+                    </span>
+                    <span className="font-mono-tech font-bold text-[#0891B2] shrink-0">
+                      Batt {dev.batteryPercent ?? '--'}%
+                    </span>
                   </div>
                 </div>
 
