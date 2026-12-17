@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import leakxLogoImg from '../../assets/images/regenerated_image_1790693522307.png';
 import leakxMarkImg from '../../assets/images/leakx-mark-transparent.png';
+import leakxWordmarkImg from '../../assets/images/leakx-wordmark-dark.png';
 
 interface LeakXLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -15,17 +16,32 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
   size = 'md',
   showText = true,
   className = '',
+  onDarkBackground = false,
   src,
   alt = 'LEAKX Logo',
 }) => {
   const defaultAsset = showText ? leakxLogoImg : leakxMarkImg;
   const [fallbackSrc, setFallbackSrc] = useState<string | null>(null);
 
+  const markSizes = {
+    sm: 'w-8 h-8',
+    md: 'w-16 h-16',
+    lg: 'w-24 h-24',
+    xl: 'w-28 h-28',
+  };
+
+  const wordmarkWidths = {
+    sm: 'w-11',
+    md: 'w-20',
+    lg: 'w-28',
+    xl: 'w-32',
+  };
+
   const sizeClasses = {
-    sm: showText ? 'w-12 h-12' : 'w-7 h-7',
+    sm: showText ? 'w-12 h-12' : 'w-8 h-8',
     md: showText ? 'w-24 h-24' : 'w-16 h-16',
-    lg: showText ? 'w-40 h-40' : 'w-28 h-28',
-    xl: showText ? 'w-56 h-56' : 'w-32 h-32',
+    lg: showText ? 'w-36 h-36' : 'w-24 h-24',
+    xl: showText ? 'w-48 h-48' : 'w-32 h-32',
   };
 
   const handleImageError = () => {
@@ -35,13 +51,35 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
     }
   };
 
+  // Transparent stacked mark + pure-white LEAKX wordmark for dark Obsidian headers & hero screens
+  if (showText && onDarkBackground && !src) {
+    return (
+      <div className={`inline-flex flex-col items-center justify-center gap-1 select-none ${className}`}>
+        <img
+          src={leakxMarkImg}
+          alt={alt}
+          onError={handleImageError}
+          className={`${markSizes[size]} object-contain brightness-110`}
+        />
+        <img
+          src={leakxWordmarkImg}
+          alt="LEAKX"
+          className={`${wordmarkWidths[size]} h-auto object-contain`}
+          style={{ filter: 'brightness(0) invert(1)' }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={`inline-flex flex-col items-center justify-center select-none ${className}`}>
       <img
         src={fallbackSrc || src || defaultAsset}
         alt={alt}
         onError={handleImageError}
-        className={`${sizeClasses[size]} object-contain transition-all duration-300`}
+        className={`${sizeClasses[size]} object-contain transition-all duration-300 ${
+          onDarkBackground ? 'brightness-115' : ''
+        }`}
       />
     </div>
   );
