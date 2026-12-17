@@ -692,7 +692,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       </span>
                     </div>
 
-                    <div className="relative w-12 h-12 my-1 rounded-2xl bg-[#08111E] border border-[#091220]/10 p-1.5 flex items-center justify-center shadow-xs">
+                    <div className="relative w-16 h-14 my-1 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white/95 p-1.5 flex items-center justify-center shadow-2xs">
                       <img
                         src={tile.img}
                         alt={tile.label}
