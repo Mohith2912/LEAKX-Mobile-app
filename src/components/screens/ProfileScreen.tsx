@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { LeakXLogo } from '../common/LeakXLogo';
 import {
   Edit2,
   User,
@@ -311,7 +310,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       >
         <div className="space-y-2.5">
           <div className="flex items-center gap-3.5 bg-white/10 border border-white/15 rounded-2xl p-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#0891B2] text-white font-display font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0891B2] to-[#0E7490] text-white font-display font-bold text-lg flex items-center justify-center shrink-0 shadow-sm border border-white/25">
               {(userInfo.fullName.trim()[0] || 'A').toUpperCase()}
             </div>
 
@@ -1023,7 +1022,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showLogoutConfirm && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card rounded-[28px] p-6 w-full max-w-sm shadow-2xl animate-fade-in text-center">
-            <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-red-600 border border-[#091220]/10 shadow-sm flex items-center justify-center mx-auto mb-3">
               <LogOut size={24} />
             </div>
             <h3 className="font-display text-base font-bold text-[#091220]">Logout from LEAKX?</h3>

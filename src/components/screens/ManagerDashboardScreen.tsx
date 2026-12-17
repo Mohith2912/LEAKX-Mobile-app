@@ -14,7 +14,6 @@ import {
   CheckCircle2,
   XCircle,
   Clock,
-  Lock,
 } from 'lucide-react';
 import { leakxApi } from '../../utils/leakxApi';
 import {
@@ -26,6 +25,7 @@ import {
   UserProfile,
 } from '../../types';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { SculptedShieldEmblem } from '../common/BrandIcons';
 
 interface ManagerDashboardScreenProps {
   onBack: () => void;
@@ -99,8 +99,8 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
 
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
           <div className="lx-card p-6 max-w-xs w-full flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center mb-4">
-              <Lock size={28} />
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center mb-4">
+              <SculptedShieldEmblem className="w-11 h-11" />
             </div>
             <h2 className="font-display text-lg font-bold text-[#091220]">Access Denied</h2>
             <p className="text-[12px] text-[#091220] mt-1.5 leading-relaxed">

@@ -201,7 +201,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           className="lx-card w-full p-4 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.99] transition-transform"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] to-[#0F2137] text-[#0891B2] font-display font-bold text-sm flex items-center justify-center shadow-xs shrink-0 border border-[#0891B2]/35">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-[#0891B2] font-display font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0 border border-[#0891B2]/30">
               {initials}
             </div>
             <div className="min-w-0 flex-1">

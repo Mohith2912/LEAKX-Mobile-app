@@ -16,6 +16,7 @@ import {
 import { generateSingleReportPDF, generateComprehensiveReportPDF } from '../../utils/pdfGenerator';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { SculptedSignalEmblem } from '../common/BrandIcons';
 
 interface ReportsScreenProps {
   onBack?: () => void;
@@ -660,8 +661,12 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               >
                 {/* Left Side: Doc Icon and Title Section */}
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200/75 shrink-0 group-hover:scale-105 transition-transform">
-                    <FileText size={20} className="stroke-[2]" />
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-[#0891B2] flex items-center justify-center border border-[#091220]/10 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                    {isDecember || isJuly ? (
+                      <SculptedSignalEmblem className="w-7 h-7" />
+                    ) : (
+                      <FileText size={20} className="stroke-[2]" />
+                    )}
                   </div>
 
                   <div className="min-w-0 flex-1">

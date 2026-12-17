@@ -20,6 +20,13 @@ import { sampleNotifications } from '../../data/mockData';
 import { NotificationItem, NotificationCategoryType, Screen } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import {
+  SculptedAlertEmblem,
+  SculptedBellEmblem,
+  SculptedBluetoothEmblem,
+  SculptedSignalEmblem,
+  SculptedValveEmblem,
+} from '../common/BrandIcons';
 
 interface NotificationsScreenProps {
   onBack: () => void;
@@ -113,35 +120,35 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const getIconBadge = (item: NotificationItem) => {
     if (isAlertItem(item)) {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-          <AlertTriangle size={19} />
+        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-red-200/80 flex items-center justify-center shrink-0 shadow-xs">
+          <SculptedAlertEmblem className="w-8 h-8" />
         </div>
       );
     }
     if (item.categoryType === 'refill') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-          <Flame size={19} />
+        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-xs">
+          <SculptedBellEmblem className="w-8 h-8" />
         </div>
       );
     }
     if (item.categoryType === 'device') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-          {item.title.toLowerCase().includes('battery') ? <Battery size={19} /> : <Cpu size={19} />}
+        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-xs">
+          <SculptedBluetoothEmblem className="w-8 h-8" />
         </div>
       );
     }
     if (item.categoryType === 'usage') {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-          <TrendingUp size={19} />
+        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-xs">
+          <SculptedSignalEmblem className="w-8 h-8" />
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-        <Wrench size={18} />
+      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-xs">
+        <SculptedValveEmblem className="w-8 h-8" />
       </div>
     );
   };

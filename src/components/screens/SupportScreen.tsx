@@ -262,56 +262,56 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       title: 'Live Chat',
       subtitle: 'Avg reply: 2 min',
       icon: MessageSquare,
-      iconBg: 'bg-sky-50 text-sky-600 border border-sky-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-sky-600 border border-[#091220]/10',
     },
     {
       id: 'whatsapp',
       title: 'WhatsApp',
       subtitle: 'Available 24/7',
       icon: MessageCircle,
-      iconBg: 'bg-emerald-50 text-emerald-600 border border-emerald-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-emerald-600 border border-[#091220]/10',
     },
     {
       id: 'phone-support',
       title: 'Phone Support',
       subtitle: '1800-LEAKX-01',
       icon: Phone,
-      iconBg: 'bg-red-50 text-red-600 border border-red-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-red-600 border border-[#091220]/10',
     },
     {
       id: 'book-technician',
       title: 'Service Booking',
       subtitle: 'Next: Tomorrow',
       icon: Calendar,
-      iconBg: 'bg-amber-50 text-amber-600 border border-amber-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-amber-600 border border-[#091220]/10',
     },
     {
       id: 'installation-guide',
       title: 'Safety Guidance',
       subtitle: 'PDF + Video',
       icon: FileText,
-      iconBg: 'bg-indigo-50 text-indigo-600 border border-indigo-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-[#0891B2] border border-[#091220]/10',
     },
     {
       id: 'faqs',
       title: 'FAQs',
       subtitle: 'Safety & Device',
       icon: HelpCircle,
-      iconBg: 'bg-teal-50 text-teal-600 border border-teal-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-teal-600 border border-[#091220]/10',
     },
     {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
       icon: AlertTriangle,
-      iconBg: 'bg-rose-50 text-rose-600 border border-rose-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-rose-600 border border-[#091220]/10',
     },
     {
       id: 'feedback',
       title: 'Technical Feedback',
       subtitle: 'Rate experience',
       icon: Star,
-      iconBg: 'bg-amber-50 text-amber-500 border border-amber-200/75',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-amber-500 border border-[#091220]/10',
     },
   ] as const;
 
@@ -578,7 +578,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'whatsapp' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 rounded-2xl flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-emerald-600 border border-[#091220]/10 shadow-sm rounded-2xl flex items-center justify-center mx-auto">
               <MessageCircle size={26} />
             </div>
 
