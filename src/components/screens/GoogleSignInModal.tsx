@@ -180,8 +180,8 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
             </div>
 
             <div className="lx-card p-5 flex flex-col items-center text-center space-y-2.5">
-              <div className="px-4 py-2 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm">
-                <LeakXLogo size="md" showText={true} />
+              <div className="px-5 py-3 rounded-2xl bg-gradient-to-br from-[#08111E] via-[#0F2036] to-[#132944] border border-[#0891B2]/35 shadow-sm">
+                <LeakXLogo size="md" showText={true} onDarkBackground={true} />
               </div>
               <span className="font-mono-tech text-[11px] text-[#0891B2] font-semibold">
                 leakx.app
