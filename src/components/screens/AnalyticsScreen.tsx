@@ -17,6 +17,7 @@ import { GasSession, Screen } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
 import { BarsWithTrendChart } from '../common/BarsWithTrendChart';
+import { SculptedSignalEmblem } from '../common/BrandIcons';
 
 const FALLBACK_WEEKLY = [
   { label: 'Mon', consumedKg: 0.34, estimatedCostInr: 21.6, sessionsCount: 2 },
@@ -172,8 +173,8 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
             <div className="lx-card p-3.5 min-w-0">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="lx-label truncate">Month Used</span>
-                <span className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
-                  <Flame size={14} />
+                <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-emerald-600 flex items-center justify-center shrink-0">
+                  <Flame size={15} />
                 </span>
               </div>
               <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
@@ -188,8 +189,8 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
             <div className="lx-card p-3.5 min-w-0">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="lx-label truncate">Est. Cost</span>
-                <span className="w-7 h-7 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
-                  <IndianRupee size={14} />
+                <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-amber-600 flex items-center justify-center shrink-0">
+                  <IndianRupee size={15} />
                 </span>
               </div>
               <p className="font-mono-tech text-xl font-bold text-[#091220] truncate">
@@ -283,9 +284,14 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
               {/* Consumption Forecast (Actual vs Projected dotted) */}
               <section className="lx-card p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="lx-label">Depletion Horizon</p>
-                    <h2 className="lx-section-title truncate">Consumption Forecast</h2>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
+                      <SculptedSignalEmblem className="w-6 h-6" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="lx-label">Depletion Horizon</p>
+                      <h2 className="lx-section-title truncate">Consumption Forecast</h2>
+                    </div>
                   </div>
                   <span className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#08111E] text-white shrink-0">
                     Est. {daysLeft}d Empty
