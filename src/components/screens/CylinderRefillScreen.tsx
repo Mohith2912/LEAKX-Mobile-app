@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  Bell,
   Calendar,
   CheckCircle2,
   Clock,
@@ -12,13 +11,13 @@ import {
   MapPin,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   Truck,
   X,
 } from 'lucide-react';
 import { DeviceStatus, RefillBooking } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { SculptedBellEmblem, SculptedSignalEmblem } from '../common/BrandIcons';
 
 interface CylinderRefillScreenProps {
   deviceState: DeviceStatus;
@@ -316,11 +315,11 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           {isLowGas && !promptDismissed && (
             <section
               aria-label="Low LPG refill prompt"
-              className="lx-card border-2 border-[#091220]/20 bg-[#08111E]/10 p-4"
+              className="lx-card border-2 border-[#0891B2]/35 bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] p-4"
             >
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                  <Bell className="w-5 h-5" />
+                <div className="w-11 h-11 rounded-2xl bg-white border border-[#091220]/10 shadow-sm flex items-center justify-center shrink-0">
+                  <SculptedBellEmblem className="w-8 h-8" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="lx-label text-[#091220] mb-1">Low Gas Alert</p>
@@ -364,8 +363,8 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
           <section className="lx-card p-4">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
+                  <SculptedSignalEmblem className="w-7 h-7" />
                 </div>
                 <div className="min-w-0">
                   <h2 className="font-display text-[13px] font-bold text-[#091220] truncate">

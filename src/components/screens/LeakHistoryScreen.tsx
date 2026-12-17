@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Check,
   SlidersHorizontal,
   MapPin,
   Activity,
   X,
   Cpu,
   ShieldCheck,
-  AlertTriangle,
 } from 'lucide-react';
 import { LeakIncident } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { SculptedAlertEmblem, SculptedShieldEmblem } from '../common/BrandIcons';
 
 interface LeakHistoryScreenProps {
   onBack: () => void;
@@ -146,12 +145,12 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
             </button>
 
             <div className="lx-card min-h-[68px] p-3 flex items-center gap-2.5 min-w-0">
-              <div
-                className={`w-9 h-9 rounded-2xl flex items-center justify-center text-white shrink-0 ${
-                  allResolved ? 'bg-emerald-600' : 'bg-red-600'
-                }`}
-              >
-                {allResolved ? <Check size={16} className="stroke-[3]" /> : <AlertTriangle size={14} />}
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
+                {allResolved ? (
+                  <SculptedShieldEmblem className="w-7 h-7" />
+                ) : (
+                  <SculptedAlertEmblem className="w-7 h-7" />
+                )}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-display text-xs font-bold text-[#091220] leading-tight truncate">

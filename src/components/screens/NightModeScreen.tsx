@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { SculptedValveEmblem } from '../common/BrandIcons';
 
 const nightUsageHistory = [
   { date: 'Last Night', time: '9:00 PM – 6:00 AM', usage: '0.00 kg', status: 'Valve Isolated' },
@@ -368,8 +369,8 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         {/* Hero Status + Enable Switch Card */}
         <div className="lx-card p-4 space-y-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm border border-indigo-400/40">
-              <Moon size={22} />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center shrink-0">
+              <SculptedValveEmblem className="w-9 h-9" />
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-[15px] font-bold text-[#091220] leading-tight truncate">
