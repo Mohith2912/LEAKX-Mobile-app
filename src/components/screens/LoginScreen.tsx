@@ -85,8 +85,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         subtitle="Access Your LEAKX Smart Safety Hub"
         onBack={onBack}
         rightSlot={
-          <div className="opacity-85 shrink-0">
-            <LeakXLogo size="sm" showText={false} />
+          <div className="shrink-0 pr-0.5">
+            <LeakXLogo size="sm" showText={true} onDarkBackground={true} />
           </div>
         }
       />
