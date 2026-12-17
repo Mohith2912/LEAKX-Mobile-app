@@ -1,23 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import {
-  AlertTriangle,
   Flame,
   Phone,
   User,
   Headphones,
-  Navigation,
-  Power,
   Volume2,
   VolumeX,
   X,
   BellRing,
-  ShieldCheck,
-  ShieldAlert,
 } from 'lucide-react';
 import { DeviceStatus } from '../../types';
 import { audioAlert } from '../../utils/audioAlert';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import {
+  SculptedAlertEmblem,
+  SculptedLocationEmblem,
+  SculptedShieldEmblem,
+  SculptedValveEmblem,
+} from '../common/BrandIcons';
 
 interface EmergencyScreenProps {
   onBack: () => void;
@@ -198,12 +199,12 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           }`}
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${
-                isGasLeaking ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'
-              }`}
-            >
-              {isGasLeaking ? <ShieldAlert size={19} /> : <ShieldCheck size={19} />}
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center shrink-0">
+              {isGasLeaking ? (
+                <SculptedAlertEmblem className="w-8 h-8" />
+              ) : (
+                <SculptedShieldEmblem className="w-8 h-8" />
+              )}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
@@ -327,8 +328,8 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             onClick={() => handleActionCall('Service Location Share')}
             className="surface-bento min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Navigation size={18} />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-sm">
+              <SculptedLocationEmblem className="w-8 h-8" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-display text-[13px] font-bold text-[#091220] truncate">Location</p>
@@ -341,8 +342,8 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             onClick={handleRemoteValveOff}
             className="surface-bento-dark bg-gradient-to-br from-[#08111E] to-[#112640] text-white min-h-[68px] p-3.5 flex items-center gap-3 text-left cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Power size={18} />
+            <div className="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 shadow-sm">
+              <SculptedValveEmblem className="w-8 h-8" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-display text-[13px] font-bold text-white truncate">Valve OFF</p>
@@ -380,7 +381,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
             <div className="relative w-24 h-24 flex items-center justify-center mb-4">
               <div className="absolute inset-0 rounded-full bg-red-500/35 animate-ping" />
               <div className="surface-glass-dark w-20 h-20 rounded-full border-2 border-red-400 flex items-center justify-center shadow-[0_0_32px_rgba(239,68,68,0.45)]">
-                <AlertTriangle size={40} className="text-red-400" />
+                <SculptedAlertEmblem className="w-14 h-14" />
               </div>
             </div>
 

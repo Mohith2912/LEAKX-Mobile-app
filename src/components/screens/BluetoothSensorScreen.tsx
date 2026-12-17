@@ -6,7 +6,6 @@ import {
   Bluetooth,
   CheckCircle2,
   Power,
-  Radio,
   ShieldAlert,
   ShieldCheck,
   Wind,
@@ -15,6 +14,12 @@ import {
 import { ConnectionState, DeviceStatus } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import {
+  SculptedAlertEmblem,
+  SculptedBluetoothEmblem,
+  SculptedShieldEmblem,
+  SculptedValveEmblem,
+} from '../common/BrandIcons';
 
 interface BluetoothSensorScreenProps {
   deviceState: DeviceStatus;
@@ -164,19 +169,11 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div
-                className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${
-                  isLeak
-                    ? 'bg-red-600 text-white'
-                    : sensor.sensorState === 'Offline'
-                    ? 'bg-amber-500 text-white'
-                    : 'bg-emerald-600 text-white'
-                }`}
-              >
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center shrink-0">
                 {isLeak ? (
-                  <ShieldAlert className="w-6 h-6" />
+                  <SculptedAlertEmblem className="w-9 h-9" />
                 ) : (
-                  <ShieldCheck className="w-6 h-6" />
+                  <SculptedShieldEmblem className="w-9 h-9" />
                 )}
               </div>
               <div className="min-w-0">
@@ -317,7 +314,11 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
                 1
               </span>
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <Radio className={`w-4 h-4 shrink-0 ${isLeak ? 'text-red-600' : 'text-emerald-600'}`} />
+                {isLeak ? (
+                  <SculptedAlertEmblem className="w-7 h-7 shrink-0" />
+                ) : (
+                  <SculptedBluetoothEmblem className="w-7 h-7 shrink-0" />
+                )}
                 <div className="min-w-0">
                   <p className="font-display text-[12px] font-bold text-[#091220] truncate">Bluetooth Gas Sensor</p>
                   <p className="text-[11px] font-medium text-[#091220]/70 truncate">
@@ -359,11 +360,14 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
               <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${cutoffConfirmed ? 'bg-emerald-600' : 'bg-[#0891B2]'}`}>
                 3
               </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-display text-[12px] font-bold text-[#091220] truncate">Smart Regulator Valve</p>
-                <p className="text-[11px] font-medium text-[#091220]/70 truncate">
-                  Valve: {regulator.valveState} • Supply: {regulator.gasSupplyState}
-                </p>
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <SculptedValveEmblem className="w-7 h-7 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-[12px] font-bold text-[#091220] truncate">Smart Regulator Valve</p>
+                  <p className="text-[11px] font-medium text-[#091220]/70 truncate">
+                    Valve: {regulator.valveState} • Supply: {regulator.gasSupplyState}
+                  </p>
+                </div>
               </div>
               <span
                 className={`px-2 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 whitespace-nowrap ${
