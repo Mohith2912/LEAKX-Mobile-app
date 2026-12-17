@@ -24,10 +24,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }}
       />
 
-      {/* Centered Clean Brand Hero (Matches Figma 1151:1126 without rings or middle comms pill) */}
+      {/* Centered Clean Brand Hero using transparent stacked LEAKX logo without rings */}
       <div className="flex-1 flex flex-col items-center justify-center text-center z-10 py-6">
-        <div className="mb-7 opacity-95 brightness-110 transition-opacity duration-500 ease-out">
-          <LeakXLogo size="lg" showText={false} />
+        <div className="mb-7 transition-opacity duration-500 ease-out">
+          <LeakXLogo size="lg" showText={true} onDarkBackground={true} />
         </div>
 
         <h1 className="font-display text-[29px] font-bold text-white tracking-tight leading-tight mb-3">
