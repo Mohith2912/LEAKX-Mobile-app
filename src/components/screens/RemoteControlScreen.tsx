@@ -226,32 +226,33 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           />
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            {/* Device Showcase Card */}
-            <div className="lx-card p-4 flex flex-col items-center text-center">
-              <div className="h-36 my-1 flex items-center justify-center shrink-0">
-                <img
-                  src={smartRegulatorImg}
-                  alt="Smart Regulator Device"
-                  className="max-h-36 w-auto object-contain filter drop-shadow-md"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+            {/* Full-Width Bright Silver Device Showcase Card */}
+            <div className="lx-card p-3.5 space-y-3">
+              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
+                <div className="w-full h-36 flex items-center justify-center py-1">
+                  <img
+                    src={smartRegulatorImg}
+                    alt="Smart Regulator Device"
+                    className="max-h-32 w-auto object-contain drop-shadow-md"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
 
-              <div className="flex items-center gap-2 mt-1">
-                <span
-                  className={`w-2.5 h-2.5 rounded-full ${
-                    deviceState.isValveOpen
-                      ? 'bg-[#0891B2] shadow-[0_0_8px_#34d399] animate-pulse'
-                      : 'bg-slate-400'
-                  }`}
-                />
-                <span className="text-[12px] font-semibold text-[#091220]">
-                  {deviceState.isValveOpen ? 'Active — Gas Flowing' : 'Inactive — Valve Closed'}
-                </span>
-              </div>
-
-              <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
-                {renderCommandStateBadge()}
+                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-between gap-2 mt-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        deviceState.isValveOpen
+                          ? 'bg-emerald-500 animate-pulse'
+                          : 'bg-[#091220]/40'
+                      }`}
+                    />
+                    <span className="text-[12px] font-bold text-[#091220] truncate">
+                      {deviceState.isValveOpen ? 'Active — Gas Flowing' : 'Inactive — Valve Closed'}
+                    </span>
+                  </div>
+                  <div className="shrink-0">{renderCommandStateBadge()}</div>
+                </div>
               </div>
             </div>
 
@@ -486,35 +487,37 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           />
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            <div className="lx-card p-4 flex flex-col items-center text-center">
-              <div className="h-32 my-1 flex items-center justify-center shrink-0">
-                <img
-                  src={cylinderStandImg}
-                  alt="Cylinder Stand Device"
-                  className={`max-h-32 w-auto object-contain filter drop-shadow-md transition-opacity duration-300 ${
-                    deviceState.cylinderStand?.isOn ? 'opacity-100' : 'opacity-45'
-                  }`}
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+            <div className="lx-card p-3.5 space-y-3">
+              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
+                <div className="w-full h-32 flex items-center justify-center py-1">
+                  <img
+                    src={cylinderStandImg}
+                    alt="Cylinder Stand Device"
+                    className={`max-h-28 w-auto object-contain drop-shadow-md transition-opacity duration-300 ${
+                      deviceState.cylinderStand?.isOn ? 'opacity-100' : 'opacity-45'
+                    }`}
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
 
-              <div className="flex items-center gap-1.5 text-[12px] text-[#091220] font-semibold mt-1">
-                <span
-                  className={`w-2.5 h-2.5 rounded-full ${
-                    deviceState.cylinderStand?.isOn && deviceState.cylinderStand?.connectionState === 'Connected'
-                      ? 'bg-[#0891B2] animate-pulse'
-                      : 'bg-[#08111E]'
-                  }`}
-                />
-                <span>
-                  {deviceState.cylinderStand?.isOn
-                    ? `Powered ON — Fuel Level ${deviceState.gasRemainingPercent}%`
-                    : 'Powered OFF (Stand Offline)'}
-                </span>
+                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-[12px] text-[#091220] font-bold mt-2">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      deviceState.cylinderStand?.isOn && deviceState.cylinderStand?.connectionState === 'Connected'
+                        ? 'bg-[#0891B2] animate-pulse'
+                        : 'bg-[#091220]/40'
+                    }`}
+                  />
+                  <span>
+                    {deviceState.cylinderStand?.isOn
+                      ? `Powered ON — Fuel Level ${deviceState.gasRemainingPercent}%`
+                      : 'Powered OFF (Stand Offline)'}
+                  </span>
+                </div>
               </div>
 
               {/* Segmented Cylinder Stand Power ON / OFF Control */}
-              <div className="w-full p-1 rounded-2xl bg-[#E6ECF4] grid grid-cols-2 gap-1 mt-3">
+              <div className="w-full p-1 rounded-2xl bg-[#E6ECF4] grid grid-cols-2 gap-1">
                 <button
                   type="button"
                   disabled={isExecuting || deviceState.cylinderStand?.isOn}
@@ -730,35 +733,37 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           />
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            <div className="lx-card p-4 flex flex-col items-center text-center">
-              <div className="h-32 my-1 flex items-center justify-center shrink-0">
-                <img
-                  src={bluetoothSensorImg}
-                  alt="Bluetooth Sensor Device"
-                  className={`max-h-32 w-auto object-contain filter drop-shadow-md transition-opacity duration-300 ${
-                    deviceState.sensor?.isOn ? 'opacity-100' : 'opacity-45'
-                  }`}
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+            <div className="lx-card p-3.5 space-y-3">
+              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
+                <div className="w-full h-32 flex items-center justify-center py-1">
+                  <img
+                    src={bluetoothSensorImg}
+                    alt="Bluetooth Sensor Device"
+                    className={`max-h-28 w-auto object-contain drop-shadow-md transition-opacity duration-300 ${
+                      deviceState.sensor?.isOn ? 'opacity-100' : 'opacity-45'
+                    }`}
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
 
-              <div className="flex items-center gap-1.5 text-[12px] text-[#091220] font-semibold mt-1">
-                <span
-                  className={`w-2.5 h-2.5 rounded-full ${
-                    deviceState.sensor?.leakageDetected
-                      ? 'bg-[#08111E] animate-ping'
-                      : deviceState.sensor?.isOn
-                      ? 'bg-[#0891B2] animate-pulse'
-                      : 'bg-[#08111E]'
-                  }`}
-                />
-                <span>
-                  {!deviceState.sensor?.isOn
-                    ? 'Powered OFF (Sensor Offline)'
-                    : deviceState.sensor?.leakageDetected
-                    ? `Leak Detected (${deviceState.sensor.ppmReading ?? 0} PPM)`
-                    : `Monitoring — Air ${deviceState.sensor?.airQuality || 'Good'}`}
-                </span>
+                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-[12px] text-[#091220] font-bold mt-2">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      deviceState.sensor?.leakageDetected
+                        ? 'bg-red-500 animate-ping'
+                        : deviceState.sensor?.isOn
+                        ? 'bg-[#0891B2] animate-pulse'
+                        : 'bg-[#091220]/40'
+                    }`}
+                  />
+                  <span>
+                    {!deviceState.sensor?.isOn
+                      ? 'Powered OFF (Sensor Offline)'
+                      : deviceState.sensor?.leakageDetected
+                      ? `Leak Detected (${deviceState.sensor.ppmReading ?? 0} PPM)`
+                      : `Monitoring — Air ${deviceState.sensor?.airQuality || 'Good'}`}
+                  </span>
+                </div>
               </div>
 
               {/* Bluetooth Sensor Power ON / OFF Switch */}
