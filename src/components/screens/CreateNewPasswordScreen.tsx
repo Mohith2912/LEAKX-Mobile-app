@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { UnifiedHeader } from '../common/UnifiedHeader';
+import { SculptedShieldEmblem } from '../common/BrandIcons';
 import { Lock, Eye, EyeOff, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface CreateNewPasswordScreenProps {
@@ -45,8 +46,8 @@ export const CreateNewPasswordScreen: React.FC<CreateNewPasswordScreenProps> = (
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-center">
         <div className="lx-card p-5 space-y-4">
           <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 lx-card-inset flex items-center justify-center text-indigo-600 mb-3.5">
-              <Lock size={30} strokeWidth={1.75} />
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center mb-3.5">
+              <SculptedShieldEmblem className="w-12 h-12" />
             </div>
 
             <h2 className="font-display text-[18px] font-bold text-[#091220] tracking-tight mb-1.5">

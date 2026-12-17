@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { UnifiedHeader } from '../common/UnifiedHeader';
-import { Shield, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { SculptedShieldEmblem } from '../common/BrandIcons';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 
 interface VerifyOtpScreenProps {
   onBack: () => void;
@@ -109,8 +110,8 @@ export const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
 
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-center">
         <div className="lx-card p-5 space-y-5 text-center">
-          <div className="w-16 h-16 mx-auto lx-card-inset flex items-center justify-center text-emerald-600">
-            <Shield size={32} strokeWidth={1.75} />
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center">
+            <SculptedShieldEmblem className="w-12 h-12" />
           </div>
 
           <div className="space-y-1.5">

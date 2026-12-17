@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { LeakXLogo } from '../common/LeakXLogo';
 import { UnifiedHeader } from '../common/UnifiedHeader';
-import { User, Phone, Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
+import { SculptedShieldEmblem } from '../common/BrandIcons';
+import { User, Phone, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle } from 'lucide-react';
 import { leakxApi } from '../../utils/leakxApi';
 import { UserProfile } from '../../types';
 
@@ -102,18 +103,17 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         subtitle="Step 1 of 2 • Home Safety Profile"
         onBack={onBack}
         rightSlot={
-          <span className="lx-header-btn px-2.5 py-1.5 rounded-xl font-mono-tech text-[10px] font-bold text-[#0891B2] inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
-            <ShieldCheck size={12} className="text-emerald-400" />
-            <span>1 / 2</span>
-          </span>
+          <div className="shrink-0">
+            <LeakXLogo size="sm" showText={true} onDarkBackground={true} />
+          </div>
         }
       />
 
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-3.5">
         {/* Compact Brand Strip */}
         <div className="lx-card-inset px-3.5 py-2.5 flex items-center gap-3">
-          <div className="shrink-0 opacity-85">
-            <LeakXLogo size="sm" showText={false} />
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-sm">
+            <SculptedShieldEmblem className="w-8 h-8" />
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-[13px] font-bold text-[#091220] truncate">
