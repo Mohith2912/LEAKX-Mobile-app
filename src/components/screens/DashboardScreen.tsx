@@ -2,18 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { DeviceStatus, Screen } from '../../types';
 import { LeakXLogo } from '../common/LeakXLogo';
 import { BarsWithTrendChart, BarTrendPoint } from '../common/BarsWithTrendChart';
+import {
+  SculptedAlertEmblem,
+  SculptedRemoteEmblem,
+  SculptedSignalEmblem,
+} from '../common/BrandIcons';
 import { leakxApi } from '../../utils/leakxApi';
 import {
   Bell,
   Settings,
-  User,
   Wifi,
   Bluetooth,
   Signal,
-  Sliders,
   Fuel,
-  Activity,
-  AlertTriangle,
   ChevronRight,
   ChevronDown,
   ChevronUp,
@@ -239,7 +240,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     highlighted?: boolean;
     inverted?: boolean;
     iconBg: string;
-    Icon: any;
+    Emblem?: React.FC<{ className?: string }>;
+    Icon?: any;
+    iconColor?: string;
     onClick: () => void;
   }> = [
     {
@@ -248,8 +251,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: 'Valve, stand & sensor',
       badge: deviceState.valveState,
       highlighted: deviceState.isValveOpen,
-      iconBg: 'bg-gradient-to-br from-[#0891B2] to-[#0284C7] text-white',
-      Icon: Sliders,
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      Emblem: SculptedRemoteEmblem,
       onClick: () => onNavigate('remote-control'),
     },
     {
@@ -258,8 +261,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: 'Sessions & calendar',
       badge: 'Live',
       highlighted: true,
-      iconBg: 'bg-gradient-to-br from-teal-500 to-teal-700 text-white',
-      Icon: Activity,
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      Emblem: SculptedSignalEmblem,
       onClick: () => onNavigate('usage'),
     },
     {
@@ -267,7 +270,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       title: 'Cylinder Refill',
       subtitle: deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book',
       badge: `${deviceState.gasRemainingPercent}%`,
-      iconBg: 'bg-gradient-to-br from-emerald-500 to-emerald-700 text-white',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-emerald-600',
       Icon: Fuel,
       onClick: () => onNavigate('cylinder-refill'),
     },
@@ -277,15 +281,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: 'Cut-off & helpline',
       badge: 'SOS',
       inverted: true,
-      iconBg: 'bg-gradient-to-br from-red-500 to-rose-700 text-white',
-      Icon: AlertTriangle,
+      iconBg: 'bg-white/10 border border-white/15',
+      Emblem: SculptedAlertEmblem,
       onClick: () => onNavigate('emergency'),
     },
     {
       id: 'night-mode',
       title: 'Night Mode',
       subtitle: deviceState.isNightModeEnabled ? 'Armed' : 'Off',
-      iconBg: 'bg-gradient-to-br from-indigo-500 to-indigo-700 text-white',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-indigo-600',
       Icon: Moon,
       onClick: () => onNavigate('night-mode'),
     },
@@ -293,7 +298,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'leak-history',
       title: 'Leak History',
       subtitle: 'Event logs',
-      iconBg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-amber-600',
       Icon: History,
       onClick: () => onNavigate('leak-history'),
     },
@@ -301,7 +307,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'reports',
       title: 'PDF Reports',
       subtitle: 'Export usage',
-      iconBg: 'bg-gradient-to-br from-violet-500 to-purple-700 text-white',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-[#0891B2]',
       Icon: FileText,
       onClick: () => onNavigate('reports'),
     },
@@ -309,7 +316,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'support',
       title: 'Support',
       subtitle: 'Service & help',
-      iconBg: 'bg-gradient-to-br from-sky-500 to-blue-700 text-white',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-sky-600',
       Icon: Headphones,
       onClick: () => onNavigate('support'),
     },
@@ -335,7 +343,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <div className="shrink-0 flex items-center justify-center opacity-95">
-                <LeakXLogo size="sm" showText={false} />
+                <LeakXLogo size="sm" showText={true} onDarkBackground={true} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-medium text-[#0891B2] leading-tight truncate">{greeting},</p>
@@ -378,28 +386,33 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </div>
 
-          {/* Flat Single-Tier Comms & Health Bar */}
+          {/* Organised Center-Aligned Comms & Health Bar (Preserves real telemetry & modal) */}
           <button
             type="button"
             onClick={() => setIsDeviceStatusModalOpen(true)}
-            className="relative z-10 w-full mb-3 px-3 py-2 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] border border-white/12 flex items-center justify-between gap-2 cursor-pointer transition-colors active:scale-[0.99]"
+            className="relative z-10 w-full mb-3 px-3 py-2.5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] border border-white/12 flex flex-col gap-2 cursor-pointer transition-colors active:scale-[0.99]"
           >
-            <div className="flex items-center gap-2 min-w-0">
-              {isAbnormal ? (
-                <ShieldAlert size={13} className="text-red-400 shrink-0" />
-              ) : (
-                <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
-              )}
-              <span className="font-display text-[11px] font-bold text-white truncate">
-                System: {isAbnormal ? 'Attention' : 'Normal'}
+            <div className="w-full flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                {isAbnormal ? (
+                  <ShieldAlert size={13} className="text-red-400 shrink-0" />
+                ) : (
+                  <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
+                )}
+                <span className="font-display text-[11px] font-bold text-white truncate">
+                  System: {isAbnormal ? 'Attention' : 'Normal'}
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[#0891B2] shrink-0">
+                <span>Connectivity</span>
+                <ChevronRight size={12} />
               </span>
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
-              {renderMiniConnection('Net', deviceState.connections.internet, Wifi)}
-              {renderMiniConnection('BLE', deviceState.connections.bluetooth, Bluetooth)}
-              {renderMiniConnection('SIM', deviceState.connections.simGsm, Signal)}
-              <ChevronRight size={13} className="text-white/75 ml-0.5" />
+            <div className="w-full flex items-center justify-center gap-2 pt-1.5 border-t border-white/10">
+              {renderMiniConnection('Bluetooth', deviceState.connections.bluetooth, Bluetooth)}
+              {renderMiniConnection('GSM', deviceState.connections.simGsm, Signal)}
+              {renderMiniConnection('Internet', deviceState.connections.internet, Wifi)}
             </div>
           </button>
 
@@ -673,7 +686,29 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     onClick={tile.onClick}
                     className="surface-bento relative overflow-hidden !rounded-[22px] p-2.5 flex flex-col items-center justify-between min-h-[112px] cursor-pointer group hover:-translate-y-0.5 transition-all"
                   >
-                    <div className="w-full flex items-center justify-between gap-1 z-10">
+                    <div className="w-full text-center z-10 min-w-0 mb-1">
+                      <p className="font-display text-[11px] font-bold text-[#091220] truncate leading-tight">
+                        {tile.label}
+                      </p>
+                      <p
+                        className={`font-mono-tech text-[9px] font-semibold truncate ${
+                          tile.healthy ? 'text-[#0891B2]' : 'text-[#091220]'
+                        }`}
+                      >
+                        {tile.subLabel}
+                      </p>
+                    </div>
+
+                    <div className="relative w-16 h-14 my-0.5 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white/95 p-1.5 flex items-center justify-center shadow-2xs">
+                      <img
+                        src={tile.img}
+                        alt={tile.label}
+                        className="w-full h-full object-contain opacity-100 group-hover:scale-105 transition-transform duration-200 select-none pointer-events-none"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+
+                    <div className="w-full flex items-center justify-between gap-1 z-10 mt-1">
                       <span
                         className={`w-2 h-2 rounded-full shrink-0 ${
                           tile.healthy ? 'bg-emerald-500' : 'bg-red-500 animate-pulse'
@@ -690,28 +725,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       <span className="font-mono-tech text-[10px] font-bold text-[#091220] shrink-0">
                         {tile.percent}%
                       </span>
-                    </div>
-
-                    <div className="relative w-16 h-14 my-1 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white/95 p-1.5 flex items-center justify-center shadow-2xs">
-                      <img
-                        src={tile.img}
-                        alt={tile.label}
-                        className="w-full h-full object-contain opacity-100 group-hover:scale-105 transition-transform duration-200 select-none pointer-events-none"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-
-                    <div className="w-full text-center z-10 min-w-0">
-                      <p className="font-display text-[11px] font-bold text-[#091220] truncate leading-tight">
-                        {tile.label}
-                      </p>
-                      <p
-                        className={`font-mono-tech text-[9px] font-semibold truncate ${
-                          tile.healthy ? 'text-[#0891B2]' : 'text-[#091220]'
-                        }`}
-                      >
-                        {tile.subLabel}
-                      </p>
                     </div>
                   </button>
                 );
@@ -760,13 +773,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <div className="grid grid-cols-2 gap-2.5">
               {quickAccessItems.map((item) => {
                 const Icon = item.Icon;
+                const Emblem = item.Emblem;
                 const isInv = Boolean(item.inverted);
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className={`p-3.5 min-h-[88px] !rounded-[22px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all ${
+                    className={`p-3.5 min-h-[90px] !rounded-[22px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all ${
                       isInv
                         ? 'surface-bento-dark bg-[#08111E] text-white border-[#0891B2]/50'
                         : 'surface-bento'
@@ -774,9 +788,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   >
                     <div className="flex items-center justify-between gap-1.5 w-full">
                       <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${item.iconBg}`}
+                        className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs ${item.iconBg}`}
                       >
-                        <Icon size={18} />
+                        {Emblem ? (
+                          <Emblem className="w-7 h-7" />
+                        ) : (
+                          Icon && <Icon size={18} className={item.iconColor || ''} />
+                        )}
                       </div>
                       {item.badge ? (
                         <span

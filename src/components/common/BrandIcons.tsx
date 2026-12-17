@@ -138,3 +138,35 @@ export const SculptedAlertEmblem: React.FC<BadgeProps> = ({ className = 'w-10 h-
     <circle cx="24" cy="32.5" r="2" fill="#FFFFFF" />
   </svg>
 );
+
+export const SculptedStandEmblem: React.FC<BadgeProps> = ({ className = 'w-10 h-10' }) => (
+  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="lxStandGrad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#22D3EE" />
+        <stop offset="100%" stopColor="#0891B2" />
+      </linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="18" fill="rgba(8,145,178,0.12)" />
+    <circle cx="24" cy="24" r="12" stroke="url(#lxStandGrad)" strokeWidth="2.4" strokeDasharray="4 3" />
+    <path d="M24 9V14M24 34V39M9 24H14M34 24H39" stroke="#0891B2" strokeWidth="2.6" strokeLinecap="round" />
+    <circle cx="24" cy="24" r="5.5" fill="url(#lxStandGrad)" />
+    <circle cx="24" cy="24" r="2.2" fill="#FFFFFF" />
+  </svg>
+);
+
+export const SculptedRemoteEmblem: React.FC<BadgeProps> = ({ className = 'w-10 h-10' }) => (
+  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="lxRemoteGrad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#38BDF8" />
+        <stop offset="100%" stopColor="#0284C7" />
+      </linearGradient>
+    </defs>
+    <rect x="6" y="6" width="36" height="36" rx="14" fill="rgba(2,132,199,0.12)" />
+    <path d="M16 14V34M24 14V34M32 14V34" stroke="rgba(9,18,32,0.2)" strokeWidth="2.6" strokeLinecap="round" />
+    <circle cx="16" cy="20" r="3.4" fill="url(#lxRemoteGrad)" />
+    <circle cx="24" cy="28" r="3.4" fill="#08111E" />
+    <circle cx="32" cy="18" r="3.4" fill="url(#lxRemoteGrad)" />
+  </svg>
+);

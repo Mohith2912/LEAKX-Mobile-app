@@ -82,6 +82,10 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  .font-serif-brand {
+    font-family: "Times New Roman", Times, serif;
+  }
 }
 
 @layer components {

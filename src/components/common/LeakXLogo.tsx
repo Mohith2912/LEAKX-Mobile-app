@@ -4,7 +4,7 @@ import leakxMarkImg from '../../assets/images/leakx-mark-transparent.png';
 import leakxWordmarkImg from '../../assets/images/leakx-wordmark-dark.png';
 
 interface LeakXLogoProps {
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'header' | 'md' | 'lg' | 'xl';
   showText?: boolean;
   className?: string;
   onDarkBackground?: boolean;
@@ -25,6 +25,7 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
 
   const markSizes = {
     sm: 'w-8 h-8',
+    header: 'w-9 h-9',
     md: 'w-16 h-16',
     lg: 'w-24 h-24',
     xl: 'w-28 h-28',
@@ -32,6 +33,7 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
 
   const wordmarkWidths = {
     sm: 'w-11',
+    header: 'w-14',
     md: 'w-20',
     lg: 'w-28',
     xl: 'w-32',
@@ -39,6 +41,7 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
 
   const sizeClasses = {
     sm: showText ? 'w-12 h-12' : 'w-8 h-8',
+    header: showText ? 'w-16 h-16' : 'w-9 h-9',
     md: showText ? 'w-24 h-24' : 'w-16 h-16',
     lg: showText ? 'w-36 h-36' : 'w-24 h-24',
     xl: showText ? 'w-48 h-48' : 'w-32 h-32',
