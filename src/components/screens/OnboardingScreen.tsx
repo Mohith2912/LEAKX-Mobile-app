@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import {
-  ChevronLeft,
+  ArrowLeft,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 import {
   SculptedWifiEmblem,
@@ -252,7 +251,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           aria-label="Go back"
           className="lx-btn-secondary w-11 h-11 !rounded-2xl flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
         >
-          <ChevronLeft size={20} />
+          <ArrowLeft size={19} />
         </button>
 
         <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#091220]/70 truncate px-1">
@@ -307,7 +306,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               onClick={handlePrev}
               className="lx-btn-secondary min-h-[48px] px-4 text-[13px] font-semibold flex items-center justify-center gap-1 cursor-pointer shrink-0"
             >
-              <ChevronLeft size={16} />
+              <ArrowLeft size={16} />
               <span>Back</span>
             </button>
           )}
