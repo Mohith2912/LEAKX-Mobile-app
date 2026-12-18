@@ -993,17 +993,17 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-center py-1">
+                  <div className="flex items-center justify-center py-1.5">
                     <img
                       src={smartRegulatorImg}
                       alt="Smart Regulator"
-                      className="h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
+                      className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-md"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="bg-white/90 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
-                    <span className="text-[11px] text-[#091220]/75 truncate">
-                      Solenoid valve, child lock &amp; safety interlock
+                  <div className="bg-white/92 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
+                    <span className="text-[11px] text-[#091220]/80 truncate">
+                      Solenoid valve &amp; safety interlock
                     </span>
                     <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
                       {deviceState.valveState}
@@ -1032,15 +1032,15 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-center py-1">
+                  <div className="flex items-center justify-center py-1.5">
                     <img
                       src={cylinderStandImg}
                       alt="Cylinder Stand"
-                      className="h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
+                      className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-md"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="bg-white/90 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
+                  <div className="bg-white/92 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
                     <span className="text-[11px] text-[#091220]/75 truncate">
                       Load-cell weight &amp; XYZ motor positioner
                     </span>
@@ -1100,15 +1100,15 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-center py-1">
+                  <div className="flex items-center justify-center py-1.5">
                     <img
                       src={bluetoothSensorImg}
                       alt="Bluetooth Sensor"
-                      className="h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
+                      className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-md"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="bg-white/90 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
+                  <div className="bg-white/92 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
                     <span className="text-[11px] text-[#091220]/75 truncate">
                       BLE leak detection &amp; auto regulator cut-off
                     </span>
