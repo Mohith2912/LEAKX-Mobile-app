@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, ChevronLeft, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
 import {
   SculptedShieldEmblem,
   SculptedLocationEmblem,
@@ -81,9 +81,9 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
             type="button"
             onClick={onBack}
             aria-label="Back"
-            className="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 flex items-center justify-center text-white cursor-pointer transition-all duration-150 active:scale-95"
+            className="lx-header-btn w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
           >
-            <ChevronLeft size={18} />
+            <ArrowLeft size={19} />
           </button>
         ) : (
           <div className="w-9" />
