@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 interface UnifiedHeaderProps {
   title: string;
@@ -40,7 +40,7 @@ export const UnifiedHeader: React.FC<UnifiedHeaderProps> = ({
               aria-label="Go back"
               className="lx-header-btn w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
             >
-              <ChevronLeft size={20} />
+              <ArrowLeft size={19} />
             </button>
           )}
           <div className="min-w-0 flex-1">
