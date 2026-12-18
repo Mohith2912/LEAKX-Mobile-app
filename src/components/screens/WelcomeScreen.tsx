@@ -1,6 +1,6 @@
 import React from 'react';
 import { LeakXLogo } from '../common/LeakXLogo';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Bluetooth, Signal, Wifi } from 'lucide-react';
 
 interface WelcomeScreenProps {
   onGetStarted: () => void;
@@ -37,6 +37,24 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <p className="text-[13px] text-white/80 leading-relaxed max-w-[305px]">
           Protect your home with intelligent gas leak detection, real-time monitoring, automatic gas shut-off, and smart remote control.
         </p>
+
+        {/* Centered 3-Channel Connectivity Strip (per voice feedback 00:01-00:21) */}
+        <div className="mt-5 inline-flex items-center justify-center gap-3 px-4 py-2 rounded-full bg-white/[0.08] border border-[#0891B2]/35 text-[11px] font-semibold text-white">
+          <span className="inline-flex items-center gap-1.5">
+            <Bluetooth size={13} className="text-[#0891B2]" />
+            <span>Bluetooth</span>
+          </span>
+          <span className="text-white/30">•</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Signal size={13} className="text-[#0891B2]" />
+            <span>GSM</span>
+          </span>
+          <span className="text-white/30">•</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Wifi size={13} className="text-[#0891B2]" />
+            <span>Internet</span>
+          </span>
+        </div>
       </div>
 
       {/* Clean Specular Action Stack */}
