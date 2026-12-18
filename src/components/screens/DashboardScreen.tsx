@@ -4,6 +4,7 @@ import { LeakXLogo } from '../common/LeakXLogo';
 import { BarsWithTrendChart, BarTrendPoint } from '../common/BarsWithTrendChart';
 import {
   SculptedAlertEmblem,
+  SculptedBellEmblem,
   SculptedRemoteEmblem,
   SculptedSignalEmblem,
 } from '../common/BrandIcons';
@@ -248,42 +249,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     {
       id: 'remote',
       title: 'Remote Control',
-      subtitle: 'Valve, stand & sensor',
+      subtitle: 'Valve & stand',
       badge: deviceState.valveState,
       highlighted: deviceState.isValveOpen,
       iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       Emblem: SculptedRemoteEmblem,
       onClick: () => onNavigate('remote-control'),
-    },
-    {
-      id: 'monitoring',
-      title: 'Monitoring',
-      subtitle: 'Sessions & calendar',
-      badge: 'Live',
-      highlighted: true,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
-      Emblem: SculptedSignalEmblem,
-      onClick: () => onNavigate('usage'),
-    },
-    {
-      id: 'refill',
-      title: 'Cylinder Refill',
-      subtitle: deviceState.daysEstimated !== null ? `Est. ${deviceState.daysEstimated}d left` : 'Predict & book',
-      badge: `${deviceState.gasRemainingPercent}%`,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
-      iconColor: 'text-emerald-600',
-      Icon: Fuel,
-      onClick: () => onNavigate('cylinder-refill'),
-    },
-    {
-      id: 'emergency',
-      title: 'SOS Emergency',
-      subtitle: 'Cut-off & helpline',
-      badge: 'SOS',
-      inverted: true,
-      iconBg: 'bg-white/10 border border-white/15',
-      Emblem: SculptedAlertEmblem,
-      onClick: () => onNavigate('emergency'),
     },
     {
       id: 'night-mode',
@@ -295,6 +266,45 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       onClick: () => onNavigate('night-mode'),
     },
     {
+      id: 'notifications',
+      title: 'Alerts',
+      subtitle: unreadNotifsCount > 0 ? `${unreadNotifsCount} unread` : 'All read',
+      badge: unreadNotifsCount > 0 ? `${unreadNotifsCount}` : undefined,
+      highlighted: unreadNotifsCount > 0,
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      Emblem: SculptedBellEmblem,
+      onClick: () => onNavigate('notifications'),
+    },
+    {
+      id: 'monitoring',
+      title: 'Monitoring',
+      subtitle: 'Live burn',
+      badge: 'Live',
+      highlighted: true,
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      Emblem: SculptedSignalEmblem,
+      onClick: () => onNavigate('usage'),
+    },
+    {
+      id: 'refill',
+      title: 'Refill',
+      subtitle: deviceState.daysEstimated !== null ? `${deviceState.daysEstimated}d left` : 'Book now',
+      badge: `${deviceState.gasRemainingPercent}%`,
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-emerald-600',
+      Icon: Fuel,
+      onClick: () => onNavigate('cylinder-refill'),
+    },
+    {
+      id: 'reports',
+      title: 'PDF Reports',
+      subtitle: 'Export data',
+      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      iconColor: 'text-[#0891B2]',
+      Icon: FileText,
+      onClick: () => onNavigate('reports'),
+    },
+    {
       id: 'leak-history',
       title: 'Leak History',
       subtitle: 'Event logs',
@@ -304,18 +314,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       onClick: () => onNavigate('leak-history'),
     },
     {
-      id: 'reports',
-      title: 'PDF Reports',
-      subtitle: 'Export usage',
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
-      iconColor: 'text-[#0891B2]',
-      Icon: FileText,
-      onClick: () => onNavigate('reports'),
+      id: 'emergency',
+      title: 'Emergency',
+      subtitle: 'SOS cut-off',
+      badge: 'SOS',
+      inverted: true,
+      iconBg: 'bg-white/10 border border-white/15',
+      Emblem: SculptedAlertEmblem,
+      onClick: () => onNavigate('emergency'),
     },
     {
       id: 'support',
       title: 'Support',
-      subtitle: 'Service & help',
+      subtitle: '24/7 help',
       iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       iconColor: 'text-sky-600',
       Icon: Headphones,
@@ -761,16 +772,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             />
           </section>
 
-          {/* 3. Architectural Bento Quick Access Grid (2 × 4) */}
+          {/* 3. Architectural Bento Quick Access Grid (3 × 3 matching Figma layout & voice request) */}
           <section aria-label="Quick Access">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <h2 className="lx-section-title">Quick Access</h2>
               <span className="font-mono-tech text-[10px] font-semibold text-[#0891B2]">
-                8 Safety &amp; Control Tools
+                9 Safety Tools
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-3 gap-2.5">
               {quickAccessItems.map((item) => {
                 const Icon = item.Icon;
                 const Emblem = item.Emblem;
@@ -780,43 +791,39 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className={`p-3.5 min-h-[90px] !rounded-[22px] flex flex-col justify-between text-left cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all ${
+                    className={`p-2.5 min-h-[98px] !rounded-[20px] flex flex-col items-center justify-between text-center cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all relative ${
                       isInv
                         ? 'surface-bento-dark bg-[#08111E] text-white border-[#0891B2]/50'
                         : 'surface-bento'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1.5 w-full">
-                      <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs ${item.iconBg}`}
+                    {item.badge && (
+                      <span
+                        className={`self-end font-mono-tech text-[8px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap leading-none ${
+                          isInv
+                            ? 'bg-white text-[#091220]'
+                            : item.highlighted
+                              ? 'bg-[#0891B2]/15 text-[#0891B2] border border-[#0891B2]/30'
+                              : 'bg-[#091220]/8 text-[#091220]/75 border border-[#091220]/15'
+                        }`}
                       >
-                        {Emblem ? (
-                          <Emblem className="w-7 h-7" />
-                        ) : (
-                          Icon && <Icon size={18} className={item.iconColor || ''} />
-                        )}
-                      </div>
-                      {item.badge ? (
-                        <span
-                          className={`font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${
-                            isInv
-                              ? 'bg-white text-[#091220]'
-                              : item.highlighted
-                                ? 'bg-[#0891B2]/15 text-[#0891B2] border border-[#0891B2]/30'
-                                : 'bg-[#091220]/8 text-[#091220]/75 border border-[#091220]/15'
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
+                        {item.badge}
+                      </span>
+                    )}
+                    <div
+                      className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs my-auto ${item.iconBg}`}
+                    >
+                      {Emblem ? (
+                        <Emblem className="w-7 h-7" />
                       ) : (
-                        <ChevronRight size={14} className="text-[#091220]/35 shrink-0" />
+                        Icon && <Icon size={18} className={item.iconColor || ''} />
                       )}
                     </div>
-                    <div className="mt-2.5 min-w-0 w-full">
-                      <p className={`font-display text-[13px] font-bold truncate ${isInv ? 'text-white' : 'text-[#091220]'}`}>
+                    <div className="mt-1.5 min-w-0 w-full">
+                      <p className={`font-display text-[11px] font-bold truncate leading-tight ${isInv ? 'text-white' : 'text-[#091220]'}`}>
                         {item.title}
                       </p>
-                      <p className={`text-[10px] font-medium truncate mt-0.5 ${isInv ? 'text-[#0891B2]' : 'text-[#091220]/65'}`}>
+                      <p className={`text-[9px] font-medium truncate mt-0.5 ${isInv ? 'text-[#0891B2]' : 'text-[#091220]/65'}`}>
                         {item.subtitle}
                       </p>
                     </div>
