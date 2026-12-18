@@ -791,7 +791,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className={`p-2.5 min-h-[98px] !rounded-[20px] flex flex-col items-center justify-between text-center cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all relative ${
+                    className={`p-2.5 pt-3.5 min-h-[100px] !rounded-[20px] flex flex-col items-center justify-between text-center cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all relative ${
                       isInv
                         ? 'surface-bento-dark bg-[#08111E] text-white border-[#0891B2]/50'
                         : 'surface-bento'
@@ -799,7 +799,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   >
                     {item.badge && (
                       <span
-                        className={`self-end font-mono-tech text-[8px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap leading-none ${
+                        className={`absolute top-2 right-2 font-mono-tech text-[8px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap leading-none ${
                           isInv
                             ? 'bg-white text-[#091220]'
                             : item.highlighted
@@ -811,7 +811,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       </span>
                     )}
                     <div
-                      className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs my-auto ${item.iconBg}`}
+                      className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs mt-1 ${item.iconBg}`}
                     >
                       {Emblem ? (
                         <Emblem className="w-7 h-7" />
