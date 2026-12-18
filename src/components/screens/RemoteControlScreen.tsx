@@ -249,11 +249,11 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   </h2>
                 </div>
 
-                <div className="w-full h-36 flex items-center justify-center py-1">
+                <div className="w-full h-40 flex items-center justify-center py-1">
                   <img
                     src={smartRegulatorImg}
                     alt="Smart Gas Regulator"
-                    className="max-h-32 w-auto object-contain drop-shadow-md"
+                    className="max-h-36 w-auto object-contain drop-shadow-md"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -480,40 +480,6 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   </span>
                 </div>
               </div>
-
-              {/* Segmented Cylinder Stand Power ON / OFF Control */}
-              <div className="w-full p-1 rounded-2xl bg-[#E6ECF4] grid grid-cols-2 gap-1">
-                <button
-                  type="button"
-                  disabled={isExecuting || deviceState.cylinderStand?.isOn}
-                  onClick={() =>
-                    executeDeviceControl({ action: 'STAND_POWER', enabled: true }, 'Cylinder Stand powered ON')
-                  }
-                  className={`min-h-[40px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                    deviceState.cylinderStand?.isOn
-                      ? 'bg-[#0891B2] text-white shadow-xs'
-                      : 'text-[#091220]/70 hover:text-[#091220]'
-                  }`}
-                >
-                  <Power size={14} />
-                  <span>Power ON</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
-                  onClick={() =>
-                    executeDeviceControl({ action: 'STAND_POWER', enabled: false }, 'Cylinder Stand powered OFF')
-                  }
-                  className={`min-h-[40px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                    !deviceState.cylinderStand?.isOn
-                      ? 'bg-[#08111E] text-white shadow-xs'
-                      : 'text-[#091220]/70 hover:text-[#091220]'
-                  }`}
-                >
-                  <Power size={14} />
-                  <span>Power OFF</span>
-                </button>
-              </div>
             </div>
 
             {/* Separate Cylinder-Stand Positioning Option -> opens dedicated joystick screen */}
@@ -604,6 +570,48 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.cylinderStand?.batteryPercent ?? 88}%
                 </span>
+              </div>
+            </div>
+
+            {/* Stand Power ON / OFF Control positioned directly above Confirm Refill per client feedback */}
+            <div className="lx-card p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="lx-label">CYLINDER STAND POWER (ON / OFF)</span>
+                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                  {deviceState.cylinderStand?.isOn ? 'ON' : 'OFF'}
+                </span>
+              </div>
+              <div className="w-full p-1 rounded-2xl bg-[#E6ECF4] grid grid-cols-2 gap-1">
+                <button
+                  type="button"
+                  disabled={isExecuting || deviceState.cylinderStand?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'STAND_POWER', enabled: true }, 'Cylinder Stand powered ON')
+                  }
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    deviceState.cylinderStand?.isOn
+                      ? 'bg-[#0891B2] text-white shadow-xs'
+                      : 'text-[#091220]/70 hover:text-[#091220]'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Power ON</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'STAND_POWER', enabled: false }, 'Cylinder Stand powered OFF')
+                  }
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    !deviceState.cylinderStand?.isOn
+                      ? 'bg-[#08111E] text-white shadow-xs'
+                      : 'text-[#091220]/70 hover:text-[#091220]'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Power OFF</span>
+                </button>
               </div>
             </div>
 
@@ -807,40 +815,6 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   </span>
                 </div>
               </div>
-
-              {/* Bluetooth Sensor Power ON / OFF Switch */}
-              <div className="w-full grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-[#091220]/20">
-                <button
-                  type="button"
-                  disabled={isExecuting || deviceState.sensor?.isOn}
-                  onClick={() =>
-                    executeDeviceControl({ action: 'SENSOR_POWER', enabled: true }, 'Bluetooth Sensor turned ON')
-                  }
-                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                    deviceState.sensor?.isOn
-                      ? 'bg-[#0891B2] text-white shadow-sm'
-                      : 'lx-btn-secondary'
-                  }`}
-                >
-                  <Power size={14} />
-                  <span>Sensor ON</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.sensor?.isOn}
-                  onClick={() =>
-                    executeDeviceControl({ action: 'SENSOR_POWER', enabled: false }, 'Bluetooth Sensor turned OFF')
-                  }
-                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                    !deviceState.sensor?.isOn
-                      ? 'bg-[#08111E] text-white shadow-sm'
-                      : 'lx-btn-secondary text-[#091220]'
-                  }`}
-                >
-                  <Power size={14} />
-                  <span>Sensor OFF</span>
-                </button>
-              </div>
             </div>
 
             <div className="lx-card px-4 py-4 space-y-1">
@@ -884,6 +858,48 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.sensor?.batteryPercent ?? 92}%
                 </span>
+              </div>
+            </div>
+
+            {/* Bluetooth Sensor Power ON / OFF Switch positioned at bottom per client feedback */}
+            <div className="lx-card p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="lx-label block">BLUETOOTH SENSOR POWER (ON / OFF)</span>
+                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                  {deviceState.sensor?.isOn ? 'ON' : 'OFF'}
+                </span>
+              </div>
+              <div className="w-full grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  disabled={isExecuting || deviceState.sensor?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'SENSOR_POWER', enabled: true }, 'Bluetooth Sensor turned ON')
+                  }
+                  className={`min-h-[44px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    deviceState.sensor?.isOn
+                      ? 'bg-[#0891B2] text-white shadow-sm'
+                      : 'lx-btn-secondary'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Sensor ON</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isExecuting || !deviceState.sensor?.isOn}
+                  onClick={() =>
+                    executeDeviceControl({ action: 'SENSOR_POWER', enabled: false }, 'Bluetooth Sensor turned OFF')
+                  }
+                  className={`min-h-[44px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                    !deviceState.sensor?.isOn
+                      ? 'bg-[#08111E] text-white shadow-sm'
+                      : 'lx-btn-secondary text-[#091220]'
+                  }`}
+                >
+                  <Power size={14} />
+                  <span>Sensor OFF</span>
+                </button>
               </div>
             </div>
           </div>
