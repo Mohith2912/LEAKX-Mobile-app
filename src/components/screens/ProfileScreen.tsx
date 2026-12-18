@@ -381,7 +381,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <div className="space-y-3.5">
             {/* FULL NAME */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-sky-600 flex items-center justify-center shrink-0">
                 <User size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -394,7 +394,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* EMAIL */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-indigo-600 flex items-center justify-center shrink-0">
                 <Mail size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -407,7 +407,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* PHONE */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-emerald-600 flex items-center justify-center shrink-0">
                 <Phone size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -420,7 +420,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* ADDRESS */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-rose-600 flex items-center justify-center shrink-0">
                 <MapPin size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -433,7 +433,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* KITCHEN LABEL */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-amber-600 flex items-center justify-center shrink-0">
                 <Home size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -446,7 +446,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* CONSUMER NUMBER & PROVIDER */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-teal-600 flex items-center justify-center shrink-0">
                 <Hash size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -459,7 +459,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* LANGUAGE */}
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-violet-600 flex items-center justify-center shrink-0">
                 <Globe size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -518,7 +518,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-rose-600 flex items-center justify-center shrink-0">
                     <User size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
