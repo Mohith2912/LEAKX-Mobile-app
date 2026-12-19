@@ -189,7 +189,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
         }
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4 flex flex-col">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar px-4 pt-4 pb-8 space-y-4 flex flex-col">
         {/* Live Sensor Status Bar */}
         <button
           type="button"
@@ -222,7 +222,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
           </div>
           <span
             className={`px-2.5 py-1 rounded-full font-display text-[10px] font-bold shrink-0 whitespace-nowrap ${
-              isGasLeaking ? 'bg-[#08111E]/10 text-[#091220]' : 'bg-[#0891B2]/10 text-[#0891B2]'
+              isGasLeaking ? 'lx-badge-neutral' : 'bg-[#0891B2]/10 text-[#0891B2]'
             }`}
           >
             {isGasLeaking ? 'Critical' : 'Normal'}
@@ -243,7 +243,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
               }`}
             >
               <Flame size={34} className="text-amber-200 mb-1 drop-shadow-sm" />
-              <span className="font-display text-3xl font-extrabold text-white tracking-widest leading-none">
+              <span className="font-display text-3xl font-extrabold text-white tracking-wider leading-none">
                 SOS
               </span>
               <span className="font-mono-tech text-[10px] font-bold text-white/90 mt-1.5 uppercase tracking-wider">
@@ -385,7 +385,7 @@ export const EmergencyScreen: React.FC<EmergencyScreenProps> = ({
               </div>
             </div>
 
-            <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] uppercase tracking-widest">
+            <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] uppercase tracking-wider">
               CRITICAL SAFETY ALERT
             </span>
             <h2 className="font-display text-2xl font-bold text-white tracking-tight mt-1">

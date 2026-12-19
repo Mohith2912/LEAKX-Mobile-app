@@ -295,7 +295,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
             {/* Selected Time Banner */}
             <div className="bg-gradient-to-br from-[#08111E] via-[#0F2137] to-[#08111E] rounded-[22px] p-5 text-center shadow-md border border-white/10">
-              <span className="font-display text-[10px] uppercase font-bold tracking-widest text-[#0891B2] block mb-1">
+              <span className="font-display text-[10px] uppercase font-bold tracking-wider text-[#0891B2] block mb-1">
                 Selected Time
               </span>
               <div className="font-mono-tech text-3xl font-bold text-white tracking-wide">
@@ -403,7 +403,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                 onChange={(e) => handleToggleEnabled(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+              <div className="w-11 h-6 bg-[#091220]/15 peer-focus-visible:ring-2 peer-focus-visible:ring-[#0891B2] peer-focus-visible:ring-offset-1 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
             </label>
           </div>
         </div>
@@ -471,7 +471,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
           </div>
 
           {/* Explicit Safety Notice */}
-          <div className="flex items-start gap-2 text-[11px] px-3 py-2.5 rounded-2xl border text-[#091220] bg-[#08111E]/10 border-[#091220]/20">
+          <div className="flex items-start gap-2 text-[11px] px-3 py-2.5 rounded-2xl lx-alert-banner">
             <ShieldAlert size={15} className="text-amber-600 shrink-0 mt-0.5" />
             <span className="font-medium leading-relaxed">
               Safety Policy: Gas is NEVER auto-restored to ON at end time without a safety check and explicit user authorization.
