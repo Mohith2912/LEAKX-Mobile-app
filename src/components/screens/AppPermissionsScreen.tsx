@@ -95,7 +95,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-4 pb-4 flex flex-col z-10">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar px-5 pt-4 pb-4 flex flex-col z-10">
         {/* Centered Sculpted Shield Hero */}
         <div className="flex flex-col items-center text-center mb-6">
           <div
@@ -149,7 +149,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
                     e.stopPropagation();
                     togglePermission(key);
                   }}
-                  className={`min-h-[34px] px-3.5 rounded-full text-[11px] font-display font-bold cursor-pointer transition-all duration-200 shrink-0 flex items-center gap-1 ${
+                  className={`min-h-[38px] px-3.5 rounded-full text-[11px] font-display font-bold cursor-pointer transition-all duration-200 shrink-0 flex items-center gap-1 ${
                     granted
                       ? 'bg-[#0891B2] text-white border border-[#0891B2]'
                       : 'bg-white/[0.06] text-[#0891B2] border border-[#0891B2]/45 hover:bg-[#0891B2]/20 hover:text-white'
@@ -192,7 +192,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
           className={`w-full min-h-[50px] px-6 rounded-full font-display font-bold text-[14px] flex items-center justify-center gap-2 transition-all duration-250 ${
             allAllowed
               ? 'bg-[#0891B2] hover:brightness-110 active:scale-[0.985] text-white cursor-pointer shadow-[0_10px_28px_-6px_rgba(8,145,178,0.45)]'
-              : 'bg-white/[0.06] border border-white/15 text-white/50 cursor-not-allowed'
+              : 'bg-white/[0.08] border border-white/20 text-white/65 cursor-not-allowed'
           }`}
         >
           <span>{allAllowed ? 'Continue' : `Continue (${allowedCount}/3 Allowed)`}</span>

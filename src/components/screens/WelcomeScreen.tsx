@@ -44,12 +44,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <Bluetooth size={13} className="text-[#0891B2]" />
             <span>Bluetooth</span>
           </span>
-          <span className="text-white/30">•</span>
+          <span className="text-white/55">•</span>
           <span className="inline-flex items-center gap-1.5">
             <Signal size={13} className="text-[#0891B2]" />
             <span>GSM</span>
           </span>
-          <span className="text-white/30">•</span>
+          <span className="text-white/55">•</span>
           <span className="inline-flex items-center gap-1.5">
             <Wifi size={13} className="text-[#0891B2]" />
             <span>Internet</span>
