@@ -201,7 +201,7 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
                       onBlur={() => setHoveredId(null)}
                       onClick={() => handleBarClick(pt.id)}
                       aria-label={`${pt.label}: ${pt.unitLabel}`}
-                      className="flex-1 min-w-0 h-full flex flex-col items-center justify-end cursor-pointer group focus:outline-none px-[1.5px]"
+                      className="flex-1 min-w-0 h-full flex flex-col items-center justify-end cursor-pointer group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891B2] px-[1.5px]"
                     >
                       <div className="w-full flex-1 flex items-end justify-center">
                         {showBars && (

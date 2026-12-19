@@ -12,7 +12,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   onTabChange,
 }) => {
   const navItemClass = (active: boolean) =>
-    `flex-1 min-h-[48px] flex flex-col items-center justify-center py-1 focus:outline-none cursor-pointer transition-transform duration-150 active:scale-95 ${
+    `flex-1 min-h-[48px] flex flex-col items-center justify-center py-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891B2] focus-visible:ring-offset-1 cursor-pointer transition-transform duration-150 active:scale-95 ${
       active ? 'text-[#0891B2]' : 'text-[#091220]/68 hover:text-[#091220]'
     }`;
 
@@ -43,7 +43,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           onClick={() => onTabChange('analytics')}
           aria-label="Analytics"
           aria-current={currentTab === 'analytics' ? 'page' : undefined}
-          className="surface-bento-dark absolute -top-5 w-[48px] h-[48px] !rounded-full bg-gradient-to-br from-[#08111E] to-[#112640] p-[3px] cursor-pointer active:scale-95 transition-transform duration-150 flex items-center justify-center focus:outline-none border border-white/25 shadow-[0_-6px_20px_-4px_rgba(8,145,178,0.35)]"
+          className="surface-bento-dark absolute -top-5 w-[48px] h-[48px] !rounded-full bg-gradient-to-br from-[#08111E] to-[#112640] p-[3px] cursor-pointer active:scale-95 transition-transform duration-150 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891B2] focus-visible:ring-offset-2 border border-white/25 shadow-[0_-6px_20px_-4px_rgba(8,145,178,0.35)]"
         >
           <div
             className={`w-full h-full rounded-full flex items-center justify-center text-white transition-colors ${
