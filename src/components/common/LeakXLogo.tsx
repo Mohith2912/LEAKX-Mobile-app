@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import leakxLogoImg from '../../assets/images/regenerated_image_1790693522307.png';
 import leakxMarkImg from '../../assets/images/leakx-mark-transparent.png';
 import leakxWordmarkImg from '../../assets/images/leakx-wordmark-dark.png';
 
@@ -20,7 +19,7 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
   src,
   alt = 'LEAKX Logo',
 }) => {
-  const defaultAsset = showText ? leakxLogoImg : leakxMarkImg;
+  const defaultAsset = leakxMarkImg;
   const [fallbackSrc, setFallbackSrc] = useState<string | null>(null);
 
   const markSizes = {
@@ -54,21 +53,21 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
     }
   };
 
-  // Transparent stacked mark + pure-white LEAKX wordmark for dark Obsidian headers & hero screens
-  if (showText && onDarkBackground && !src) {
+  // Transparent stacked mark + LEAKX wordmark for both light and dark surfaces (zero white box)
+  if (showText && !src) {
     return (
       <div className={`inline-flex flex-col items-center justify-center gap-1 select-none ${className}`}>
         <img
-          src={leakxMarkImg}
+          src={fallbackSrc || leakxMarkImg}
           alt={alt}
           onError={handleImageError}
-          className={`${markSizes[size]} object-contain brightness-110`}
+          className={`${markSizes[size]} object-contain ${onDarkBackground ? 'brightness-110' : ''}`}
         />
         <img
           src={leakxWordmarkImg}
           alt="LEAKX"
           className={`${wordmarkWidths[size]} h-auto object-contain`}
-          style={{ filter: 'brightness(0) invert(1)' }}
+          style={onDarkBackground ? { filter: 'brightness(0) invert(1)' } : undefined}
         />
       </div>
     );
