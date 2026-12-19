@@ -185,7 +185,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <Icon
           size={10}
           className={`shrink-0 ${
-            isConnected ? 'text-emerald-400' : isDisconnected ? 'text-amber-400' : 'text-white/50'
+            isConnected ? 'text-emerald-400' : isDisconnected ? 'text-amber-400' : 'text-white/65'
           }`}
         />
         <span className="truncate">{label}</span>
@@ -336,7 +336,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   return (
     <div className="lx-page w-full h-full min-h-0 flex flex-col select-none relative overflow-hidden">
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col pb-5">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar flex flex-col pb-5">
         {/* Obsidian Unified Hero Canopy */}
         <header className="lx-header relative px-4 pt-4 pb-5 shrink-0 overflow-hidden">
           <div
@@ -799,7 +799,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   >
                     {item.badge && (
                       <span
-                        className={`absolute top-2 right-2 font-mono-tech text-[8px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap leading-none ${
+                        className={`absolute top-2 right-2 font-mono-tech text-[9px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap leading-none ${
                           isInv
                             ? 'bg-white text-[#091220]'
                             : item.highlighted
