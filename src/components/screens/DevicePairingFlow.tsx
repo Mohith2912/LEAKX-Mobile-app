@@ -186,7 +186,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
           className={`mx-4 mt-3 p-3 rounded-[16px] border text-[12px] font-medium flex items-center gap-2 shrink-0 ${
             feedback.type === 'success'
               ? 'bg-[#0891B2]/10 border-[#0891B2]/35 text-[#0891B2]'
-              : 'bg-[#08111E]/10 border-[#091220]/20 text-[#091220]'
+              : 'lx-alert-banner'
           }`}
         >
           {feedback.type === 'success' ? (
@@ -198,7 +198,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
         </div>
       )}
 
-      <div className="flex-1 min-h-0 overflow-y-auto space-y-3.5 px-4 py-4 no-scrollbar">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-3.5 px-4 py-4 no-scrollbar">
         {/* 3 Supported Communication Channels */}
         <div className="lx-card p-4 space-y-2.5">
           <p className="lx-label">Supported Communication Channels</p>
@@ -417,7 +417,7 @@ export const DevicePairingFlow: React.FC<DevicePairingFlowProps> = ({
                 className={`p-2.5 rounded-[14px] text-[12px] font-medium flex items-center gap-2 ${
                   feedback.type === 'success'
                     ? 'bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35'
-                    : 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20'
+                    : 'lx-alert-banner'
                 }`}
               >
                 {feedback.type === 'success' ? (
