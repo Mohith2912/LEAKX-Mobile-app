@@ -54,7 +54,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-[14px] bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] flex items-center gap-2 font-medium">
+            <div className="p-2.5 rounded-[14px] lx-alert-banner text-[12px] flex items-center gap-2 font-medium">
               <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>

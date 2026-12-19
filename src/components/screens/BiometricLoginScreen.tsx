@@ -52,7 +52,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
             onClick={handleScan}
             disabled={isScanning || isAuthenticated}
             aria-label="Touch fingerprint sensor to authenticate"
-            className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform rounded-full focus:outline-none"
+            className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891B2] focus-visible:ring-offset-2"
           >
             {/* Concentric rings */}
             <div
