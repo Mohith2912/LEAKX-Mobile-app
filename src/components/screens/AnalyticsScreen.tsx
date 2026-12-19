@@ -122,7 +122,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
   const selectedPoint = activeDataList[safeIdx];
 
   return (
-    <div className="lx-page flex-1 w-full h-full min-h-0 flex flex-col select-none overflow-y-auto pb-24 no-scrollbar">
+    <div className="lx-page flex-1 w-full h-full min-h-0 flex flex-col select-none overflow-y-auto overscroll-contain pb-24 no-scrollbar">
       <UnifiedHeader
         title="Monitoring & Analytics"
         subtitle="Sequenced consumption & estimated cost"
@@ -471,7 +471,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                       Est. ₹{s.estimatedCostInr}
                     </p>
                   </div>
-                  <ChevronRight size={14} className="text-[#091220]/40 shrink-0" />
+                  <ChevronRight size={14} className="text-[#091220]/65 shrink-0" />
                 </div>
               </button>
             ))}

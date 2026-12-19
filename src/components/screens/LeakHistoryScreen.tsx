@@ -55,7 +55,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
   const getSeverityBadgeStyle = (severity: LeakIncident['severity']) => {
     switch (severity) {
       case 'High':
-        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/25';
+        return 'lx-badge-neutral';
       case 'Medium':
         return 'bg-[#0891B2]/12 text-[#0891B2] border-[#0891B2]/35';
       case 'Low':
@@ -121,7 +121,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
                 selectedFilter === 'High' ? 'ring-2 ring-[#08111E]/45' : ''
               }`}
             >
-              <div className="w-9 h-9 rounded-2xl bg-[#08111E]/10 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-2xl lx-badge-neutral flex items-center justify-center shrink-0">
                 <span className="font-mono-tech text-base font-black text-[#091220]">{highCount}</span>
               </div>
               <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">

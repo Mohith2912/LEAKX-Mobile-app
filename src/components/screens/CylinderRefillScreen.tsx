@@ -258,9 +258,9 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
       case 'Out for Delivery':
         return 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35';
       case 'Cancelled':
-        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20';
+        return 'lx-badge-neutral';
       default:
-        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20';
+        return 'lx-badge-neutral';
     }
   };
 
@@ -283,7 +283,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
         }
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-24">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar pb-24">
         {/* Toast Notification */}
         {toastMsg && (
           <div className="mx-4 mt-3 px-4 py-3 rounded-2xl bg-[#08111E] text-white text-[12px] font-medium flex items-center gap-2 shadow-lg">
@@ -294,7 +294,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
 
         {/* Error Banner */}
         {errorMsg && (
-          <div className="mx-4 mt-3 px-4 py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] font-medium flex items-center justify-between gap-2">
+          <div className="mx-4 mt-3 px-4 py-3 rounded-2xl lx-alert-banner text-[12px] font-medium flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
               <span className="min-w-0 break-words">{errorMsg}</span>
@@ -344,7 +344,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                   type="button"
                   onClick={() => handleToggleAutoBooking(true)}
                   disabled={isUpdatingAutoBooking || autoBookingEnabled}
-                  className="min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#08111E]/10 text-[#091220] font-display text-xs font-bold hover:bg-[#08111E]/15 active:scale-95 transition disabled:opacity-60 whitespace-nowrap cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-2xl lx-badge-neutral font-display text-xs font-bold hover:brightness-95 active:scale-95 transition disabled:opacity-60 whitespace-nowrap cursor-pointer"
                 >
                   Enable Auto Booking
                 </button>
@@ -648,7 +648,7 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                               setErrorMsg(err instanceof Error ? err.message : 'Failed to cancel booking');
                             }
                           }}
-                          className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] font-display text-[11px] font-bold cursor-pointer"
+                          className="min-h-[38px] px-3 py-1.5 rounded-xl lx-badge-neutral font-display text-[11px] font-bold cursor-pointer"
                         >
                           Cancel
                         </button>
