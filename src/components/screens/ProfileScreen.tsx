@@ -534,7 +534,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCall(contact.name, contact.phone)}
-                  className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+                  className="w-10 h-10 rounded-2xl lx-icon-tile text-emerald-600 hover:brightness-95 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                   title={`Call ${contact.name}`}
                   aria-label={`Call ${contact.name}`}
                 >
@@ -616,7 +616,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-sky-600 flex items-center justify-center shrink-0">
                   <HelpCircle size={17} />
                 </div>
                 <div className="min-w-0">
@@ -635,7 +635,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
                   <Mail size={17} />
                 </div>
                 <div className="min-w-0">
@@ -654,7 +654,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-amber-600 flex items-center justify-center shrink-0">
                   <Shield size={17} />
                 </div>
                 <div className="min-w-0">
@@ -673,7 +673,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-indigo-600 flex items-center justify-center shrink-0">
                   <Info size={17} />
                 </div>
                 <div className="min-w-0">
@@ -695,7 +695,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            className="w-full min-h-[46px] py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 hover:bg-[#08111E]/10 text-[#091220] font-display font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
+            className="w-full min-h-[46px] py-3 rounded-2xl lx-btn-secondary font-display font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
           >
             <LogOut size={17} className="text-red-600" />
             <span>Logout</span>

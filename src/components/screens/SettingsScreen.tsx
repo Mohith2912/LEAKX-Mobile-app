@@ -260,7 +260,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-sky-600 flex items-center justify-center shrink-0">
                   <User size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -281,7 +281,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-indigo-600 flex items-center justify-center shrink-0">
                   <Cpu size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -298,7 +298,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
                   <Home size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -324,7 +324,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             {/* Notifications Toggle */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-amber-600 flex items-center justify-center shrink-0">
                   <Bell size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -342,14 +342,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   onChange={(e) => handleTogglePush(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+                <div className="w-11 h-6 bg-[#091220]/15 peer-focus-visible:ring-2 peer-focus-visible:ring-[#0891B2] peer-focus-visible:ring-offset-1 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
             {/* SMS Alerts Toggle */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-teal-600 flex items-center justify-center shrink-0">
                   <Bell size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -367,7 +367,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   onChange={(e) => handleToggleSms(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-[#091220]/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
+                <div className="w-11 h-6 bg-[#091220]/15 peer-focus-visible:ring-2 peer-focus-visible:ring-[#0891B2] peer-focus-visible:ring-offset-1 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#091220]/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0891B2]" />
               </label>
             </div>
 
@@ -397,7 +397,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-sky-600 flex items-center justify-center shrink-0">
                   <Globe size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -417,7 +417,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-violet-600 flex items-center justify-center shrink-0">
                   <Gauge size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -439,7 +439,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
                   <Gauge size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -489,7 +489,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
                   <HelpCircle size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -508,7 +508,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-amber-600 flex items-center justify-center shrink-0">
                   <Shield size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -527,7 +527,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <button
           type="button"
           onClick={onLogout}
-          className="w-full min-h-[46px] py-3 px-4 rounded-2xl bg-[#08111E]/10 hover:bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] font-display font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
+          className="w-full min-h-[46px] py-3 px-4 rounded-2xl lx-btn-secondary font-display font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
         >
           <LogOut size={16} className="text-red-600" />
           <span>Logout</span>
