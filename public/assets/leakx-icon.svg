@@ -1,15 +1,15 @@
 <svg viewBox="0 0 500 480" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="primaryTealGrad" x1="100" y1="80" x2="380" y2="360" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#22d3ee" />
-      <stop offset="35%" stopColor="#00a7b5" />
-      <stop offset="70%" stopColor="#006d77" />
-      <stop offset="100%" stopColor="#005159" />
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="35%" stop-color="#00a7b5" />
+      <stop offset="70%" stop-color="#006d77" />
+      <stop offset="100%" stop-color="#005159" />
     </linearGradient>
     <linearGradient id="dropletGrad" x1="330" y1="240" x2="390" y2="390" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#38bdf8" />
-      <stop offset="50%" stopColor="#00838f" />
-      <stop offset="100%" stopColor="#003d45" />
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#00838f" />
+      <stop offset="100%" stop-color="#003d45" />
     </linearGradient>
   </defs>
   <g id="leakx-symbol">
