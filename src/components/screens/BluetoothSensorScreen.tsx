@@ -100,7 +100,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
       case 'Medium':
         return 'bg-[#0891B2]/15 text-[#0891B2]';
       case 'Low':
-        return 'bg-[#08111E]/10 text-[#091220]';
+        return 'lx-badge-neutral';
       default:
         return 'bg-[#0891B2]/10 text-[#0891B2]';
     }
@@ -113,7 +113,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
       case 'Normal':
         return 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35';
       case 'Poor':
-        return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20';
+        return 'lx-badge-neutral';
       default:
         return 'bg-[#F2F5FA] text-[#091220] border-[#091220]/20';
     }
@@ -141,7 +141,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
         }
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-10 space-y-4">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar px-4 pt-4 pb-10 space-y-4">
         {/* Feedback Banners */}
         {statusMessage && (
           <div className="px-4 py-3 rounded-2xl bg-[#08111E] text-white text-[12px] font-medium flex items-center gap-2 shadow-sm">
@@ -151,7 +151,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
         )}
 
         {errorMsg && (
-          <div className="px-4 py-3 rounded-2xl bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] font-medium flex items-center gap-2">
+          <div className="px-4 py-3 rounded-2xl lx-alert-banner text-[12px] font-medium flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
             <span className="min-w-0 break-words">{errorMsg}</span>
           </div>
@@ -259,7 +259,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
             <span
               className={`px-2.5 py-1 rounded-full font-display text-[10px] font-bold shrink-0 whitespace-nowrap ${
                 isLeak || regulator.cutoffCommanded
-                  ? 'bg-[#08111E]/10 text-[#091220]'
+                  ? 'lx-badge-neutral'
                   : 'bg-[#0891B2]/10 text-[#0891B2]'
               }`}
             >
@@ -270,7 +270,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
           <div className="relative pl-5 border-l-2 border-[#0891B2]/30 space-y-3 ml-2">
             {/* Step 1: Bluetooth Gas Sensor */}
             <div className="relative lx-card-inset p-3 flex items-center justify-between gap-2">
-              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${isLeak ? 'bg-red-600' : 'bg-[#0891B2]'}`}>
+              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[9px] font-bold text-white ${isLeak ? 'bg-red-600' : 'bg-[#0891B2]'}`}>
                 1
               </span>
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -293,7 +293,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
 
             {/* Step 2: Cut-Off Signal */}
             <div className="relative lx-card-inset p-3 flex items-center justify-between gap-2">
-              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${regulator.cutoffCommanded ? 'bg-[#08111E]' : 'bg-[#0891B2]'}`}>
+              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[9px] font-bold text-white ${regulator.cutoffCommanded ? 'bg-[#08111E]' : 'bg-[#0891B2]'}`}>
                 2
               </span>
               <div className="min-w-0 flex-1">
@@ -317,7 +317,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
 
             {/* Step 3: Smart Regulator Valve */}
             <div className="relative lx-card-inset p-3 flex items-center justify-between gap-2">
-              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[8px] font-bold text-white ${cutoffConfirmed ? 'bg-emerald-600' : 'bg-[#0891B2]'}`}>
+              <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 border-white flex items-center justify-center font-mono-tech text-[9px] font-bold text-white ${cutoffConfirmed ? 'bg-emerald-600' : 'bg-[#0891B2]'}`}>
                 3
               </span>
               <div className="flex items-center gap-2.5 min-w-0 flex-1">

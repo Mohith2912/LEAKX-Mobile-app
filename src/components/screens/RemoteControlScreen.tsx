@@ -172,11 +172,11 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
   const renderCommandStateBadge = () => {
     const badgeStyles: Record<ValveCommandState, string> = {
       idle: 'bg-[#F2F5FA] text-[#091220] border-[#091220]/20',
-      pending: 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20',
+      pending: 'lx-badge-neutral',
       confirmed: 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35',
-      rejected: 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20',
-      failed: 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20',
-      'timed-out': 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20',
+      rejected: 'lx-badge-neutral',
+      failed: 'lx-badge-neutral',
+      'timed-out': 'lx-badge-neutral',
     };
     const Icon =
       commandState === 'confirmed'
@@ -278,13 +278,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
             {/* Safety Interlock Rejection Alert */}
             {(interlockError || isGasOnBlocked) && (
-              <div
-                className={`lx-card p-3.5 border flex items-start gap-3 ${
-                  interlockError
-                    ? 'border-[#091220]/20 bg-[#08111E]/10 text-[#091220]'
-                    : 'border-[#091220]/20 bg-[#08111E]/10 text-[#091220]'
-                }`}
-              >
+              <div className="lx-alert-banner rounded-2xl p-3.5 flex items-start gap-3">
                 <ShieldAlert
                   size={20}
                   className={interlockError ? 'text-[#091220] shrink-0 mt-0.5' : 'text-[#091220] shrink-0 mt-0.5'}
@@ -930,7 +924,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               </div>
 
               {interlockError && (
-                <div className="rounded-xl p-2.5 bg-[#08111E]/10 border border-[#091220]/20 text-[#091220] text-[12px] font-medium flex items-start gap-2">
+                <div className="rounded-xl p-2.5 lx-alert-banner text-[12px] font-medium flex items-start gap-2">
                   <ShieldAlert size={16} className="text-red-600 shrink-0 mt-0.5" />
                   <span className="min-w-0 break-words">{interlockError}</span>
                 </div>
