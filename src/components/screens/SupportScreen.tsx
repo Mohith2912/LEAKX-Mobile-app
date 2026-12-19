@@ -404,7 +404,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                       {t.preferredDate ? ` • Preferred: ${t.preferredDate}` : ''}
                     </p>
                   </div>
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-wider shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider shrink-0">
                     {t.status}
                   </span>
                 </div>
@@ -437,11 +437,11 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     DONE
                   </span>
                 ) : item.status === 'SCHEDULED' ? (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-wider animate-pulse shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider animate-pulse shrink-0">
                     SCHEDULED
                   </span>
                 ) : (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-wider shrink-0">
+                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider shrink-0">
                     PENDING
                   </span>
                 )}
@@ -523,7 +523,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   setChatInput('Is there a gas leak?');
                   showToast('Click Send to report gas leak');
                 }}
-                className="px-2.5 py-1.5 bg-[#08111E]/10 text-[#091220] text-[10px] font-display font-bold border border-[#091220]/20 rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 lx-badge-neutral text-[10px] font-display font-bold rounded-full shrink-0 cursor-pointer"
               >
                 🚨 Leak Emergency
               </button>
@@ -639,7 +639,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
 
             <div>
               <h2 className="font-display text-xl font-bold tracking-tight">Dialing Helpline</h2>
-              <span className="font-mono-tech text-sm font-bold text-[#0891B2] tracking-widest block mt-1">
+              <span className="font-mono-tech text-sm font-bold text-[#0891B2] tracking-wider block mt-1">
                 1-800-LEAKX-01
               </span>
               <p className="text-[12px] text-white/75 font-medium mt-2">
@@ -1193,7 +1193,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'feedback' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-amber-50 text-amber-500 border border-amber-200 rounded-2xl flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 lx-icon-tile text-amber-500 rounded-2xl flex items-center justify-center mx-auto">
               <Star size={26} className="fill-current" />
             </div>
 

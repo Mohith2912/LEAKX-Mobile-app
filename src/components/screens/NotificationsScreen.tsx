@@ -314,7 +314,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                         <span
                           className={`px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
                             alert
-                              ? 'bg-[#08111E]/10 text-[#091220] border border-[#091220]/20'
+                              ? 'lx-badge-neutral'
                               : 'bg-[#F2F5FA] text-[#091220] border border-[#091220]/20'
                           }`}
                         >

@@ -599,7 +599,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                 </span>
                 <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 truncate">
                   0{' '}
-                  <span className="inline-block px-1 py-0.2 text-[8px] font-display font-black rounded bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight align-middle">
+                  <span className="inline-block px-1 py-0.2 text-[9px] font-display font-black rounded bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight align-middle">
                     SAFE
                   </span>
                 </span>
@@ -676,13 +676,13 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                       </h4>
 
                       {isDecember && (
-                        <span className="px-1.5 py-0.5 text-[8px] font-display font-bold rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight shrink-0">
+                        <span className="px-1.5 py-0.5 text-[9px] font-display font-bold rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight shrink-0">
                           Latest
                         </span>
                       )}
 
                       {isJuly && (
-                        <span className="px-1.5 py-0.5 text-[8px] font-display font-bold rounded-md bg-[#08111E]/10 text-[#091220] border border-[#091220]/20 uppercase tracking-tight shrink-0">
+                        <span className="px-1.5 py-0.5 text-[9px] font-display font-bold rounded-md lx-badge-neutral uppercase tracking-tight shrink-0">
                           Peak
                         </span>
                       )}
@@ -699,7 +699,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                         <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
                       )}
 
-                      <span className="text-[#091220]/45">•</span>
+                      <span className="text-[#091220]/65">•</span>
 
                       <span className="flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />

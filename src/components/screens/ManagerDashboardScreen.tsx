@@ -125,7 +125,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
       return 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35';
     }
     if (state === 'Disconnected') {
-      return 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20';
+      return 'lx-badge-neutral';
     }
     return 'bg-[#F2F5FA] text-[#091220] border-[#091220]/20';
   };
@@ -189,7 +189,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
         )}
 
         {error && (
-          <div className="lx-card p-4 border-[#091220]/20 bg-[#08111E]/10 text-[12px] text-[#091220] space-y-2.5">
+          <div className="lx-alert-banner rounded-2xl p-4 text-[12px] space-y-2.5">
             <div className="font-display font-bold flex items-center gap-1.5">
               <XCircle size={15} className="shrink-0" />
               <span>Failed to load manager overview</span>
@@ -418,7 +418,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
               <span
                 className={`px-2.5 py-1 rounded-full font-display text-[11px] font-bold shrink-0 whitespace-nowrap border ${
                   data.telemetry.sensor.leakageDetected
-                    ? 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20'
+                    ? 'lx-badge-neutral'
                     : 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35'
                 }`}
               >
@@ -467,9 +467,9 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                     <span
                       className={`px-2 py-0.5 rounded-full font-display text-[10px] font-bold shrink-0 border ${
                         leak.severity === 'High'
-                          ? 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20'
+                          ? 'lx-badge-neutral'
                           : leak.severity === 'Medium'
-                          ? 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20'
+                          ? 'lx-badge-neutral'
                           : 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35'
                       }`}
                     >
@@ -597,7 +597,7 @@ export const ManagerDashboardScreen: React.FC<ManagerDashboardScreenProps> = ({
                       className={`font-display text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 whitespace-nowrap border ${
                         entry.result.toLowerCase().includes('reject') ||
                         entry.result.toLowerCase().includes('fail')
-                          ? 'bg-[#08111E]/10 text-[#091220] border-[#091220]/20'
+                          ? 'lx-badge-neutral'
                           : 'bg-[#0891B2]/10 text-[#0891B2] border-[#0891B2]/35'
                       }`}
                     >
