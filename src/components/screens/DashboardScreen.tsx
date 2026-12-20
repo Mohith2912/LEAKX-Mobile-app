@@ -175,20 +175,23 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     const isDisconnected = state === 'Disconnected';
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors ${
-          isConnected
-            ? 'bg-[#0891B2]/20 border-[#0891B2]/45 text-white'
-            : 'bg-white/10 border-white/25 text-white/75'
+        className={`inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+          isConnected ? 'text-white' : 'text-white/70'
         }`}
         title={`${label}: ${state}`}
       >
         <Icon
-          size={10}
+          size={11}
           className={`shrink-0 ${
-            isConnected ? 'text-emerald-400' : isDisconnected ? 'text-amber-400' : 'text-white/65'
+            isConnected ? 'text-[#22D3EE]' : isDisconnected ? 'text-amber-400' : 'text-white/50'
           }`}
         />
         <span className="truncate">{label}</span>
+        <span
+          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+            isConnected ? 'bg-emerald-400' : isDisconnected ? 'bg-amber-400' : 'bg-white/35'
+          }`}
+        />
       </span>
     );
   };
@@ -240,7 +243,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     badge?: string;
     highlighted?: boolean;
     inverted?: boolean;
-    iconBg: string;
     Emblem?: React.FC<{ className?: string }>;
     Icon?: any;
     iconColor?: string;
@@ -249,10 +251,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     {
       id: 'remote',
       title: 'Remote Control',
-      subtitle: 'Valve & stand',
-      badge: deviceState.valveState,
+      subtitle: deviceState.valveState,
       highlighted: deviceState.isValveOpen,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       Emblem: SculptedRemoteEmblem,
       onClick: () => onNavigate('remote-control'),
     },
@@ -260,7 +260,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'night-mode',
       title: 'Night Mode',
       subtitle: deviceState.isNightModeEnabled ? 'Armed' : 'Off',
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       iconColor: 'text-indigo-600',
       Icon: Moon,
       onClick: () => onNavigate('night-mode'),
@@ -271,7 +270,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subtitle: unreadNotifsCount > 0 ? `${unreadNotifsCount} unread` : 'All read',
       badge: unreadNotifsCount > 0 ? `${unreadNotifsCount}` : undefined,
       highlighted: unreadNotifsCount > 0,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       Emblem: SculptedBellEmblem,
       onClick: () => onNavigate('notifications'),
     },
@@ -279,18 +277,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'monitoring',
       title: 'Monitoring',
       subtitle: 'Live burn',
-      badge: 'Live',
       highlighted: true,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       Emblem: SculptedSignalEmblem,
       onClick: () => onNavigate('usage'),
     },
     {
       id: 'refill',
       title: 'Refill',
-      subtitle: deviceState.daysEstimated !== null ? `${deviceState.daysEstimated}d left` : 'Book now',
-      badge: `${deviceState.gasRemainingPercent}%`,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
+      subtitle: deviceState.daysEstimated !== null ? `${deviceState.daysEstimated}d left` : `${deviceState.gasRemainingPercent}%`,
       iconColor: 'text-emerald-600',
       Icon: Fuel,
       onClick: () => onNavigate('cylinder-refill'),
@@ -299,7 +293,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'reports',
       title: 'PDF Reports',
       subtitle: 'Export data',
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       iconColor: 'text-[#0891B2]',
       Icon: FileText,
       onClick: () => onNavigate('reports'),
@@ -308,7 +301,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'leak-history',
       title: 'Leak History',
       subtitle: 'Event logs',
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       iconColor: 'text-amber-600',
       Icon: History,
       onClick: () => onNavigate('leak-history'),
@@ -317,9 +309,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'emergency',
       title: 'Emergency',
       subtitle: 'SOS cut-off',
-      badge: 'SOS',
       inverted: true,
-      iconBg: 'bg-white/10 border border-white/15',
       Emblem: SculptedAlertEmblem,
       onClick: () => onNavigate('emergency'),
     },
@@ -327,7 +317,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       id: 'support',
       title: 'Support',
       subtitle: '24/7 help',
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10',
       iconColor: 'text-sky-600',
       Icon: Headphones,
       onClick: () => onNavigate('support'),
@@ -341,24 +330,20 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <header className="lx-header relative px-4 pt-4 pb-5 shrink-0 overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute -top-12 -right-10 w-52 h-52 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(8, 145, 178, 0.22) 0%, transparent 70%)' }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(8, 145, 178, 0.14) 0%, transparent 70%)' }}
+            className="absolute -top-16 right-0 w-56 h-56 rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(8, 145, 178, 0.14) 0%, transparent 68%)' }}
           />
 
           {/* Greeting & 3-Button Action Cluster */}
-          <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
-            <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="shrink-0 flex items-center justify-center opacity-95">
+          <div className="relative flex items-center justify-between gap-2 mb-3.5 z-10">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="shrink-0 flex items-center justify-center">
                 <LeakXLogo size="sm" showText={true} onDarkBackground={true} />
               </div>
+              <div className="h-9 w-px bg-white/15 shrink-0" aria-hidden="true" />
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-medium text-[#0891B2] leading-tight truncate">{greeting},</p>
-                <h1 className="font-display text-[18px] font-bold text-white tracking-tight leading-tight truncate">
+                <h1 className="font-display text-[19px] font-bold text-white tracking-tight leading-tight truncate">
                   {userName}
                 </h1>
               </div>
@@ -369,19 +354,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={handleRefresh}
                 aria-label="Refresh telemetry"
-                className="lx-header-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <RefreshCw size={15} className={isRefreshing ? 'animate-spin' : ''} />
+                <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('notifications')}
                 aria-label="Notifications"
-                className="lx-header-btn relative w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn relative w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Bell size={16} />
+                <Bell size={15} />
                 {unreadNotifsCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0891B2] text-white font-mono-tech text-[9px] font-bold flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0891B2] text-white tabular-nums text-[9px] font-bold flex items-center justify-center border border-[#08111E]">
                     {unreadNotifsCount}
                   </span>
                 )}
@@ -390,20 +375,28 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 type="button"
                 onClick={() => onNavigate('settings')}
                 aria-label="Settings"
-                className="lx-header-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="lx-header-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Settings size={16} />
+                <Settings size={15} />
               </button>
             </div>
           </div>
 
-          {/* Organised Center-Aligned Comms & Health Bar (Preserves real telemetry & modal) */}
+          {/* Centered Hairline Comms Strip & System Health */}
           <button
             type="button"
             onClick={() => setIsDeviceStatusModalOpen(true)}
-            className="relative z-10 w-full mb-3 px-3 py-2.5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] border border-white/12 flex flex-col gap-2 cursor-pointer transition-colors active:scale-[0.99]"
+            className="relative z-10 w-full mb-3.5 px-3 py-2.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/12 flex flex-col gap-2 cursor-pointer transition-colors active:scale-[0.99]"
           >
-            <div className="w-full flex items-center justify-between gap-2">
+            <div className="w-full flex items-center justify-center gap-2.5">
+              {renderMiniConnection('Bluetooth', deviceState.connections.bluetooth, Bluetooth)}
+              <span className="h-3 w-px bg-white/20 shrink-0" aria-hidden="true" />
+              {renderMiniConnection('GSM', deviceState.connections.simGsm, Signal)}
+              <span className="h-3 w-px bg-white/20 shrink-0" aria-hidden="true" />
+              {renderMiniConnection('Internet', deviceState.connections.internet, Wifi)}
+            </div>
+
+            <div className="w-full flex items-center justify-between gap-2 pt-2 border-t border-white/10">
               <div className="flex items-center gap-1.5 min-w-0">
                 {isAbnormal ? (
                   <ShieldAlert size={13} className="text-red-400 shrink-0" />
@@ -411,19 +404,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
                 )}
                 <span className="font-display text-[11px] font-bold text-white truncate">
-                  System: {isAbnormal ? 'Attention' : 'Normal'}
+                  System: {isAbnormal ? 'Attention Required' : 'Normal'}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[#0891B2] shrink-0">
-                <span>Connectivity</span>
+              <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#0891B2] shrink-0">
+                <span>Details</span>
                 <ChevronRight size={12} />
               </span>
-            </div>
-
-            <div className="w-full flex items-center justify-center gap-2 pt-1.5 border-t border-white/10">
-              {renderMiniConnection('Bluetooth', deviceState.connections.bluetooth, Bluetooth)}
-              {renderMiniConnection('GSM', deviceState.connections.simGsm, Signal)}
-              {renderMiniConnection('Internet', deviceState.connections.internet, Wifi)}
             </div>
           </button>
 
@@ -467,7 +454,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           )}
 
-          {/* Precision Multi-Ring Telemetry Hero Cluster (Tap to Expand) */}
+          {/* Editorial Circular Tank Gauge & Specs Panel */}
           <div
             role="button"
             tabIndex={0}
@@ -479,28 +466,29 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               }
             }}
             aria-expanded={isDashboardExpanded}
-            className="relative z-10 w-full rounded-[22px] bg-white/[0.05] hover:bg-white/[0.08] border border-white/12 pt-3 pb-3.5 px-3.5 cursor-pointer transition-colors"
+            className="relative z-10 w-full pt-2 pb-1 cursor-pointer transition-opacity hover:opacity-95"
           >
-            {/* Top Telemetry Header Row */}
-            <div className="flex items-center justify-between text-[10px] font-mono-tech text-white/80 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/10">
+            {/* Top Valve Caption & Expand Trigger */}
+            <div className="flex items-center justify-between text-[11px] text-white/80 mb-2">
+              <span className="inline-flex items-center gap-1.5">
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    deviceState.isValveOpen ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                  className={`w-2 h-2 rounded-full ${
+                    deviceState.isValveOpen ? 'bg-emerald-400' : 'bg-amber-400'
                   }`}
                 />
                 <span>
-                  VALVE: <strong className="text-[#0891B2]">{deviceState.valveState.toUpperCase()}</strong>
+                  Valve:{' '}
+                  <strong className="font-bold text-white">{deviceState.valveState}</strong>
                 </span>
               </span>
               <span className="inline-flex items-center gap-1 text-[#0891B2] font-semibold">
-                <span>{isDashboardExpanded ? 'Hide specs' : 'Tap for specs'}</span>
-                {isDashboardExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                <span>{isDashboardExpanded ? 'Hide specifications' : 'Specifications'}</span>
+                {isDashboardExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </span>
             </div>
 
-            {/* Precision Gradient Circular Tank Gauge */}
-            <div className="flex flex-col items-center justify-center my-1">
+            {/* Precision Calibrated Circular Tank Gauge */}
+            <div className="flex flex-col items-center justify-center my-1.5">
               <div className="relative w-44 h-44 flex items-center justify-center">
                 <svg className="w-44 h-44 overflow-visible" viewBox="0 0 176 176">
                   <defs>
@@ -522,13 +510,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                         </>
                       )}
                     </linearGradient>
-                    <filter id="lxTipGlow" x="-60%" y="-60%" width="220%" height="220%">
-                      <feGaussianBlur stdDeviation="3" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
                   </defs>
 
                   {/* Outer Calibrated Tick Ring */}
@@ -538,8 +519,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     r="80"
                     fill="none"
                     stroke="rgba(255,255,255,0.16)"
-                    strokeWidth="1.5"
-                    strokeDasharray="2 7"
+                    strokeWidth="1.25"
+                    strokeDasharray="1.5 8"
                   />
 
                   {/* Background Track */}
@@ -548,28 +529,28 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     cy="88"
                     r={gaugeRadius}
                     fill="none"
-                    stroke="rgba(255,255,255,0.11)"
-                    strokeWidth="11"
+                    stroke="rgba(255,255,255,0.1)"
+                    strokeWidth="9"
                   />
 
-                  {/* Subtle Inner Concentric Ring */}
+                  {/* Inner Hairline Reference Ring */}
                   <circle
                     cx="88"
                     cy="88"
-                    r="54"
-                    fill="rgba(8,17,30,0.45)"
-                    stroke="rgba(8,145,178,0.22)"
-                    strokeWidth="1"
+                    r="56"
+                    fill="rgba(8,17,30,0.35)"
+                    stroke="rgba(255,255,255,0.12)"
+                    strokeWidth="0.75"
                   />
 
-                  {/* Gradient Progress Arc (starts at 12 o'clock) */}
+                  {/* Progress Arc (starts at 12 o'clock) */}
                   <circle
                     cx="88"
                     cy="88"
                     r={gaugeRadius}
                     fill="none"
                     stroke="url(#lxTankArc)"
-                    strokeWidth="11"
+                    strokeWidth="9"
                     strokeLinecap="round"
                     strokeDasharray={gaugeCirc}
                     strokeDashoffset={gaugeOffset}
@@ -577,64 +558,59 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     style={{ transition: 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)' }}
                   />
 
-                  {/* Glowing Live Tip Indicator */}
+                  {/* Crisp Live Tip Marker */}
                   {clampedPct > 0 && (
                     <circle
                       cx={tipX}
                       cy={tipY}
-                      r="5.5"
-                      fill="#FFFFFF"
+                      r="5"
+                      fill="#08111E"
                       stroke={tipColor}
-                      strokeWidth="3"
-                      filter="url(#lxTipGlow)"
+                      strokeWidth="2.5"
                     />
                   )}
                 </svg>
 
-                {/* Center Telemetry Readout */}
+                {/* Center Editorial Readout */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                  <span className="font-mono-tech text-[38px] font-bold leading-none text-white tracking-tight">
+                  <span className="font-display tabular-nums text-[40px] font-bold leading-none text-white tracking-tight">
                     {clampedPct}%
                   </span>
-                  <span className="text-[10px] font-semibold tracking-wider uppercase text-white/70 mt-1">
-                    Gas Remaining
+                  <span className="text-[10px] font-semibold tracking-wider uppercase text-white/70 mt-1.5">
+                    Remaining
                   </span>
-                  <span
-                    className={`mt-1.5 inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
-                      isAbnormal || isLowGas
-                        ? 'bg-white text-[#091220]'
-                        : 'bg-[#0891B2]/25 text-white border border-[#0891B2]/50'
-                    }`}
-                  >
+                  <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0891B2]">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        isLeakActive ? 'bg-red-500' : isAbnormal ? 'bg-amber-500' : 'bg-emerald-400'
+                        isLeakActive ? 'bg-red-500' : isAbnormal ? 'bg-amber-400' : 'bg-emerald-400'
                       }`}
                     />
-                    {isAbnormal ? 'Abnormal' : 'Normal'}
+                    <span className={isAbnormal || isLowGas ? 'text-white' : 'text-[#22D3EE]'}>
+                      {isAbnormal ? 'Abnormal' : 'Normal'}
+                    </span>
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* 3 Glassmorphic Hero KPI Pills (Remaining | Est. Days Left | Consumed) */}
-            <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-2xl bg-white/[0.07] border border-white/10 py-2 px-1.5 min-w-0">
-                <p className="font-mono-tech text-[14px] font-bold text-white leading-tight truncate">
+            {/* Hairline-Divided 3-Column Telemetry Strip */}
+            <div className="mt-3 pt-3 border-t border-white/15 grid grid-cols-3 divide-x divide-white/15 text-center">
+              <div className="px-1.5 min-w-0">
+                <p className="font-display tabular-nums text-[16px] font-bold text-white leading-tight truncate">
                   {deviceState.gasRemainingKg} kg
                 </p>
                 <p className="text-[10px] text-[#0891B2] font-semibold mt-0.5 truncate">Remaining</p>
               </div>
-              <div className="rounded-2xl bg-white/[0.07] border border-white/10 py-2 px-1.5 min-w-0">
-                <p className="font-mono-tech text-[14px] font-bold text-white leading-tight truncate">
-                  {deviceState.daysEstimated !== null ? `~${deviceState.daysEstimated} days` : `${daysRunning} days`}
+              <div className="px-1.5 min-w-0">
+                <p className="font-display tabular-nums text-[16px] font-bold text-white leading-tight truncate">
+                  {deviceState.daysEstimated !== null ? `~${deviceState.daysEstimated} d` : `${daysRunning} d`}
                 </p>
                 <p className="text-[10px] text-[#0891B2] font-semibold mt-0.5 truncate">
-                  {deviceState.daysEstimated !== null ? `${daysRunning}d active` : 'Days Active'}
+                  {deviceState.daysEstimated !== null ? 'Est. Left' : 'Active'}
                 </p>
               </div>
-              <div className="rounded-2xl bg-white/[0.07] border border-white/10 py-2 px-1.5 min-w-0">
-                <p className="font-mono-tech text-[14px] font-bold text-[#0891B2] leading-tight truncate">
+              <div className="px-1.5 min-w-0">
+                <p className="font-display tabular-nums text-[16px] font-bold text-white leading-tight truncate">
                   {gasConsumedKg} kg
                 </p>
                 <p className="text-[10px] text-white/75 font-medium mt-0.5 truncate">Consumed</p>
@@ -643,30 +619,29 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
             {/* Expandable Hardware Technical Specs Drawer */}
             {isDashboardExpanded && (
-              <div className="mt-3 pt-3 border-t border-white/15 grid grid-cols-2 gap-2 text-left animate-fade-in">
-                <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
-                  <p className="text-[10px] text-[#0891B2] font-semibold">Stand / Tare Weight</p>
-                  <p className="font-mono-tech text-xs font-bold text-white">
+              <div className="mt-3 pt-3 border-t border-white/15 grid grid-cols-2 gap-x-4 gap-y-2.5 text-left animate-fade-in">
+                <div className="min-w-0">
+                  <p className="text-[10px] text-[#0891B2] font-semibold uppercase tracking-wide">Total / Tare</p>
+                  <p className="tabular-nums text-[13px] font-bold text-white mt-0.5">
                     {deviceState.measuredTotalWeightKg} kg{' '}
-                    <span className="text-white/65 font-normal">({deviceState.configuredTareWeightKg}kg tare)</span>
+                    <span className="text-white/65 font-normal text-[11px]">({deviceState.configuredTareWeightKg} kg)</span>
                   </p>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
-                  <p className="text-[10px] text-[#0891B2] font-semibold">Night Mode Window</p>
-                  <p className="font-display text-xs font-bold text-white truncate">
-                    {deviceState.isNightModeEnabled ? 'Armed' : 'Off'} •{' '}
-                    <span className="font-mono-tech font-normal">{deviceState.nightModeStart}</span>
+                <div className="min-w-0">
+                  <p className="text-[10px] text-[#0891B2] font-semibold uppercase tracking-wide">Night Mode</p>
+                  <p className="tabular-nums text-[13px] font-bold text-white truncate mt-0.5">
+                    {deviceState.isNightModeEnabled ? 'Armed' : 'Off'} · {deviceState.nightModeStart}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
-                  <p className="text-[10px] text-[#0891B2] font-semibold">Sensor Air Quality</p>
-                  <p className="font-mono-tech text-xs font-bold text-white truncate">
+                <div className="min-w-0 pt-2 border-t border-white/10">
+                  <p className="text-[10px] text-[#0891B2] font-semibold uppercase tracking-wide">Air Quality</p>
+                  <p className="tabular-nums text-[13px] font-bold text-white truncate mt-0.5">
                     {deviceState.sensor.airQuality} ({deviceState.sensor.ppmReading ?? 12} ppm)
                   </p>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2.5 border border-white/10 min-w-0">
-                  <p className="text-[10px] text-[#0891B2] font-semibold">Live Burn Rate</p>
-                  <p className="font-mono-tech text-xs font-bold text-white truncate">
+                <div className="min-w-0 pt-2 border-t border-white/10">
+                  <p className="text-[10px] text-[#0891B2] font-semibold uppercase tracking-wide">Daily Burn</p>
+                  <p className="tabular-nums text-[13px] font-bold text-white truncate mt-0.5">
                     {deviceState.averageDailyConsumptionKg} kg/day
                   </p>
                 </div>
@@ -677,12 +652,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
         {/* Main Scrollable Bento Body */}
         <div className="px-4 py-4 space-y-4 flex-1">
-          {/* 1. Compact Connected Hardware Trio (Product Photo + Centered Battery % + Device Name) */}
+          {/* 1. Connected Hardware Trio (Single Silver Surface — Heading Above Unobstructed PNG) */}
           <section aria-label="Connected Hardware Devices">
-            <div className="flex items-center justify-between gap-2 mb-2.5">
+            <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#091220]/10">
               <h2 className="lx-section-title">Connected Hardware</h2>
-              <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-bold text-[#0891B2] bg-[#0891B2]/10 border border-[#0891B2]/30 px-2.5 py-0.5 rounded-full">
-                <Battery size={11} className="shrink-0 text-emerald-600" />
+              <span className="inline-flex items-center gap-1 tabular-nums text-[11px] font-bold text-[#0891B2]">
+                <Battery size={12} className="shrink-0 text-emerald-600" />
                 <span>Min {deviceState.batteryPercent}%</span>
               </span>
             </div>
@@ -695,14 +670,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     key={tile.id}
                     type="button"
                     onClick={tile.onClick}
-                    className="surface-bento relative overflow-hidden !rounded-[22px] p-2.5 flex flex-col items-center justify-between min-h-[112px] cursor-pointer group hover:-translate-y-0.5 transition-all"
+                    className="relative overflow-hidden rounded-[18px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] p-2.5 flex flex-col items-center justify-between min-h-[124px] cursor-pointer group hover:border-[#0891B2]/45 active:scale-[0.98] transition-all shadow-[0_3px_10px_-6px_rgba(8,17,30,0.12)]"
                   >
-                    <div className="w-full text-center z-10 min-w-0 mb-1">
-                      <p className="font-display text-[11px] font-bold text-[#091220] truncate leading-tight">
+                    <div className="w-full text-center min-w-0">
+                      <p className="font-display text-[12px] font-bold text-[#091220] truncate leading-tight">
                         {tile.label}
                       </p>
                       <p
-                        className={`font-mono-tech text-[9px] font-semibold truncate ${
+                        className={`tabular-nums text-[10px] font-semibold truncate mt-0.5 ${
                           tile.healthy ? 'text-[#0891B2]' : 'text-[#091220]'
                         }`}
                       >
@@ -710,30 +685,28 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       </p>
                     </div>
 
-                    <div className="relative w-16 h-14 my-0.5 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white/95 p-1.5 flex items-center justify-center shadow-2xs">
+                    <div className="w-full h-14 my-1 flex items-center justify-center">
                       <img
                         src={tile.img}
                         alt={tile.label}
-                        className="w-full h-full object-contain opacity-100 group-hover:scale-105 transition-transform duration-200 select-none pointer-events-none"
+                        className="max-h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-200 select-none pointer-events-none"
                         referrerPolicy="no-referrer"
                       />
                     </div>
 
-                    <div className="w-full flex items-center justify-between gap-1 z-10 mt-1">
+                    <div className="w-full flex items-center gap-1.5 pt-1.5 border-t border-[#091220]/8">
                       <span
-                        className={`w-2 h-2 rounded-full shrink-0 ${
-                          tile.healthy ? 'bg-emerald-500' : 'bg-red-500 animate-pulse'
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          tile.healthy ? 'bg-emerald-500' : 'bg-red-500'
                         }`}
                       />
-                      <div className="flex-1 h-1 rounded-full bg-[#091220]/10 overflow-hidden mx-0.5">
+                      <div className="flex-1 h-1 rounded-full bg-[#091220]/10 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${
-                            isLow ? 'bg-red-500' : 'bg-emerald-500'
-                          }`}
+                          className={`h-full rounded-full ${isLow ? 'bg-red-500' : 'bg-emerald-500'}`}
                           style={{ width: `${Math.min(100, Math.max(8, tile.percent))}%` }}
                         />
                       </div>
-                      <span className="font-mono-tech text-[10px] font-bold text-[#091220] shrink-0">
+                      <span className="tabular-nums text-[10px] font-bold text-[#091220] shrink-0">
                         {tile.percent}%
                       </span>
                     </div>
@@ -743,20 +716,20 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </section>
 
-          {/* 2. Modern Live 7-Day Usage Pulse Card (Matches BarsWithTrendChart System) */}
-          <section aria-label="Weekly Burn Pulse" className="lx-card p-4 space-y-2">
-            <div className="flex items-center justify-between gap-2">
+          {/* 2. 7-Day Consumption Pulse Card */}
+          <section aria-label="Weekly Burn Pulse" className="lx-card p-4 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#091220]/8">
               <div className="min-w-0">
-                <p className="lx-label">7-Day Consumption Pulse</p>
-                <h2 className="lx-section-title truncate">Live Gas Burn &amp; Trend</h2>
+                <p className="lx-label">7-Day Consumption</p>
+                <h2 className="lx-section-title text-[14px] truncate">Gas Burn &amp; Trend</h2>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('usage')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0891B2]/10 border border-[#0891B2]/30 text-[#0891B2] font-display text-[11px] font-bold cursor-pointer hover:bg-[#0891B2]/15 transition-colors shrink-0"
+                className="inline-flex items-center gap-1 text-[#0891B2] font-display text-[12px] font-bold cursor-pointer hover:underline shrink-0"
               >
                 <span>Monitoring</span>
-                <ArrowUpRight size={12} />
+                <ArrowUpRight size={13} />
               </button>
             </div>
 
@@ -772,11 +745,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             />
           </section>
 
-          {/* 3. Architectural Bento Quick Access Grid (3 × 3 matching Figma layout & voice request) */}
+          {/* 3. Architectural Quick Access Grid (Uniform 3×3) */}
           <section aria-label="Quick Access">
-            <div className="flex items-center justify-between gap-2 mb-2.5">
+            <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#091220]/10">
               <h2 className="lx-section-title">Quick Access</h2>
-              <span className="font-mono-tech text-[10px] font-semibold text-[#0891B2]">
+              <span className="tabular-nums text-[11px] font-semibold text-[#0891B2]">
                 9 Safety Tools
               </span>
             </div>
@@ -791,57 +764,57 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className={`p-2.5 pt-3.5 min-h-[100px] !rounded-[20px] flex flex-col items-center justify-between text-center cursor-pointer min-w-0 hover:-translate-y-0.5 active:scale-[0.98] transition-all relative ${
+                    className={`relative rounded-[18px] px-2 py-3 min-h-[96px] flex flex-col items-center justify-start text-center cursor-pointer min-w-0 active:scale-[0.98] transition-all border ${
                       isInv
-                        ? 'surface-bento-dark bg-[#08111E] text-white border-[#0891B2]/50'
-                        : 'surface-bento'
+                        ? 'bg-[#08111E] text-white border-[#0891B2]/55 shadow-sm'
+                        : 'bg-white text-[#091220] border-[#091220]/10 hover:border-[#0891B2]/40 shadow-[0_2px_8px_-4px_rgba(8,17,30,0.08)]'
                     }`}
                   >
                     {item.badge && (
-                      <span
-                        className={`absolute top-2 right-2 font-mono-tech text-[9px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap leading-none ${
-                          isInv
-                            ? 'bg-white text-[#091220]'
-                            : item.highlighted
-                              ? 'bg-[#0891B2]/15 text-[#0891B2] border border-[#0891B2]/30'
-                              : 'bg-[#091220]/8 text-[#091220]/75 border border-[#091220]/15'
-                        }`}
-                      >
+                      <span className="absolute top-2 right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0891B2] text-white tabular-nums text-[9px] font-bold flex items-center justify-center leading-none">
                         {item.badge}
                       </span>
                     )}
-                    <div
-                      className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-xs mt-1 ${item.iconBg}`}
-                    >
+                    <div className="w-9 h-9 flex items-center justify-center shrink-0 mb-1.5">
                       {Emblem ? (
-                        <Emblem className="w-7 h-7" />
+                        <Emblem className="w-8 h-8" />
                       ) : (
-                        Icon && <Icon size={18} className={item.iconColor || ''} />
+                        Icon && <Icon size={20} strokeWidth={1.9} className={item.iconColor || ''} />
                       )}
                     </div>
-                    <div className="mt-1.5 min-w-0 w-full">
-                      <p className={`font-display text-[11px] font-bold truncate leading-tight ${isInv ? 'text-white' : 'text-[#091220]'}`}>
-                        {item.title}
-                      </p>
-                      <p className={`text-[9px] font-medium truncate mt-0.5 ${isInv ? 'text-[#0891B2]' : 'text-[#091220]/65'}`}>
-                        {item.subtitle}
-                      </p>
-                    </div>
+                    <p
+                      className={`font-display text-[11.5px] font-bold truncate w-full leading-tight ${
+                        isInv ? 'text-white' : 'text-[#091220]'
+                      }`}
+                    >
+                      {item.title}
+                    </p>
+                    <p
+                      className={`text-[10px] font-medium truncate w-full mt-0.5 tabular-nums ${
+                        isInv
+                          ? 'text-[#22D3EE]'
+                          : item.highlighted
+                            ? 'text-[#0891B2]'
+                            : 'text-[#091220]/65'
+                      }`}
+                    >
+                      {item.subtitle}
+                    </p>
                   </button>
                 );
               })}
             </div>
           </section>
 
-          {/* 4. Architectural Telemetry & Refill Intelligence Brief */}
+          {/* 4. Safety & Burn Summary Brief */}
           <section
             aria-label="Telemetry and Refill Brief"
-            className="lx-card p-4 space-y-2.5 border border-[#0891B2]/20"
+            className="lx-card p-4 space-y-3"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-start justify-between gap-2 pb-2 border-b border-[#091220]/10">
               <div className="min-w-0">
                 <p className="lx-label">Safety &amp; Burn Summary</p>
-                <h2 className="font-display text-[14px] font-bold text-[#091220] truncate">
+                <h2 className="font-display text-[15px] font-bold text-[#091220] truncate mt-0.5">
                   {isLeakActive
                     ? 'Active Gas Hazard Detected'
                     : deviceState.daysEstimated !== null && deviceState.daysEstimated <= 5
@@ -849,31 +822,31 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       : 'Steady Household Consumption'}
                 </h2>
               </div>
-              <span className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 text-[#0891B2] shrink-0">
+              <span className="tabular-nums text-[12px] font-bold text-[#0891B2] shrink-0 pt-0.5">
                 {deviceState.averageDailyConsumptionKg} kg/day
               </span>
             </div>
 
-            <p className="text-[11px] text-[#091220]/70 leading-relaxed">
+            <p className="text-[12px] text-[#091220]/80 leading-relaxed">
               Valve is{' '}
               <strong className="text-[#091220]">{deviceState.valveState}</strong> with{' '}
-              <strong className="text-[#091220]">{deviceState.sensor.ppmReading ?? 12} ppm</strong>{' '}
-              air quality ({deviceState.sensor.airQuality}). At your current daily burn, empty date is predicted around{' '}
-              <strong className="text-[#0891B2]">{deviceState.estimatedEmptyDate || '~25 days'}</strong>.
+              <strong className="tabular-nums text-[#091220]">{deviceState.sensor.ppmReading ?? 12} ppm</strong>{' '}
+              air quality ({deviceState.sensor.airQuality}). At your current daily burn, refill is estimated around{' '}
+              <strong className="tabular-nums text-[#0891B2]">{deviceState.estimatedEmptyDate || '~25 days'}</strong>.
             </p>
 
-            <div className="grid grid-cols-2 gap-2 pt-0.5">
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onNavigate('analytics')}
-                className="lx-btn-secondary min-h-[40px] px-3 text-[11px] font-bold text-[#091220] cursor-pointer"
+                className="lx-btn-secondary min-h-[42px] px-3 text-[12px] font-bold text-[#091220] cursor-pointer"
               >
                 Forecast &amp; Trends
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('cylinder-refill')}
-                className="lx-btn-primary min-h-[40px] px-3 text-[11px] font-bold cursor-pointer"
+                className="lx-btn-primary min-h-[42px] px-3 text-[12px] font-bold cursor-pointer"
               >
                 Refill Planner
               </button>
@@ -916,27 +889,27 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </div>
             )}
 
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[#091220]/10 border-y border-[#091220]/10">
               <button
                 type="button"
                 onClick={() => {
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('remote-control');
                 }}
-                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/5 transition-colors"
+                className="w-full py-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/[0.03] transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <img src={smartRegulatorImg} alt="Smart Regulator" className="w-9 h-9 object-contain shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-[13px] font-bold text-[#091220] truncate">Smart Gas Regulator</p>
                     <p className="text-[11px] font-medium text-[#091220]/65 truncate">
-                      Valve: {deviceState.regulator.valveState} • Net: {deviceState.connections.internet}
+                      Valve: {deviceState.regulator.valveState} · Net: {deviceState.connections.internet}
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                    regulatorHealthy ? 'bg-[#0891B2]/15 text-[#0891B2]' : 'bg-[#08111E] text-white'
+                  className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                    regulatorHealthy ? 'text-[#0891B2]' : 'bg-[#08111E] text-white'
                   }`}
                 >
                   {regulatorHealthy ? `${deviceState.regulator.batteryPercent}%` : 'Fault'}
@@ -949,7 +922,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('bluetooth-sensor');
                 }}
-                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/5 transition-colors"
+                className="w-full py-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/[0.03] transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <img src={bluetoothSensorImg} alt="Bluetooth Sensor" className="w-9 h-9 object-contain shrink-0" />
@@ -957,14 +930,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     <p className="font-display text-[13px] font-bold text-[#091220] truncate">Bluetooth Gas Sensor</p>
                     <p className="text-[11px] font-medium text-[#091220]/65 truncate">
                       {deviceState.sensor.isOn
-                        ? `BLE ${deviceState.sensor.bluetoothStatus} • ${deviceState.sensor.sensorState}`
+                        ? `BLE ${deviceState.sensor.bluetoothStatus} · ${deviceState.sensor.sensorState}`
                         : 'Powered OFF'}
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                    sensorHealthy ? 'bg-[#0891B2]/15 text-[#0891B2]' : 'bg-[#08111E] text-white'
+                  className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                    sensorHealthy ? 'text-[#0891B2]' : 'bg-[#08111E] text-white'
                   }`}
                 >
                   {sensorHealthy ? `${deviceState.sensor.batteryPercent}%` : 'Abnormal'}
@@ -977,22 +950,22 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setIsDeviceStatusModalOpen(false);
                   onNavigate('remote-control');
                 }}
-                className="lx-card-inset w-full p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/5 transition-colors"
+                className="w-full py-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-[#091220]/[0.03] transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <img src={cylinderStandImg} alt="Cylinder Stand" className="w-9 h-9 object-contain shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-[13px] font-bold text-[#091220] truncate">Smart Cylinder Stand</p>
-                    <p className="text-[11px] font-medium text-[#091220]/65 truncate">
+                    <p className="text-[11px] font-medium text-[#091220]/65 truncate tabular-nums">
                       {deviceState.cylinderStand.isOn
-                        ? `${deviceState.measuredTotalWeightKg} kg • Pos (${deviceState.cylinderStand.positionX ?? 0}, ${deviceState.cylinderStand.positionY ?? 0})`
+                        ? `${deviceState.measuredTotalWeightKg} kg · Pos (${deviceState.cylinderStand.positionX ?? 0}, ${deviceState.cylinderStand.positionY ?? 0})`
                         : 'Powered OFF'}
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                    standHealthy ? 'bg-[#0891B2]/15 text-[#0891B2]' : 'bg-[#08111E] text-white'
+                  className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                    standHealthy ? 'text-[#0891B2]' : 'bg-[#08111E] text-white'
                   }`}
                 >
                   {standHealthy ? `${deviceState.cylinderStand.batteryPercent}%` : 'Abnormal'}
