@@ -55,25 +55,12 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     <div
       className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden select-none"
       style={{
-        background: isExiting
-          ? 'linear-gradient(180deg, #060B18 0%, #091326 55%, #0B172E 100%)'
-          : '#000000',
-        transition: 'background 450ms ease-out, opacity 420ms ease-out',
+        backgroundColor: isExiting ? '#08111E' : '#000000',
+        transition: 'background-color 450ms ease-out, opacity 420ms ease-out',
         opacity: isExiting ? 0 : 1,
       }}
     >
-      {/* Subtle Pure Cyan Radial Glow (zero circular ring outlines) */}
-      <div
-        aria-hidden="true"
-        className="absolute w-72 h-72 rounded-full pointer-events-none transition-opacity duration-500 ease-out"
-        style={{
-          opacity: isEmerged || isStacked ? 0.26 : 0.14,
-          background:
-            'radial-gradient(circle, rgba(8,145,178,0.22) 0%, rgba(8,145,178,0.06) 45%, rgba(0,0,0,0) 74%)',
-        }}
-      />
-
-      {/* Centered Animated Lockup Stage */}
+      {/* Centered Animated Lockup Stage (zero circular rings, zero glow blobs) */}
       <div className="relative z-10 flex items-center justify-center w-full px-6">
         <div
           className="relative flex items-center justify-center w-[240px] h-[140px]"
@@ -134,7 +121,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       <button
         type="button"
         onClick={triggerFinish}
-        className="absolute bottom-7 right-6 z-20 min-h-[38px] px-4 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#0891B2]/40 text-white/85 hover:text-white text-[11px] font-display font-semibold cursor-pointer active:scale-95 transition-transform"
+        className="absolute bottom-7 right-6 z-20 min-h-[38px] px-4 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/20 text-white/85 hover:text-white text-[12px] font-display font-semibold tracking-[0.02em] cursor-pointer active:scale-95 transition-colors"
       >
         Skip
       </button>
