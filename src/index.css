@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Times New Roman", Times, Georgia, serif;
-  --font-display: "Times New Roman", Times, Georgia, serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Times New Roman", Times, serif;
+  --font-display: "Times New Roman", Times, serif;
+  --font-mono: "Times New Roman", Times, serif;
 }
 
 :root {
-  --lx-canvas: #F2F5FA;
+  --lx-canvas: #F3F5F8;
   --lx-header: #08111E;
-  --lx-header-mid: #0C1A2C;
+  --lx-header-mid: #0B1829;
   --lx-surface: #FFFFFF;
-  --lx-surface-inset: rgba(235, 240, 246, 0.82);
+  --lx-surface-inset: #EEF2F6;
   --lx-ink: #091220;
   --lx-ink-secondary: rgba(9, 18, 32, 0.78);
-  --lx-ink-muted: rgba(9, 18, 32, 0.68);
+  --lx-ink-muted: rgba(9, 18, 32, 0.65);
+  --lx-border: rgba(9, 18, 32, 0.12);
+  --lx-border-strong: rgba(9, 18, 32, 0.22);
   --lx-accent: #0891B2;
 }
 
@@ -29,6 +31,7 @@
     padding: 0;
     overflow-x: hidden;
     box-sizing: border-box;
+    font-family: var(--font-sans);
   }
 
   *,
@@ -41,7 +44,9 @@
     font-family: var(--font-sans);
     background-color: #08111E;
     color: var(--lx-ink);
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
   }
@@ -51,6 +56,13 @@
   h3,
   h4 {
     font-family: var(--font-display);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
   }
 
   :where(button, a, input, select, textarea, [tabindex]):focus-visible {
@@ -80,7 +92,7 @@
 
   .font-mono-tech {
     font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   .font-serif-brand {
@@ -96,64 +108,65 @@
   }
 
   .lx-header {
-    background: linear-gradient(155deg, #08111E 0%, #0C1A2C 58%, #08111E 100%);
+    background: linear-gradient(180deg, #08111E 0%, #0B1829 100%);
     color: #FFFFFF;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
-    box-shadow: 0 14px 34px -12px rgba(8, 17, 30, 0.52);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 8px 24px -14px rgba(8, 17, 30, 0.45);
   }
 
   .lx-header-danger {
-    background: linear-gradient(155deg, #050911 0%, #0C1A2C 58%, #08111E 100%);
+    background: linear-gradient(180deg, #060C16 0%, #08111E 100%);
     color: #FFFFFF;
     border-bottom: 2px solid #0891B2;
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
-    box-shadow: 0 14px 34px -12px rgba(8, 17, 30, 0.58);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 10px 26px -14px rgba(8, 17, 30, 0.5);
   }
 
   .lx-header-btn {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     color: #FFFFFF;
-    transition: background-color 150ms ease, transform 150ms ease;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .lx-header-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
   }
 
   .lx-card {
-    background: #FFFFFF;
-    border-radius: 20px;
-    border: 1px solid rgba(9, 18, 32, 0.08);
+    background-color: var(--lx-surface);
+    border-radius: 16px;
+    border: 1px solid var(--lx-border);
     box-shadow:
-      0 6px 20px -8px rgba(8, 17, 30, 0.08),
-      0 1px 3px rgba(8, 17, 30, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      0 2px 6px -2px rgba(8, 17, 30, 0.05),
+      0 1px 2px rgba(8, 17, 30, 0.03);
   }
 
   .lx-card-inset {
     background-color: var(--lx-surface-inset);
-    border-radius: 16px;
-    border: 1px solid rgba(9, 18, 32, 0.07);
+    border-radius: 12px;
+    border: 1px solid rgba(9, 18, 32, 0.09);
   }
 
   .lx-icon-tile {
-    background: linear-gradient(145deg, #ffffff 0%, #f6fafd 52%, #e6eff8 100%);
-    border: 1px solid rgba(9, 18, 32, 0.1);
-    box-shadow: 0 2px 6px -2px rgba(8, 17, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background-color: #F4F7FA;
+    border: 1px solid rgba(9, 18, 32, 0.11);
+    box-shadow: 0 1px 2px rgba(8, 17, 30, 0.04);
   }
 
   .lx-alert-banner {
-    background: linear-gradient(145deg, #ffffff 0%, #f4f7fb 100%);
-    border: 1px solid rgba(9, 18, 32, 0.16);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(9, 18, 32, 0.18);
     color: var(--lx-ink);
-    box-shadow: 0 2px 8px -4px rgba(8, 17, 30, 0.08);
+    box-shadow: 0 1px 3px rgba(8, 17, 30, 0.05);
   }
 
   .lx-badge-neutral {
-    background-color: #eef3f8;
+    background-color: #EEF2F6;
     border: 1px solid rgba(9, 18, 32, 0.16);
     color: var(--lx-ink);
   }
@@ -165,7 +178,7 @@
 
   .lx-section-title {
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.01em;
     color: var(--lx-ink);
@@ -173,29 +186,32 @@
 
   .lx-label {
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--lx-ink-muted);
   }
 
   .lx-btn-primary {
-    background: linear-gradient(135deg, #08111E 0%, #112640 100%);
+    background-color: #08111E;
     color: #FFFFFF;
-    border-radius: 16px;
+    border: 1px solid #08111E;
+    border-radius: 12px;
     font-family: var(--font-display);
     font-weight: 700;
-    box-shadow: 0 10px 24px -8px rgba(8, 17, 30, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    transition: transform 150ms ease, opacity 150ms ease, filter 150ms ease;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 6px -2px rgba(8, 17, 30, 0.28);
+    transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
   }
 
   .lx-btn-primary:hover {
-    filter: brightness(1.06);
+    background-color: #0F2036;
+    border-color: #0F2036;
   }
 
   .lx-btn-primary:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   .lx-btn-pill {
@@ -203,104 +219,102 @@
   }
 
   .lx-btn-secondary {
-    background: linear-gradient(145deg, #FFFFFF, #F3F6FA);
+    background-color: #FFFFFF;
     color: var(--lx-ink);
-    border-radius: 16px;
-    border: 1px solid rgba(9, 18, 32, 0.12);
+    border-radius: 12px;
+    border: 1px solid rgba(9, 18, 32, 0.16);
     font-family: var(--font-display);
     font-weight: 700;
-    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.07);
-    transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    letter-spacing: 0.01em;
+    box-shadow: 0 1px 2px rgba(8, 17, 30, 0.04);
+    transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
   }
 
   .lx-btn-secondary:hover {
-    border-color: rgba(8, 145, 178, 0.35);
+    background-color: #F7F9FC;
+    border-color: rgba(8, 145, 178, 0.45);
   }
 
   .lx-btn-secondary:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   .lx-input {
     width: 100%;
     min-height: 46px;
     padding: 0 14px;
-    border-radius: 15px;
+    border-radius: 10px;
     background-color: #FFFFFF;
-    border: 1px solid rgba(9, 18, 32, 0.14);
+    border: 1px solid rgba(9, 18, 32, 0.18);
     color: var(--lx-ink);
+    font-family: var(--font-sans);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
   @media (min-width: 640px) {
     .lx-input {
-      font-size: 14px;
+      font-size: 15px;
     }
   }
 
   .lx-input:focus {
     outline: none;
     border-color: var(--lx-accent);
-    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.16);
+    box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.14);
   }
 
   .surface-glass-dark {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 16px 40px -12px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    background-color: rgba(8, 17, 30, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 26px -12px rgba(2, 6, 23, 0.48);
   }
 
   .surface-glass-light {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.82));
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 32px -10px rgba(11, 21, 38, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(9, 18, 32, 0.12);
+    box-shadow: 0 -2px 10px -4px rgba(8, 17, 30, 0.06);
   }
 
   .surface-bento {
-    background: #FFFFFF;
-    border-radius: 20px;
-    border: 1px solid rgba(9, 18, 32, 0.08);
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid var(--lx-border);
     box-shadow:
-      0 6px 18px -8px rgba(8, 17, 30, 0.09),
-      0 1px 2px rgba(8, 17, 30, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+      0 2px 6px -2px rgba(8, 17, 30, 0.05),
+      0 1px 2px rgba(8, 17, 30, 0.03);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease;
   }
 
   .surface-bento:hover {
-    border-color: rgba(8, 145, 178, 0.4);
-    box-shadow: 0 10px 24px -10px rgba(8, 17, 30, 0.13);
+    border-color: rgba(8, 145, 178, 0.45);
+    box-shadow: 0 4px 12px -4px rgba(8, 17, 30, 0.09);
   }
 
   .surface-bento:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   .surface-bento-dark {
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 12px 26px -8px rgba(8, 17, 30, 0.46);
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 16px -6px rgba(8, 17, 30, 0.38);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
   }
 
   .surface-bento-dark:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 }
 
 @keyframes leakxPulseSignal {
   0%, 100% {
-    transform: translateX(0) scale(1);
-    opacity: 0.5;
+    transform: translateX(0);
+    opacity: 0.45;
   }
   50% {
-    transform: translateX(6px) scale(1.15);
+    transform: translateX(4px);
     opacity: 1;
   }
 }
@@ -308,7 +322,7 @@
 @keyframes lxScreenEnter {
   0% {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   100% {
     opacity: 1;
@@ -328,7 +342,7 @@
 @keyframes lxModalPanel {
   0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.975);
+    transform: translateY(8px) scale(0.99);
   }
   100% {
     opacity: 1;
@@ -348,7 +362,7 @@
 @keyframes lxSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   100% {
     opacity: 1;
@@ -359,40 +373,36 @@
 @keyframes lxBounceIn {
   0% {
     opacity: 0;
-    transform: translate(-50%, -8px) scale(0.94);
-  }
-  70% {
-    opacity: 1;
-    transform: translate(-50%, 2px) scale(1.02);
+    transform: translate(-50%, -6px);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translate(-50%, 0);
   }
 }
 
 .lx-screen-enter {
-  animation: lxScreenEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lxScreenEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .lx-modal-backdrop {
-  animation: lxModalBackdrop 180ms ease-out both;
+  animation: lxModalBackdrop 160ms ease-out both;
 }
 
 .lx-modal-panel {
-  animation: lxModalPanel 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lxModalPanel 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-in {
-  animation: lxFadeIn 180ms ease-out both;
+  animation: lxFadeIn 160ms ease-out both;
 }
 
 .animate-slide-up {
-  animation: lxSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lxSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-bounce-in {
-  animation: lxBounceIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lxBounceIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-leakx-signal {
