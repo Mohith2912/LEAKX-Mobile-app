@@ -97,77 +97,66 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
         />
 
         <div className="px-4 pt-4 space-y-4">
-          {/* 4 Uniform Summary Stat Cards */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSelectedFilter('All')}
-              className={`lx-card min-h-[68px] p-3 text-left transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
-                selectedFilter === 'All' ? 'ring-2 ring-[#0891B2]/50' : ''
-              }`}
-            >
-              <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0">
-                <span className="font-mono-tech text-base font-black">{leaks.length}</span>
-              </div>
-              <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">
-                Total Leaks
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSelectedFilter(selectedFilter === 'High' ? 'All' : 'High')}
-              className={`lx-card min-h-[68px] p-3 text-left transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
-                selectedFilter === 'High' ? 'ring-2 ring-[#08111E]/45' : ''
-              }`}
-            >
-              <div className="w-9 h-9 rounded-2xl lx-badge-neutral flex items-center justify-center shrink-0">
-                <span className="font-mono-tech text-base font-black text-[#091220]">{highCount}</span>
-              </div>
-              <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">
-                High Severity
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSelectedFilter(selectedFilter === 'AutoShutoff' ? 'All' : 'AutoShutoff')}
-              className={`lx-card min-h-[68px] p-3 text-left transition-all cursor-pointer flex items-center gap-2.5 min-w-0 ${
-                selectedFilter === 'AutoShutoff' ? 'ring-2 ring-[#0891B2]/50' : ''
-              }`}
-            >
-              <div className="w-9 h-9 rounded-2xl bg-[#0891B2]/12 flex items-center justify-center shrink-0">
-                <span className="font-mono-tech text-base font-black text-[#0891B2]">{autoShutoffCount}</span>
-              </div>
-              <span className="font-display text-xs font-bold text-[#091220] leading-tight min-w-0 truncate">
-                Auto-shutoffs
-              </span>
-            </button>
-
-            <div className="lx-card min-h-[68px] p-3 flex items-center gap-2.5 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
-                {allResolved ? (
-                  <SculptedShieldEmblem className="w-7 h-7" />
-                ) : (
-                  <SculptedAlertEmblem className="w-7 h-7" />
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="font-display text-xs font-bold text-[#091220] leading-tight truncate">
-                  {allResolved ? 'All Resolved' : 'Active Alert'}
+          {/* Hairline-Divided 4-Column Summary Ledger */}
+          <div className="lx-card overflow-hidden">
+            <div className="grid grid-cols-4 divide-x divide-[#091220]/10">
+              <button
+                type="button"
+                onClick={() => setSelectedFilter('All')}
+                className={`py-3 px-1.5 text-center cursor-pointer transition-colors ${
+                  selectedFilter === 'All' ? 'bg-[#0891B2]/8' : 'hover:bg-[#F9FBFD]'
+                }`}
+              >
+                <div className="font-display tabular-nums text-[20px] font-bold text-[#091220] leading-tight">
+                  {leaks.length}
                 </div>
-                <div className="text-[10px] text-[#091220]/70 font-medium mt-0.5 truncate">
-                  {allResolved ? 'Systems Normal' : 'Check Incident'}
+                <div className="text-[10px] font-semibold text-[#091220]/70 mt-0.5 truncate">Total</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSelectedFilter(selectedFilter === 'High' ? 'All' : 'High')}
+                className={`py-3 px-1.5 text-center cursor-pointer transition-colors ${
+                  selectedFilter === 'High' ? 'bg-[#08111E]/8' : 'hover:bg-[#F9FBFD]'
+                }`}
+              >
+                <div className="font-display tabular-nums text-[20px] font-bold text-[#091220] leading-tight">
+                  {highCount}
+                </div>
+                <div className="text-[10px] font-semibold text-[#091220]/70 mt-0.5 truncate">High</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSelectedFilter(selectedFilter === 'AutoShutoff' ? 'All' : 'AutoShutoff')}
+                className={`py-3 px-1.5 text-center cursor-pointer transition-colors ${
+                  selectedFilter === 'AutoShutoff' ? 'bg-[#0891B2]/8' : 'hover:bg-[#F9FBFD]'
+                }`}
+              >
+                <div className="font-display tabular-nums text-[20px] font-bold text-[#0891B2] leading-tight">
+                  {autoShutoffCount}
+                </div>
+                <div className="text-[10px] font-semibold text-[#091220]/70 mt-0.5 truncate">Shutoffs</div>
+              </button>
+
+              <div className="py-3 px-1.5 flex flex-col items-center justify-center text-center">
+                {allResolved ? (
+                  <SculptedShieldEmblem className="w-6 h-6" />
+                ) : (
+                  <SculptedAlertEmblem className="w-6 h-6" />
+                )}
+                <div className="text-[10px] font-semibold text-[#0891B2] mt-0.5 truncate">
+                  {allResolved ? 'Clear' : 'Alert'}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Filter Controls Row */}
-          <div className="flex items-center justify-between px-1 pt-0.5">
-            <span className="text-[12px] text-[#091220]/75 font-medium">
-              Showing <span className="font-mono-tech font-bold text-[#091220]">{filteredIncidents.length}</span> of{' '}
-              <span className="font-mono-tech font-bold text-[#091220]">{leaks.length}</span> incidents
+          <div className="flex items-center justify-between px-1 pb-1 border-b border-[#091220]/10">
+            <span className="text-[12px] text-[#091220]/75 font-medium tabular-nums">
+              Showing <strong className="text-[#091220]">{filteredIncidents.length}</strong> of{' '}
+              <strong className="text-[#091220]">{leaks.length}</strong> incidents
             </span>
             <span className="lx-label text-[#0891B2]">
               {selectedFilter === 'AutoShutoff' ? 'Auto-shutoffs' : selectedFilter}
@@ -175,7 +164,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
           </div>
 
           {showFilterModal && (
-            <div className="lx-card p-3 flex flex-wrap gap-1.5">
+            <div className="lx-card p-2.5 flex flex-wrap gap-1.5">
               {([
                 { id: 'All', label: 'All' },
                 { id: 'High', label: 'High' },
@@ -190,10 +179,10 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
                     setSelectedFilter(sev.id);
                     setShowFilterModal(false);
                   }}
-                  className={`px-3 py-1.5 !rounded-full text-xs cursor-pointer transition-all ${
+                  className={`px-3 py-1.5 rounded-full font-display text-[12px] font-bold cursor-pointer transition-all ${
                     selectedFilter === sev.id
-                      ? 'lx-btn-primary'
-                      : 'lx-btn-secondary text-[#091220]'
+                      ? 'bg-[#08111E] text-white'
+                      : 'bg-[#EDF1F7] text-[#091220] hover:bg-[#E2E8F2]'
                   }`}
                 >
                   {sev.label}
@@ -202,7 +191,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
             </div>
           )}
 
-          {/* Incidents List */}
+          {/* Chronological Safety Ledger */}
           {loading ? (
             <div className="lx-card p-6 text-center text-[12px] text-[#091220]">
               Loading leak incident logs...
@@ -219,79 +208,77 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
               </button>
             </div>
           ) : filteredIncidents.length === 0 ? (
-            <div className="lx-card p-6 text-center text-[12px] text-[#091220]">
+            <div className="lx-card p-6 text-center text-[12px] text-[#091220]/75">
               No leak incidents recorded for this filter.
             </div>
           ) : (
-            <div className="space-y-0 relative pt-1">
-              {filteredIncidents.map((item, index) => {
-                const isLast = index === filteredIncidents.length - 1;
+            <div className="lx-card overflow-hidden divide-y divide-[#091220]/10">
+              {filteredIncidents.map((item) => {
                 const cutoffLabel = getCutoffStatusLabel(item);
+                const leftBarColor =
+                  item.severity === 'High'
+                    ? 'border-l-red-500'
+                    : item.severity === 'Medium'
+                    ? 'border-l-amber-500'
+                    : 'border-l-emerald-500';
 
                 return (
-                  <div key={item.id} className="relative">
-                    <div
-                      onClick={() => setSelectedIncident(item)}
-                      className="lx-card p-4 space-y-2.5 relative z-10 transition-all hover:border-[#0891B2]/40 cursor-pointer"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <h4 className="font-display text-sm font-bold text-[#091220] tracking-tight leading-tight truncate">
-                            {item.date}
-                          </h4>
-                          <p className="font-mono-tech text-[11px] text-[#091220] font-medium mt-0.5 truncate">
-                            {item.time} • Duration: {item.duration}
-                          </p>
-                        </div>
-                        <span
-                          className={`font-display text-[11px] font-bold px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${getSeverityBadgeStyle(
-                            item.severity
-                          )}`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${getSeverityDotClass(item.severity)}`} />
-                          <span>{item.severity}</span>
-                        </span>
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedIncident(item)}
+                    className={`w-full p-4 text-left border-l-[3px] ${leftBarColor} hover:bg-[#F9FBFD] transition-colors cursor-pointer space-y-2`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-display text-[14px] font-bold text-[#091220] leading-tight truncate">
+                          {item.date}
+                        </h4>
+                        <p className="tabular-nums text-[11px] text-[#091220]/70 font-medium mt-0.5 truncate">
+                          {item.time} · Duration: {item.duration}
+                        </p>
                       </div>
-
-                      <div className="flex flex-wrap gap-2 text-[11px] text-[#091220]">
-                        <span className="lx-card-inset !rounded-lg inline-flex items-center gap-1.5 px-2.5 py-1 min-w-0 max-w-full">
-                          <MapPin size={12} className="text-red-500 shrink-0" />
-                          <span className="font-medium truncate">{item.locationLabel}</span>
-                        </span>
-                        <span className="lx-card-inset !rounded-lg inline-flex items-center gap-1.5 px-2.5 py-1 min-w-0 max-w-full">
-                          <Cpu size={12} className="text-indigo-600 shrink-0" />
-                          <span className="font-medium truncate">{item.reportingDevice}</span>
-                        </span>
-                      </div>
-
-                      <div className="border-t border-[#091220]/20 pt-2.5 flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <ShieldCheck
-                            size={15}
-                            className={`shrink-0 ${item.valveClosureConfirmed ? 'text-emerald-600' : 'text-red-600'}`}
-                          />
-                          <span
-                            className={`text-xs font-bold truncate ${
-                              item.valveClosureConfirmed ? 'text-[#0891B2]' : 'text-[#091220]'
-                            }`}
-                          >
-                            {cutoffLabel}
-                          </span>
-                        </div>
-
-                        <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0891B2] shrink-0">
-                          {item.isResolved ? 'RESOLVED' : 'ACTIVE'}
-                        </span>
-                      </div>
+                      <span
+                        className={`font-display text-[11px] font-bold px-2 py-0.5 rounded-full border inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${getSeverityBadgeStyle(
+                          item.severity
+                        )}`}
+                      >
+                        <span className={`w-1.5 h-1.5 rounded-full ${getSeverityDotClass(item.severity)}`} />
+                        <span>{item.severity}</span>
+                      </span>
                     </div>
 
-                    {!isLast && (
-                      <div className="h-5 flex items-center justify-center relative my-0 z-0">
-                        <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#091220]/10" />
-                        <div className="w-3 h-3 rounded-full bg-[#EDF1F7] border-2 border-[#0891B2]/50 relative z-10" />
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#091220]/80">
+                      <span className="inline-flex items-center gap-1 min-w-0 max-w-full">
+                        <MapPin size={12} className="text-red-500 shrink-0" />
+                        <span className="font-medium truncate">{item.locationLabel}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 min-w-0 max-w-full">
+                        <Cpu size={12} className="text-indigo-600 shrink-0" />
+                        <span className="font-medium truncate">{item.reportingDevice}</span>
+                      </span>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#091220]/8 flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <ShieldCheck
+                          size={14}
+                          className={`shrink-0 ${item.valveClosureConfirmed ? 'text-emerald-600' : 'text-red-600'}`}
+                        />
+                        <span
+                          className={`text-[12px] font-bold truncate ${
+                            item.valveClosureConfirmed ? 'text-[#0891B2]' : 'text-[#091220]'
+                          }`}
+                        >
+                          {cutoffLabel}
+                        </span>
                       </div>
-                    )}
-                  </div>
+
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-[#0891B2] shrink-0">
+                        {item.isResolved ? 'Resolved' : 'Active'}
+                      </span>
+                    </div>
+                  </button>
                 );
               })}
             </div>
@@ -303,7 +290,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
       {selectedIncident && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lx-card !rounded-[28px] p-5 max-w-sm w-full space-y-4 max-h-[85%] overflow-y-auto">
-            <div className="flex items-center justify-between gap-2 border-b border-[#091220]/20 pb-3">
+            <div className="flex items-center justify-between gap-2 pb-1">
               <div className="flex items-center gap-2 min-w-0">
                 <Activity size={18} className="text-red-600 shrink-0" />
                 <h3 className="font-display text-base font-bold text-[#091220] truncate">Incident Details</h3>
@@ -318,41 +305,41 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
               </button>
             </div>
 
-            <div className="space-y-2.5 text-[12px] text-[#091220]">
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Date &amp; Time</span>
-                <span className="font-mono-tech font-bold text-[#091220] text-right">
-                  {selectedIncident.date} • {selectedIncident.time}
+            <div className="divide-y divide-[#091220]/10 border-y border-[#091220]/10 text-[12px] text-[#091220]">
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Date &amp; Time</span>
+                <span className="tabular-nums font-bold text-[#091220] text-right">
+                  {selectedIncident.date} · {selectedIncident.time}
                 </span>
               </div>
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Location</span>
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Location</span>
                 <span className="font-bold text-[#091220] text-right">{selectedIncident.locationLabel}</span>
               </div>
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Reporting Device</span>
-                <span className="font-mono-tech font-bold text-[#091220] text-right">
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Reporting Device</span>
+                <span className="tabular-nums font-bold text-[#091220] text-right">
                   {selectedIncident.reportingDevice}
                 </span>
               </div>
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Severity</span>
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Severity</span>
                 <span className="font-bold text-[#091220] text-right">{selectedIncident.severity}</span>
               </div>
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Cut-off Commanded</span>
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Cut-off Commanded</span>
                 <span className="font-bold text-[#091220] text-right">
                   {selectedIncident.cutoffCommanded ? 'Yes' : 'No'}
                 </span>
               </div>
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Valve Closure Confirmed</span>
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Valve Closure</span>
                 <span className="font-bold text-[#0891B2] text-right">
                   {selectedIncident.valveClosureConfirmed ? 'Confirmed' : 'Not Confirmed'}
                 </span>
               </div>
-              <div className="flex justify-between gap-3 py-1 border-b border-[#091220]/20">
-                <span className="text-[#091220] shrink-0">Action Taken</span>
+              <div className="flex justify-between gap-3 py-2.5">
+                <span className="text-[#091220]/70 shrink-0">Action Taken</span>
                 <span className="font-bold text-[#091220] text-right">{selectedIncident.actionTaken}</span>
               </div>
             </div>

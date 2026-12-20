@@ -6,7 +6,7 @@ import {
   Sun,
   RotateCw,
   Clock,
-  Sparkles,
+  ShieldCheck,
   IndianRupee,
   CheckCircle2,
   Check,
@@ -208,20 +208,20 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     aria-label="Previous hour"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
-                    <ChevronUp size={18} className="stroke-[2.5]" />
+                    <ChevronUp size={18} className="stroke-[2.2]" />
                   </button>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
+                  <div className="tabular-nums text-sm font-medium py-1 text-[#091220]/45 select-none">
                     {prevHour}
                   </div>
 
-                  <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-4 py-2 my-1 text-center shadow-2xs">
-                    <span className="font-mono-tech text-2xl font-bold text-[#091220] tracking-tight">
+                  <div className="border-y border-[#0891B2] px-4 py-1.5 my-1 text-center">
+                    <span className="font-display tabular-nums text-[28px] font-bold text-[#091220] leading-none">
                       {selectedHour}
                     </span>
                   </div>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
+                  <div className="tabular-nums text-sm font-medium py-1 text-[#091220]/45 select-none">
                     {nextHour}
                   </div>
 
@@ -231,12 +231,12 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     aria-label="Next hour"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
-                    <ChevronDown size={18} className="stroke-[2.5]" />
+                    <ChevronDown size={18} className="stroke-[2.2]" />
                   </button>
                 </div>
 
                 {/* Colon Separator */}
-                <div className="font-mono-tech text-2xl font-bold text-[#091220] pb-1">:</div>
+                <div className="font-display text-2xl font-bold text-[#091220] pb-1">:</div>
 
                 {/* Middle Column: Minutes */}
                 <div className="flex flex-col items-center">
@@ -246,20 +246,20 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     aria-label="Previous minute"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
-                    <ChevronUp size={18} className="stroke-[2.5]" />
+                    <ChevronUp size={18} className="stroke-[2.2]" />
                   </button>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
+                  <div className="tabular-nums text-sm font-medium py-1 text-[#091220]/45 select-none">
                     {prevMinute < 10 ? `0${prevMinute}` : prevMinute}
                   </div>
 
-                  <div className="bg-[#0891B2]/10 border border-[#0891B2]/45 rounded-2xl px-4 py-2 my-1 text-center shadow-2xs">
-                    <span className="font-mono-tech text-2xl font-bold text-[#091220] tracking-tight">
+                  <div className="border-y border-[#0891B2] px-4 py-1.5 my-1 text-center">
+                    <span className="font-display tabular-nums text-[28px] font-bold text-[#091220] leading-none">
                       {selectedMinute < 10 ? `0${selectedMinute}` : selectedMinute}
                     </span>
                   </div>
 
-                  <div className="font-mono-tech text-sm font-semibold py-1 text-[#091220]/68 select-none">
+                  <div className="tabular-nums text-sm font-medium py-1 text-[#091220]/45 select-none">
                     {nextMinute < 10 ? `0${nextMinute}` : nextMinute}
                   </div>
 
@@ -269,18 +269,18 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                     aria-label="Next minute"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-[#091220] hover:bg-[#091220]/5 transition cursor-pointer"
                   >
-                    <ChevronDown size={18} className="stroke-[2.5]" />
+                    <ChevronDown size={18} className="stroke-[2.2]" />
                   </button>
                 </div>
 
                 {/* Right Column: Interactive AM | PM Switcher */}
-                <div className="lx-card-inset p-1 flex flex-col gap-1">
+                <div className="p-1 rounded-xl bg-[#EDF1F7] border border-[#091220]/8 flex flex-col gap-1">
                   {(['AM', 'PM'] as const).map((period) => (
                     <button
                       key={period}
                       type="button"
                       onClick={() => setSelectedPeriod(period)}
-                      className={`min-h-[42px] px-3 rounded-xl font-mono-tech text-xs font-bold cursor-pointer transition-all ${
+                      className={`min-h-[42px] px-3 rounded-lg font-display text-[12px] font-bold cursor-pointer transition-all ${
                         selectedPeriod === period
                           ? 'bg-[#08111E] text-white shadow-xs'
                           : 'text-[#091220]/70 hover:text-[#091220]'
@@ -294,11 +294,11 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             </div>
 
             {/* Selected Time Banner */}
-            <div className="bg-gradient-to-br from-[#08111E] via-[#0F2137] to-[#08111E] rounded-[22px] p-5 text-center shadow-md border border-white/10">
+            <div className="bg-[#08111E] rounded-[20px] p-5 text-center border border-white/10">
               <span className="font-display text-[10px] uppercase font-bold tracking-wider text-[#0891B2] block mb-1">
                 Selected Time
               </span>
-              <div className="font-mono-tech text-3xl font-bold text-white tracking-wide">
+              <div className="font-display tabular-nums text-[32px] font-bold text-white leading-tight">
                 {selectedHour}:{selectedMinute < 10 ? `0${selectedMinute}` : selectedMinute} {selectedPeriod}
               </div>
             </div>
@@ -316,7 +316,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
                       type="button"
                       key={preset}
                       onClick={() => handleSelectPreset(preset)}
-                      className={`min-h-[42px] py-2 px-1 font-mono-tech text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all ${
+                      className={`min-h-[42px] py-2 px-1 tabular-nums text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all ${
                         isActive
                           ? 'lx-btn-primary text-white'
                           : 'lx-btn-secondary text-[#091220]'
@@ -354,42 +354,42 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         onBack={onBack}
         rightSlot={
           <span
-            className={`font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0 whitespace-nowrap ${
+            className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 whitespace-nowrap ${
               isNightModeEnabled
                 ? 'bg-[#0891B2]/20 text-white border-[#0891B2]/45'
                 : 'bg-white/10 text-white/75 border-white/20'
             }`}
           >
-            {isNightModeEnabled ? 'ACTIVE' : 'OFF'}
+            {isNightModeEnabled ? 'Active' : 'Off'}
           </span>
         }
       />
 
       <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-24 space-y-4 no-scrollbar">
         {/* Hero Status + Enable Switch Card */}
-        <div className="lx-card p-4 space-y-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center shrink-0">
-              <SculptedValveEmblem className="w-9 h-9" />
+        <div className="lx-card p-4">
+          <div className="flex items-center gap-3.5 min-w-0 pb-3.5 border-b border-[#091220]/10">
+            <div className="w-11 h-11 rounded-xl bg-[#F4F7FB] border border-[#091220]/10 flex items-center justify-center shrink-0">
+              <SculptedValveEmblem className="w-8 h-8" />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="font-display text-[15px] font-bold text-[#091220] leading-tight truncate">
+              <h2 className="font-display text-[16px] font-bold text-[#091220] leading-tight truncate">
                 Overnight Valve Isolation
               </h2>
-              <p className="text-[12px] text-[#091220] mt-0.5 leading-snug">
+              <p className="text-[12px] text-[#091220]/75 mt-0.5 leading-snug">
                 Automatic gas valve shut-off while you sleep
               </p>
             </div>
           </div>
 
-          <div className="lx-card-inset p-3.5 flex items-center justify-between gap-3">
+          <div className="pt-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-xs font-bold text-[#091220] truncate">
+              <h3 className="font-display text-[13px] font-bold text-[#091220] truncate">
                 Enable Night Mode
               </h3>
               <p
                 className={`text-[11px] mt-0.5 truncate ${
-                  isNightModeEnabled ? 'text-[#0891B2] font-semibold' : 'text-[#091220] font-medium'
+                  isNightModeEnabled ? 'text-[#0891B2] font-semibold' : 'text-[#091220]/70 font-medium'
                 }`}
               >
                 {isNightModeEnabled ? 'Active — valve OFF during schedule' : 'Currently disabled'}
@@ -409,73 +409,71 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         </div>
 
         {/* Schedule Settings Card */}
-        <div className="lx-card p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="lx-section-title truncate">Schedule Settings</span>
+        <div className="lx-card overflow-hidden">
+          <div className="px-4 py-3 flex items-center justify-between gap-2 border-b border-[#091220]/10">
+            <span className="lx-section-title truncate">Schedule Window</span>
             <span
-              className={`font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 border ${
-                isNightModeEnabled
-                  ? 'text-[#0891B2] bg-[#0891B2]/10 border-[#0891B2]/35'
-                  : 'text-[#091220] bg-[#F2F5FA] border-[#091220]/20'
+              className={`text-[11px] font-bold shrink-0 ${
+                isNightModeEnabled ? 'text-[#0891B2]' : 'text-[#091220]/65'
               }`}
             >
               {isNightModeEnabled ? 'Active' : 'Paused'}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            {/* START CARD */}
+          <div className="grid grid-cols-2 divide-x divide-[#091220]/10">
+            {/* START */}
             <button
               type="button"
               onClick={() => openTimePicker('start')}
-              className="lx-card-inset p-3.5 text-left cursor-pointer active:scale-[0.98] transition-transform min-w-0"
+              className="p-4 text-left cursor-pointer hover:bg-[#F4F7FB] transition-colors min-w-0"
             >
               <div className="flex items-center gap-1.5 lx-label">
                 <Clock size={12} className="text-indigo-600 shrink-0" />
                 <span>Start</span>
               </div>
-              <div className="font-mono-tech text-lg font-bold text-[#091220] tracking-tight mt-1 truncate">
+              <div className="font-display tabular-nums text-[22px] font-bold text-[#091220] mt-1 truncate leading-tight">
                 {startTime}
               </div>
-              <p className="text-[10px] text-[#091220] mt-0.5 truncate">
-                Valve OFF · Tap to edit
+              <p className="text-[11px] text-[#0891B2] font-medium mt-0.5 truncate">
+                Valve OFF · Edit
               </p>
             </button>
 
-            {/* END CARD */}
+            {/* END */}
             <button
               type="button"
               onClick={() => openTimePicker('end')}
-              className="lx-card-inset p-3.5 text-left cursor-pointer active:scale-[0.98] transition-transform min-w-0"
+              className="p-4 text-left cursor-pointer hover:bg-[#F4F7FB] transition-colors min-w-0"
             >
               <div className="flex items-center gap-1.5 lx-label">
                 <Sun size={12} className="text-amber-500 shrink-0" />
                 <span>End</span>
               </div>
-              <div className="font-mono-tech text-lg font-bold text-[#091220] tracking-tight mt-1 truncate">
+              <div className="font-display tabular-nums text-[22px] font-bold text-[#091220] mt-1 truncate leading-tight">
                 {endTime}
               </div>
-              <p className="text-[10px] text-[#091220] mt-0.5 truncate">
-                Window ends (no auto-ON)
+              <p className="text-[11px] text-[#091220]/70 font-medium mt-0.5 truncate">
+                No auto-ON · Edit
               </p>
             </button>
           </div>
 
-          {/* Info Badge */}
-          <div className="lx-card-inset flex items-center gap-2 text-[11px] text-[#091220] px-3 py-2.5">
-            <Check size={14} className="text-emerald-600 shrink-0" />
-            <span className="font-medium leading-snug">
-              Gas valve OFF from <span className="font-mono-tech font-bold text-[#091220]">{startTime}</span> to{' '}
-              <span className="font-mono-tech font-bold text-[#091220]">{endTime}</span> (default 9:00 PM – 6:00 AM)
-            </span>
-          </div>
+          <div className="px-4 py-3 border-t border-[#091220]/10 bg-[#F9FBFD] space-y-2">
+            <div className="flex items-center gap-2 text-[11px] text-[#091220]">
+              <Check size={14} className="text-emerald-600 shrink-0" />
+              <span className="font-medium leading-snug">
+                Valve closed from <strong className="tabular-nums">{startTime}</strong> to{' '}
+                <strong className="tabular-nums">{endTime}</strong> (default 9:00 PM – 6:00 AM)
+              </span>
+            </div>
 
-          {/* Explicit Safety Notice */}
-          <div className="flex items-start gap-2 text-[11px] px-3 py-2.5 rounded-2xl lx-alert-banner">
-            <ShieldAlert size={15} className="text-amber-600 shrink-0 mt-0.5" />
-            <span className="font-medium leading-relaxed">
-              Safety Policy: Gas is NEVER auto-restored to ON at end time without a safety check and explicit user authorization.
-            </span>
+            <div className="flex items-start gap-2 text-[11px] text-[#091220]/80 pt-2 border-t border-[#091220]/8">
+              <ShieldAlert size={14} className="text-amber-600 shrink-0 mt-0.5" />
+              <span className="leading-relaxed">
+                Gas is never auto-restored to ON without a safety check and user authorization.
+              </span>
+            </div>
           </div>
         </div>
 
@@ -498,83 +496,90 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
         {/* Last Night Gas Usage Card */}
         <div className="lx-card p-4">
-          <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center justify-between gap-2 mb-2.5">
             <span className="lx-section-title truncate">Last Night — Gas Usage</span>
-            <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full text-[#0891B2] bg-[#0891B2]/10 border border-[#0891B2]/35 shrink-0">
-              0 kg Used
+            <span className="tabular-nums text-[12px] font-bold text-[#0891B2] shrink-0">
+              0.00 kg Used
             </span>
           </div>
 
-          <div className="w-full h-14 flex items-end">
-            <svg className="w-full h-full" viewBox="0 0 200 50" fill="none">
-              <line x1="0" y1="38" x2="200" y2="38" stroke="#0891B2" strokeWidth="2.5" />
-              <line x1="0" y1="20" x2="200" y2="20" stroke="rgba(9,18,32,0.10)" strokeWidth="1" strokeDasharray="3 3" />
-              <rect x="0" y="38" width="200" height="12" fill="url(#nightUsageGrad)" opacity="0.24" />
-              <defs>
-                <linearGradient id="nightUsageGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#0891B2" />
-                  <stop offset="100%" stopColor="#0891B2" stopOpacity="0" />
-                </linearGradient>
-              </defs>
+          <div className="w-full h-10 flex items-center">
+            <svg className="w-full h-full" viewBox="0 0 200 32" fill="none">
+              <line x1="0" y1="8" x2="200" y2="8" stroke="rgba(9,18,32,0.08)" strokeWidth="1" strokeDasharray="3 4" />
+              <line x1="0" y1="24" x2="200" y2="24" stroke="#0891B2" strokeWidth="2" />
+              <circle cx="4" cy="24" r="3" fill="#0891B2" />
+              <circle cx="196" cy="24" r="3" fill="#0891B2" />
             </svg>
           </div>
-          <p className="text-[11px] text-[#091220] text-center mt-1.5 font-medium">
+          <p className="text-[11px] text-[#091220]/70 text-center mt-1 font-medium">
             Zero gas consumed during scheduled night window
           </p>
         </div>
 
-        {/* Night Analytics 4-Grid */}
-        <div>
-          <h3 className="lx-label mb-2.5 px-1">Night Analytics</h3>
+        {/* Night Analytics Hairline Matrix */}
+        <div className="lx-card overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-[#091220]/10">
+            <h3 className="lx-label">Night Analytics</h3>
+          </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="lx-card p-3.5 min-w-0">
-              <Moon size={16} className="text-indigo-600 mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">28</div>
-              <div className="text-[11px] text-[#091220] truncate">Total Sessions</div>
+          <div className="grid grid-cols-2 divide-x divide-y divide-[#091220]/10">
+            <div className="p-3.5 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#091220]/70 mb-1">
+                <Moon size={14} className="text-indigo-600 shrink-0" />
+                <span className="truncate">Total Sessions</span>
+              </div>
+              <div className="font-display tabular-nums text-[20px] font-bold text-[#091220] truncate">28</div>
             </div>
 
-            <div className="lx-card p-3.5 min-w-0">
-              <Sparkles size={16} className="text-emerald-600 mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">3.2 kg</div>
-              <div className="text-[11px] text-[#091220] truncate">Gas Saved</div>
+            <div className="p-3.5 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#091220]/70 mb-1">
+                <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
+                <span className="truncate">Gas Saved</span>
+              </div>
+              <div className="font-display tabular-nums text-[20px] font-bold text-[#091220] truncate">3.2 kg</div>
             </div>
 
-            <div className="lx-card p-3.5 min-w-0">
-              <Clock size={16} className="text-sky-600 mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">8h 3m</div>
-              <div className="text-[11px] text-[#091220] truncate">Avg Duration</div>
+            <div className="p-3.5 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#091220]/70 mb-1">
+                <Clock size={14} className="text-sky-600 shrink-0" />
+                <span className="truncate">Avg Duration</span>
+              </div>
+              <div className="font-display tabular-nums text-[20px] font-bold text-[#091220] truncate">8h 3m</div>
             </div>
 
-            <div className="lx-card p-3.5 min-w-0">
-              <IndianRupee size={16} className="text-amber-600 mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">₹256</div>
-              <div className="text-[11px] text-[#091220] truncate">Amount Saved</div>
+            <div className="p-3.5 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#091220]/70 mb-1">
+                <IndianRupee size={14} className="text-amber-600 shrink-0" />
+                <span className="truncate">Amount Saved</span>
+              </div>
+              <div className="font-display tabular-nums text-[20px] font-bold text-[#091220] truncate">₹256</div>
             </div>
           </div>
         </div>
 
-        {/* Usage History List */}
-        <div>
-          <h3 className="lx-label mb-2.5 px-1">Usage History</h3>
+        {/* Usage History Ledger */}
+        <div className="lx-card overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-[#091220]/10">
+            <h3 className="lx-label">Usage History</h3>
+          </div>
 
-          <div className="space-y-2.5">
+          <div className="divide-y divide-[#091220]/10">
             {nightUsageHistory.map((item, index) => (
               <div
                 key={index}
-                className="lx-card p-3.5 flex items-center justify-between gap-3"
+                className="px-4 py-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="font-display text-xs font-bold text-[#091220] truncate">
+                  <div className="font-display text-[13px] font-bold text-[#091220] truncate">
                     {item.date}
                   </div>
-                  <div className="font-mono-tech text-[11px] text-[#091220] mt-0.5 truncate">
+                  <div className="tabular-nums text-[11px] text-[#091220]/70 mt-0.5 truncate">
                     {item.time}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="font-mono-tech text-xs font-bold text-[#0891B2]">{item.usage}</div>
-                  <div className="font-display text-[9px] uppercase font-bold tracking-wider text-[#091220]">
+                  <div className="tabular-nums text-[13px] font-bold text-[#0891B2]">{item.usage}</div>
+                  <div className="text-[10px] font-semibold text-[#091220]/65">
                     {item.status}
                   </div>
                 </div>
@@ -587,20 +592,20 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
       {/* SCHEDULE UPDATED TOAST OVERLAY */}
       {showSuccessToast && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-          <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 mb-5 shadow-[0_0_32px_rgba(16,185,129,0.35)]">
-            <CheckCircle2 size={44} strokeWidth={2.2} />
+          <div className="w-16 h-16 rounded-full border-2 border-[#0891B2] bg-white/5 flex items-center justify-center text-[#22D3EE] mb-4">
+            <CheckCircle2 size={34} strokeWidth={2} />
           </div>
 
-          <h2 className="font-display text-xl font-bold text-white mb-2 tracking-tight">
-            Schedule Updated!
+          <h2 className="font-display text-[22px] font-bold text-white mb-1.5 tracking-tight">
+            Schedule Updated
           </h2>
 
-          <p className="font-mono-tech text-xs text-[#0891B2] font-semibold mb-1">
-            Night mode schedule set: {startTime} – {endTime}
+          <p className="tabular-nums text-[13px] text-[#22D3EE] font-semibold mb-1">
+            Night mode window: {startTime} – {endTime}
           </p>
 
           <p className="text-[12px] text-white/75 font-normal">
-            Gas valve will turn OFF during this window
+            Gas valve will close automatically during this window
           </p>
         </div>
       )}
