@@ -4,13 +4,12 @@ interface BadgeProps {
   className?: string;
 }
 
-/** Multi-layered sculpted vector emblems for LEAKX screens (zero flat AI wireframes). */
+/** Multi-layered vector emblems for LEAKX screens. */
 export const SculptedShieldEmblem: React.FC<BadgeProps> = ({ className = 'w-10 h-10' }) => (
   <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
     <defs>
       <linearGradient id="lxShieldGrad" x1="8" y1="6" x2="40" y2="44" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#22D3EE" />
-        <stop offset="55%" stopColor="#0891B2" />
+        <stop offset="0%" stopColor="#0891B2" />
         <stop offset="100%" stopColor="#0E7490" />
       </linearGradient>
     </defs>
@@ -20,12 +19,14 @@ export const SculptedShieldEmblem: React.FC<BadgeProps> = ({ className = 'w-10 h
     />
     <path
       d="M24 8.2L12 13.2V22.6C12 30.1 17 36.7 24 39.2C31 36.7 36 30.1 36 22.6V13.2L24 8.2Z"
-      fill="rgba(255,255,255,0.14)"
+      fill="none"
+      stroke="rgba(255,255,255,0.28)"
+      strokeWidth="1.2"
     />
     <path
       d="M18.5 24.3L22.2 28L30 20"
       stroke="#FFFFFF"
-      strokeWidth="3.2"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -36,17 +37,17 @@ export const SculptedLocationEmblem: React.FC<BadgeProps> = ({ className = 'w-10
   <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
     <defs>
       <linearGradient id="lxPinGrad" x1="12" y1="6" x2="36" y2="42" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FB7185" />
-        <stop offset="100%" stopColor="#E11D48" />
+        <stop offset="0%" stopColor="#E11D48" />
+        <stop offset="100%" stopColor="#BE123C" />
       </linearGradient>
     </defs>
-    <ellipse cx="24" cy="40.5" rx="11" ry="3.2" fill="rgba(244,63,94,0.28)" />
+    <ellipse cx="24" cy="40.5" rx="9" ry="2.2" fill="rgba(9,18,32,0.16)" />
     <path
       d="M24 6C16.82 6 11 11.72 11 18.78C11 28.05 24 39.5 24 39.5C24 39.5 37 28.05 37 18.78C37 11.72 31.18 6 24 6Z"
       fill="url(#lxPinGrad)"
     />
-    <circle cx="24" cy="18.5" r="6" fill="#FFFFFF" />
-    <circle cx="24" cy="18.5" r="2.6" fill="#E11D48" />
+    <circle cx="24" cy="18.5" r="5.6" fill="#FFFFFF" />
+    <circle cx="24" cy="18.5" r="2.4" fill="#BE123C" />
   </svg>
 );
 
@@ -54,16 +55,16 @@ export const SculptedBluetoothEmblem: React.FC<BadgeProps> = ({ className = 'w-1
   <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
     <defs>
       <linearGradient id="lxBleGrad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="100%" stopColor="#0284C7" />
+        <stop offset="0%" stopColor="#0284C7" />
+        <stop offset="100%" stopColor="#0369A1" />
       </linearGradient>
     </defs>
     <rect x="6" y="6" width="36" height="36" rx="18" fill="url(#lxBleGrad)" />
-    <circle cx="24" cy="24" r="14" stroke="rgba(255,255,255,0.24)" strokeWidth="1.2" />
+    <circle cx="24" cy="24" r="14.5" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
     <path
       d="M19 17.5L29 27.5L23.5 33V15L29 20.5L19 30.5"
       stroke="#FFFFFF"
-      strokeWidth="2.8"
+      strokeWidth="2.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     />

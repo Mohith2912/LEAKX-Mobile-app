@@ -32,7 +32,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           <img
             src={smartRegulatorImg}
             alt="LEAKX Smart Gas Regulator"
-            className="w-full h-full max-h-full max-w-full object-contain rounded-lg filter drop-shadow-sm hover:scale-105 transition-transform duration-200"
+            className="w-full h-full max-h-full max-w-full object-contain rounded-lg"
             loading="lazy"
           />
         </div>
@@ -48,7 +48,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           <img
             src={detectorImg}
             alt="LPG Gas Leakage Detector"
-            className="w-full h-full max-h-full max-w-full object-contain rounded-lg filter drop-shadow-sm hover:scale-105 transition-transform duration-200"
+            className="w-full h-full max-h-full max-w-full object-contain rounded-lg"
             loading="lazy"
           />
         </div>
@@ -65,7 +65,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           <img
             src={cylinderRedImg}
             alt="LPG Cylinder"
-            className="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-sm hover:scale-105 transition-transform mix-blend-multiply"
+            className="w-full h-full max-h-full max-w-full object-contain mix-blend-multiply"
             loading="lazy"
           />
         </div>
@@ -80,7 +80,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           <img
             src={miniCylinderImg}
             alt="5 kg Mini LPG Cylinder"
-            className="w-full h-full max-h-full max-w-full object-contain rounded-lg filter drop-shadow-sm hover:scale-105 transition-transform mix-blend-multiply"
+            className="w-full h-full max-h-full max-w-full object-contain rounded-lg mix-blend-multiply"
             loading="lazy"
           />
         </div>

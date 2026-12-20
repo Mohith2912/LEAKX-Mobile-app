@@ -38,10 +38,10 @@ export const GasCylinderIllustration: React.FC<GasCylinderProps> = ({
         src={src || currentSrc}
         alt={alt}
         onError={handleError}
-        className="w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] transition-transform duration-300"
+        className="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(8,17,30,0.28)]"
       />
       {showFlowAnimation && (
-        <div className="absolute top-2 w-8 h-8 rounded-full border-2 border-[#0891B2]/35 animate-ping opacity-75 pointer-events-none" />
+        <div className="absolute top-2 w-8 h-8 rounded-full border border-[#0891B2]/50 animate-ping opacity-45 pointer-events-none" />
       )}
     </div>
   );
