@@ -201,18 +201,18 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           className="lx-card w-full p-4 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.99] transition-transform"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-[#0891B2] font-display font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0 border border-[#0891B2]/30">
+            <div className="w-11 h-11 rounded-xl bg-[#F4F8FB] text-[#0891B2] font-display font-bold text-sm flex items-center justify-center shrink-0 border border-[#0891B2]/30">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-sm font-bold text-[#091220] truncate">
+              <h3 className="font-display text-[15px] font-bold text-[#091220] truncate">
                 {displayName}
               </h3>
-              <p className="text-[12px] text-[#091220] truncate">{displayEmail}</p>
+              <p className="text-[12px] text-[#091220]/75 truncate">{displayEmail}</p>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] shrink-0" />
-                <span className="text-[10px] text-[#091220] font-semibold truncate">
-                  {isManager ? 'Operations Manager' : 'Premium Member'}
+                <span className="text-[11px] text-[#0891B2] font-semibold truncate">
+                  {isManager ? 'Operations Manager' : 'Verified Member'}
                 </span>
               </div>
             </div>
@@ -253,7 +253,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         {/* ACCOUNT Section */}
         <div>
           <h4 className="lx-label mb-2 px-1">Account</h4>
-          <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
+          <div className="lx-card divide-y divide-[#091220]/10 overflow-hidden">
             <button
               type="button"
               onClick={onNavigateProfile}
@@ -320,7 +320,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         {/* PREFERENCES Section */}
         <div>
           <h4 className="lx-label mb-2 px-1">Preferences</h4>
-          <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
+          <div className="lx-card divide-y divide-[#091220]/10 overflow-hidden">
             {/* Notifications Toggle */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -378,14 +378,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   <Moon size={16} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h5 className="font-display text-xs font-bold text-[#091220] truncate">
+                  <h5 className="font-display text-[13px] font-bold text-[#091220] truncate">
                     App Appearance
                   </h5>
-                  <p className="text-[11px] text-[#091220]/70 truncate">Obsidian Header + Light Bento</p>
+                  <p className="text-[12px] text-[#091220]/70 truncate">Obsidian &amp; Ivory Editorial</p>
                 </div>
               </div>
 
-              <span className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 text-[#0891B2] shrink-0">
+              <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] shrink-0">
                 Active
               </span>
             </div>
@@ -459,7 +459,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         {/* SUPPORT Section */}
         <div>
           <h4 className="lx-label mb-2 px-1">Support</h4>
-          <div className="lx-card divide-y divide-slate-200/70 overflow-hidden">
+          <div className="lx-card divide-y divide-[#091220]/10 overflow-hidden">
             <button
               type="button"
               onClick={() => showToast('LEAKX v2.5.0 • Connected Safety Platform')}
@@ -478,7 +478,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0891B2]/10 text-[#0891B2] shrink-0">
+              <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] shrink-0">
                 Latest
               </span>
             </button>
@@ -527,7 +527,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <button
           type="button"
           onClick={onLogout}
-          className="w-full min-h-[46px] py-3 px-4 rounded-2xl lx-btn-secondary font-display font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
+          className="w-full min-h-[46px] py-3 px-4 rounded-xl lx-btn-secondary font-display font-bold text-[13px] flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
         >
           <LogOut size={16} className="text-red-600" />
           <span>Logout</span>

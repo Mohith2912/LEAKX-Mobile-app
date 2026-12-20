@@ -308,9 +308,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
         }
       >
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-3.5 bg-white/10 border border-white/15 rounded-2xl p-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0891B2] to-[#0E7490] text-white font-display font-bold text-lg flex items-center justify-center shrink-0 shadow-sm border border-white/25">
+        <div className="space-y-3">
+          <div className="flex items-center gap-3.5 border border-white/15 bg-white/[0.06] rounded-xl p-3">
+            <div className="w-11 h-11 rounded-xl bg-[#0891B2] text-white font-display font-bold text-lg flex items-center justify-center shrink-0 border border-white/25">
               {(userInfo.fullName.trim()[0] || 'A').toUpperCase()}
             </div>
 
@@ -318,27 +318,26 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <h2 className="font-display text-base font-bold text-white tracking-tight truncate">
                 {userInfo.fullName}
               </h2>
-              <p className="text-[11px] text-[#0891B2] truncate">{userInfo.email}</p>
-              <div className="mt-1.5 inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] text-white font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+              <p className="text-[12px] text-[#0891B2] truncate">{userInfo.email}</p>
+              <div className="mt-1 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-white/85">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 <span>{userInfo.devicesConnected} devices connected</span>
               </div>
             </div>
           </div>
 
-          {/* Figma 03a Profile Quick Annual Snapshot */}
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
-              <p className="font-mono-tech text-xs font-bold text-white truncate">134.8 kg</p>
-              <p className="text-[9px] font-semibold text-[#0891B2] truncate">Annual Used</p>
+          <div className="grid grid-cols-3 divide-x divide-white/15 border border-white/12 rounded-xl bg-white/[0.05] py-2 text-center">
+            <div className="px-2 min-w-0">
+              <p className="font-mono-tech text-[13px] font-bold text-white truncate">134.8 kg</p>
+              <p className="text-[10px] font-semibold text-[#0891B2] truncate">Annual Used</p>
             </div>
-            <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
-              <p className="font-mono-tech text-xs font-bold text-white truncate">12 mo</p>
-              <p className="text-[9px] font-semibold text-[#0891B2] truncate">Logged</p>
+            <div className="px-2 min-w-0">
+              <p className="font-mono-tech text-[13px] font-bold text-white truncate">12 mo</p>
+              <p className="text-[10px] font-semibold text-[#0891B2] truncate">Logged</p>
             </div>
-            <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
-              <p className="font-mono-tech text-xs font-bold text-[#0891B2] truncate">₹8,574</p>
-              <p className="text-[9px] font-medium text-white/75 truncate">Est. Spend</p>
+            <div className="px-2 min-w-0">
+              <p className="font-mono-tech text-[13px] font-bold text-[#0891B2] truncate">₹8,574</p>
+              <p className="text-[10px] font-medium text-white/75 truncate">Est. Spend</p>
             </div>
           </div>
         </div>
@@ -375,110 +374,105 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         )}
 
         {/* CARD 1: USER INFORMATION */}
-        <div className="lx-card p-4 space-y-3.5">
-          <h3 className="lx-section-title">User Information</h3>
+        <section className="lx-card overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#091220]/10">
+            <h3 className="lx-section-title text-[14px]">User Information</h3>
+          </div>
 
-          <div className="space-y-3.5">
-            {/* FULL NAME */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-sky-600 flex items-center justify-center shrink-0">
-                <User size={18} />
+          <div className="divide-y divide-[#091220]/10">
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-sky-600 flex items-center justify-center shrink-0">
+                <User size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Full Name</p>
-                <p className="text-xs font-bold text-[#091220] mt-0.5 break-words">
+                <p className="text-[13px] font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.fullName}
                 </p>
               </div>
             </div>
 
-            {/* EMAIL */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-indigo-600 flex items-center justify-center shrink-0">
-                <Mail size={18} />
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-indigo-600 flex items-center justify-center shrink-0">
+                <Mail size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Email</p>
-                <p className="text-xs font-bold text-[#091220] mt-0.5 break-all">
+                <p className="text-[13px] font-bold text-[#091220] mt-0.5 break-all">
                   {userInfo.email}
                 </p>
               </div>
             </div>
 
-            {/* PHONE */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-emerald-600 flex items-center justify-center shrink-0">
-                <Phone size={18} />
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
+                <Phone size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Phone</p>
-                <p className="font-mono-tech text-xs font-bold text-[#091220] mt-0.5 break-words">
+                <p className="font-mono-tech text-[13px] font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.phone}
                 </p>
               </div>
             </div>
 
-            {/* ADDRESS */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-rose-600 flex items-center justify-center shrink-0">
-                <MapPin size={18} />
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-rose-600 flex items-center justify-center shrink-0">
+                <MapPin size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Delivery Address</p>
-                <p className="text-xs font-bold text-[#091220] mt-0.5 break-words">
+                <p className="text-[13px] font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.address}
                 </p>
               </div>
             </div>
 
-            {/* KITCHEN LABEL */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-amber-600 flex items-center justify-center shrink-0">
-                <Home size={18} />
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-amber-600 flex items-center justify-center shrink-0">
+                <Home size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Kitchen Label</p>
-                <p className="text-xs font-bold text-[#091220] mt-0.5 break-words">
+                <p className="text-[13px] font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.kitchenLabel}
                 </p>
               </div>
             </div>
 
-            {/* CONSUMER NUMBER & PROVIDER */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-teal-600 flex items-center justify-center shrink-0">
-                <Hash size={18} />
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-teal-600 flex items-center justify-center shrink-0">
+                <Hash size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">LPG Consumer · Provider</p>
-                <p className="font-mono-tech text-xs font-bold text-[#091220] mt-0.5 break-words">
+                <p className="font-mono-tech text-[13px] font-bold text-[#091220] mt-0.5 break-words">
                   {userInfo.consumerNumber} · <span className="font-body">{userInfo.preferredProvider}</span>
                 </p>
               </div>
             </div>
 
-            {/* LANGUAGE */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-violet-600 flex items-center justify-center shrink-0">
-                <Globe size={18} />
+            <div className="px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl lx-icon-tile text-violet-600 flex items-center justify-center shrink-0">
+                <Globe size={16} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="lx-label">Language</p>
-                <p className="text-xs font-bold text-[#091220] mt-0.5">
+                <p className="text-[13px] font-bold text-[#091220] mt-0.5">
                   {userInfo.language}
                 </p>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* NOTIFICATION PREFERENCES */}
-        <div className="lx-card p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <Bell size={16} className="text-amber-500 shrink-0" />
-            <h3 className="lx-section-title">Notification Preferences</h3>
+        <section className="lx-card overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#091220]/10 flex items-center gap-2">
+            <Bell size={15} className="text-amber-500 shrink-0" />
+            <h3 className="lx-section-title text-[14px]">Notification Preferences</h3>
           </div>
-          <div className="divide-y divide-slate-200/70">
+          <div className="divide-y divide-[#091220]/10">
             {(
               [
                 { key: 'pushEnabled', label: 'Push Alerts' },
@@ -486,14 +480,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 { key: 'inAppEnabled', label: 'In-App Notifications' },
               ] as const
             ).map((item) => (
-              <div key={item.key} className="flex items-center justify-between gap-2 py-2.5 text-[12px]">
+              <div key={item.key} className="px-4 py-3 flex items-center justify-between gap-2 text-[13px]">
                 <span className="text-[#091220] font-medium truncate">{item.label}</span>
                 <button
                   type="button"
                   onClick={() => handleToggleNotifPref(item.key)}
                   aria-label={`Toggle ${item.label}`}
                   className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
-                    userInfo.notificationPrefs[item.key] ? 'bg-[#0891B2]' : 'bg-[#091220]/10'
+                    userInfo.notificationPrefs[item.key] ? 'bg-[#0891B2]' : 'bg-[#091220]/15'
                   }`}
                 >
                   <div
@@ -505,27 +499,29 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* CARD 2: EMERGENCY CONTACTS */}
-        <div className="lx-card p-4 space-y-3">
-          <h3 className="lx-section-title">Emergency Contacts</h3>
+        <section className="lx-card overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#091220]/10">
+            <h3 className="lx-section-title text-[14px]">Emergency Contacts</h3>
+          </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-[#091220]/10">
             {emergencyContacts.map((contact) => (
               <div
                 key={contact.id}
-                className="flex items-center justify-between gap-2"
+                className="px-4 py-3 flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs text-rose-600 flex items-center justify-center shrink-0">
-                    <User size={18} />
+                  <div className="w-9 h-9 rounded-xl lx-icon-tile text-rose-600 flex items-center justify-center shrink-0">
+                    <User size={16} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-display text-xs font-bold text-[#091220] truncate">
+                    <h4 className="font-display text-[13px] font-bold text-[#091220] truncate">
                       {contact.name}
                     </h4>
-                    <p className="font-mono-tech text-[11px] text-[#091220] mt-0.5 truncate">
+                    <p className="font-mono-tech text-[11px] text-[#091220]/75 mt-0.5 truncate">
                       {contact.relation} · {contact.phone}
                     </p>
                   </div>
@@ -534,7 +530,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCall(contact.name, contact.phone)}
-                  className="w-10 h-10 rounded-2xl lx-icon-tile text-emerald-600 hover:brightness-95 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+                  className="w-10 h-10 rounded-xl lx-icon-tile text-emerald-600 hover:brightness-95 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                   title={`Call ${contact.name}`}
                   aria-label={`Call ${contact.name}`}
                 >
@@ -542,22 +538,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </button>
               </div>
             ))}
+          </div>
 
+          <div className="p-3 border-t border-[#091220]/10">
             <button
               type="button"
               onClick={() => setIsAddContactModalOpen(true)}
-              className="mt-1 w-full min-h-[44px] py-2.5 rounded-2xl border-2 border-dashed border-[#0891B2]/45 hover:border-[#0891B2] text-[#0891B2] hover:bg-[#0891B2]/10 flex items-center justify-center gap-1.5 font-display text-xs font-bold transition-all cursor-pointer"
+              className="w-full min-h-[42px] py-2 rounded-xl border border-dashed border-[#0891B2]/55 hover:border-[#0891B2] text-[#0891B2] hover:bg-[#0891B2]/[0.06] flex items-center justify-center gap-1.5 font-display text-xs font-bold transition-colors cursor-pointer"
             >
-              <Plus size={16} />
+              <Plus size={15} />
               <span>Add Contact</span>
             </button>
           </div>
-        </div>
+        </section>
 
         {/* CARD 3: AUTO BOOKING */}
-        <div className="lx-card p-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#091220]/20">
-            <h3 className="lx-section-title">Auto Booking</h3>
+        <section className="lx-card overflow-hidden">
+          <div className="px-4 py-3 flex items-center justify-between border-b border-[#091220]/10">
+            <h3 className="lx-section-title text-[14px]">Auto Booking</h3>
 
             <button
               type="button"
@@ -567,7 +565,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 showToast(next ? 'Auto Booking enabled' : 'Auto Booking disabled');
               }}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
-                autoBookingEnabled ? 'bg-[#0891B2]' : 'bg-[#091220]/10'
+                autoBookingEnabled ? 'bg-[#0891B2]' : 'bg-[#091220]/15'
               }`}
               title="Toggle Auto Booking"
               aria-label="Toggle Auto Booking"
@@ -580,124 +578,126 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </button>
           </div>
 
-          <div className="divide-y divide-slate-200/70">
-            <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#091220]">Preferred Supplier</span>
+          <div className="divide-y divide-[#091220]/10">
+            <div className="px-4 py-2.5 flex items-center justify-between text-[13px]">
+              <span className="text-[#091220]/75">Preferred Supplier</span>
               <span className="font-display font-bold text-[#091220]">{preferredSupplier}</span>
             </div>
 
-            <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#091220]">Trigger Level</span>
+            <div className="px-4 py-2.5 flex items-center justify-between text-[13px]">
+              <span className="text-[#091220]/75">Trigger Level</span>
               <span className="font-mono-tech font-bold text-[#091220]">{triggerLevel}</span>
             </div>
 
-            <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#091220]">Advance Notice</span>
+            <div className="px-4 py-2.5 flex items-center justify-between text-[13px]">
+              <span className="text-[#091220]/75">Advance Notice</span>
               <span className="font-mono-tech font-bold text-[#091220]">{advanceNotice}</span>
             </div>
 
-            <div className="flex items-center justify-between py-2.5 text-[12px]">
-              <span className="text-[#091220]">Auto-confirm</span>
-              <span className="font-display font-bold text-[#091220]">
+            <div className="px-4 py-2.5 flex items-center justify-between text-[13px]">
+              <span className="text-[#091220]/75">Auto-confirm</span>
+              <span className={`font-display font-bold ${autoBookingEnabled ? 'text-[#0891B2]' : 'text-[#091220]'}`}>
                 {autoBookingEnabled ? autoConfirm : 'Disabled'}
               </span>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* CARD 4: SUPPORT & PRIVACY */}
-        <div className="lx-card p-4 space-y-2.5">
-          <h3 className="lx-section-title">Support &amp; Privacy</h3>
+        <section className="lx-card overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#091220]/10">
+            <h3 className="lx-section-title text-[14px]">Support &amp; Privacy</h3>
+          </div>
 
-          <div className="space-y-1">
+          <div className="divide-y divide-[#091220]/10">
             <button
               type="button"
               onClick={() => setIsFaqModalOpen(true)}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#F7FAFC] cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-sky-600 flex items-center justify-center shrink-0">
-                  <HelpCircle size={17} />
+                <div className="w-9 h-9 rounded-xl lx-icon-tile text-sky-600 flex items-center justify-center shrink-0">
+                  <HelpCircle size={16} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
+                  <h4 className="font-display text-[13px] font-bold text-[#091220] truncate">
                     Help &amp; FAQs
                   </h4>
-                  <p className="text-[11px] text-[#091220] truncate">Common questions</p>
+                  <p className="text-[11px] text-[#091220]/70 truncate">Common questions</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#091220] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220]/60 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={() => showToast('Opening support mail: support@leakx.in')}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#F7FAFC] cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
-                  <Mail size={17} />
+                <div className="w-9 h-9 rounded-xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
+                  <Mail size={16} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
+                  <h4 className="font-display text-[13px] font-bold text-[#091220] truncate">
                     Contact Support
                   </h4>
-                  <p className="text-[11px] text-[#091220] truncate">support@leakx.in</p>
+                  <p className="text-[11px] text-[#091220]/70 truncate">support@leakx.in</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#091220] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220]/60 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={() => setIsPrivacyModalOpen(true)}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#F7FAFC] cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-amber-600 flex items-center justify-center shrink-0">
-                  <Shield size={17} />
+                <div className="w-9 h-9 rounded-xl lx-icon-tile text-amber-600 flex items-center justify-center shrink-0">
+                  <Shield size={16} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
+                  <h4 className="font-display text-[13px] font-bold text-[#091220] truncate">
                     Privacy Policy
                   </h4>
-                  <p className="text-[11px] text-[#091220] truncate">Data &amp; security</p>
+                  <p className="text-[11px] text-[#091220]/70 truncate">Data &amp; security</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#091220] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220]/60 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={() => showToast('LEAKX v2.5.0 - Running latest build')}
-              className="w-full flex items-center justify-between py-2.5 px-1.5 hover:bg-[#F2F5FA] rounded-2xl cursor-pointer transition-colors text-left"
+              className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#F7FAFC] cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-9 h-9 rounded-2xl lx-icon-tile text-indigo-600 flex items-center justify-center shrink-0">
-                  <Info size={17} />
+                <div className="w-9 h-9 rounded-xl lx-icon-tile text-indigo-600 flex items-center justify-center shrink-0">
+                  <Info size={16} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
+                  <h4 className="font-display text-[13px] font-bold text-[#091220] truncate">
                     App Version
                   </h4>
-                  <p className="font-mono-tech text-[11px] text-[#091220] truncate">
+                  <p className="font-mono-tech text-[11px] text-[#091220]/70 truncate">
                     v2.5.0 (latest)
                   </p>
                 </div>
               </div>
-              <ChevronRight size={16} className="text-[#091220] shrink-0" />
+              <ChevronRight size={16} className="text-[#091220]/60 shrink-0" />
             </button>
           </div>
-        </div>
+        </section>
 
         {/* LOGOUT BUTTON */}
         <div className="pt-1 pb-2">
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            className="w-full min-h-[46px] py-3 rounded-2xl lx-btn-secondary font-display font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
+            className="w-full min-h-[46px] py-3 rounded-xl lx-btn-secondary font-display font-bold text-[13px] flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
           >
-            <LogOut size={17} className="text-red-600" />
+            <LogOut size={16} className="text-red-600" />
             <span>Logout</span>
           </button>
         </div>
@@ -708,7 +708,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* ============================================================== */}
       {isEditUserModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in max-h-[85%] overflow-y-auto no-scrollbar">
+          <div className="lx-card rounded-2xl p-5 w-full max-w-sm shadow-2xl animate-fade-in max-h-[85%] overflow-y-auto no-scrollbar">
             <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#091220]/20">
               <h3 className="font-display text-base font-bold text-[#091220]">Edit User Profile</h3>
               <button
@@ -840,7 +840,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* ============================================================== */}
       {isAddContactModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in">
+          <div className="lx-card rounded-2xl p-5 w-full max-w-sm shadow-2xl animate-fade-in">
             <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#091220]/20">
               <h3 className="font-display text-base font-bold text-[#091220]">
                 Add Emergency Contact
@@ -916,7 +916,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* ============================================================== */}
       {isPrivacyModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in space-y-4 max-h-[80vh] overflow-y-auto no-scrollbar">
+          <div className="lx-card rounded-2xl p-5 w-full max-w-sm shadow-2xl animate-fade-in space-y-4 max-h-[80vh] overflow-y-auto no-scrollbar">
             <div className="flex items-center justify-between pb-2.5 border-b border-[#091220]/20">
               <div className="flex items-center gap-2 text-[#0891B2] font-display font-bold">
                 <Shield size={18} />
@@ -960,7 +960,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* ============================================================== */}
       {isFaqModalOpen && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="lx-card rounded-[28px] p-5 w-full max-w-sm shadow-2xl animate-fade-in space-y-4 max-h-[80vh] overflow-y-auto no-scrollbar">
+          <div className="lx-card rounded-2xl p-5 w-full max-w-sm shadow-2xl animate-fade-in space-y-4 max-h-[80vh] overflow-y-auto no-scrollbar">
             <div className="flex items-center justify-between pb-2.5 border-b border-[#091220]/20">
               <div className="flex items-center gap-2 text-[#0891B2] font-display font-bold">
                 <HelpCircle size={18} />
@@ -1000,7 +1000,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   How do I test the siren?
                 </h5>
                 <p className="mt-0.5">
-                  Visit the Emergency tab and tap the glowing SOS button to test auditory and haptic alerts.
+                  Visit the Emergency tab and tap the SOS button to test auditory and haptic alerts.
                 </p>
               </div>
             </div>
@@ -1021,9 +1021,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* ============================================================== */}
       {showLogoutConfirm && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="lx-card rounded-[28px] p-6 w-full max-w-sm shadow-2xl animate-fade-in text-center">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-red-600 border border-[#091220]/10 shadow-sm flex items-center justify-center mx-auto mb-3">
-              <LogOut size={24} />
+          <div className="lx-card rounded-2xl p-6 w-full max-w-sm shadow-2xl animate-fade-in text-center">
+            <div className="w-12 h-12 rounded-xl lx-icon-tile text-red-600 flex items-center justify-center mx-auto mb-3">
+              <LogOut size={22} />
             </div>
             <h3 className="font-display text-base font-bold text-[#091220]">Logout from LEAKX?</h3>
             <p className="text-[12px] text-[#091220] mt-1 mb-5 leading-relaxed">
