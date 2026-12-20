@@ -100,7 +100,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
     <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       <UnifiedHeader
         title="Create Account"
-        subtitle="Step 1 of 2 • Home Safety Profile"
+        subtitle="Step 1 of 2 — Home Safety Profile"
         onBack={onBack}
         rightSlot={
           <div className="shrink-0">
@@ -109,112 +109,111 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         }
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-3.5">
-        {/* Compact Brand Strip */}
-        <div className="lx-card-inset px-3.5 py-2.5 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 flex items-center justify-center shrink-0 shadow-sm">
-            <SculptedShieldEmblem className="w-8 h-8" />
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-4">
+        {/* Form Card with Integrated Editorial Header */}
+        <form onSubmit={handleCreate} className="lx-card p-5 space-y-4">
+          <div className="flex items-center gap-3 pb-3.5 border-b border-[#091220]/10">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#F8FAFC] to-[#E6EDF4] border border-[#091220]/10 flex items-center justify-center shrink-0">
+              <SculptedShieldEmblem className="w-8 h-8" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-[16px] font-bold text-[#091220] leading-tight">
+                Register Your LEAKX Profile
+              </h2>
+              <p className="text-[12px] text-[#091220]/70 leading-snug mt-0.5">
+                Used for gas alerts, regulator control, and refill reminders
+              </p>
+            </div>
           </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[13px] font-bold text-[#091220] truncate">
-              Register Your LEAKX Safety Profile
-            </h2>
-            <p className="text-[11px] text-[#091220]/68 truncate">
-              Used for gas alerts, regulator control, and refill reminders
-            </p>
-          </div>
-        </div>
 
-        {/* Form Fields */}
-        <form onSubmit={handleCreate} className="lx-card p-4 space-y-3.5">
           {errorMsg && (
-            <div className="p-2.5 rounded-[14px] lx-alert-banner text-[12px] flex items-center gap-2 font-medium">
+            <div className="p-2.5 rounded-xl lx-alert-banner text-[12px] flex items-center gap-2 font-medium">
               <AlertCircle size={15} className="text-red-600 shrink-0" />
               <span className="min-w-0">{errorMsg}</span>
             </div>
           )}
 
-          {/* Full Name */}
-          <div className="space-y-1.5">
-            <label className="lx-label block">Full Name</label>
-            <div className="relative flex items-center">
-              <User size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
-              <input
-                type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g. Aadhithya"
-                className="lx-input pl-10"
-                required
-              />
+          {/* Identity Fields */}
+          <div className="space-y-3.5">
+            <div className="space-y-1.5">
+              <label className="lx-label block">Full Name</label>
+              <div className="relative flex items-center">
+                <User size={15} className="absolute left-3.5 text-[#091220]/65 pointer-events-none" />
+                <input
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="e.g. Aadhithya"
+                  className="lx-input pl-10 !rounded-xl"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="lx-label block">Mobile Number</label>
+              <div className="relative flex items-center">
+                <Phone size={15} className="absolute left-3.5 text-[#091220]/65 pointer-events-none" />
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 98765 43210"
+                  className="lx-input pl-10 !rounded-xl font-mono-tech"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="lx-label block">Email Address</label>
+              <div className="relative flex items-center">
+                <Mail size={15} className="absolute left-3.5 text-[#091220]/65 pointer-events-none" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="lx-input pl-10 !rounded-xl"
+                  required
+                />
+              </div>
             </div>
           </div>
 
-          {/* Phone Number */}
-          <div className="space-y-1.5">
-            <label className="lx-label block">Mobile Number</label>
-            <div className="relative flex items-center">
-              <Phone size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
-              <input
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98765 43210"
-                className="lx-input pl-10 font-mono-tech"
-                required
-              />
-            </div>
-          </div>
-
-          {/* Email */}
-          <div className="space-y-1.5">
-            <label className="lx-label block">Email Address</label>
-            <div className="relative flex items-center">
-              <Mail size={15} className="absolute left-3.5 text-[#091220] pointer-events-none" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="lx-input pl-10"
-                required
-              />
-            </div>
-          </div>
-
-          {/* Full-width stacked Password & Confirm + Live Strength Bar */}
-          <div className="space-y-3">
+          {/* Hairline divider before credentials */}
+          <div className="pt-3.5 border-t border-[#091220]/10 space-y-3.5">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <label className="lx-label">Password</label>
-                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                <span className="font-mono-tech text-[11px] font-bold text-[#0891B2]">
                   {strengthLabel}
                 </span>
               </div>
               <div className="relative flex items-center">
-                <Lock size={15} className="absolute left-3.5 text-[#091220]/68 pointer-events-none" />
+                <Lock size={15} className="absolute left-3.5 text-[#091220]/65 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create strong password"
-                  className="lx-input pl-10 pr-10"
+                  className="lx-input pl-10 pr-10 !rounded-xl"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2 text-[#091220]/70 hover:text-[#091220] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
+                  className="absolute right-1.5 text-[#091220]/70 hover:text-[#091220] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
-              <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+              <div className="grid grid-cols-4 gap-1.5 pt-1">
                 {[1, 2, 3, 4].map((seg) => (
                   <div
                     key={seg}
-                    className={`h-1 rounded-full transition-colors ${
+                    className={`h-1 transition-colors ${
                       passwordScore >= seg
                         ? passwordScore <= 1
                           ? 'bg-red-500'
@@ -234,26 +233,26 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <label className="lx-label">Confirm Password</label>
                 {confirmPassword.length > 0 && (
-                  <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                  <span className="font-mono-tech text-[11px] font-bold text-[#0891B2]">
                     {passwordsMatch ? 'Matched' : 'Mismatch'}
                   </span>
                 )}
               </div>
               <div className="relative flex items-center">
-                <Lock size={15} className="absolute left-3.5 text-[#091220]/68 pointer-events-none" />
+                <Lock size={15} className="absolute left-3.5 text-[#091220]/65 pointer-events-none" />
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="lx-input pl-10 pr-10"
+                  className="lx-input pl-10 pr-10 !rounded-xl"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                  className="absolute right-2 text-[#091220]/70 hover:text-[#091220] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
+                  className="absolute right-1.5 text-[#091220]/70 hover:text-[#091220] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                 >
                   {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -267,9 +266,9 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
               type="checkbox"
               checked={agreeTerms}
               onChange={(e) => setAgreeTerms(e.target.checked)}
-              className="w-4 h-4 mt-0.5 rounded border-[#091220] accent-[#0891B2] shrink-0"
+              className="w-4 h-4 mt-0.5 rounded-xs border-[#091220] accent-[#0891B2] shrink-0"
             />
-            <span className="text-[11px] leading-snug">
+            <span className="text-[12px] leading-snug">
               I agree to the LEAKX{' '}
               <span className="text-[#0891B2] font-semibold hover:underline">Terms of Service</span>{' '}
               and <span className="text-[#0891B2] font-semibold hover:underline">Privacy Policy</span>.
@@ -280,7 +279,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="lx-btn-primary w-full min-h-[48px] py-3 px-5 text-[13px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="lx-btn-primary w-full min-h-[48px] !rounded-xl py-3 px-5 text-[14px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             {isSubmitting ? (
               <span>Creating Account...</span>
@@ -294,7 +293,7 @@ export const CreateAccountScreen: React.FC<CreateAccountScreenProps> = ({
         </form>
 
         {/* Footer Link to Login */}
-        <div className="text-center pb-2 text-[11px] text-[#091220]">
+        <div className="text-center pb-2 text-[12px] text-[#091220]/80">
           Already have an account?{' '}
           <button
             type="button"

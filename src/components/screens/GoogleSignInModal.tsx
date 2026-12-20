@@ -28,10 +28,10 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
     <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       <UnifiedHeader
         title="Sign in with Google"
-        subtitle={step === 'choose-account' ? 'Choose Account • Continue to LEAKX' : 'OAuth Consent • leakx.app'}
+        subtitle={step === 'choose-account' ? 'Choose Account — Continue to LEAKX' : 'OAuth Consent — leakx.app'}
         onBack={step === 'consent' ? () => setStep('choose-account') : onCancel}
         rightSlot={
-          <div className="lx-header-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
+          <div className="lx-header-btn w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="#4285F4"
@@ -58,70 +58,68 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
         {step === 'choose-account' ? (
           <div className="space-y-4">
             <div className="px-1">
-              <h2 className="font-display text-[17px] font-bold text-[#091220]">
+              <h2 className="font-display text-[20px] font-bold text-[#091220] leading-tight">
                 Choose an account
               </h2>
-              <p className="text-[12px] text-[#0891B2] font-semibold mt-0.5">
+              <p className="text-[13px] text-[#0891B2] font-semibold mt-0.5">
                 to continue to LEAKX
               </p>
             </div>
 
-            <div className="space-y-3">
-              {/* Account 1 */}
+            {/* Unified hairline-divided account list */}
+            <div className="lx-card overflow-hidden divide-y divide-[#091220]/10">
               <button
                 type="button"
                 onClick={() => handleAccountSelect('aadhithya.s@gmail.com')}
-                className="lx-card w-full p-4 flex items-center justify-between gap-3 active:scale-[0.98] transition-transform cursor-pointer"
+                className="w-full p-4 flex items-center justify-between gap-3 hover:bg-[#091220]/[0.025] active:bg-[#091220]/[0.05] transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 text-left min-w-0 flex-1">
-                  <div className="w-10 h-10 rounded-2xl bg-[#0891B2] text-white font-display font-bold flex items-center justify-center text-sm shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#0891B2] text-white font-display font-bold flex items-center justify-center text-[15px] shrink-0">
                     A
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[13px] font-bold text-[#091220] truncate">
+                    <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Aadhithya S
                     </h3>
-                    <p className="text-[11px] text-[#091220] truncate">
+                    <p className="text-[12px] text-[#091220]/72 truncate">
                       aadhithya.s@gmail.com
                     </p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-[#091220] shrink-0" />
+                <ChevronRight size={17} className="text-[#091220]/60 shrink-0" />
               </button>
 
-              {/* Account 2 */}
               <button
                 type="button"
                 onClick={() => handleAccountSelect('aadhithya.work@gmail.com')}
-                className="lx-card w-full p-4 flex items-center justify-between gap-3 active:scale-[0.98] transition-transform cursor-pointer"
+                className="w-full p-4 flex items-center justify-between gap-3 hover:bg-[#091220]/[0.025] active:bg-[#091220]/[0.05] transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 text-left min-w-0 flex-1">
-                  <div className="w-10 h-10 rounded-2xl bg-[#08111E] text-white font-display font-bold flex items-center justify-center text-sm shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#08111E] text-white font-display font-bold flex items-center justify-center text-[15px] shrink-0">
                     A
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[13px] font-bold text-[#091220] truncate">
+                    <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Aadhithya Work
                     </h3>
-                    <p className="text-[11px] text-[#091220] truncate">
+                    <p className="text-[12px] text-[#091220]/72 truncate">
                       aadhithya.work@gmail.com
                     </p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-[#091220] shrink-0" />
+                <ChevronRight size={17} className="text-[#091220]/60 shrink-0" />
               </button>
 
-              {/* Use another account (Figma dashed card + inline email entry) */}
               {!customEmailOpen ? (
                 <button
                   type="button"
                   onClick={() => setCustomEmailOpen(true)}
-                  className="w-full p-4 rounded-[20px] border border-dashed border-[#091220]/25 bg-white/60 hover:bg-white flex items-center gap-3 text-[#091220] active:scale-[0.985] transition-all cursor-pointer"
+                  className="w-full p-4 flex items-center gap-3 text-[#091220] hover:bg-[#091220]/[0.025] active:bg-[#091220]/[0.05] transition-colors cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-2xl bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#0891B2]/10 text-[#0891B2] flex items-center justify-center shrink-0">
                     <UserPlus size={18} />
                   </div>
-                  <span className="font-display text-[13px] font-bold text-[#091220] truncate">
+                  <span className="font-display text-[14px] font-bold text-[#091220] truncate">
                     Use another account
                   </span>
                 </button>
@@ -133,7 +131,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
                       handleAccountSelect(customEmail.trim());
                     }
                   }}
-                  className="lx-card p-3.5 space-y-2.5"
+                  className="p-4 space-y-2.5 bg-[#F8FAFC]"
                 >
                   <label className="lx-label block">Enter Google Email</label>
                   <input
@@ -141,20 +139,20 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
                     value={customEmail}
                     onChange={(e) => setCustomEmail(e.target.value)}
                     placeholder="name@gmail.com"
-                    className="lx-input"
+                    className="lx-input !rounded-xl"
                     required
                   />
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setCustomEmailOpen(false)}
-                      className="lx-btn-secondary flex-1 min-h-[40px] text-[12px] cursor-pointer"
+                      className="lx-btn-secondary flex-1 min-h-[42px] !rounded-xl text-[13px] cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="lx-btn-primary flex-1 min-h-[40px] text-[12px] cursor-pointer"
+                      className="lx-btn-primary flex-1 min-h-[42px] !rounded-xl text-[13px] cursor-pointer"
                     >
                       Continue
                     </button>
@@ -163,53 +161,48 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
               )}
             </div>
 
-            <p className="text-[11px] text-[#091220]/68 leading-relaxed px-1 pt-1">
+            <p className="text-[12px] text-[#091220]/70 leading-[1.55] px-1">
               To continue, Google will share your name, email address, language preference, and profile picture with LEAKX.
             </p>
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Selected Account Pill */}
-            <div className="flex justify-center">
-              <div className="lx-card-inset inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[12px] text-[#091220] max-w-full">
-                <span className="w-5 h-5 rounded-full bg-[#0891B2] text-[10px] text-white font-bold flex items-center justify-center shrink-0">
-                  {avatarInitial}
+            <div className="lx-card p-5 space-y-4">
+              <div className="flex flex-col items-center text-center space-y-2.5 pb-4 border-b border-[#091220]/10">
+                <div className="px-5 py-3 rounded-xl bg-[#08111E]">
+                  <LeakXLogo size="md" showText={true} onDarkBackground={true} />
+                </div>
+                <span className="font-mono-tech text-[12px] text-[#0891B2] font-semibold">
+                  leakx.app
                 </span>
-                <span className="font-semibold truncate">{selectedEmail}</span>
-              </div>
-            </div>
-
-            <div className="lx-card p-5 flex flex-col items-center text-center space-y-2.5">
-              <div className="px-5 py-3 rounded-2xl bg-gradient-to-br from-[#08111E] via-[#0F2036] to-[#132944] border border-[#0891B2]/35 shadow-sm">
-                <LeakXLogo size="md" showText={true} onDarkBackground={true} />
-              </div>
-              <span className="font-mono-tech text-[11px] text-[#0891B2] font-semibold">
-                leakx.app
-              </span>
-              <p className="font-display text-[14px] font-bold text-[#091220]">
-                LEAKX wants access to your Google account
-              </p>
-            </div>
-
-            {/* Permissions List */}
-            <div className="lx-card p-4 space-y-2.5">
-              <p className="lx-label">Requested Permissions</p>
-              <div className="lx-card-inset p-3 flex items-center gap-3 text-[12px] font-medium text-[#091220]">
-                <div className="w-6 h-6 rounded-full bg-[#0891B2]/15 text-[#0891B2] flex items-center justify-center shrink-0">
-                  <Check size={14} />
+                <p className="font-display text-[17px] font-bold text-[#091220] leading-snug">
+                  LEAKX wants access to your Google account
+                </p>
+                <div className="inline-flex items-center gap-2 pt-0.5 text-[12px] text-[#091220] max-w-full">
+                  <span className="w-5 h-5 rounded-md bg-[#0891B2] text-[11px] text-white font-bold flex items-center justify-center shrink-0">
+                    {avatarInitial}
+                  </span>
+                  <span className="font-semibold truncate">{selectedEmail}</span>
                 </div>
-                <span className="min-w-0">See your name, email, and profile picture</span>
               </div>
 
-              <div className="lx-card-inset p-3 flex items-center gap-3 text-[12px] font-medium text-[#091220]">
-                <div className="w-6 h-6 rounded-full bg-[#0891B2]/15 text-[#0891B2] flex items-center justify-center shrink-0">
-                  <Check size={14} />
+              {/* Hairline-divided Permissions List */}
+              <div className="space-y-2">
+                <p className="lx-label">Requested Permissions</p>
+                <div className="divide-y divide-[#091220]/10">
+                  <div className="py-2.5 flex items-center gap-3 text-[13px] text-[#091220]">
+                    <Check size={16} className="text-[#0891B2] shrink-0" />
+                    <span className="min-w-0">See your name, email, and profile picture</span>
+                  </div>
+                  <div className="py-2.5 flex items-center gap-3 text-[13px] text-[#091220]">
+                    <Check size={16} className="text-[#0891B2] shrink-0" />
+                    <span className="min-w-0">Know that you have a Google account</span>
+                  </div>
                 </div>
-                <span className="min-w-0">Know that you have a Google account</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-[#091220] leading-relaxed text-center px-2">
+            <p className="text-[12px] text-[#091220]/75 leading-[1.55] text-center px-2">
               Make sure you trust LEAKX. You may be sharing sensitive info with this app.{' '}
               <span className="text-[#0891B2] font-semibold underline cursor-pointer">
                 Learn more about how this data will be handled.
@@ -221,18 +214,18 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
 
       {/* Action Buttons */}
       {step === 'consent' && (
-        <div className="px-4 pb-5 pt-2 flex items-center gap-3 shrink-0">
+        <div className="px-4 pb-5 pt-3 border-t border-[#091220]/10 flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setStep('choose-account')}
-            className="lx-btn-secondary flex-1 min-h-[46px] text-[13px] cursor-pointer"
+            className="lx-btn-secondary flex-1 min-h-[46px] !rounded-xl text-[14px] cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onSuccess}
-            className="lx-btn-primary flex-1 min-h-[48px] text-[13px] cursor-pointer"
+            className="lx-btn-primary flex-1 min-h-[48px] !rounded-xl text-[14px] cursor-pointer"
           >
             Allow
           </button>
