@@ -187,10 +187,10 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
     return (
       <span
-        className={`font-mono-tech inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border uppercase shrink-0 whitespace-nowrap ${badgeStyles[commandState]}`}
+        className={`tabular-nums inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border shrink-0 whitespace-nowrap ${badgeStyles[commandState]}`}
       >
         <Icon size={12} />
-        <span>Command: {commandState}</span>
+        <span className="capitalize">{commandState}</span>
       </span>
     );
   };
@@ -230,7 +230,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    deviceState.isValveOpen ? 'bg-[#0891B2] animate-pulse' : 'bg-white/50'
+                    deviceState.isValveOpen ? 'bg-[#22D3EE]' : 'bg-white/50'
                   }`}
                 />
                 <span>{deviceState.isValveOpen ? 'Open' : 'Closed'}</span>
@@ -239,40 +239,36 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           />
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            {/* Full-Width Bright Silver Device Showcase Card — heading above centered regulator image */}
-            <div className="lx-card p-3.5 space-y-3">
-              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
-                <div className="w-full flex flex-col items-center gap-1 mb-2">
-                  <span className="lx-label text-[#0891B2]">LEAKX Hardware</span>
-                  <h2 className="font-display text-[16px] font-bold text-[#091220] tracking-tight">
-                    Smart Gas Regulator
-                  </h2>
-                </div>
+            {/* Single Silver Hardware Showcase Card — heading above unobstructed centered image */}
+            <div className="overflow-hidden rounded-[20px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] shadow-[0_6px_18px_-10px_rgba(8,17,30,0.12)]">
+              <div className="px-4 pt-4 pb-1 flex flex-col items-center text-center">
+                <span className="lx-label text-[#0891B2]">LEAKX Hardware</span>
+                <h2 className="font-display text-[17px] font-bold text-[#091220] tracking-tight mt-0.5">
+                  Smart Gas Regulator
+                </h2>
+              </div>
 
-                <div className="w-full h-40 flex items-center justify-center py-1">
-                  <img
-                    src={smartRegulatorImg}
-                    alt="Smart Gas Regulator"
-                    className="max-h-36 w-auto object-contain drop-shadow-md"
-                    referrerPolicy="no-referrer"
+              <div className="w-full h-40 flex items-center justify-center px-4 py-2">
+                <img
+                  src={smartRegulatorImg}
+                  alt="Smart Gas Regulator"
+                  className="max-h-36 w-auto object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+
+              <div className="bg-white/85 border-t border-[#091220]/10 px-4 py-2.5 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      deviceState.isValveOpen ? 'bg-emerald-500' : 'bg-[#091220]/40'
+                    }`}
                   />
+                  <span className="text-[12px] font-bold text-[#091220] whitespace-nowrap">
+                    {deviceState.isValveOpen ? 'Valve Open' : 'Valve Closed'}
+                  </span>
                 </div>
-
-                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-between gap-2 mt-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span
-                      className={`w-2 h-2 rounded-full shrink-0 ${
-                        deviceState.isValveOpen
-                          ? 'bg-emerald-500 animate-pulse'
-                          : 'bg-[#091220]/40'
-                      }`}
-                    />
-                    <span className="text-[12px] font-bold text-[#091220] whitespace-nowrap">
-                      {deviceState.isValveOpen ? 'Valve Open' : 'Valve Closed'}
-                    </span>
-                  </div>
-                  <div className="shrink-0">{renderCommandStateBadge()}</div>
-                </div>
+                <div className="shrink-0">{renderCommandStateBadge()}</div>
               </div>
             </div>
 
@@ -300,90 +296,82 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
             {/* Cut-off Commanded vs Valve Closure Confirmed */}
             <div className="lx-card p-4 space-y-2.5">
-              <span className="lx-label block">VALVE &amp; CUT-OFF VERIFICATION</span>
-              <div className="grid grid-cols-2 gap-2.5">
-                <div
-                  className={`lx-card-inset p-3 min-w-0 ${
-                    cutoffCommanded ? 'border-[#091220]/20' : ''
-                  }`}
-                >
-                  <div className="lx-label">Cut-off Commanded</div>
-                  <div className="font-display text-[13px] font-bold text-[#091220] mt-1">
+              <span className="lx-label block">Valve &amp; Cut-Off Verification</span>
+              <div className="grid grid-cols-2 divide-x divide-[#091220]/10 border-t border-[#091220]/10 pt-3">
+                <div className="pr-3 min-w-0">
+                  <div className="text-[11px] font-medium text-[#091220]/65">Cut-off Commanded</div>
+                  <div className="font-display text-[14px] font-bold text-[#091220] mt-0.5">
                     {cutoffCommanded ? 'Yes — Issued' : 'No'}
                   </div>
                 </div>
-                <div
-                  className={`lx-card-inset p-3 min-w-0 ${
-                    valveClosureConfirmed ? 'border-[#0891B2]/35' : ''
-                  }`}
-                >
-                  <div className="lx-label">Valve Closure</div>
-                  <div className="font-display text-[13px] font-bold text-[#091220] mt-1">
+                <div className="pl-3 min-w-0">
+                  <div className="text-[11px] font-medium text-[#091220]/65">Valve Closure</div>
+                  <div className="font-display text-[14px] font-bold text-[#0891B2] mt-0.5 leading-snug">
                     {valveClosureConfirmed
-                      ? 'Gas supply isolated'
+                      ? 'Supply isolated'
                       : cutoffCommanded
-                        ? 'Cut-off confirmation unavailable'
+                        ? 'Unconfirmed'
                         : 'Valve Open'}
                   </div>
                 </div>
               </div>
               {commandMessage && (
-                <p className="text-[12px] text-[#091220] font-medium pt-1">
-                  Last status: {commandMessage}
+                <p className="text-[12px] text-[#091220]/75 font-medium pt-2 border-t border-[#091220]/10">
+                  {commandMessage}
                 </p>
               )}
             </div>
 
-            {/* Device Status Card */}
-            <div className="lx-card px-4 py-4 space-y-1">
-              <span className="lx-label block mb-2">DEVICE STATUS</span>
+            {/* Device Status Ledger */}
+            <div className="lx-card px-4 py-3.5">
+              <span className="lx-label block pb-2 border-b border-[#091220]/10">Device Status</span>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wind size={17} className="text-sky-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Gas Flow</span>
+                  <Wind size={16} className="text-sky-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Gas Flow</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.isValveOpen ? `${deviceState.gasFlowRate.toFixed(2)} kg/hr` : '0.00 kg/hr'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Flame size={17} className="text-amber-500 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Valve State</span>
+                  <Flame size={16} className="text-amber-500 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Valve State</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.valveState || (deviceState.isValveOpen ? 'Open' : 'Closed')}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-2 py-2.5 border-b border-[#091220]/20">
+              <div className="flex items-center justify-between gap-2 py-2.5 border-b border-[#091220]/10">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wifi size={17} className="text-emerald-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Wi-Fi / Internet</span>
+                  <Wifi size={16} className="text-emerald-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Wi-Fi / Internet</span>
                 </div>
-                <span className="font-mono-tech text-[12px] font-bold text-[#091220] text-right shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] text-right shrink-0">
                   {deviceState.connections?.internet || 'Connected'} ({deviceState.wifiRssi || '-62 dBm'})
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2 gap-2">
+              <div className="flex items-center justify-between pt-2.5 pb-1 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Zap size={17} className="text-amber-500 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Battery</span>
+                  <Zap size={16} className="text-amber-500 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Battery</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.regulator?.batteryPercent ?? deviceState.batteryPercent}%
                 </span>
               </div>
             </div>
 
-            {/* Gas Remote Control — Simplified ON / OFF Interface (backend handlers preserved) */}
+            {/* Gas Remote Control — Clean 2-Button Gas ON / OFF Console */}
             <div className="lx-card p-4 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="lx-label block">GAS REMOTE CONTROL (ON / OFF)</span>
-                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#091220]/10">
+                <span className="lx-label">Gas Remote Control</span>
+                <span className="text-[11px] font-bold text-[#0891B2]">
                   {deviceState.isValveOpen ? 'Valve Open' : 'Valve Closed'}
                 </span>
               </div>
@@ -392,15 +380,13 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   type="button"
                   disabled={isExecuting}
                   onClick={() => setModalAction('turn-on')}
-                  className={`min-h-[82px] p-3 rounded-2xl flex flex-col items-center justify-center gap-2 font-display font-bold text-xs cursor-pointer transition-transform active:scale-[0.97] disabled:opacity-60 ${
+                  className={`min-h-[76px] p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 font-display font-bold text-[13px] cursor-pointer transition-all active:scale-[0.97] disabled:opacity-60 ${
                     deviceState.isValveOpen
-                      ? 'bg-[#0891B2] text-white shadow-sm'
-                      : 'lx-card-inset text-[#091220]'
+                      ? 'bg-[#0891B2] border-[#0891B2] text-white shadow-sm'
+                      : 'bg-white border-[#091220]/12 text-[#091220] hover:border-[#0891B2]/40'
                   }`}
                 >
-                  <span className={`w-10 h-10 rounded-full flex items-center justify-center ${deviceState.isValveOpen ? 'bg-white/20 text-white' : 'bg-[#0891B2]/12 text-[#0891B2]'}`}>
-                    <Power size={18} />
-                  </span>
+                  <Power size={19} />
                   <span>Gas ON</span>
                 </button>
 
@@ -408,15 +394,13 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   type="button"
                   disabled={isExecuting}
                   onClick={() => setModalAction('turn-off')}
-                  className={`min-h-[82px] p-3 rounded-2xl flex flex-col items-center justify-center gap-2 font-display font-bold text-xs cursor-pointer transition-transform active:scale-[0.97] disabled:opacity-60 ${
+                  className={`min-h-[76px] p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 font-display font-bold text-[13px] cursor-pointer transition-all active:scale-[0.97] disabled:opacity-60 ${
                     !deviceState.isValveOpen
-                      ? 'bg-[#08111E] text-white shadow-sm'
-                      : 'lx-card-inset text-[#091220]'
+                      ? 'bg-[#08111E] border-[#08111E] text-white shadow-sm'
+                      : 'bg-white border-[#091220]/12 text-[#091220] hover:border-[#091220]/35'
                   }`}
                 >
-                  <span className={`w-10 h-10 rounded-full flex items-center justify-center ${!deviceState.isValveOpen ? 'bg-white/15 text-white' : 'bg-[#091220]/8 text-[#091220]'}`}>
-                    <Power size={18} />
-                  </span>
+                  <Power size={19} />
                   <span>Gas OFF</span>
                 </button>
               </div>
@@ -440,39 +424,37 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           />
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            <div className="lx-card p-3.5 space-y-3">
-              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
-                <div className="w-full flex flex-col items-center gap-1 mb-2">
-                  <span className="lx-label text-[#0891B2]">LEAKX Hardware</span>
-                  <h2 className="font-display text-[16px] font-bold text-[#091220] tracking-tight">
-                    Smart Cylinder Stand
-                  </h2>
-                </div>
-                <div className="w-full h-32 flex items-center justify-center py-1">
-                  <img
-                    src={cylinderStandImg}
-                    alt="Cylinder Stand Device"
-                    className={`max-h-28 w-auto object-contain drop-shadow-md transition-opacity duration-300 ${
-                      deviceState.cylinderStand?.isOn ? 'opacity-100' : 'opacity-45'
-                    }`}
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
+            <div className="overflow-hidden rounded-[20px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] shadow-[0_6px_18px_-10px_rgba(8,17,30,0.12)]">
+              <div className="px-4 pt-4 pb-1 flex flex-col items-center text-center">
+                <span className="lx-label text-[#0891B2]">LEAKX Hardware</span>
+                <h2 className="font-display text-[17px] font-bold text-[#091220] tracking-tight mt-0.5">
+                  Smart Cylinder Stand
+                </h2>
+              </div>
+              <div className="w-full h-36 flex items-center justify-center px-4 py-2">
+                <img
+                  src={cylinderStandImg}
+                  alt="Cylinder Stand Device"
+                  className={`max-h-32 w-auto object-contain transition-opacity duration-300 ${
+                    deviceState.cylinderStand?.isOn ? 'opacity-100' : 'opacity-45'
+                  }`}
+                  referrerPolicy="no-referrer"
+                />
+              </div>
 
-                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-[12px] text-[#091220] font-bold mt-2">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      deviceState.cylinderStand?.isOn && deviceState.cylinderStand?.connectionState === 'Connected'
-                        ? 'bg-[#0891B2] animate-pulse'
-                        : 'bg-[#091220]/40'
-                    }`}
-                  />
-                  <span>
-                    {deviceState.cylinderStand?.isOn
-                      ? `Powered ON — Fuel Level ${deviceState.gasRemainingPercent}%`
-                      : 'Powered OFF (Stand Offline)'}
-                  </span>
-                </div>
+              <div className="bg-white/85 border-t border-[#091220]/10 px-4 py-2.5 flex items-center justify-center gap-2 text-[12px] text-[#091220] font-bold tabular-nums">
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    deviceState.cylinderStand?.isOn && deviceState.cylinderStand?.connectionState === 'Connected'
+                      ? 'bg-[#0891B2]'
+                      : 'bg-[#091220]/40'
+                  }`}
+                />
+                <span>
+                  {deviceState.cylinderStand?.isOn
+                    ? `Powered ON — Fuel Level ${deviceState.gasRemainingPercent}%`
+                    : 'Powered OFF (Stand Offline)'}
+                </span>
               </div>
             </div>
 
@@ -486,64 +468,62 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               className="lx-card w-full p-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:border-[#0891B2]/45 active:scale-[0.99] transition-all group"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
-                  <SculptedStandEmblem className="w-9 h-9" />
+                <div className="w-11 h-11 rounded-2xl bg-[#F4F7FB] border border-[#091220]/10 flex items-center justify-center shrink-0">
+                  <SculptedStandEmblem className="w-8 h-8" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="lx-label block text-[#0891B2]">Separate Remote Control</span>
+                  <span className="lx-label block text-[#0891B2]">Remote Positioning</span>
                   <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                     Stand Positioning Control
                   </h3>
-                  <p className="text-[11px] font-medium text-[#091220]/70 truncate mt-0.5">
-                    Open joystick remote • X: {deviceState.cylinderStand?.positionX ?? 0} • Y:{' '}
+                  <p className="text-[11px] font-medium text-[#091220]/70 truncate mt-0.5 tabular-nums">
+                    Joystick console · X: {deviceState.cylinderStand?.positionX ?? 0} · Y:{' '}
                     {deviceState.cylinderStand?.positionY ?? 0}
                   </p>
                 </div>
               </div>
-              <span className="w-8 h-8 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
-                <ChevronRight size={16} />
-              </span>
+              <ChevronRight size={18} className="text-[#0891B2] shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </button>
 
-            <div className="lx-card px-4 py-4 space-y-1">
-              <span className="lx-label block mb-2">WEIGHT &amp; REFILL TELEMETRY</span>
+            <div className="lx-card px-4 py-3.5">
+              <span className="lx-label block pb-2 border-b border-[#091220]/10">Weight &amp; Refill Telemetry</span>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Fuel size={17} className="text-emerald-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Gas Remaining</span>
+                  <Fuel size={16} className="text-emerald-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Gas Remaining</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.gasRemainingKg.toFixed(1)} kg ({deviceState.gasRemainingPercent}%)
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Scale size={17} className="text-indigo-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Total / Tare Weight</span>
+                  <Scale size={16} className="text-indigo-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Total / Tare Weight</span>
                 </div>
-                <span className="font-mono-tech text-[12px] font-bold text-[#091220] shrink-0">
-                  {(deviceState.measuredTotalWeightKg ?? 24.8).toFixed(2)} kg / {(deviceState.configuredTareWeightKg ?? 15.3).toFixed(1)} kg
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
+                  {(deviceState.measuredTotalWeightKg ?? 24.8).toFixed(2)} / {(deviceState.configuredTareWeightKg ?? 15.3).toFixed(1)} kg
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Calendar size={17} className="text-teal-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Estimated Days Left</span>
+                  <Calendar size={16} className="text-teal-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Estimated Days Left</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.daysEstimated !== null ? `${deviceState.daysEstimated} Days` : 'Not enough data'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Clock size={17} className="text-sky-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Last Weight Reading</span>
+                  <Clock size={16} className="text-sky-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Last Reading</span>
                 </div>
-                <span className="font-mono-tech text-[11px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[12px] font-bold text-[#091220] shrink-0">
                   {deviceState.cylinderStand?.lastValidReadingAt
                     ? new Date(deviceState.cylinderStand.lastValidReadingAt).toLocaleTimeString([], {
                         hour: '2-digit',
@@ -556,33 +536,33 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2 gap-2">
+              <div className="flex items-center justify-between pt-2.5 pb-1 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Zap size={17} className="text-amber-500 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Stand Battery</span>
+                  <Zap size={16} className="text-amber-500 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Stand Battery</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.cylinderStand?.batteryPercent ?? 88}%
                 </span>
               </div>
             </div>
 
             {/* Stand Power ON / OFF Control positioned directly above Confirm Refill per client feedback */}
-            <div className="lx-card p-3.5 space-y-2.5">
+            <div className="lx-card p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="lx-label">CYLINDER STAND POWER (ON / OFF)</span>
-                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                <span className="lx-label">Cylinder Stand Power (ON / OFF)</span>
+                <span className="text-[11px] font-bold text-[#0891B2]">
                   {deviceState.cylinderStand?.isOn ? 'ON' : 'OFF'}
                 </span>
               </div>
-              <div className="w-full p-1 rounded-2xl bg-[#E6ECF4] grid grid-cols-2 gap-1">
+              <div className="w-full p-1 rounded-2xl bg-[#EBF0F6] grid grid-cols-2 gap-1">
                 <button
                   type="button"
                   disabled={isExecuting || deviceState.cylinderStand?.isOn}
                   onClick={() =>
                     executeDeviceControl({ action: 'STAND_POWER', enabled: true }, 'Cylinder Stand powered ON')
                   }
-                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                     deviceState.cylinderStand?.isOn
                       ? 'bg-[#0891B2] text-white shadow-xs'
                       : 'text-[#091220]/70 hover:text-[#091220]'
@@ -597,7 +577,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   onClick={() =>
                     executeDeviceControl({ action: 'STAND_POWER', enabled: false }, 'Cylinder Stand powered OFF')
                   }
-                  className={`min-h-[42px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                  className={`min-h-[42px] rounded-xl font-display font-bold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                     !deviceState.cylinderStand?.isOn
                       ? 'bg-[#08111E] text-white shadow-xs'
                       : 'text-[#091220]/70 hover:text-[#091220]'
@@ -657,32 +637,32 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             )}
 
             <div className="lx-card p-5 space-y-5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#091220]/10">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#F4F7FB] border border-[#091220]/10 flex items-center justify-center shrink-0">
                     <SculptedStandEmblem className="w-7 h-7" />
                   </div>
                   <div className="min-w-0">
-                    <span className="lx-label block">JOYSTICK REMOTE CONTROL</span>
+                    <span className="lx-label block">Joystick Console</span>
                     <p className="text-[11px] font-medium text-[#091220]/70">
                       Tap arrows or use WASD
                     </p>
                   </div>
                 </div>
-                <span className="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] shrink-0">
-                  X: {deviceState.cylinderStand?.positionX ?? 0} • Y: {deviceState.cylinderStand?.positionY ?? 0}
+                <span className="tabular-nums text-[12px] font-bold text-[#0891B2] shrink-0">
+                  X: {deviceState.cylinderStand?.positionX ?? 0} · Y: {deviceState.cylinderStand?.positionY ?? 0}
                 </span>
               </div>
 
               {/* Circular Position Arena */}
-              <div className="lx-card-inset h-44 relative flex items-center justify-center overflow-hidden">
-                <div className="w-36 h-36 rounded-full border border-dashed border-[#0891B2]/30 pointer-events-none absolute" />
+              <div className="rounded-2xl bg-[#F4F7FB] border border-[#091220]/10 h-44 relative flex items-center justify-center overflow-hidden">
+                <div className="w-36 h-36 rounded-full border border-dashed border-[#0891B2]/35 pointer-events-none absolute" />
                 <div className="w-20 h-20 rounded-full border border-[#0891B2]/20 pointer-events-none absolute" />
                 <div className="absolute inset-x-4 h-px bg-[#091220]/10" />
                 <div className="absolute inset-y-4 w-px bg-[#091220]/10" />
                 <div
-                  className={`w-6 h-6 rounded-full border-2 border-white shadow-md transition-all duration-300 ease-out ${
-                    deviceState.cylinderStand?.isOn ? 'bg-[#0891B2]' : 'bg-slate-400'
+                  className={`w-5 h-5 rounded-full border-2 border-white shadow-sm transition-all duration-300 ease-out ${
+                    deviceState.cylinderStand?.isOn ? 'bg-[#0891B2]' : 'bg-[#091220]/35'
                   }`}
                   style={{
                     transform: `translate(${((deviceState.cylinderStand?.positionX ?? 0) / 100) * 60}px, ${
@@ -690,8 +670,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                     }px)`,
                   }}
                 />
-                <span className="absolute bottom-2.5 right-3 font-mono-tech text-[10px] font-bold text-[#091220]">
-                  {deviceState.cylinderStand?.lastMoveDirection || 'CENTER'}
+                <span className="absolute bottom-2.5 right-3 text-[11px] font-bold text-[#091220]/75 uppercase tracking-wide">
+                  {deviceState.cylinderStand?.lastMoveDirection || 'Center'}
                 </span>
               </div>
 
@@ -748,8 +728,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 <div />
               </div>
 
-              <p className="text-[11px] text-[#091220]/70 text-center leading-relaxed pt-1 border-t border-[#091220]/10">
-                Directional inputs update persisted stand position telemetry via `/api/control/device` (`UP`, `DOWN`, `LEFT`, `RIGHT`, `CENTER`). Physical motor driver hardware integration is not bundled in this build.
+              <p className="text-[11px] text-[#091220]/70 text-center leading-relaxed pt-3 border-t border-[#091220]/10">
+                Directional commands sync live stand coordinates with your LEAKX telemetry console (Up, Down, Left, Right, and Center). Motor driver hardware is not bundled in this build.
               </p>
             </div>
           </div>
@@ -771,85 +751,83 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           />
 
           <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            <div className="lx-card p-3.5 space-y-3">
-              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
-                <div className="w-full flex flex-col items-center gap-1 mb-2">
-                  <span className="lx-label text-[#0891B2]">LEAKX Hardware</span>
-                  <h2 className="font-display text-[16px] font-bold text-[#091220] tracking-tight">
-                    Bluetooth Gas Sensor
-                  </h2>
-                </div>
-                <div className="w-full h-32 flex items-center justify-center py-1">
-                  <img
-                    src={bluetoothSensorImg}
-                    alt="Bluetooth Sensor Device"
-                    className={`max-h-28 w-auto object-contain drop-shadow-md transition-opacity duration-300 ${
-                      deviceState.sensor?.isOn ? 'opacity-100' : 'opacity-45'
-                    }`}
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
+            <div className="overflow-hidden rounded-[20px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] shadow-[0_6px_18px_-10px_rgba(8,17,30,0.12)]">
+              <div className="px-4 pt-4 pb-1 flex flex-col items-center text-center">
+                <span className="lx-label text-[#0891B2]">LEAKX Hardware</span>
+                <h2 className="font-display text-[17px] font-bold text-[#091220] tracking-tight mt-0.5">
+                  Bluetooth Gas Sensor
+                </h2>
+              </div>
+              <div className="w-full h-36 flex items-center justify-center px-4 py-2">
+                <img
+                  src={bluetoothSensorImg}
+                  alt="Bluetooth Sensor Device"
+                  className={`max-h-32 w-auto object-contain transition-opacity duration-300 ${
+                    deviceState.sensor?.isOn ? 'opacity-100' : 'opacity-45'
+                  }`}
+                  referrerPolicy="no-referrer"
+                />
+              </div>
 
-                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-[12px] text-[#091220] font-bold mt-2">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      deviceState.sensor?.leakageDetected
-                        ? 'bg-red-500 animate-ping'
-                        : deviceState.sensor?.isOn
-                        ? 'bg-[#0891B2] animate-pulse'
-                        : 'bg-[#091220]/40'
-                    }`}
-                  />
-                  <span>
-                    {!deviceState.sensor?.isOn
-                      ? 'Powered OFF (Sensor Offline)'
-                      : deviceState.sensor?.leakageDetected
-                      ? `Leak Detected (${deviceState.sensor.ppmReading ?? 0} PPM)`
-                      : `Monitoring — Air ${deviceState.sensor?.airQuality || 'Good'}`}
-                  </span>
-                </div>
+              <div className="bg-white/85 border-t border-[#091220]/10 px-4 py-2.5 flex items-center justify-center gap-2 text-[12px] text-[#091220] font-bold tabular-nums">
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    deviceState.sensor?.leakageDetected
+                      ? 'bg-red-500 animate-ping'
+                      : deviceState.sensor?.isOn
+                      ? 'bg-[#0891B2]'
+                      : 'bg-[#091220]/40'
+                  }`}
+                />
+                <span>
+                  {!deviceState.sensor?.isOn
+                    ? 'Powered OFF (Sensor Offline)'
+                    : deviceState.sensor?.leakageDetected
+                    ? `Leak Detected (${deviceState.sensor.ppmReading ?? 0} ppm)`
+                    : `Monitoring — Air ${deviceState.sensor?.airQuality || 'Good'}`}
+                </span>
               </div>
             </div>
 
-            <div className="lx-card px-4 py-4 space-y-1">
-              <span className="lx-label block mb-2">SENSOR TELEMETRY</span>
+            <div className="lx-card px-4 py-3.5">
+              <span className="lx-label block pb-2 border-b border-[#091220]/10">Sensor Telemetry</span>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Radio size={17} className="text-red-500 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Gas Density</span>
+                  <Radio size={16} className="text-red-500 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Gas Density</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
-                  {deviceState.sensor?.ppmReading ?? 0} PPM ({deviceState.sensor?.severity || 'None'})
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
+                  {deviceState.sensor?.ppmReading ?? 0} ppm ({deviceState.sensor?.severity || 'None'})
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Shield size={17} className="text-emerald-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Air Quality</span>
+                  <Shield size={16} className="text-emerald-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Air Quality</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.sensor?.airQuality || 'Good'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/10 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wifi size={17} className="text-sky-600 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Bluetooth</span>
+                  <Wifi size={16} className="text-sky-600 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Bluetooth</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.sensor?.bluetoothStatus || 'Connected'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-2 gap-2">
+              <div className="flex items-center justify-between pt-2.5 pb-1 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Zap size={17} className="text-amber-500 shrink-0" />
-                  <span className="text-[12px] font-medium text-[#091220] truncate">Battery</span>
+                  <Zap size={16} className="text-amber-500 shrink-0" />
+                  <span className="text-[13px] font-medium text-[#091220] truncate">Battery</span>
                 </div>
-                <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
+                <span className="tabular-nums text-[13px] font-bold text-[#091220] shrink-0">
                   {deviceState.sensor?.batteryPercent ?? 92}%
                 </span>
               </div>
@@ -858,8 +836,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             {/* Bluetooth Sensor Power ON / OFF Switch positioned at bottom per client feedback */}
             <div className="lx-card p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="lx-label block">BLUETOOTH SENSOR POWER (ON / OFF)</span>
-                <span className="font-mono-tech text-[10px] font-bold text-[#0891B2]">
+                <span className="lx-label">Bluetooth Sensor Power (ON / OFF)</span>
+                <span className="text-[11px] font-bold text-[#0891B2]">
                   {deviceState.sensor?.isOn ? 'ON' : 'OFF'}
                 </span>
               </div>
@@ -870,7 +848,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   onClick={() =>
                     executeDeviceControl({ action: 'SENSOR_POWER', enabled: true }, 'Bluetooth Sensor turned ON')
                   }
-                  className={`min-h-[44px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                  className={`min-h-[44px] rounded-xl font-display font-bold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                     deviceState.sensor?.isOn
                       ? 'bg-[#0891B2] text-white shadow-sm'
                       : 'lx-btn-secondary'
@@ -885,7 +863,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   onClick={() =>
                     executeDeviceControl({ action: 'SENSOR_POWER', enabled: false }, 'Bluetooth Sensor turned OFF')
                   }
-                  className={`min-h-[44px] rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                  className={`min-h-[44px] rounded-xl font-display font-bold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                     !deviceState.sensor?.isOn
                       ? 'bg-[#08111E] text-white shadow-sm'
                       : 'lx-btn-secondary text-[#091220]'
@@ -908,8 +886,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             subtitle="Live wireless device management"
             onBack={onBack}
             rightSlot={
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0891B2]/20 border border-[#0891B2]/45 text-white font-display text-[11px] font-bold shrink-0 whitespace-nowrap">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] animate-pulse" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white font-display text-[11px] font-bold shrink-0 whitespace-nowrap tabular-nums">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
                 <span>3 Paired</span>
               </div>
             }
@@ -955,54 +933,53 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] font-medium text-[#091220]/75 pt-2 border-t border-[#091220]/12">
+              <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] font-medium text-[#091220]/75 pt-2.5 border-t border-[#091220]/10">
                 <span>
-                  Cut-off Commanded: <strong className="font-mono-tech text-[#091220]">{cutoffCommanded ? 'Yes' : 'No'}</strong>
+                  Cut-off Commanded: <strong className="text-[#091220]">{cutoffCommanded ? 'Yes' : 'No'}</strong>
                 </span>
                 <span>
-                  Closure Confirmed: <strong className="font-mono-tech text-[#091220]">{valveClosureConfirmed ? 'Yes' : 'No'}</strong>
+                  Closure Confirmed: <strong className="text-[#091220]">{valveClosureConfirmed ? 'Yes' : 'No'}</strong>
                 </span>
               </div>
             </div>
 
-            {/* Full-Bleed Silver Showcase Hardware Hub Cards (Zero Dark Square Boxes) */}
+            {/* Single Silver Showcase Hardware Hub Cards (Zero Nested Boxes / Zero Dark Square Blobs) */}
             <div className="space-y-3">
               {/* CARD 1: Smart Regulator */}
               <button
                 type="button"
                 onClick={() => setActiveModal('regulator')}
-                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                className="overflow-hidden rounded-[20px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] w-full text-left cursor-pointer group hover:border-[#0891B2]/45 active:scale-[0.99] transition-all shadow-[0_4px_14px_-8px_rgba(8,17,30,0.12)]"
               >
-                <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-3 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
+                <div className="px-4 pt-3.5 pb-1 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="lx-label block text-[#0891B2]">Solenoid Valve</span>
+                    <h3 className="font-display text-[15px] font-bold text-[#091220] truncate">
                       Smart Regulator
                     </h3>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-white/90 px-2 py-0.5 rounded-full">
-                        {deviceState.regulator?.batteryPercent ?? deviceState.batteryPercent}%
-                      </span>
-                      <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center">
-                        <ChevronRight size={15} />
-                      </span>
-                    </div>
                   </div>
-                  <div className="flex items-center justify-center py-1.5">
-                    <img
-                      src={smartRegulatorImg}
-                      alt="Smart Regulator"
-                      className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-md"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="bg-white/92 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
-                    <span className="text-[11px] text-[#091220]/80 truncate">
-                      Solenoid valve &amp; safety interlock
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="tabular-nums text-[12px] font-bold text-[#0891B2]">
+                      {deviceState.regulator?.batteryPercent ?? deviceState.batteryPercent}%
                     </span>
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
-                      {deviceState.valveState}
-                    </span>
+                    <ChevronRight size={17} className="text-[#0891B2] group-hover:translate-x-0.5 transition-transform" />
                   </div>
+                </div>
+                <div className="flex items-center justify-center px-4 py-2">
+                  <img
+                    src={smartRegulatorImg}
+                    alt="Smart Regulator"
+                    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="bg-white/85 border-t border-[#091220]/10 px-4 py-2 flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#091220]/75 truncate">
+                    Solenoid valve &amp; safety interlock
+                  </span>
+                  <span className="text-[11px] font-bold text-[#0891B2] shrink-0">
+                    {deviceState.valveState}
+                  </span>
                 </div>
               </button>
 
@@ -1010,38 +987,37 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveModal('cylinder-stand')}
-                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                className="overflow-hidden rounded-[20px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] w-full text-left cursor-pointer group hover:border-[#0891B2]/45 active:scale-[0.99] transition-all shadow-[0_4px_14px_-8px_rgba(8,17,30,0.12)]"
               >
-                <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-3 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
+                <div className="px-4 pt-3.5 pb-1 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="lx-label block text-[#0891B2]">Load-Cell Scale</span>
+                    <h3 className="font-display text-[15px] font-bold text-[#091220] truncate">
                       Cylinder Stand
                     </h3>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-white/90 px-2 py-0.5 rounded-full">
-                        {deviceState.gasRemainingKg} kg
-                      </span>
-                      <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center">
-                        <ChevronRight size={15} />
-                      </span>
-                    </div>
                   </div>
-                  <div className="flex items-center justify-center py-1.5">
-                    <img
-                      src={cylinderStandImg}
-                      alt="Cylinder Stand"
-                      className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-md"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="bg-white/92 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
-                    <span className="text-[11px] text-[#091220]/75 truncate">
-                      Load-cell weight &amp; XYZ motor positioner
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="tabular-nums text-[12px] font-bold text-[#0891B2]">
+                      {deviceState.gasRemainingKg} kg
                     </span>
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
-                      {deviceState.cylinderStand?.batteryPercent ?? 91}%
-                    </span>
+                    <ChevronRight size={17} className="text-[#0891B2] group-hover:translate-x-0.5 transition-transform" />
                   </div>
+                </div>
+                <div className="flex items-center justify-center px-4 py-2">
+                  <img
+                    src={cylinderStandImg}
+                    alt="Cylinder Stand"
+                    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="bg-white/85 border-t border-[#091220]/10 px-4 py-2 flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#091220]/75 truncate">
+                    Live weight telemetry &amp; power control
+                  </span>
+                  <span className="tabular-nums text-[11px] font-bold text-[#0891B2] shrink-0">
+                    {deviceState.cylinderStand?.batteryPercent ?? 91}%
+                  </span>
                 </div>
               </button>
 
@@ -1052,64 +1028,61 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   setPositioningReturnTarget(null);
                   setActiveModal('stand-positioning');
                 }}
-                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all flex items-center justify-between gap-3"
+                className="lx-card w-full p-4 text-left cursor-pointer group hover:border-[#0891B2]/45 active:scale-[0.99] transition-all flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
-                    <SculptedStandEmblem className="w-8 h-8" />
+                  <div className="w-11 h-11 rounded-xl bg-[#F4F7FB] border border-[#091220]/10 flex items-center justify-center shrink-0">
+                    <SculptedStandEmblem className="w-7 h-7" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="lx-label block text-[#0891B2]">Separate Positioning Entry</span>
+                    <span className="lx-label block text-[#0891B2]">Remote Console</span>
                     <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Cylinder-Stand Positioning
                     </h3>
-                    <p className="text-[11px] text-[#091220]/70 truncate">
-                      Joystick remote • X: {deviceState.cylinderStand?.positionX ?? 0} • Y:{' '}
+                    <p className="text-[11px] text-[#091220]/70 truncate tabular-nums">
+                      Joystick · X: {deviceState.cylinderStand?.positionX ?? 0} · Y:{' '}
                       {deviceState.cylinderStand?.positionY ?? 0}
                     </p>
                   </div>
                 </div>
-                <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
-                  <ChevronRight size={15} />
-                </span>
+                <ChevronRight size={17} className="text-[#0891B2] shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </button>
 
               {/* CARD 3: Bluetooth Sensor */}
               <button
                 type="button"
                 onClick={() => setActiveModal('sensor')}
-                className="lx-card relative overflow-hidden w-full p-3.5 text-left cursor-pointer group hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                className="overflow-hidden rounded-[20px] border border-[#091220]/10 bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#E8EFF6] w-full text-left cursor-pointer group hover:border-[#0891B2]/45 active:scale-[0.99] transition-all shadow-[0_4px_14px_-8px_rgba(8,17,30,0.12)]"
               >
-                <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-3 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
+                <div className="px-4 pt-3.5 pb-1 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="lx-label block text-[#0891B2]">Ambient Monitor</span>
+                    <h3 className="font-display text-[15px] font-bold text-[#091220] truncate">
                       Bluetooth Sensor
                     </h3>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-white/90 px-2 py-0.5 rounded-full">
-                        {deviceState.sensor?.ppmReading ?? 12} ppm
-                      </span>
-                      <span className="w-7 h-7 rounded-full bg-[#0891B2]/12 text-[#0891B2] flex items-center justify-center">
-                        <ChevronRight size={15} />
-                      </span>
-                    </div>
                   </div>
-                  <div className="flex items-center justify-center py-1.5">
-                    <img
-                      src={bluetoothSensorImg}
-                      alt="Bluetooth Sensor"
-                      className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-md"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="bg-white/92 backdrop-blur-xs rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-[#091220]/8">
-                    <span className="text-[11px] text-[#091220]/75 truncate">
-                      BLE leak detection &amp; auto regulator cut-off
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="tabular-nums text-[12px] font-bold text-[#0891B2]">
+                      {deviceState.sensor?.ppmReading ?? 12} ppm
                     </span>
-                    <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] uppercase shrink-0">
-                      {deviceState.sensor?.airQuality || 'Good'}
-                    </span>
+                    <ChevronRight size={17} className="text-[#0891B2] group-hover:translate-x-0.5 transition-transform" />
                   </div>
+                </div>
+                <div className="flex items-center justify-center px-4 py-2">
+                  <img
+                    src={bluetoothSensorImg}
+                    alt="Bluetooth Sensor"
+                    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="bg-white/85 border-t border-[#091220]/10 px-4 py-2 flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#091220]/75 truncate">
+                    BLE leak detection &amp; auto cut-off
+                  </span>
+                  <span className="text-[11px] font-bold text-[#0891B2] shrink-0">
+                    {deviceState.sensor?.airQuality || 'Good'}
+                  </span>
                 </div>
               </button>
             </div>
