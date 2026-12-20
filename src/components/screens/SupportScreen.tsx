@@ -19,6 +19,8 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
+  Cpu,
+  Battery,
 } from 'lucide-react';
 import { SupportTicket } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
@@ -168,7 +170,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       const lower = inputSaved.toLowerCase();
       if (lower.includes('leak') || lower.includes('smell') || lower.includes('gas')) {
         replyText =
-          '⚠️ EMERGENCY SAFETY WARNING: If you smell a gas leak, immediately: 1. Close your manual cylinder regulator valve. 2. Open all windows. 3. Do not turn on any electrical switches. 4. Evacuate the room. Our smart automatic solenoid shut-off valve is verified active.';
+          'EMERGENCY SAFETY WARNING: If you smell a gas leak, immediately: 1. Close your manual cylinder regulator valve. 2. Open all windows. 3. Do not turn on any electrical switches. 4. Evacuate the room. Our smart automatic solenoid shut-off valve is verified active.';
       } else if (lower.includes('offline') || lower.includes('wi-fi') || lower.includes('connect')) {
         replyText =
           'To reconnect your LEAKX Smart Regulator to Wi-Fi: 1. Press and hold the reset button for 5 seconds until the blue LED blinks. 2. Open the LEAKX app -> Settings -> Device Pairing -> Setup Wi-Fi.';
@@ -262,56 +264,56 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       title: 'Live Chat',
       subtitle: 'Avg reply: 2 min',
       icon: MessageSquare,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-sky-600 border border-[#091220]/10',
+      iconColor: 'text-sky-600',
     },
     {
       id: 'whatsapp',
       title: 'WhatsApp',
       subtitle: 'Available 24/7',
       icon: MessageCircle,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-emerald-600 border border-[#091220]/10',
+      iconColor: 'text-emerald-600',
     },
     {
       id: 'phone-support',
       title: 'Phone Support',
       subtitle: '1800-LEAKX-01',
       icon: Phone,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-red-600 border border-[#091220]/10',
+      iconColor: 'text-red-600',
     },
     {
       id: 'book-technician',
       title: 'Service Booking',
       subtitle: 'Next: Tomorrow',
       icon: Calendar,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-amber-600 border border-[#091220]/10',
+      iconColor: 'text-amber-600',
     },
     {
       id: 'installation-guide',
       title: 'Safety Guidance',
       subtitle: 'PDF + Video',
       icon: FileText,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-[#0891B2] border border-[#091220]/10',
+      iconColor: 'text-[#0891B2]',
     },
     {
       id: 'faqs',
       title: 'FAQs',
       subtitle: 'Safety & Device',
       icon: HelpCircle,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-teal-600 border border-[#091220]/10',
+      iconColor: 'text-teal-600',
     },
     {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
       icon: AlertTriangle,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-rose-600 border border-[#091220]/10',
+      iconColor: 'text-rose-600',
     },
     {
       id: 'feedback',
       title: 'Technical Feedback',
       subtitle: 'Rate experience',
       icon: Star,
-      iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-amber-500 border border-[#091220]/10',
+      iconColor: 'text-amber-500',
     },
   ] as const;
 
@@ -353,7 +355,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
 
       <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-24 space-y-5 no-scrollbar">
         {/* 8 GRID TILES SECTION */}
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-2 gap-3">
           {supportTiles.map((tile) => {
             const Icon = tile.icon;
             return (
@@ -361,17 +363,17 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                 type="button"
                 key={tile.id}
                 onClick={() => setActiveFeature(tile.id)}
-                className="lx-card p-4 active:scale-[0.98] transition-all cursor-pointer flex flex-col items-center justify-center text-center group min-w-0"
+                className="lx-card p-4 active:scale-[0.98] transition-colors hover:border-[#0891B2]/40 cursor-pointer flex flex-col items-center justify-center text-center min-w-0"
               >
                 <div
-                  className={`w-12 h-12 rounded-2xl ${tile.iconBg} flex items-center justify-center mb-2.5 shadow-2xs group-hover:scale-105 transition-transform shrink-0`}
+                  className={`w-10 h-10 rounded-xl lx-icon-tile ${tile.iconColor} flex items-center justify-center mb-2.5 shrink-0`}
                 >
-                  <Icon size={21} className="stroke-[2]" />
+                  <Icon size={19} className="stroke-[2]" />
                 </div>
-                <h4 className="font-display text-xs font-bold text-[#091220] leading-tight truncate w-full">
+                <h4 className="font-display text-[13px] font-bold text-[#091220] leading-tight truncate w-full">
                   {tile.title}
                 </h4>
-                <p className="text-[11px] text-[#091220] mt-1 font-medium truncate w-full">
+                <p className="text-[11px] text-[#091220]/70 mt-0.5 truncate w-full">
                   {tile.subtitle}
                 </p>
               </button>
@@ -379,76 +381,75 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
           })}
         </div>
 
-        {/* SUPPORT TICKETS */}
+        {/* SUPPORT TICKETS LEDGER */}
         {tickets.length > 0 && (
-          <div>
-            <h3 className="lx-label mb-2.5 px-1">
-              Support Tickets (<span className="font-mono-tech">{tickets.length}</span>)
-            </h3>
-            <div className="space-y-3">
+          <section className="lx-card overflow-hidden">
+            <div className="px-4 py-3 border-b border-[#091220]/10 flex items-center justify-between">
+              <h3 className="lx-section-title text-[14px]">Support Tickets</h3>
+              <span className="font-mono-tech text-[11px] font-bold text-[#0891B2]">
+                {tickets.length}
+              </span>
+            </div>
+            <div className="divide-y divide-[#091220]/10">
               {tickets.map((t) => (
                 <div
                   key={t.id}
-                  className="lx-card p-4 flex items-center justify-between gap-3"
+                  className="px-4 py-3.5 flex items-start justify-between gap-3"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="font-display text-[10px] font-bold text-[#0891B2] uppercase tracking-wider truncate">
+                    <div className="font-display text-[11px] font-bold text-[#0891B2] uppercase tracking-[0.04em] truncate">
                       {t.type}
                     </div>
-                    <h4 className="font-display text-xs font-bold text-[#091220] truncate mt-0.5">
+                    <h4 className="font-display text-[13px] font-bold text-[#091220] truncate mt-0.5">
                       {t.subject}
                     </h4>
-                    <p className="text-[12px] text-[#091220] mt-0.5 line-clamp-1">{t.description}</p>
-                    <p className="font-mono-tech text-[10px] text-[#091220] mt-1">
+                    <p className="text-[12px] text-[#091220]/75 mt-0.5 line-clamp-1">{t.description}</p>
+                    <p className="font-mono-tech text-[11px] text-[#091220]/65 mt-1">
                       {new Date(t.createdAt).toLocaleDateString()}
-                      {t.preferredDate ? ` • Preferred: ${t.preferredDate}` : ''}
+                      {t.preferredDate ? ` · Preferred: ${t.preferredDate}` : ''}
                     </p>
                   </div>
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider shrink-0">
+                  <span className="font-mono-tech text-[11px] font-bold text-[#091220]/75 uppercase shrink-0">
                     {t.status}
                   </span>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* SERVICE HISTORY */}
-        <div>
-          <h3 className="lx-label mb-2.5 px-1">Service History</h3>
+        {/* SERVICE HISTORY LEDGER */}
+        <section className="lx-card overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#091220]/10">
+            <h3 className="lx-section-title text-[14px]">Service History</h3>
+          </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-[#091220]/10">
             {serviceHistory.map((item) => (
               <div
                 key={item.id}
-                className="lx-card p-4 flex items-center justify-between gap-3"
+                className="px-4 py-3.5 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1">
-                  <h4 className="font-display text-xs font-bold text-[#091220] truncate">
+                  <h4 className="font-display text-[13px] font-bold text-[#091220] truncate">
                     {item.title}
                   </h4>
-                  <p className="font-mono-tech text-[11px] text-[#091220] mt-0.5 truncate">
-                    {item.date} • {item.engineer}
+                  <p className="font-mono-tech text-[11px] text-[#091220]/70 mt-0.5 truncate">
+                    {item.date} · {item.engineer}
                   </p>
                 </div>
 
-                {item.status === 'DONE' ? (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-wider shrink-0">
-                    DONE
-                  </span>
-                ) : item.status === 'SCHEDULED' ? (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider animate-pulse shrink-0">
-                    SCHEDULED
-                  </span>
-                ) : (
-                  <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider shrink-0">
-                    PENDING
-                  </span>
-                )}
+                <span
+                  className={`font-display text-[11px] font-bold uppercase tracking-[0.04em] shrink-0 ${
+                    item.status === 'DONE' ? 'text-[#0891B2]' : 'text-[#091220]'
+                  }`}
+                >
+                  {item.status}
+                </span>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
 
       {/* ============================================================== */}
@@ -507,43 +508,44 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
               ))}
 
               {isTyping && (
-                <div className="lx-card flex items-center gap-1.5 p-3 w-16 mr-auto">
-                  <span className="w-1.5 h-1.5 bg-[#0891B2] rounded-full animate-bounce delay-75" />
-                  <span className="w-1.5 h-1.5 bg-[#0891B2] rounded-full animate-bounce delay-150" />
-                  <span className="w-1.5 h-1.5 bg-[#0891B2] rounded-full animate-bounce delay-300" />
+                <div className="lx-card px-3.5 py-2.5 mr-auto text-[12px] text-[#0891B2] font-semibold">
+                  Typing...
                 </div>
               )}
             </div>
 
             {/* Quick Helper Questions */}
-            <div className="px-4 py-2 bg-white/80 border-t border-[#091220]/20 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <div className="px-4 py-2 bg-white/90 border-t border-[#091220]/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setChatInput('Is there a gas leak?');
-                  showToast('Click Send to report gas leak');
+                  showToast('Tap Send to report gas leak');
                 }}
-                className="px-2.5 py-1.5 lx-badge-neutral text-[10px] font-display font-bold rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 lx-badge-neutral text-[11px] font-display font-bold rounded-lg shrink-0 cursor-pointer inline-flex items-center gap-1.5"
               >
-                🚨 Leak Emergency
+                <AlertTriangle size={12} className="text-red-600 shrink-0" />
+                <span>Leak Emergency</span>
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setChatInput('How do I pair my smart regulator?');
                 }}
-                className="px-2.5 py-1.5 bg-[#0891B2]/10 text-[#0891B2] text-[10px] font-display font-bold border border-[#0891B2]/35 rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 bg-[#0891B2]/10 text-[#0891B2] text-[11px] font-display font-bold border border-[#0891B2]/30 rounded-lg shrink-0 cursor-pointer inline-flex items-center gap-1.5"
               >
-                ⚙️ Device Pairing
+                <Cpu size={12} className="shrink-0" />
+                <span>Device Pairing</span>
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setChatInput('Battery specifications');
                 }}
-                className="px-2.5 py-1.5 bg-[#F2F5FA] text-[#091220] text-[10px] font-display font-bold border border-[#091220]/20 rounded-full shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 bg-[#F2F5FA] text-[#091220] text-[11px] font-display font-bold border border-[#091220]/15 rounded-lg shrink-0 cursor-pointer inline-flex items-center gap-1.5"
               >
-                🔋 Battery life
+                <Battery size={12} className="text-emerald-600 shrink-0" />
+                <span>Battery life</span>
               </button>
             </div>
 
@@ -577,9 +579,9 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* ============================================================== */}
       {activeFeature === 'whatsapp' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-emerald-600 border border-[#091220]/10 shadow-sm rounded-2xl flex items-center justify-center mx-auto">
-              <MessageCircle size={26} />
+          <div className="lx-card w-full max-w-sm rounded-2xl p-6 shadow-2xl animate-slide-up text-center space-y-4">
+            <div className="w-12 h-12 lx-icon-tile text-emerald-600 rounded-xl flex items-center justify-center mx-auto">
+              <MessageCircle size={24} />
             </div>
 
             <div>
@@ -609,7 +611,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   setActiveFeature(null);
                   showToast('Redirected to official WhatsApp Chat');
                 }}
-                className="min-h-[44px] py-3 rounded-2xl bg-[#0891B2] hover:bg-[#0891B2] text-white font-display font-bold text-xs shadow-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                className="min-h-[44px] py-3 rounded-xl bg-[#0891B2] hover:brightness-95 text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
                 <MessageCircle size={15} />
                 <span>Chat on WhatsApp</span>
@@ -633,8 +635,8 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {activeFeature === 'phone-support' && (
         <div className="absolute inset-0 z-50 bg-[#08111E] text-white flex flex-col p-6 animate-fade-in">
           <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4 pt-10">
-            <div className="w-24 h-24 bg-emerald-500/20 text-emerald-400 border-2 border-emerald-400 rounded-full flex items-center justify-center animate-pulse shadow-lg">
-              <Phone size={42} className="stroke-[2]" />
+            <div className="w-20 h-20 bg-emerald-500/15 text-emerald-400 border border-emerald-400/70 rounded-full flex items-center justify-center">
+              <Phone size={34} className="stroke-[1.9]" />
             </div>
 
             <div>
@@ -678,7 +680,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                   setActiveFeature(null);
                   showToast('Helpline call triggered');
                 }}
-                className="min-h-[46px] py-3 rounded-2xl bg-[#0891B2] hover:bg-[#0891B2] text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
+                className="min-h-[46px] py-3 rounded-xl bg-[#0891B2] hover:brightness-95 text-white font-display font-bold text-xs transition active:scale-[0.98] cursor-pointer"
               >
                 Call Natively
               </button>
@@ -1192,9 +1194,9 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       {/* ============================================================== */}
       {activeFeature === 'feedback' && (
         <div className="absolute inset-0 z-50 bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="lx-card w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-slide-up text-center space-y-4">
-            <div className="w-14 h-14 lx-icon-tile text-amber-500 rounded-2xl flex items-center justify-center mx-auto">
-              <Star size={26} className="fill-current" />
+          <div className="lx-card w-full max-w-sm rounded-2xl p-6 shadow-2xl animate-slide-up text-center space-y-4">
+            <div className="w-12 h-12 lx-icon-tile text-amber-500 rounded-xl flex items-center justify-center mx-auto">
+              <Star size={24} className="fill-current" />
             </div>
 
             <div>

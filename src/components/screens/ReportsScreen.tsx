@@ -439,11 +439,11 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   };
 
   const handleDownload = (report: ReportItem) => {
-    showToast(`📄 Generating "${report.title}.pdf"...`);
+    showToast(`Generating "${report.title}.pdf"...`);
     setTimeout(() => {
       try {
         generateSingleReportPDF(report);
-        showToast(`✅ Successfully downloaded ${report.title}.pdf`);
+        showToast(`Downloaded ${report.title}.pdf`);
       } catch {
         showToast('Failed to generate PDF report');
       }
@@ -451,11 +451,11 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   };
 
   const handleDownloadComprehensive = () => {
-    showToast(`📊 Generating comprehensive gas summary report...`);
+    showToast(`Generating comprehensive gas summary report...`);
     setTimeout(() => {
       try {
         generateComprehensiveReportPDF(selectedYear, allReports);
-        showToast(`✅ Comprehensive Report Downloaded`);
+        showToast(`Comprehensive Report Downloaded`);
       } catch {
         showToast('Failed to generate annual PDF bundle');
       }
@@ -492,7 +492,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   };
 
   const handleShare = (report: ReportItem) => {
-    showToast(`🔗 Share link for ${report.title} copied!`);
+    showToast(`Share link for ${report.title} copied`);
   };
 
   const handlePDFPrintModal = (report: ReportItem) => {
@@ -528,7 +528,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
           }
         >
           {/* Unified 4-Tab Category Switcher */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 p-1 rounded-2xl grid grid-cols-4 gap-1">
+          <div className="border border-white/15 bg-white/[0.06] p-1 rounded-xl grid grid-cols-4 gap-1">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
@@ -536,13 +536,13 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`min-w-0 min-h-[36px] px-1.5 py-1.5 rounded-xl text-[11px] font-display font-bold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-95 truncate ${
+                  className={`min-w-0 min-h-[36px] px-1.5 py-1.5 rounded-lg text-[11px] font-display font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer truncate ${
                     isActive
-                      ? 'bg-white text-[#08111E] shadow-sm'
+                      ? 'bg-white text-[#08111E]'
                       : 'text-white/75 hover:text-white'
                   }`}
                 >
-                  <span className={`shrink-0 ${isActive ? 'text-[#0891B2]' : 'text-[#0891B2]'}`}>{cat.icon}</span>
+                  <span className="shrink-0 text-[#0891B2]">{cat.icon}</span>
                   <span className="truncate">{cat.label}</span>
                 </button>
               );
@@ -552,82 +552,70 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
 
         {/* TOTAL REPORTS SUMMARY CARD */}
         <div className="px-4 mt-4">
-          <div className="lx-card p-5 relative">
-            <div className="flex items-center gap-2 mb-2">
-              <FileText size={14} className="text-[#0891B2] stroke-[2.2] shrink-0" />
-              <span className="lx-label">
-                TOTAL REPORTS GENERATED
-              </span>
-            </div>
-
-            <div className="flex items-baseline gap-2 mb-1.5">
-              <span className="font-mono-tech text-5xl font-black text-[#091220] tracking-tight">
-                {filteredReports.length}
-              </span>
-              <span className="px-2 py-0.5 text-[9px] font-display font-extrabold rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-wide">
-                Verified
-              </span>
-            </div>
-
-            <p className="text-[12px] text-[#091220]">
-              Continuously logged since January <span className="font-mono-tech font-semibold">{selectedYear}</span>
-            </p>
-
-            <div className="w-full h-px bg-[#091220]/10 my-4" />
-
-            {/* Grid Metrics */}
-            <div className="lx-card-inset p-3 grid grid-cols-3 gap-2 text-center">
-              <div className="min-w-0">
-                <span className="lx-label !text-[9px] block truncate">
-                  Total Fuel
+          <div className="lx-card overflow-hidden">
+            <div className="p-5 pb-4">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileText size={14} className="text-[#0891B2] stroke-[2.2] shrink-0" />
+                  <span className="lx-label truncate">Total Reports Generated</span>
+                </div>
+                <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] shrink-0">
+                  Verified
                 </span>
-                <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 tracking-tight truncate">
+              </div>
+
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-mono-tech text-[42px] leading-none font-bold text-[#091220] tracking-tight">
+                  {filteredReports.length}
+                </span>
+                <span className="text-[12px] text-[#091220]/70">
+                  logged since January <span className="font-mono-tech font-semibold text-[#091220]">{selectedYear}</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="border-t border-[#091220]/10 bg-[#F7FAFC] py-3 px-2 grid grid-cols-3 divide-x divide-[#091220]/10 text-center">
+              <div className="min-w-0 px-1.5">
+                <span className="lx-label !text-[10px] block truncate">Total Fuel</span>
+                <span className="font-mono-tech text-[14px] font-bold text-[#091220] block mt-0.5 truncate">
                   {totalFuelVal} <span className="text-[#0891B2] font-bold text-[11px]">kg</span>
                 </span>
               </div>
-              <div className="border-x border-[#091220]/20 min-w-0 px-1">
-                <span className="lx-label !text-[9px] block truncate">
-                  {avgLabel}
-                </span>
-                <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 tracking-tight truncate">
+              <div className="min-w-0 px-1.5">
+                <span className="lx-label !text-[10px] block truncate">{avgLabel}</span>
+                <span className="font-mono-tech text-[14px] font-bold text-[#091220] block mt-0.5 truncate">
                   {avgFuelVal} <span className="text-[#0891B2] font-bold text-[11px]">{fuelUnit}</span>
                 </span>
               </div>
-              <div className="min-w-0">
-                <span className="lx-label !text-[9px] block truncate">
-                  Incidents
-                </span>
-                <span className="font-mono-tech text-sm font-black text-[#091220] block mt-0.5 truncate">
-                  0{' '}
-                  <span className="inline-block px-1 py-0.2 text-[9px] font-display font-black rounded bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight align-middle">
-                    SAFE
-                  </span>
+              <div className="min-w-0 px-1.5">
+                <span className="lx-label !text-[10px] block truncate">Incidents</span>
+                <span className="font-mono-tech text-[14px] font-bold text-[#091220] block mt-0.5 truncate">
+                  0 <span className="text-[#0891B2] font-display text-[11px] font-bold">Safe</span>
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* SECTION HEADER & YEAR SELECTOR PILLS */}
+        {/* SECTION HEADER & YEAR SELECTOR */}
         <div className="px-4 mt-5 flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <h2 className="lx-section-title truncate">
+            <h2 className="lx-section-title text-[15px] truncate">
               {activeCategoryLabel} Archive
             </h2>
-            <p className="text-[12px] text-[#091220] mt-0.5 truncate">
-              Download cryptographically signed audits
+            <p className="text-[12px] text-[#091220]/70 mt-0.5 truncate">
+              Download signed telemetry audit statements
             </p>
           </div>
 
-          {/* Dynamic Year Pills Selector */}
-          <div className="lx-card-inset p-0.5 !rounded-xl flex items-center gap-0.5 shrink-0">
+          <div className="border border-[#091220]/12 bg-white p-0.5 rounded-lg flex items-center gap-0.5 shrink-0">
             <button
               type="button"
               onClick={() => setSelectedYear(2025)}
-              className={`px-3 py-1 rounded-lg font-mono-tech text-[11px] font-extrabold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-md font-mono-tech text-[11px] font-bold transition-colors cursor-pointer ${
                 selectedYear === 2025
-                  ? 'bg-white text-[#091220] shadow-xs'
-                  : 'text-[#091220] hover:text-[#091220]'
+                  ? 'bg-[#08111E] text-white'
+                  : 'text-[#091220]/75 hover:text-[#091220]'
               }`}
             >
               2025
@@ -635,10 +623,10 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             <button
               type="button"
               onClick={() => setSelectedYear(2026)}
-              className={`px-3 py-1 rounded-lg font-mono-tech text-[11px] font-extrabold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-md font-mono-tech text-[11px] font-bold transition-colors cursor-pointer ${
                 selectedYear === 2026
-                  ? 'bg-white text-[#091220] shadow-xs'
-                  : 'text-[#091220] hover:text-[#091220]'
+                  ? 'bg-[#08111E] text-white'
+                  : 'text-[#091220]/75 hover:text-[#091220]'
               }`}
             >
               2026
@@ -646,123 +634,120 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
           </div>
         </div>
 
-        {/* REPORTS LIST ITEMS */}
-        <div className="px-4 mt-3.5 space-y-2.5">
-          {filteredReports.map((report) => {
-            const isDecember = report.id === 'm-dec';
-            const isJuly = report.id === 'm-jul';
-            const isMarch = report.id === 'm-mar';
+        {/* REPORTS LEDGER */}
+        <div className="px-4 mt-3">
+          <section className="lx-card divide-y divide-[#091220]/10 overflow-hidden">
+            {filteredReports.map((report) => {
+              const isDecember = report.id === 'm-dec';
+              const isJuly = report.id === 'm-jul';
+              const isMarch = report.id === 'm-mar';
 
-            return (
-              <div
-                key={report.id}
-                onClick={() => handlePDFPrintModal(report)}
-                className="lx-card p-3.5 flex items-center justify-between gap-2 transition-all cursor-pointer hover:border-[#0891B2]/40 group"
-              >
-                {/* Left Side: Doc Icon and Title Section */}
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-[#0891B2] flex items-center justify-center border border-[#091220]/10 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-                    {isDecember || isJuly ? (
-                      <SculptedSignalEmblem className="w-7 h-7" />
-                    ) : (
-                      <FileText size={20} className="stroke-[2]" />
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <h4 className="font-display text-[13px] font-bold text-[#091220] leading-tight truncate min-w-0">
-                        {report.title}
-                      </h4>
-
-                      {isDecember && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-display font-bold rounded-md bg-[#0891B2]/10 text-[#0891B2] border border-[#0891B2]/35 uppercase tracking-tight shrink-0">
-                          Latest
-                        </span>
-                      )}
-
-                      {isJuly && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-display font-bold rounded-md lx-badge-neutral uppercase tracking-tight shrink-0">
-                          Peak
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Weight / Leak Subtitle */}
-                    <div className="text-[12px] text-[#091220] mt-1 font-medium flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
-                      {isMarch ? (
-                        <>
-                          <span className="font-mono-tech font-extrabold text-[#0891B2]">11.5 kg</span>
-                          <span className="text-[#091220]">consumed (Lowest)</span>
-                        </>
+              return (
+                <div
+                  key={report.id}
+                  onClick={() => handlePDFPrintModal(report)}
+                  className="px-4 py-3.5 flex items-center justify-between gap-2.5 transition-colors cursor-pointer hover:bg-[#F7FAFC]"
+                >
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="w-9 h-9 rounded-lg lx-icon-tile text-[#0891B2] flex items-center justify-center shrink-0">
+                      {isDecember || isJuly ? (
+                        <SculptedSignalEmblem className="w-5 h-5" />
                       ) : (
-                        <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
+                        <FileText size={17} className="stroke-[2]" />
                       )}
+                    </div>
 
-                      <span className="text-[#091220]/65">•</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline gap-1.5 min-w-0">
+                        <h4 className="font-display text-[13px] font-bold text-[#091220] leading-tight truncate min-w-0">
+                          {report.title}
+                        </h4>
+                        {isDecember && (
+                          <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
+                            Latest
+                          </span>
+                        )}
+                        {isJuly && (
+                          <span className="font-mono-tech text-[10px] font-bold text-[#091220]/70 shrink-0">
+                            Peak
+                          </span>
+                        )}
+                      </div>
 
-                      <span className="flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
-                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        <span>0 Leaks</span>
-                      </span>
+                      <div className="text-[12px] text-[#091220]/75 mt-0.5 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
+                        {isMarch ? (
+                          <>
+                            <span className="font-mono-tech font-bold text-[#0891B2]">11.5 kg</span>
+                            <span>consumed (Lowest)</span>
+                          </>
+                        ) : (
+                          <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
+                        )}
+                        <span className="text-[#091220]/40">·</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
+                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span>0 Leaks</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Right Side Action Buttons */}
-                <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    type="button"
-                    onClick={() => handleDownload(report)}
-                    className="lx-btn-secondary w-9 h-9 !rounded-full flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer"
-                    title="Download PDF"
-                  >
-                    <Download size={15} className="stroke-[2.2]" />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      onClick={() => handleDownload(report)}
+                      className="w-9 h-9 rounded-lg border border-[#091220]/12 bg-white hover:border-[#0891B2] flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer transition-colors"
+                      title="Download PDF"
+                      aria-label={`Download ${report.title}`}
+                    >
+                      <Download size={14} className="stroke-[2.2]" />
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => handleShare(report)}
-                    className="lx-btn-secondary w-9 h-9 !rounded-full flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer"
-                    title="Share"
-                  >
-                    <Share2 size={15} className="stroke-[2.2]" />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleShare(report)}
+                      className="w-9 h-9 rounded-lg border border-[#091220]/12 bg-white hover:border-[#0891B2] flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer transition-colors"
+                      title="Share"
+                      aria-label={`Share ${report.title}`}
+                    >
+                      <Share2 size={14} className="stroke-[2.2]" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </section>
         </div>
 
-        {/* Figma 01b ANNUAL EXPORT BUNDLE CARD (PDF + CSV / Excel + Share) */}
+        {/* ANNUAL EXPORT BUNDLE CARD */}
         <div className="mx-4 my-5 p-4 lx-card space-y-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#091220]/10">
             <div>
               <p className="lx-label">Annual Report Export</p>
-              <h3 className="font-display text-[14px] font-bold text-[#091220]">
+              <h3 className="font-display text-[15px] font-bold text-[#091220]">
                 {selectedYear} Consolidated Bundle
               </h3>
             </div>
-            <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] bg-[#0891B2]/10 px-2.5 py-0.5 rounded-full">
+            <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] shrink-0">
               PDF + CSV
             </span>
           </div>
-          <p className="text-[11px] text-[#091220]/70 leading-relaxed">
-            Download a cryptographically formatted audit PDF or Excel-compatible CSV spreadsheet.
+          <p className="text-[12px] text-[#091220]/75 leading-relaxed">
+            Download a signed audit PDF or Excel-compatible CSV spreadsheet.
           </p>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={handleDownloadComprehensive}
-              className="lx-btn-primary min-h-[44px] px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="lx-btn-primary min-h-[44px] !rounded-xl px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <Download size={14} className="stroke-[2.5]" />
+              <Download size={14} className="stroke-[2.2]" />
               <span>Export PDF</span>
             </button>
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="lx-btn-secondary min-h-[44px] px-3 text-xs font-bold text-[#091220] flex items-center justify-center gap-1.5 cursor-pointer"
+              className="lx-btn-secondary min-h-[44px] !rounded-xl px-3 text-xs font-bold text-[#091220] flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <FileSpreadsheet size={14} className="text-[#0891B2]" />
               <span>Export CSV</span>
@@ -774,7 +759,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       {/* DETAILED REPORT PREVIEW MODAL */}
       {previewReport && (
         <div className="lx-modal-backdrop absolute inset-0 z-[120] bg-[#08111E]/65 backdrop-blur-xs flex items-center justify-center p-3 animate-fade-in">
-          <div className="lx-modal-panel lx-page w-full max-w-md h-[90vh] max-h-[780px] rounded-[30px] shadow-2xl flex flex-col overflow-hidden border border-white/20">
+          <div className="lx-modal-panel lx-page w-full max-w-md h-[90vh] max-h-[780px] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-white/20">
             {/* Modal Header */}
             <div className="lx-header !rounded-b-[24px] p-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -845,16 +830,18 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               </div>
 
               {/* Detailed Key Metrics Table */}
-              <div className="lx-card p-4 space-y-2.5">
-                <h4 className="lx-label">Audit Metrics &amp; Telemetry</h4>
+              <div className="lx-card overflow-hidden">
+                <div className="px-4 py-3 border-b border-[#091220]/10">
+                  <h4 className="lx-label">Audit Metrics &amp; Telemetry</h4>
+                </div>
 
-                <div className="space-y-2">
+                <div className="divide-y divide-[#091220]/10">
                   {previewReport.metrics.map((m) => (
                     <div
                       key={m.label}
-                      className="lx-card-inset p-2.5 flex items-center justify-between gap-2 text-[12px]"
+                      className="px-4 py-2.5 flex items-center justify-between gap-2 text-[13px]"
                     >
-                      <span className="text-[#091220] font-medium truncate">{m.label}</span>
+                      <span className="text-[#091220]/75 truncate">{m.label}</span>
                       <span className="font-mono-tech font-bold text-[#091220] shrink-0">{m.value}</span>
                     </div>
                   ))}
@@ -864,13 +851,13 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               {/* Inspector Sign-off */}
               <div className="lx-card p-4 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <span className="lx-label !text-[9px] block">Audit Inspector</span>
+                  <span className="lx-label !text-[10px] block">Audit Inspector</span>
                   <span className="font-display font-bold text-[#091220] truncate block mt-0.5">
-                    System AI Engine v3.4
+                    LEAKX Telemetry Engine v2.5
                   </span>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="lx-label !text-[9px] block">Verification Code</span>
+                  <span className="lx-label !text-[10px] block">Verification Code</span>
                   <span className="font-mono-tech text-[11px] font-bold text-[#0891B2] block mt-0.5">
                     #8821-SAFE
                   </span>
@@ -879,11 +866,11 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
             </div>
 
             {/* Modal Bottom Action Bar */}
-            <div className="bg-white/90 border-t border-[#091220]/20 p-4 flex items-center justify-between shrink-0 gap-2.5">
+            <div className="bg-white/95 border-t border-[#091220]/10 p-4 flex items-center justify-between shrink-0 gap-2.5">
               <button
                 type="button"
                 onClick={() => setPreviewReport(null)}
-                className="lx-btn-secondary flex-1 py-3 text-xs cursor-pointer text-center"
+                className="lx-btn-secondary flex-1 !rounded-xl py-3 text-xs cursor-pointer text-center"
               >
                 Close Preview
               </button>
@@ -891,13 +878,13 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={() => {
-                  showToast(`📄 Generating "${previewReport.title}.pdf"...`);
+                  showToast(`Generating "${previewReport.title}.pdf"...`);
                   setTimeout(() => {
                     generateSingleReportPDF(previewReport);
-                    showToast(`✅ Successfully downloaded ${previewReport.title}.pdf`);
+                    showToast(`Downloaded ${previewReport.title}.pdf`);
                   }, 400);
                 }}
-                className="lx-btn-primary flex-1 py-3 text-xs cursor-pointer flex items-center justify-center gap-1.5"
+                className="lx-btn-primary flex-1 !rounded-xl py-3 text-xs cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Download size={15} />
                 <span>Download PDF</span>
