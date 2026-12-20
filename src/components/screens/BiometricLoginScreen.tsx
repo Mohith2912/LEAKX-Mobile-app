@@ -36,17 +36,18 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
       />
 
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-between gap-4">
-        {/* Sensor Card */}
+        {/* Precision Hardware Sensor Card */}
         <div className="lx-card p-6 flex-1 flex flex-col items-center justify-center text-center">
-          <h2 className="font-display text-[18px] font-bold text-[#091220] mb-1.5 tracking-tight">
+          <p className="lx-label mb-1.5">Device Verification</p>
+          <h2 className="font-display text-[21px] font-bold text-[#091220] leading-tight mb-2">
             Touch Sensor to Unlock
           </h2>
 
-          <p className="text-[12px] text-[#091220]/70 max-w-[250px] leading-relaxed mb-8">
-            Use your fingerprint or Face ID for quick and secure access.
+          <p className="text-[13px] text-[#091220]/72 max-w-[260px] leading-[1.55] mb-9">
+            Use your fingerprint or Face ID for quick and secure access to LEAKX.
           </p>
 
-          {/* Fingerprint sensor graphic with crisp translucent concentric rings */}
+          {/* Clean Precision Concentric Calibration Rings */}
           <button
             type="button"
             onClick={handleScan}
@@ -54,56 +55,54 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
             aria-label="Touch fingerprint sensor to authenticate"
             className="relative w-44 h-44 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891B2] focus-visible:ring-offset-2"
           >
-            {/* Concentric rings */}
             <div
-              className={`absolute inset-0 rounded-full border transition-all duration-700 ${
+              className={`absolute inset-0 rounded-full border transition-colors duration-300 ${
                 isAuthenticated
-                  ? 'border-[#0891B2]/55 bg-[#0891B2]/12'
+                  ? 'border-[#0891B2]/60'
                   : isScanning
-                  ? 'border-[#0891B2]/60 bg-[#0891B2]/15 animate-ping'
-                  : 'border-[#091220]/15 bg-white/45'
+                    ? 'border-[#0891B2]/70 animate-ping'
+                    : 'border-[#091220]/14'
               }`}
             />
             <div
-              className={`absolute inset-4 rounded-full border transition-all duration-500 ${
+              className={`absolute inset-5 rounded-full border transition-colors duration-300 ${
                 isAuthenticated
-                  ? 'border-[#0891B2]/75 bg-[#0891B2]/20'
+                  ? 'border-[#0891B2]/80 bg-[#0891B2]/[0.06]'
                   : isScanning
-                  ? 'border-[#0891B2] animate-pulse'
-                  : 'border-[#0891B2]/35 bg-white/65'
+                    ? 'border-[#0891B2]'
+                    : 'border-[#091220]/18'
               }`}
             />
             <div
-              className={`absolute inset-8 rounded-full border ${
-                isAuthenticated ? 'border-[#0891B2]' : 'border-[#0891B2]/50'
+              className={`absolute inset-10 rounded-full border transition-colors duration-300 ${
+                isAuthenticated ? 'border-[#0891B2]' : 'border-[#0891B2]/45'
               }`}
             />
 
-            {/* Fingerprint Icon in Center */}
-            <div className="relative z-10 w-20 h-20 rounded-full lx-card flex items-center justify-center">
+            <div className="relative z-10 w-20 h-20 rounded-full bg-white border border-[#091220]/12 flex items-center justify-center">
               <Fingerprint
-                size={46}
-                strokeWidth={1.75}
+                size={44}
+                strokeWidth={1.65}
                 className={`transition-colors duration-300 ${
                   isAuthenticated
                     ? 'text-emerald-600'
                     : isScanning
-                    ? 'text-sky-600 animate-pulse'
-                    : 'text-[#0891B2] group-hover:text-indigo-600'
+                      ? 'text-sky-600 animate-pulse'
+                      : 'text-[#0891B2] group-hover:text-indigo-600'
                 }`}
               />
             </div>
           </button>
 
           {/* State label */}
-          <div className="mt-7">
+          <div className="mt-8 pt-4 border-t border-[#091220]/10 w-full max-w-[240px]">
             {isAuthenticated ? (
-              <div className="lx-card-inset inline-flex items-center gap-2 text-[#0891B2] text-[12px] font-bold px-4 py-2">
-                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+              <div className="inline-flex items-center justify-center gap-2 text-[#0891B2] text-[13px] font-bold">
+                <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                 <span>Authentication Successful</span>
               </div>
             ) : (
-              <p className="text-[12px] text-[#091220] font-medium">
+              <p className="text-[13px] text-[#091220]/80 font-medium">
                 {isScanning ? 'Scanning fingerprint...' : 'Touch the sensor to authenticate'}
               </p>
             )}
@@ -116,7 +115,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
             type="button"
             onClick={handleScan}
             disabled={isScanning || isAuthenticated}
-            className="lx-btn-primary w-full min-h-[48px] text-[13px] cursor-pointer disabled:opacity-50"
+            className="lx-btn-primary w-full min-h-[48px] !rounded-xl text-[14px] cursor-pointer disabled:opacity-50"
           >
             Scan Fingerprint
           </button>
@@ -124,7 +123,7 @@ export const BiometricLoginScreen: React.FC<BiometricLoginScreenProps> = ({
           <button
             type="button"
             onClick={onSkip}
-            className="lx-btn-secondary w-full min-h-[46px] text-[12px] text-[#091220] cursor-pointer"
+            className="lx-btn-secondary w-full min-h-[46px] !rounded-xl text-[13px] text-[#091220] cursor-pointer"
           >
             Skip for now
           </button>
