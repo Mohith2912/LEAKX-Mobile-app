@@ -14,7 +14,7 @@ interface ReportItem {
 }
 
 // ============================================================================
-// Logo Preloader (renders exact LEAKX logo PNG cleanly into jsPDF)
+// Logo Preloader (renders exact LEAKX transparent PNG cleanly into jsPDF)
 // ============================================================================
 let cachedLogoDataUrl: string | null = null;
 
@@ -42,27 +42,22 @@ function preloadLogoDataUrl() {
 preloadLogoDataUrl();
 
 // ============================================================================
-// Unified LEAKX PDF Design System & Shared Helpers
+// Unified LEAKX Editorial PDF Design System (Times New Roman / 'times')
 // ============================================================================
 const PALETTE = {
   obsidian: [8, 17, 30] as const, // #08111E
-  navyMid: [15, 33, 55] as const, // #0F2137
+  ink: [9, 18, 32] as const, // #091220
   cyan: [8, 145, 178] as const, // #0891B2
-  cyanLight: [224, 242, 254] as const, // #E0F2FE
-  ink: [11, 21, 38] as const, // #0B1526
-  inkSecondary: [71, 85, 105] as const, // #475569
-  inkMuted: [100, 116, 139] as const, // #64748B
-  surface: [237, 241, 247] as const, // #EDF1F7
-  surfaceSoft: [248, 250, 252] as const, // #F8FAFC
+  surface: [244, 246, 249] as const, // #F4F6F9
+  surfaceAlt: [248, 250, 252] as const, // #F8FAFC
   border: [203, 213, 225] as const, // #CBD5E1
-  success: [5, 150, 105] as const, // #059669
-  successBg: [236, 253, 245] as const,
-  successBorder: [167, 243, 208] as const,
-  warning: [217, 119, 6] as const,
-  danger: [220, 38, 38] as const,
+  borderStrong: [148, 163, 184] as const, // #94A3B8
+  success: [5, 150, 105] as const, // #059669 (status bar/indicator only)
+  blue: [37, 99, 235] as const, // #2563EB (medium usage tier indicator)
+  danger: [220, 38, 38] as const, // #DC2626 (high usage tier indicator)
 };
 
-// Strip Unicode symbols unsupported by standard Helvetica in jsPDF
+// Strip Unicode symbols unsupported by standard Times in jsPDF
 function pdfSafeText(str: string): string {
   return String(str || '')
     .replace(/₹/g, 'INR ')
@@ -73,66 +68,96 @@ function pdfSafeText(str: string): string {
     .replace(/[^\x20-\x7E]/g, '');
 }
 
+function drawSectionHeading(doc: jsPDF, y: number, title: string): number {
+  doc.setFont('times', 'bold');
+  doc.setFontSize(10);
+  doc.setTextColor(...PALETTE.ink);
+  doc.text(pdfSafeText(title).toUpperCase(), 15, y);
+
+  doc.setDrawColor(...PALETTE.cyan);
+  doc.setLineWidth(0.5);
+  doc.line(15, y + 1.6, 38, y + 1.6);
+
+  doc.setDrawColor(...PALETTE.border);
+  doc.setLineWidth(0.25);
+  doc.line(38, y + 1.6, 195, y + 1.6);
+
+  return y + 6.5;
+}
+
+function drawRowDivider(doc: jsPDF, y: number) {
+  doc.setDrawColor(...PALETTE.border);
+  doc.setLineWidth(0.2);
+  doc.line(15, y, 195, y);
+}
+
 function drawUnifiedHeader(
   doc: jsPDF,
   meta: { docType: string; periodOrDate: string; serial: string }
 ) {
-  // Top Cyan Accent Bar (3mm) + Obsidian Header Band (28mm)
+  // Top Cyan Rule (1.5mm) + Obsidian Band (27.5mm) + Thin Cyan Bottom Rule (0.6mm)
   doc.setFillColor(...PALETTE.cyan);
-  doc.rect(0, 0, 210, 3, 'F');
+  doc.rect(0, 0, 210, 1.5, 'F');
 
   doc.setFillColor(...PALETTE.obsidian);
-  doc.rect(0, 3, 210, 29, 'F');
+  doc.rect(0, 1.5, 210, 27.5, 'F');
 
-  // Subtle Transparent LEAKX Mark directly on Obsidian Header (no harsh white box)
+  doc.setFillColor(...PALETTE.cyan);
+  doc.rect(0, 29, 210, 0.6, 'F');
+
+  // Transparent LEAKX Mark directly on Obsidian Header (no white box or ring)
   if (cachedLogoDataUrl) {
-    doc.addImage(cachedLogoDataUrl, 'PNG', 15, 10.5, 16, 14);
+    doc.addImage(cachedLogoDataUrl, 'PNG', 15, 8.2, 15, 13.5);
   } else {
-    // Crisp vector fallback matching LEAKX X-mark if image hasn't loaded yet
     doc.setDrawColor(...PALETTE.cyan);
-    doc.setLineWidth(1.6);
-    doc.line(17, 13, 27, 22);
-    doc.line(27, 13, 17, 22);
+    doc.setLineWidth(1.4);
+    doc.line(17, 10.5, 27, 19.5);
+    doc.line(27, 10.5, 17, 19.5);
   }
 
-  // Brand Title & Tagline next to Logo
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(17);
+  // Brand Title & Subtitle in Times New Roman
+  doc.setFont('times', 'bold');
+  doc.setFontSize(19);
   doc.setTextColor(255, 255, 255);
-  doc.text('LEAKX', 37, 17);
+  doc.text('LEAKX', 34.5, 16);
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(165, 243, 252);
-  doc.text('SMART LPG SAFETY & CONSUMPTION', 37, 22.5);
+  doc.setFont('times', 'normal');
+  doc.setFontSize(7.5);
+  doc.setTextColor(...PALETTE.cyan);
+  doc.text('SMART LPG SAFETY & MONITORING', 34.5, 21.2);
+
+  // Subtle Vertical Rule before Right-Aligned Metadata
+  doc.setDrawColor(60, 78, 100);
+  doc.setLineWidth(0.25);
+  doc.line(130, 8.5, 130, 22.5);
 
   // Right-Aligned Document Metadata
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('times', 'bold');
   doc.setFontSize(7.5);
   doc.setTextColor(255, 255, 255);
-  doc.text(pdfSafeText(meta.docType), 195, 13, { align: 'right' });
+  doc.text(pdfSafeText(meta.docType), 195, 11.8, { align: 'right' });
 
-  doc.setFont('helvetica', 'normal');
+  doc.setFont('times', 'normal');
   doc.setFontSize(7.5);
-  doc.setTextColor(203, 213, 225);
-  doc.text(pdfSafeText(meta.periodOrDate), 195, 18, { align: 'right' });
-  doc.text(pdfSafeText(meta.serial), 195, 23, { align: 'right' });
+  doc.setTextColor(255, 255, 255);
+  doc.text(pdfSafeText(meta.periodOrDate), 195, 16.8, { align: 'right' });
+  doc.text(pdfSafeText(meta.serial), 195, 21.8, { align: 'right' });
 }
 
 function drawUnifiedFooters(doc: jsPDF, subtitle: string) {
   const pageCount = doc.getNumberOfPages();
   for (let i = 1; i <= pageCount; i++) {
     doc.setPage(i);
-    doc.setDrawColor(...PALETTE.border);
+    doc.setDrawColor(...PALETTE.borderStrong);
     doc.setLineWidth(0.3);
     doc.line(15, 281, 195, 281);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(...PALETTE.inkMuted);
+    doc.setFont('times', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...PALETTE.ink);
     doc.text(pdfSafeText(subtitle), 15, 286.5);
     doc.text(
-      `Page ${i} of ${pageCount} | Generated ${new Date().toLocaleDateString('en-IN')}`,
+      `Page ${i} of ${pageCount}  |  Generated ${new Date().toLocaleDateString('en-IN')}`,
       195,
       286.5,
       { align: 'right' }
@@ -147,63 +172,107 @@ function drawTitleBanner(
   subtitle: string,
   badgeText: string
 ): number {
-  const titleLines = doc.splitTextToSize(pdfSafeText(title), 130);
-  const subLines = doc.splitTextToSize(pdfSafeText(subtitle), 130);
-  const boxH = Math.max(22, 10 + titleLines.length * 5.5 + subLines.length * 4.5);
+  const titleLines = doc.splitTextToSize(pdfSafeText(title), 132);
+  const subLines = doc.splitTextToSize(pdfSafeText(subtitle), 132);
+  const boxH = Math.max(21, 9.5 + titleLines.length * 5.8 + subLines.length * 4.5);
 
   doc.setFillColor(...PALETTE.surface);
   doc.setDrawColor(...PALETTE.border);
   doc.setLineWidth(0.3);
-  doc.roundedRect(15, y, 180, boxH, 3, 3, 'FD');
+  doc.rect(15, y, 180, boxH, 'FD');
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(12.5);
+  // Crisp left cyan accent rule
+  doc.setFillColor(...PALETTE.cyan);
+  doc.rect(15, y, 1.3, boxH, 'F');
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(13.5);
   doc.setTextColor(...PALETTE.ink);
-  doc.text(titleLines, 20, y + 8);
+  doc.text(titleLines, 20.5, y + 7.8);
 
-  const subY = y + 8 + titleLines.length * 5.5;
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(...PALETTE.inkSecondary);
-  doc.text(subLines, 20, subY);
+  const subY = y + 7.8 + titleLines.length * 5.6;
+  doc.setFont('times', 'italic');
+  doc.setFontSize(9);
+  doc.setTextColor(...PALETTE.ink);
+  doc.text(subLines, 20.5, subY);
 
-  // Clean Status Badge on Right
+  // Restrained architectural status tag
   const badgeW = 36;
-  doc.setFillColor(...PALETTE.success);
-  doc.roundedRect(190 - badgeW, y + 6, badgeW, 7.5, 2, 2, 'F');
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.5);
+  doc.setFillColor(...PALETTE.obsidian);
+  doc.rect(190 - badgeW, y + 5.5, badgeW, 7.2, 'F');
+  doc.setFont('times', 'bold');
+  doc.setFontSize(7);
   doc.setTextColor(255, 255, 255);
-  doc.text(pdfSafeText(badgeText).toUpperCase(), 190 - badgeW / 2, y + 11, { align: 'center' });
+  doc.text(pdfSafeText(badgeText).toUpperCase(), 190 - badgeW / 2, y + 10.3, { align: 'center' });
 
   return y + boxH + 8;
 }
 
 function drawSafetyBox(doc: jsPDF, y: number, heading: string, lines: string[]): number {
-  const wrappedLines = lines.flatMap((line) => doc.splitTextToSize(`- ${pdfSafeText(line)}`, 170));
-  const boxH = 12 + wrappedLines.length * 4.5;
+  const wrappedLines = lines.flatMap((line) => doc.splitTextToSize(`- ${pdfSafeText(line)}`, 168));
+  const boxH = 12 + wrappedLines.length * 4.6;
 
   if (y + boxH > 274) {
     doc.addPage();
     y = 20;
   }
 
-  doc.setFillColor(...PALETTE.successBg);
-  doc.setDrawColor(...PALETTE.successBorder);
-  doc.setLineWidth(0.35);
-  doc.roundedRect(15, y, 180, boxH, 3, 3, 'FD');
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(...PALETTE.borderStrong);
+  doc.setLineWidth(0.3);
+  doc.rect(15, y, 180, boxH, 'FD');
 
-  doc.setFont('helvetica', 'bold');
+  // Subtle green status stripe on left edge (icon/status accent)
+  doc.setFillColor(...PALETTE.success);
+  doc.rect(15, y, 1.4, boxH, 'F');
+
+  doc.setFont('times', 'bold');
   doc.setFontSize(9);
-  doc.setTextColor(6, 95, 70);
-  doc.text(pdfSafeText(heading), 20, y + 7);
+  doc.setTextColor(...PALETTE.ink);
+  doc.text(pdfSafeText(heading), 20.5, y + 6.8);
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(4, 120, 87);
-  doc.text(wrappedLines, 20, y + 12.5);
+  doc.setFont('times', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(...PALETTE.ink);
+  doc.text(wrappedLines, 20.5, y + 12.2);
 
   return y + boxH + 6;
+}
+
+function drawKpiBlock(
+  doc: jsPDF,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  label: string,
+  value: string,
+  sub?: string
+) {
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(...PALETTE.border);
+  doc.setLineWidth(0.3);
+  doc.rect(x, y, w, h, 'FD');
+
+  doc.setFillColor(...PALETTE.cyan);
+  doc.rect(x, y, w, 0.9, 'F');
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(7);
+  doc.setTextColor(...PALETTE.ink);
+  doc.text(pdfSafeText(label).toUpperCase(), x + (sub ? 3.8 : w / 2), y + 5.8, sub ? undefined : { align: 'center' });
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(sub ? 13 : 11.5);
+  doc.setTextColor(...PALETTE.cyan);
+  doc.text(pdfSafeText(value), x + (sub ? 3.8 : w / 2), y + (sub ? 13.2 : 12.8), sub ? undefined : { align: 'center' });
+
+  if (sub) {
+    doc.setFont('times', 'italic');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...PALETTE.ink);
+    doc.text(pdfSafeText(sub), x + 3.8, y + 18.2);
+  }
 }
 
 // ============================================================================
@@ -219,73 +288,60 @@ export const generateSingleReportPDF = (report: ReportItem) => {
       serial: `ID: ${report.id.toUpperCase()}`,
     });
 
-    let y = drawTitleBanner(doc, 40, report.title, report.subtitle, report.status);
+    let y = drawTitleBanner(doc, 38, report.title, report.subtitle, report.status);
 
     // Executive Summary
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(...PALETTE.cyan);
-    doc.text('EXECUTIVE AUDIT SUMMARY', 15, y);
-    y += 6;
+    y = drawSectionHeading(doc, y, 'Executive Audit Summary');
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
+    doc.setFont('times', 'normal');
+    doc.setFontSize(10);
     doc.setTextColor(...PALETTE.ink);
     const summaryLines = doc.splitTextToSize(pdfSafeText(report.summaryText), 180);
     doc.text(summaryLines, 15, y);
-    y += summaryLines.length * 4.8 + 6;
-
-    doc.setDrawColor(...PALETTE.border);
-    doc.setLineWidth(0.3);
-    doc.line(15, y, 195, y);
-    y += 8;
+    y += summaryLines.length * 5 + 8;
 
     // Telemetry & Measured Metrics Table
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(...PALETTE.cyan);
-    doc.text('TELEMETRY & MEASURED METRICS', 15, y);
-    y += 5;
+    y = drawSectionHeading(doc, y, 'Telemetry & Measured Metrics');
 
-    // Table Header
     doc.setFillColor(...PALETTE.obsidian);
-    doc.rect(15, y, 180, 8, 'F');
-    doc.setFont('helvetica', 'bold');
+    doc.rect(15, y, 180, 7.8, 'F');
+    doc.setFont('times', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(255, 255, 255);
-    doc.text('Metric Parameter', 20, y + 5.5);
-    doc.text('Recorded Value', 190, y + 5.5, { align: 'right' });
-    y += 8;
+    doc.text('Metric Parameter', 19, y + 5.3);
+    doc.text('Recorded Value', 191, y + 5.3, { align: 'right' });
+    y += 7.8;
 
     report.metrics.forEach((metric, idx) => {
-      if (y + 10 > 274) {
+      if (y + 9.5 > 274) {
         doc.addPage();
         y = 20;
       }
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
-      doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.setDrawColor(...PALETTE.border);
-      doc.rect(15, y, 180, 9.5, 'FD');
+      if (idx % 2 === 1) {
+        doc.setFillColor(...PALETTE.surfaceAlt);
+        doc.rect(15, y, 180, 9.2, 'F');
+      }
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
-      doc.setTextColor(...PALETTE.inkSecondary);
-      doc.text(pdfSafeText(metric.label), 20, y + 6.2);
-
-      doc.setFont('helvetica', 'bold');
+      doc.setFont('times', 'normal');
       doc.setFontSize(9.5);
       doc.setTextColor(...PALETTE.ink);
-      doc.text(pdfSafeText(metric.value), 190, y + 6.2, { align: 'right' });
-      y += 9.5;
+      doc.text(pdfSafeText(metric.label), 19, y + 6.1);
+
+      doc.setFont('times', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(pdfSafeText(metric.value), 191, y + 6.1, { align: 'right' });
+      y += 9.2;
+      drawRowDivider(doc, y);
     });
 
-    y += 8;
+    y += 9;
     drawSafetyBox(doc, y, 'VERIFIED BY LEAKX AUTOMATED SAFETY ENGINE', [
       'Hardware telemetry confirmed 0.00% active LPG leakage across the reporting period.',
       'Smart Gas Regulator safety interlocks and emergency shutoff remain verified and active.',
     ]);
 
-    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Official System Report');
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring  |  Official System Report');
 
     const cleanFileName = report.title.replace(/[^a-zA-Z0-9]/g, '_');
     doc.save(`${cleanFileName}.pdf`);
@@ -320,63 +376,35 @@ export const generateComprehensiveReportPDF = (year: number, reports: ReportItem
 
     let y = drawTitleBanner(
       doc,
-      40,
+      38,
       `Annual Gas Consumption & Safety Summary (${year})`,
       'Consolidated LPG consumption, cooking sessions, and safety audit compliance.',
       'VERIFIED'
     );
 
-    // 3 KPI Cards
+    // 3 Editorial KPI Blocks
     const cardW = 57;
     const gap = 4.5;
-    const kpis = [
-      { label: 'TOTAL LPG CONSUMED', value: `${totalGas.toFixed(1)} kg`, sub: `Year ${year}` },
-      { label: 'MONTHLY AVERAGE', value: `${avgGas.toFixed(1)} kg`, sub: 'Per month avg' },
-      { label: 'COOKING SESSIONS', value: `${totalSessions}`, sub: 'Confirmed ON/OFF' },
-    ];
+    drawKpiBlock(doc, 15, y, cardW, 21, 'Total LPG Consumed', `${totalGas.toFixed(1)} kg`, `Year ${year}`);
+    drawKpiBlock(doc, 15 + cardW + gap, y, cardW, 21, 'Monthly Average', `${avgGas.toFixed(1)} kg`, 'Per month avg');
+    drawKpiBlock(doc, 15 + (cardW + gap) * 2, y, cardW, 21, 'Cooking Sessions', `${totalSessions}`, 'Confirmed ON/OFF');
 
-    kpis.forEach((k, idx) => {
-      const x = 15 + idx * (cardW + gap);
-      doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(...PALETTE.border);
-      doc.roundedRect(x, y, cardW, 21, 2.5, 2.5, 'FD');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7);
-      doc.setTextColor(...PALETTE.inkMuted);
-      doc.text(k.label, x + 4, y + 6);
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(13);
-      doc.setTextColor(...PALETTE.cyan);
-      doc.text(k.value, x + 4, y + 13.5);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
-      doc.setTextColor(...PALETTE.inkSecondary);
-      doc.text(k.sub, x + 4, y + 18.5);
-    });
-
-    y += 28;
+    y += 28.5;
 
     // Month-by-Month Breakdown Table
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(...PALETTE.cyan);
-    doc.text('MONTH-BY-MONTH CONSUMPTION BREAKDOWN', 15, y);
-    y += 5;
+    y = drawSectionHeading(doc, y, 'Month-by-Month Consumption Breakdown');
 
     const drawTableHead = (atY: number) => {
       doc.setFillColor(...PALETTE.obsidian);
-      doc.rect(15, atY, 180, 8, 'F');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
+      doc.rect(15, atY, 180, 7.8, 'F');
+      doc.setFont('times', 'bold');
+      doc.setFontSize(8.2);
       doc.setTextColor(255, 255, 255);
-      doc.text('Month / Statement', 20, atY + 5.5);
-      doc.text('LPG Consumed', 88, atY + 5.5);
-      doc.text('Sessions', 132, atY + 5.5);
-      doc.text('Audit Status', 190, atY + 5.5, { align: 'right' });
-      return atY + 8;
+      doc.text('Month / Statement', 19, atY + 5.2);
+      doc.text('LPG Consumed', 92, atY + 5.2);
+      doc.text('Sessions', 135, atY + 5.2);
+      doc.text('Audit Status', 191, atY + 5.2, { align: 'right' });
+      return atY + 7.8;
     };
 
     y = drawTableHead(y);
@@ -386,39 +414,40 @@ export const generateComprehensiveReportPDF = (year: number, reports: ReportItem
         doc.addPage();
         y = drawTableHead(20);
       }
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
-      doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.setDrawColor(...PALETTE.border);
-      doc.rect(15, y, 180, 8, 'FD');
+      if (idx % 2 === 1) {
+        doc.setFillColor(...PALETTE.surfaceAlt);
+        doc.rect(15, y, 180, 8, 'F');
+      }
 
       const shortTitle = pdfSafeText(r.title.replace(/\s*\d{4}\s*Report/i, ''));
       const gasVal = pdfSafeText(r.metrics.find((m) => m.label === 'Gas Consumed')?.value || 'N/A');
       const sessionsVal = pdfSafeText(r.metrics.find((m) => m.label === 'Total Sessions')?.value || 'N/A');
 
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
+      doc.setFont('times', 'bold');
+      doc.setFontSize(9);
       doc.setTextColor(...PALETTE.ink);
-      doc.text(shortTitle, 20, y + 5.5);
+      doc.text(shortTitle, 19, y + 5.4);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(...PALETTE.inkSecondary);
-      doc.text(gasVal, 88, y + 5.5);
-      doc.text(sessionsVal, 132, y + 5.5);
+      doc.setFont('times', 'normal');
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(gasVal, 92, y + 5.4);
+      doc.text(sessionsVal, 135, y + 5.4);
 
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(...PALETTE.success);
-      doc.text(pdfSafeText(r.status), 190, y + 5.5, { align: 'right' });
+      doc.setFont('times', 'bold');
+      doc.setTextColor(...PALETTE.cyan);
+      doc.text(pdfSafeText(r.status), 191, y + 5.4, { align: 'right' });
 
       y += 8;
+      drawRowDivider(doc, y);
     });
 
-    y += 8;
+    y += 9;
     drawSafetyBox(doc, y, 'SAFETY AUDIT & INTEGRITY CHECK PASSED', [
       'Zero (0) hazardous gas leaks or ambient anomalies detected across all monitoring nodes.',
       'Automatic Smart Regulator shutoff tests verified with sub-second valve closure confirmation.',
     ]);
 
-    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Annual Compliance Export');
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring  |  Annual Compliance Export');
 
     doc.save(`LEAKX_Gas_Consumption_Summary_Report_${year}.pdf`);
   } catch (error) {
@@ -453,13 +482,13 @@ export const generateMonthlyUsageReportPDF = (data: MonthlyUsageReportParams) =>
 
     let y = drawTitleBanner(
       doc,
-      40,
+      38,
       `Monthly Gas Consumption - ${data.monthTitle}`,
       `${data.daysInMonth} Days Monitored | Verified Cylinder Stand & Regulator Telemetry`,
       'VERIFIED AUDIT'
     );
 
-    // 4 Key Metric Cards
+    // 4 Editorial KPI Blocks
     const cardW = 42;
     const gap = 4;
     const cards = [
@@ -468,113 +497,111 @@ export const generateMonthlyUsageReportPDF = (data: MonthlyUsageReportParams) =>
       { label: 'Daily Average', value: `${data.avgGramsPerDay} g` },
       { label: 'Active Time', value: data.durationFormatted },
     ];
-
     cards.forEach((m, idx) => {
-      const x = 15 + idx * (cardW + gap);
-      doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(...PALETTE.border);
-      doc.roundedRect(x, y, cardW, 18, 2.5, 2.5, 'FD');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(...PALETTE.cyan);
-      doc.text(pdfSafeText(m.value), x + cardW / 2, y + 8, { align: 'center' });
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
-      doc.setTextColor(...PALETTE.inkMuted);
-      doc.text(pdfSafeText(m.label), x + cardW / 2, y + 14, { align: 'center' });
+      drawKpiBlock(doc, 15 + idx * (cardW + gap), y, cardW, 17, m.label, m.value);
     });
 
-    y += 23;
+    y += 22.5;
 
     // Peak & Lowest Summary Row
     if (data.highestDayText || data.lowestDayText) {
-      doc.setFillColor(...PALETTE.successBg);
-      doc.setDrawColor(...PALETTE.successBorder);
-      doc.roundedRect(15, y, 88, 14, 2, 2, 'FD');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.setTextColor(6, 95, 70);
-      doc.text('Peak Consumption Day', 19, y + 5.5);
-      doc.setFont('helvetica', 'normal');
-      doc.text(pdfSafeText(data.highestDayText || 'N/A'), 19, y + 10.5);
-
-      doc.setFillColor(...PALETTE.surfaceSoft);
+      doc.setFillColor(...PALETTE.surface);
       doc.setDrawColor(...PALETTE.border);
-      doc.roundedRect(107, y, 88, 14, 2, 2, 'FD');
-      doc.setFont('helvetica', 'bold');
+      doc.setLineWidth(0.3);
+      doc.rect(15, y, 88, 13.5, 'FD');
+      doc.setFillColor(...PALETTE.danger);
+      doc.rect(15, y, 1.1, 13.5, 'F');
+      doc.setFont('times', 'bold');
+      doc.setFontSize(8);
       doc.setTextColor(...PALETTE.ink);
-      doc.text('Lowest Consumption Day', 111, y + 5.5);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(...PALETTE.inkSecondary);
-      doc.text(pdfSafeText(data.lowestDayText || 'N/A'), 111, y + 10.5);
+      doc.text('PEAK CONSUMPTION DAY', 19.5, y + 5.2);
+      doc.setFont('times', 'normal');
+      doc.setFontSize(8.5);
+      doc.text(pdfSafeText(data.highestDayText || 'N/A'), 19.5, y + 10.2);
 
-      y += 19;
+      doc.setFillColor(...PALETTE.surface);
+      doc.setDrawColor(...PALETTE.border);
+      doc.rect(107, y, 88, 13.5, 'FD');
+      doc.setFillColor(...PALETTE.success);
+      doc.rect(107, y, 1.1, 13.5, 'F');
+      doc.setFont('times', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(...PALETTE.ink);
+      doc.text('LOWEST CONSUMPTION DAY', 111.5, y + 5.2);
+      doc.setFont('times', 'normal');
+      doc.setFontSize(8.5);
+      doc.text(pdfSafeText(data.lowestDayText || 'N/A'), 111.5, y + 10.2);
+
+      y += 19.5;
     }
 
     // Daily Breakdown Table
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(...PALETTE.cyan);
-    doc.text('DAY-BY-DAY GAS CONSUMPTION BREAKDOWN', 15, y);
-    y += 5;
+    y = drawSectionHeading(doc, y, 'Day-by-Day Gas Consumption Breakdown');
 
     const drawDayTableHead = (atY: number) => {
       doc.setFillColor(...PALETTE.obsidian);
-      doc.rect(15, atY, 180, 7.5, 'F');
-      doc.setFont('helvetica', 'bold');
+      doc.rect(15, atY, 180, 7.2, 'F');
+      doc.setFont('times', 'bold');
       doc.setFontSize(8);
       doc.setTextColor(255, 255, 255);
-      doc.text('Day / Date', 20, atY + 5);
-      doc.text('Gas Consumed', 75, atY + 5);
-      doc.text('Sessions', 125, atY + 5);
-      doc.text('Usage Tier', 190, atY + 5, { align: 'right' });
-      return atY + 7.5;
+      doc.text('Day / Date', 19, atY + 4.9);
+      doc.text('Gas Consumed', 76, atY + 4.9);
+      doc.text('Sessions', 126, atY + 4.9);
+      doc.text('Usage Tier', 191, atY + 4.9, { align: 'right' });
+      return atY + 7.2;
     };
 
     y = drawDayTableHead(y);
 
     data.days.forEach((d, idx) => {
-      if (y + 7 > 274) {
+      if (y + 6.8 > 274) {
         doc.addPage();
         y = drawDayTableHead(20);
       }
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
-      doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.setDrawColor(...PALETTE.border);
-      doc.rect(15, y, 180, 6.5, 'FD');
+      if (idx % 2 === 1) {
+        doc.setFillColor(...PALETTE.surfaceAlt);
+        doc.rect(15, y, 180, 6.4, 'F');
+      }
 
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
+      doc.setFont('times', 'bold');
+      doc.setFontSize(8.5);
       doc.setTextColor(...PALETTE.ink);
-      doc.text(`Day ${d.day}`, 20, y + 4.5);
+      doc.text(`Day ${d.day}`, 19, y + 4.5);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(...PALETTE.inkSecondary);
-      doc.text(`${d.valGrams} g`, 75, y + 4.5);
-      doc.text(`${d.sessionsCount} sessions`, 125, y + 4.5);
+      doc.setFont('times', 'normal');
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(`${d.valGrams} g`, 76, y + 4.5);
+      doc.text(`${d.sessionsCount} sessions`, 126, y + 4.5);
 
       const isHigh = d.valGrams > 600;
       const isMed = d.valGrams >= 301 && d.valGrams <= 600;
       const tierText = isHigh ? 'High (>600g)' : isMed ? 'Medium (301-600g)' : 'Low (<=300g)';
 
-      doc.setFont('helvetica', 'bold');
-      if (isHigh) doc.setTextColor(...PALETTE.danger);
-      else if (isMed) doc.setTextColor(37, 99, 235); // Blue for Medium per Spec 9.4
-      else doc.setTextColor(...PALETTE.success);
+      // Keep tier text crisp ink with a vivid indicator dot (matching Spec 9.4 Green/Blue/Red)
+      const dotColor: readonly [number, number, number] = isHigh
+        ? PALETTE.danger
+        : isMed
+          ? PALETTE.blue
+          : PALETTE.success;
+      doc.setFont('times', 'bold');
+      const tierWidth = doc.getTextWidth(tierText);
+      doc.setFillColor(dotColor[0], dotColor[1], dotColor[2]);
+      doc.circle(191 - tierWidth - 2.8, y + 3.4, 1.05, 'F');
 
-      doc.text(tierText, 190, y + 4.5, { align: 'right' });
-      y += 6.5;
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(tierText, 191, y + 4.5, { align: 'right' });
+
+      y += 6.4;
+      drawRowDivider(doc, y);
     });
 
-    y += 7;
+    y += 8;
     drawSafetyBox(doc, y, 'LEAKX SAFETY & INTEGRITY STATUS: 100% SAFE', [
       'Zero (0) hazardous gas leaks detected. Gas flow rate and line pressure operated within normal limits.',
       'Child-lock, safety interlocks, and emergency shutoff telemetry verified operational.',
     ]);
 
-    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Monthly Audit Export');
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring  |  Monthly Audit Export');
 
     const safeTitle = data.monthTitle.replace(/\s+/g, '_');
     doc.save(`LEAKX_Monthly_Gas_Usage_${safeTitle}.pdf`);
@@ -616,57 +643,34 @@ export const generateDailyUsageReportPDF = (data: DailyUsageReportParams) => {
 
     let y = drawTitleBanner(
       doc,
-      40,
+      38,
       `Daily Gas Usage - Day ${data.day}, ${data.monthTitle}`,
       `${data.sessionsCount} Confirmed Sessions | Active Duration: ${data.duration || '1h 47m'}`,
       'SAFE COOKING'
     );
 
-    // 3 Key Cards
+    // 3 Editorial KPI Blocks
     const cardW = 57;
     const gap = 4.5;
-    const stats = [
-      { label: 'Gas Consumed', value: `${data.valGrams} g` },
-      { label: 'Cooking Sessions', value: `${data.sessionsCount}` },
-      { label: 'Active Duration', value: data.duration || '1h 47m' },
-    ];
+    drawKpiBlock(doc, 15, y, cardW, 17.5, 'Gas Consumed', `${data.valGrams} g`);
+    drawKpiBlock(doc, 15 + cardW + gap, y, cardW, 17.5, 'Cooking Sessions', `${data.sessionsCount}`);
+    drawKpiBlock(doc, 15 + (cardW + gap) * 2, y, cardW, 17.5, 'Active Duration', data.duration || '1h 47m');
 
-    stats.forEach((s, i) => {
-      const x = 15 + i * (cardW + gap);
-      doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(...PALETTE.border);
-      doc.roundedRect(x, y, cardW, 18, 2.5, 2.5, 'FD');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(...PALETTE.cyan);
-      doc.text(pdfSafeText(s.value), x + cardW / 2, y + 8, { align: 'center' });
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
-      doc.setTextColor(...PALETTE.inkMuted);
-      doc.text(pdfSafeText(s.label), x + cardW / 2, y + 14, { align: 'center' });
-    });
-
-    y += 25;
+    y += 24.5;
 
     // Session History Table
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(...PALETTE.cyan);
-    doc.text('SESSION-BY-SESSION COOKING LOGS', 15, y);
-    y += 5;
+    y = drawSectionHeading(doc, y, 'Session-by-Session Cooking Logs');
 
     doc.setFillColor(...PALETTE.obsidian);
     doc.rect(15, y, 180, 7.5, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(8.2);
     doc.setTextColor(255, 255, 255);
-    doc.text('Session', 20, y + 5);
-    doc.text('Start (ON)', 60, y + 5);
-    doc.text('End (OFF)', 95, y + 5);
-    doc.text('Duration', 130, y + 5);
-    doc.text('Gas Burn', 190, y + 5, { align: 'right' });
+    doc.text('Session', 19, y + 5.1);
+    doc.text('Start (ON)', 60, y + 5.1);
+    doc.text('End (OFF)', 96, y + 5.1);
+    doc.text('Duration', 132, y + 5.1);
+    doc.text('Gas Burn', 191, y + 5.1, { align: 'right' });
     y += 7.5;
 
     const sessionList = data.sessions || [
@@ -676,44 +680,45 @@ export const generateDailyUsageReportPDF = (data: DailyUsageReportParams) => {
     ];
 
     sessionList.forEach((s, idx) => {
-      if (y + 8 > 274) {
+      if (y + 8.5 > 274) {
         doc.addPage();
         y = 20;
       }
-      const rowBg = idx % 2 === 0 ? [255, 255, 255] : PALETTE.surfaceSoft;
-      doc.setFillColor(rowBg[0], rowBg[1], rowBg[2]);
-      doc.setDrawColor(...PALETTE.border);
-      doc.rect(15, y, 180, 8, 'FD');
+      if (idx % 2 === 1) {
+        doc.setFillColor(...PALETTE.surfaceAlt);
+        doc.rect(15, y, 180, 8, 'F');
+      }
 
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
+      doc.setFont('times', 'bold');
+      doc.setFontSize(8.8);
       doc.setTextColor(...PALETTE.ink);
-      doc.text(pdfSafeText(s.name), 20, y + 5.5);
+      doc.text(pdfSafeText(s.name), 19, y + 5.4);
 
-      doc.setFont('helvetica', 'normal');
+      doc.setFont('times', 'normal');
       doc.setTextColor(...PALETTE.cyan);
-      doc.text(pdfSafeText(s.onTime), 60, y + 5.5);
+      doc.text(pdfSafeText(s.onTime), 60, y + 5.4);
 
-      doc.setTextColor(...PALETTE.danger);
-      doc.text(pdfSafeText(s.offTime), 95, y + 5.5);
-
-      doc.setTextColor(...PALETTE.inkSecondary);
-      doc.text(pdfSafeText(s.duration), 130, y + 5.5);
-
-      doc.setFont('helvetica', 'bold');
       doc.setTextColor(...PALETTE.ink);
-      doc.text(`${s.grams} g (${s.pct}%)`, 190, y + 5.5, { align: 'right' });
+      doc.text(pdfSafeText(s.offTime), 96, y + 5.4);
+
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(pdfSafeText(s.duration), 132, y + 5.4);
+
+      doc.setFont('times', 'bold');
+      doc.setTextColor(...PALETTE.ink);
+      doc.text(`${s.grams} g (${s.pct}%)`, 191, y + 5.4, { align: 'right' });
 
       y += 8;
+      drawRowDivider(doc, y);
     });
 
-    y += 8;
+    y += 9;
     drawSafetyBox(doc, y, 'SAFETY AUDIT & VALVE RESPONSE: NORMAL', [
       'Bluetooth Gas Sensor telemetry recorded 0 ppm anomaly during active burning intervals.',
       'Smart Gas Regulator valve isolated supply cleanly with zero residual bleed after each session.',
     ]);
 
-    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring | Automated Daily Audit');
+    drawUnifiedFooters(doc, 'LEAKX Smart LPG Safety & Monitoring  |  Automated Daily Audit');
 
     const safeTitle = data.monthTitle.replace(/\s+/g, '_');
     doc.save(`LEAKX_Daily_Usage_Day_${data.day}_${safeTitle}.pdf`);
