@@ -88,37 +88,37 @@
     "averageDailyConsumptionKg": 0.38,
     "dataBasisDays": 30,
     "temperatureC": 28,
-    "gasFlowRate": 0.42,
+    "gasFlowRate": 0,
     "isChildLockActive": false,
-    "isValveLocked": false,
+    "isValveLocked": true,
     "regulator": {
-      "valveState": "Open",
-      "gasSupplyState": "Active",
-      "cutoffCommanded": false,
-      "valveClosureConfirmed": false,
+      "valveState": "Closed",
+      "gasSupplyState": "Isolated",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
       "batteryPercent": 86,
       "connections": {
         "internet": "Connected",
-        "bluetooth": "Connected",
+        "bluetooth": "Disconnected",
         "simGsm": "Connected",
         "smsDeliveryStatus": "Confirmed"
       },
       "lastCommandState": "confirmed",
-      "lastCommandMessage": "Smart Gas Regulator rebooted & diagnostics OK."
+      "lastCommandMessage": "Gas OFF confirmed: Gas supply isolated."
     },
     "sensor": {
-      "sensorState": "Monitoring",
+      "sensorState": "Offline",
       "leakageDetected": false,
       "severity": "None",
       "ppmReading": 12,
       "airQuality": "Good",
       "batteryPercent": 78,
-      "bluetoothStatus": "Connected",
+      "bluetoothStatus": "Disconnected",
       "internetStatus": "Unavailable",
       "simGsmStatus": "Unavailable",
-      "isOn": true,
+      "isOn": false,
       "lastSignalToRegulator": {
-        "timestamp": "2026-12-10T04:28:25.375Z",
+        "timestamp": "2026-12-16T09:41:32.746Z",
         "severity": "High",
         "regulatorConfirmedCutOff": true
       }
@@ -127,9 +127,9 @@
       "batteryPercent": 91,
       "connectionState": "Connected",
       "isOn": true,
-      "lastValidReadingAt": "2026-12-14T13:45:15.487Z",
-      "positionX": 0,
-      "positionY": 10,
+      "lastValidReadingAt": "2026-12-18T17:10:00.089Z",
+      "positionX": 10,
+      "positionY": 30,
       "lastMoveDirection": "UP"
     }
   },
@@ -234,6 +234,47 @@
   },
   "notifications": [
     {
+      "id": "notif-mxpz6f3d",
+      "title": "New Cylinder Cycle Started",
+      "message": "Cylinder replacement confirmed. Stand weight: 29.5 kg (100% LPG).",
+      "category": "Normal",
+      "categoryType": "refill",
+      "categoryLabel": "Refill",
+      "time": "Just now",
+      "isRead": false,
+      "actionType": "refill"
+    },
+    {
+      "id": "notif-mxpxxy2y",
+      "title": "LEAKX ALERT: High Gas Leakage",
+      "message": "LEAKX ALERT: Gas leakage detected in Kitchen on 2026-12-16 at 03:11 pm. Automatic cut-off: confirmed. Please keep away from the affected area and follow the safety instructions.",
+      "category": "Critical",
+      "categoryType": "alerts",
+      "categoryLabel": "Safety Alert",
+      "time": "Just now",
+      "isRead": false,
+      "actionType": "leak_alert",
+      "actionLabel": "Emergency SOS",
+      "locationLabel": "Kitchen",
+      "deviceSource": "Bluetooth Gas Sensor",
+      "cutoffStatus": "Confirmed"
+    },
+    {
+      "id": "notif-mxpxxx6s",
+      "title": "LEAKX ALERT: High Gas Leakage",
+      "message": "LEAKX ALERT: Gas leakage detected in Kitchen on 2026-12-16 at 03:11 pm. Automatic cut-off: confirmed. Please keep away from the affected area and follow the safety instructions.",
+      "category": "Critical",
+      "categoryType": "alerts",
+      "categoryLabel": "Safety Alert",
+      "time": "Just now",
+      "isRead": false,
+      "actionType": "leak_alert",
+      "actionLabel": "Emergency SOS",
+      "locationLabel": "Kitchen",
+      "deviceSource": "Bluetooth Gas Sensor",
+      "cutoffStatus": "Confirmed"
+    },
+    {
       "id": "notif-mxhmx3ct",
       "title": "New Cylinder Cycle Started",
       "message": "Cylinder replacement confirmed. Stand weight: 29.5 kg (100% LPG).",
@@ -311,6 +352,32 @@
   ],
   "leaks": [
     {
+      "id": "leak-mxpxxy2y",
+      "date": "2026-12-16",
+      "time": "03:11 pm",
+      "duration": "0.3s cut-off",
+      "locationLabel": "Kitchen",
+      "reportingDevice": "Bluetooth Gas Sensor",
+      "severity": "High",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
+      "actionTaken": "Sensor sent Bluetooth leak signal; Smart Gas Regulator isolated supply.",
+      "isResolved": true
+    },
+    {
+      "id": "leak-mxpxxx6s",
+      "date": "2026-12-16",
+      "time": "03:11 pm",
+      "duration": "0.3s cut-off",
+      "locationLabel": "Kitchen",
+      "reportingDevice": "Bluetooth Gas Sensor",
+      "severity": "High",
+      "cutoffCommanded": true,
+      "valveClosureConfirmed": true,
+      "actionTaken": "Sensor sent Bluetooth leak signal; Smart Gas Regulator isolated supply.",
+      "isResolved": true
+    },
+    {
       "id": "leak-mxh245nj",
       "date": "2026-12-10",
       "time": "09:58 am",
@@ -362,6 +429,486 @@
     }
   ],
   "auditLog": [
+    {
+      "id": "aud-mxt8ud95",
+      "timestamp": "2026-12-18T17:10:00.089Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (10, 30)."
+    },
+    {
+      "id": "aud-mxrpxx1j",
+      "timestamp": "2026-12-17T15:33:06.823Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (10, 20)."
+    },
+    {
+      "id": "aud-mxrpxwtu",
+      "timestamp": "2026-12-17T15:33:06.546Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (0, 20)."
+    },
+    {
+      "id": "aud-mxrposbz",
+      "timestamp": "2026-12-17T15:26:00.815Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (0, 10)."
+    },
+    {
+      "id": "aud-mxrpon5f",
+      "timestamp": "2026-12-17T15:25:54.099Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (-10, 10)."
+    },
+    {
+      "id": "aud-mxrpoc22",
+      "timestamp": "2026-12-17T15:25:39.722Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxrpo874",
+      "timestamp": "2026-12-17T15:25:34.720Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
+    {
+      "id": "aud-mxrpm16v",
+      "timestamp": "2026-12-17T15:23:52.327Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
+    {
+      "id": "aud-mxrplxib",
+      "timestamp": "2026-12-17T15:23:47.555Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-10, 0)."
+    },
+    {
+      "id": "aud-mxrplxbb",
+      "timestamp": "2026-12-17T15:23:47.303Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-20, 0)."
+    },
+    {
+      "id": "aud-mxrplx6n",
+      "timestamp": "2026-12-17T15:23:47.135Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-30, 0)."
+    },
+    {
+      "id": "aud-mxrplwzb",
+      "timestamp": "2026-12-17T15:23:46.871Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-40, 0)."
+    },
+    {
+      "id": "aud-mxrplwf4",
+      "timestamp": "2026-12-17T15:23:46.144Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-50, 0)."
+    },
+    {
+      "id": "aud-mxrplvz2",
+      "timestamp": "2026-12-17T15:23:45.566Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-60, 0)."
+    },
+    {
+      "id": "aud-mxrplvsj",
+      "timestamp": "2026-12-17T15:23:45.331Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-70, 0)."
+    },
+    {
+      "id": "aud-mxrplvm8",
+      "timestamp": "2026-12-17T15:23:45.104Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-80, 0)."
+    },
+    {
+      "id": "aud-mxrplvf4",
+      "timestamp": "2026-12-17T15:23:44.848Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-90, 0)."
+    },
+    {
+      "id": "aud-mxroghv9",
+      "timestamp": "2026-12-17T14:51:34.389Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-100, 0)."
+    },
+    {
+      "id": "aud-mxroghp5",
+      "timestamp": "2026-12-17T14:51:34.169Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-90, 0)."
+    },
+    {
+      "id": "aud-mxroghkj",
+      "timestamp": "2026-12-17T14:51:34.003Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-80, 0)."
+    },
+    {
+      "id": "aud-mxroghfh",
+      "timestamp": "2026-12-17T14:51:33.821Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-70, 0)."
+    },
+    {
+      "id": "aud-mxrogh8i",
+      "timestamp": "2026-12-17T14:51:33.570Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-60, 0)."
+    },
+    {
+      "id": "aud-mxrogh33",
+      "timestamp": "2026-12-17T14:51:33.375Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-50, 0)."
+    },
+    {
+      "id": "aud-mxroggxv",
+      "timestamp": "2026-12-17T14:51:33.187Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-40, 0)."
+    },
+    {
+      "id": "aud-mxroggds",
+      "timestamp": "2026-12-17T14:51:32.464Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-30, 0)."
+    },
+    {
+      "id": "aud-mxrogg7o",
+      "timestamp": "2026-12-17T14:51:32.244Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-20, 0)."
+    },
+    {
+      "id": "aud-mxrogfw2",
+      "timestamp": "2026-12-17T14:51:31.826Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-10, 0)."
+    },
+    {
+      "id": "aud-mxrogexj",
+      "timestamp": "2026-12-17T14:51:30.583Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxrogdnh",
+      "timestamp": "2026-12-17T14:51:28.925Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
+    {
+      "id": "aud-mxrog6rw",
+      "timestamp": "2026-12-17T14:51:20.012Z",
+      "actor": "User",
+      "action": "GAS_OFF",
+      "result": "CONFIRMED",
+      "details": "Gas OFF confirmed: Gas supply isolated."
+    },
+    {
+      "id": "aud-mxq5jnq4",
+      "timestamp": "2026-12-16T13:14:23.068Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (0, 0)."
+    },
+    {
+      "id": "aud-mxq5jmle",
+      "timestamp": "2026-12-16T13:14:21.602Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (0, -10)."
+    },
+    {
+      "id": "aud-mxq5jm00",
+      "timestamp": "2026-12-16T13:14:20.832Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (-10, -10)."
+    },
+    {
+      "id": "aud-mxq5jl0v",
+      "timestamp": "2026-12-16T13:14:19.567Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (-20, -10)."
+    },
+    {
+      "id": "aud-mxq5jk1g",
+      "timestamp": "2026-12-16T13:14:18.292Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved UP -> Position (-20, -20)."
+    },
+    {
+      "id": "aud-mxq5jj5h",
+      "timestamp": "2026-12-16T13:14:17.141Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-20, -30)."
+    },
+    {
+      "id": "aud-mxq5jiwy",
+      "timestamp": "2026-12-16T13:14:16.834Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (-10, -30)."
+    },
+    {
+      "id": "aud-mxq5jioy",
+      "timestamp": "2026-12-16T13:14:16.546Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (0, -30)."
+    },
+    {
+      "id": "aud-mxq5jif6",
+      "timestamp": "2026-12-16T13:14:16.194Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (10, -30)."
+    },
+    {
+      "id": "aud-mxq5ji1t",
+      "timestamp": "2026-12-16T13:14:15.713Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (20, -30)."
+    },
+    {
+      "id": "aud-mxq5jg3r",
+      "timestamp": "2026-12-16T13:14:13.191Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered ON."
+    },
+    {
+      "id": "aud-mxq5jff2",
+      "timestamp": "2026-12-16T13:14:12.302Z",
+      "actor": "User",
+      "action": "STAND_POWER",
+      "result": "CONFIRMED",
+      "details": "Smart Cylinder Stand powered OFF."
+    },
+    {
+      "id": "aud-mxpz6f3d",
+      "timestamp": "2026-12-16T10:16:07.657Z",
+      "actor": "User",
+      "action": "CONFIRM_REFILL",
+      "result": "CONFIRMED",
+      "details": "EMERGENCY OFF: Gas supply isolated & physical valve closure confirmed."
+    },
+    {
+      "id": "aud-mxpz6d41",
+      "timestamp": "2026-12-16T10:16:05.089Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (30, -30)."
+    },
+    {
+      "id": "aud-mxpz6cxm",
+      "timestamp": "2026-12-16T10:16:04.858Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (20, -30)."
+    },
+    {
+      "id": "aud-mxpz6cqv",
+      "timestamp": "2026-12-16T10:16:04.615Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (10, -30)."
+    },
+    {
+      "id": "aud-mxpz6c1n",
+      "timestamp": "2026-12-16T10:16:03.707Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved DOWN -> Position (0, -30)."
+    },
+    {
+      "id": "aud-mxpz6bni",
+      "timestamp": "2026-12-16T10:16:03.198Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved DOWN -> Position (0, -20)."
+    },
+    {
+      "id": "aud-mxpz6bh3",
+      "timestamp": "2026-12-16T10:16:02.967Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved DOWN -> Position (0, -10)."
+    },
+    {
+      "id": "aud-mxpz6b9d",
+      "timestamp": "2026-12-16T10:16:02.689Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved DOWN -> Position (0, 0)."
+    },
+    {
+      "id": "aud-mxpz69i9",
+      "timestamp": "2026-12-16T10:16:00.417Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (0, 10)."
+    },
+    {
+      "id": "aud-mxpz695t",
+      "timestamp": "2026-12-16T10:15:59.969Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (10, 10)."
+    },
+    {
+      "id": "aud-mxpz68qb",
+      "timestamp": "2026-12-16T10:15:59.411Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved LEFT -> Position (20, 10)."
+    },
+    {
+      "id": "aud-mxpz662k",
+      "timestamp": "2026-12-16T10:15:55.964Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (30, 10)."
+    },
+    {
+      "id": "aud-mxpz65q5",
+      "timestamp": "2026-12-16T10:15:55.517Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (20, 10)."
+    },
+    {
+      "id": "aud-mxpz65e8",
+      "timestamp": "2026-12-16T10:15:55.088Z",
+      "actor": "User",
+      "action": "STAND_MOVE",
+      "result": "CONFIRMED",
+      "details": "Cylinder Stand moved RIGHT -> Position (10, 10)."
+    },
+    {
+      "id": "aud-mxpybdpz",
+      "timestamp": "2026-12-16T09:51:59.543Z",
+      "actor": "User",
+      "action": "EMERGENCY_OFF",
+      "result": "CONFIRMED",
+      "details": "EMERGENCY OFF: Gas supply isolated & physical valve closure confirmed."
+    },
+    {
+      "id": "aud-mxpybbok",
+      "timestamp": "2026-12-16T09:51:56.900Z",
+      "actor": "User",
+      "action": "GAS_ON",
+      "result": "CONFIRMED",
+      "details": "Gas ON confirmed by Smart Gas Regulator."
+    },
+    {
+      "id": "aud-mxpy0s91",
+      "timestamp": "2026-12-16T09:43:45.157Z",
+      "actor": "User (SOS)",
+      "action": "EMERGENCY_ACTION",
+      "result": "LOGGED",
+      "details": "User initiated: Fire Service (101)"
+    },
+    {
+      "id": "aud-mxpxy2km",
+      "timestamp": "2026-12-16T09:41:38.566Z",
+      "actor": "User",
+      "action": "SENSOR_POWER",
+      "result": "CONFIRMED",
+      "details": "Bluetooth Gas Sensor turned OFF."
+    },
     {
       "id": "aud-mxnbrnq7",
       "timestamp": "2026-12-14T13:45:15.487Z",
