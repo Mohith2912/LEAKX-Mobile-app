@@ -235,7 +235,7 @@ export const LeakHistoryScreen: React.FC<LeakHistoryScreenProps> = ({ onBack }) 
                           {item.date}
                         </h4>
                         <p className="tabular-nums text-[11px] text-[#091220]/70 font-medium mt-0.5 truncate">
-                          {item.time} · Duration: {item.duration}
+                          {item.time.toUpperCase()} · Duration: {item.duration}
                         </p>
                       </div>
                       <span

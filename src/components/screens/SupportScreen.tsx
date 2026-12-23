@@ -6,6 +6,7 @@ import {
   Calendar,
   FileText,
   HelpCircle,
+  Wrench,
   AlertTriangle,
   Star,
   CheckCircle2,
@@ -65,17 +66,17 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [serviceHistory, setServiceHistory] = useState<ServiceRecord[]>([
     {
-      id: 'h-1',
-      title: 'Installation',
+      id: 'h-2',
+      title: 'Annual Maintenance',
       date: 'Jun 20, 2026',
-      engineer: 'Arjun Kumar',
+      engineer: 'Priya Singh',
       status: 'DONE',
     },
     {
-      id: 'h-2',
-      title: 'Annual Maintenance',
+      id: 'h-1',
+      title: 'Installation',
       date: 'May 5, 2026',
-      engineer: 'Priya Singh',
+      engineer: 'Arjun Kumar',
       status: 'DONE',
     },
   ]);
@@ -305,7 +306,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
-      icon: AlertTriangle,
+      icon: Wrench,
       iconColor: 'text-rose-600',
     },
     {
@@ -405,8 +406,22 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     </h4>
                     <p className="text-[12px] text-[#091220]/75 mt-0.5 line-clamp-1">{t.description}</p>
                     <p className="font-mono-tech text-[11px] text-[#091220]/65 mt-1">
-                      {new Date(t.createdAt).toLocaleDateString()}
-                      {t.preferredDate ? ` · Preferred: ${t.preferredDate}` : ''}
+                      {new Date(t.createdAt).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}
+                      {t.preferredDate
+                        ? ` · Preferred: ${new Date(
+                            /^\d{4}-\d{2}-\d{2}$/.test(t.preferredDate)
+                              ? `${t.preferredDate}T00:00:00`
+                              : t.preferredDate
+                          ).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}`
+                        : ''}
                     </p>
                   </div>
                   <span className="font-mono-tech text-[11px] font-bold text-[#091220]/75 uppercase shrink-0">
@@ -1096,7 +1111,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <AlertTriangle size={17} className="text-white" />
+                  <Wrench size={17} className="text-white" />
                 </div>
                 <h3 className="font-display text-sm font-bold text-white truncate">
                   Raise Support Ticket

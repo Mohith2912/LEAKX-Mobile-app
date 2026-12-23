@@ -93,7 +93,9 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const handleNotificationAction = (item: NotificationItem, e: React.MouseEvent) => {
     e.stopPropagation();
     markOneRead(item.id);
-    if (item.actionType === 'leak_alert') {
+    if (item.actionLabel === 'View Leak Log') {
+      onNavigate?.('leak-history');
+    } else if (item.actionType === 'leak_alert') {
       onEmergencyClick();
     } else if (item.actionType === 'refill') {
       onNavigate?.('cylinder-refill');
