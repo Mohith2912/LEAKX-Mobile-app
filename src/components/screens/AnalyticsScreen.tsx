@@ -292,25 +292,33 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                 </div>
 
                 <div className="pt-1 space-y-2">
-                  <svg className="w-full h-24 overflow-visible" viewBox="0 0 280 76" fill="none">
-                    <line x1="0" y1="68" x2="280" y2="68" stroke="rgba(9,18,32,0.12)" strokeWidth="1" />
-                    <line x1="140" y1="6" x2="140" y2="68" stroke="#0891B2" strokeWidth="1" strokeDasharray="3 3" strokeOpacity="0.45" />
-                    <path
-                      d="M 8 18 C 52 24, 96 34, 140 42"
-                      stroke="#0891B2"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M 140 42 C 186 50, 232 58, 272 67"
-                      stroke="#0891B2"
-                      strokeWidth="2"
-                      strokeDasharray="5 4"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="140" cy="42" r="4" fill="#08111E" stroke="#0891B2" strokeWidth="2" />
-                    <circle cx="272" cy="67" r="3.5" fill="#FFFFFF" stroke="#0891B2" strokeWidth="2" />
-                  </svg>
+                  {(() => {
+                    const pctRemaining = Math.max(0, Math.min(100, summary.remainingPercent));
+                    const todayY = Math.round(14 + (1 - pctRemaining / 100) * 52);
+                    const startY = 14;
+                    const midCtrlY = Math.round((startY + todayY) / 2);
+                    return (
+                      <svg className="w-full h-24 overflow-visible" viewBox="0 0 280 76" fill="none">
+                        <line x1="0" y1="68" x2="280" y2="68" stroke="rgba(9,18,32,0.12)" strokeWidth="1" />
+                        <line x1="140" y1="6" x2="140" y2="68" stroke="#0891B2" strokeWidth="1" strokeDasharray="3 3" strokeOpacity="0.45" />
+                        <path
+                          d={`M 8 ${startY} C 52 ${startY}, 96 ${midCtrlY}, 140 ${todayY}`}
+                          stroke="#0891B2"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d={`M 140 ${todayY} C 186 ${Math.round((todayY + 67) / 2)}, 232 ${Math.round((todayY + 67) / 2 + 4)}, 272 67`}
+                          stroke="#0891B2"
+                          strokeWidth="2"
+                          strokeDasharray="5 4"
+                          strokeLinecap="round"
+                        />
+                        <circle cx="140" cy={todayY} r="4" fill="#08111E" stroke="#0891B2" strokeWidth="2" />
+                        <circle cx="272" cy="67" r="3.5" fill="#FFFFFF" stroke="#0891B2" strokeWidth="2" />
+                      </svg>
+                    );
+                  })()}
                   <div className="flex items-center justify-between text-[11px] font-mono-tech text-[#091220]/70 pt-1 border-t border-[#091220]/8">
                     <span>Start ({pricing.ratedFillKg} kg)</span>
                     <span className="font-bold text-[#0891B2]">Today ({summary.remainingKg} kg)</span>
@@ -325,7 +333,7 @@ export const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ onBack, onNavi
                     <Gauge size={16} className="text-[#0891B2] shrink-0" />
                     <span>Forecast &amp; Efficiency</span>
                   </h2>
-                  <span className="font-mono-tech text-[13px] font-bold text-[#0891B2]">
+                  <span className="font-mono-tech text-[13px] font-bold text-[#0891B2] whitespace-nowrap shrink-0">
                     {efficiencyScore} / 100
                   </span>
                 </div>

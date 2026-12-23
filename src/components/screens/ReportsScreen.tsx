@@ -58,6 +58,8 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   const [previewReport, setPreviewReport] = useState<ReportItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [cylinderPriceInr, setCylinderPriceInr] = useState<number>(903);
+  const [leakCount, setLeakCount] = useState<number>(0);
+  const [leaksByMonth, setLeaksByMonth] = useState<Record<string, number>>({});
   const [liveMonthlySeries, setLiveMonthlySeries] = useState<
     Array<{ month: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>
   >([]);
@@ -71,6 +73,20 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
         }
         if (res.monthlySeries?.length) {
           setLiveMonthlySeries(res.monthlySeries);
+        }
+      })
+      .catch(() => {});
+    leakxApi
+      .getLeaks()
+      .then((res) => {
+        if (res.leaks) {
+          setLeakCount(res.leaks.length);
+          const counts: Record<string, number> = {};
+          res.leaks.forEach((l) => {
+            const key = String(l.date || '').slice(0, 7);
+            if (key) counts[key] = (counts[key] || 0) + 1;
+          });
+          setLeaksByMonth(counts);
         }
       })
       .catch(() => {});
@@ -255,18 +271,21 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       ? [...liveMonthlySeries].reverse().map((m, idx) => {
           const fullMonth = MONTH_FULL_NAMES[idx] || m.month;
           const shortKey = m.month.toLowerCase();
+          const monthNum = String(12 - idx).padStart(2, '0');
+          const mLeaks = leaksByMonth[`${selectedYear}-${monthNum}`] || 0;
+          const leakText = mLeaks === 0 ? '0 Leaks' : `${mLeaks} Leak${mLeaks > 1 ? 's' : ''}`;
           const daysInMonth = fullMonth === 'February' ? 28 : ['April', 'June', 'September', 'November'].includes(fullMonth) ? 30 : 31;
           const avgGrams = Math.round((m.consumedKg * 1000) / daysInMonth);
           return {
             id: `m-${shortKey}`,
             category: 'monthly' as const,
-            title: `${fullMonth} ${selectedYear} Report`,
-            subtitle: `${m.consumedKg.toFixed(1)} kg consumed • 0 Leaks`,
+            title: `${fullMonth} ${selectedYear}`,
+            subtitle: `${m.consumedKg.toFixed(1)} kg consumed • ${leakText}`,
             date: `${m.month} ${daysInMonth}, ${selectedYear}`,
             fileSize: '1.4 MB',
             status: (idx === 0 ? 'OPTIMAL' : 'VERIFIED') as ReportItem['status'],
             consumedKgNum: m.consumedKg,
-            summaryText: `${fullMonth} ${selectedYear} monthly telemetry statement. Total ${m.consumedKg.toFixed(1)} kg LPG consumed across ${m.sessionsCount} confirmed sessions with 0 leaks.`,
+            summaryText: `${fullMonth} ${selectedYear} monthly telemetry statement. Total ${m.consumedKg.toFixed(1)} kg LPG consumed across ${m.sessionsCount} confirmed sessions with ${leakText.toLowerCase()}.`,
             metrics: [
               { label: 'Gas Consumed', value: `${m.consumedKg.toFixed(1)} kg` },
               { label: 'Total Sessions', value: `${m.sessionsCount} Sessions` },
@@ -590,7 +609,10 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
               <div className="min-w-0 px-1.5">
                 <span className="lx-label !text-[10px] block truncate">Incidents</span>
                 <span className="font-mono-tech text-[14px] font-bold text-[#091220] block mt-0.5 truncate">
-                  0 <span className="text-[#0891B2] font-display text-[11px] font-bold">Safe</span>
+                  {leakCount}{' '}
+                  <span className={`font-display text-[11px] font-bold ${leakCount === 0 ? 'text-[#0891B2]' : 'text-amber-700'}`}>
+                    {leakCount === 0 ? 'Safe' : 'Logged'}
+                  </span>
                 </span>
               </div>
             </div>
@@ -637,85 +659,111 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
         {/* REPORTS LEDGER */}
         <div className="px-4 mt-3">
           <section className="lx-card divide-y divide-[#091220]/10 overflow-hidden">
-            {filteredReports.map((report) => {
-              const isDecember = report.id === 'm-dec';
-              const isJuly = report.id === 'm-jul';
-              const isMarch = report.id === 'm-mar';
+            {(() => {
+              const monthlyNums = filteredReports
+                .filter((r) => r.category === 'monthly' && typeof r.consumedKgNum === 'number')
+                .map((r) => r.consumedKgNum as number);
+              const peakKgVal = monthlyNums.length ? Math.max(...monthlyNums) : null;
+              const lowestKgVal = monthlyNums.length ? Math.min(...monthlyNums) : null;
 
-              return (
-                <div
-                  key={report.id}
-                  onClick={() => handlePDFPrintModal(report)}
-                  className="px-4 py-3.5 flex items-center justify-between gap-2.5 transition-colors cursor-pointer hover:bg-[#F7FAFC]"
-                >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="w-9 h-9 rounded-lg lx-icon-tile text-[#0891B2] flex items-center justify-center shrink-0">
-                      {isDecember || isJuly ? (
-                        <SculptedSignalEmblem className="w-5 h-5" />
-                      ) : (
-                        <FileText size={17} className="stroke-[2]" />
-                      )}
-                    </div>
+              return filteredReports.map((report) => {
+                const isLatest = report.category === 'monthly' && report.id === 'm-dec';
+                const isPeak =
+                  report.category === 'monthly' &&
+                  peakKgVal !== null &&
+                  report.consumedKgNum === peakKgVal;
+                const isLowest =
+                  report.category === 'monthly' &&
+                  lowestKgVal !== null &&
+                  report.consumedKgNum === lowestKgVal;
+                const leakLabel = report.subtitle.split(' • ')[1] || '0 Leaks';
+                const hasLeaks = !leakLabel.startsWith('0');
 
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-1.5 min-w-0">
-                        <h4 className="font-display text-[13px] font-bold text-[#091220] leading-tight truncate min-w-0">
-                          {report.title}
-                        </h4>
-                        {isDecember && (
-                          <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
-                            Latest
-                          </span>
-                        )}
-                        {isJuly && (
-                          <span className="font-mono-tech text-[10px] font-bold text-[#091220]/70 shrink-0">
-                            Peak
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="text-[12px] text-[#091220]/75 mt-0.5 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
-                        {isMarch ? (
-                          <>
-                            <span className="font-mono-tech font-bold text-[#0891B2]">11.5 kg</span>
-                            <span>consumed (Lowest)</span>
-                          </>
+                return (
+                  <div
+                    key={report.id}
+                    onClick={() => handlePDFPrintModal(report)}
+                    className="px-4 py-3.5 flex items-center justify-between gap-2.5 transition-colors cursor-pointer hover:bg-[#F7FAFC]"
+                  >
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                      <div className="w-9 h-9 rounded-lg lx-icon-tile text-[#0891B2] flex items-center justify-center shrink-0">
+                        {isLatest || isPeak ? (
+                          <SculptedSignalEmblem className="w-5 h-5" />
                         ) : (
-                          <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
+                          <FileText size={17} className="stroke-[2]" />
                         )}
-                        <span className="text-[#091220]/40">·</span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
-                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          <span>0 Leaks</span>
-                        </span>
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-1.5 min-w-0">
+                          <h4 className="font-display text-[13px] font-bold text-[#091220] leading-tight truncate min-w-0">
+                            {report.title}
+                          </h4>
+                          {isLatest && (
+                            <span className="font-mono-tech text-[10px] font-bold text-[#0891B2] shrink-0">
+                              Latest
+                            </span>
+                          )}
+                          {isPeak && (
+                            <span className="font-mono-tech text-[10px] font-bold text-[#091220]/70 shrink-0">
+                              Peak
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="text-[12px] text-[#091220]/75 mt-0.5 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
+                          {isLowest ? (
+                            <>
+                              <span className="font-mono-tech font-bold text-[#0891B2]">
+                                {report.consumedKgNum?.toFixed(1)} kg
+                              </span>
+                              <span>(Lowest)</span>
+                            </>
+                          ) : (
+                            <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
+                          )}
+                          <span className="text-[#091220]/40">·</span>
+                          <span
+                            className={`inline-flex items-center gap-1 font-semibold text-[11px] ${
+                              hasLeaks ? 'text-amber-700' : 'text-[#0891B2]'
+                            }`}
+                          >
+                            <span
+                              className={`inline-block w-1.5 h-1.5 rounded-full ${
+                                hasLeaks ? 'bg-amber-500' : 'bg-emerald-500'
+                              }`}
+                            />
+                            <span>{leakLabel}</span>
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      type="button"
-                      onClick={() => handleDownload(report)}
-                      className="w-9 h-9 rounded-lg border border-[#091220]/12 bg-white hover:border-[#0891B2] flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer transition-colors"
-                      title="Download PDF"
-                      aria-label={`Download ${report.title}`}
-                    >
-                      <Download size={14} className="stroke-[2.2]" />
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                      <button
+                        type="button"
+                        onClick={() => handleDownload(report)}
+                        className="w-9 h-9 rounded-lg border border-[#091220]/12 bg-white hover:border-[#0891B2] flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer transition-colors"
+                        title="Download PDF"
+                        aria-label={`Download ${report.title}`}
+                      >
+                        <Download size={14} className="stroke-[2.2]" />
+                      </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleShare(report)}
-                      className="w-9 h-9 rounded-lg border border-[#091220]/12 bg-white hover:border-[#0891B2] flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer transition-colors"
-                      title="Share"
-                      aria-label={`Share ${report.title}`}
-                    >
-                      <Share2 size={14} className="stroke-[2.2]" />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleShare(report)}
+                        className="w-9 h-9 rounded-lg border border-[#091220]/12 bg-white hover:border-[#0891B2] flex items-center justify-center text-[#091220] hover:text-[#0891B2] cursor-pointer transition-colors"
+                        title="Share"
+                        aria-label={`Share ${report.title}`}
+                      >
+                        <Share2 size={14} className="stroke-[2.2]" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              });
+            })()}
           </section>
         </div>
 
@@ -810,7 +858,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                   {previewReport.title}
                 </h3>
                 <p className="font-mono-tech text-[11px] text-[#091220] mt-1">
-                  Issued On: {previewReport.date} • Serial: LKX-9820-2025
+                  Issued On: {previewReport.date} • Serial: LKX-9820-{selectedYear}
                 </p>
 
                 <div className="mt-3 bg-[#0891B2]/10 border border-[#0891B2]/35 rounded-2xl p-2.5 flex items-center gap-2.5 text-[#0891B2]">
