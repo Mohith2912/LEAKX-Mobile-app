@@ -59,6 +59,7 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [cylinderPriceInr, setCylinderPriceInr] = useState<number>(903);
   const [leakCount, setLeakCount] = useState<number>(0);
+  const [leaksByMonth, setLeaksByMonth] = useState<Record<string, number>>({});
   const [liveMonthlySeries, setLiveMonthlySeries] = useState<
     Array<{ month: string; consumedKg: number; estimatedCostInr: number; sessionsCount: number }>
   >([]);
@@ -80,6 +81,12 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       .then((res) => {
         if (res.leaks) {
           setLeakCount(res.leaks.length);
+          const counts: Record<string, number> = {};
+          res.leaks.forEach((l) => {
+            const key = String(l.date || '').slice(0, 7); // YYYY-MM
+            if (key) counts[key] = (counts[key] || 0) + 1;
+          });
+          setLeaksByMonth(counts);
         }
       })
       .catch(() => {});
@@ -264,18 +271,21 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
       ? [...liveMonthlySeries].reverse().map((m, idx) => {
           const fullMonth = MONTH_FULL_NAMES[idx] || m.month;
           const shortKey = m.month.toLowerCase();
+          const monthNum = String(12 - idx).padStart(2, '0');
+          const mLeaks = leaksByMonth[`${selectedYear}-${monthNum}`] || 0;
+          const leakText = mLeaks === 0 ? '0 Leaks' : `${mLeaks} Leak${mLeaks > 1 ? 's' : ''}`;
           const daysInMonth = fullMonth === 'February' ? 28 : ['April', 'June', 'September', 'November'].includes(fullMonth) ? 30 : 31;
           const avgGrams = Math.round((m.consumedKg * 1000) / daysInMonth);
           return {
             id: `m-${shortKey}`,
             category: 'monthly' as const,
-            title: `${fullMonth} ${selectedYear} Report`,
-            subtitle: `${m.consumedKg.toFixed(1)} kg consumed • 0 Leaks`,
+            title: `${fullMonth} ${selectedYear}`,
+            subtitle: `${m.consumedKg.toFixed(1)} kg consumed • ${leakText}`,
             date: `${m.month} ${daysInMonth}, ${selectedYear}`,
             fileSize: '1.4 MB',
             status: (idx === 0 ? 'OPTIMAL' : 'VERIFIED') as ReportItem['status'],
             consumedKgNum: m.consumedKg,
-            summaryText: `${fullMonth} ${selectedYear} monthly telemetry statement. Total ${m.consumedKg.toFixed(1)} kg LPG consumed across ${m.sessionsCount} confirmed sessions with 0 leaks.`,
+            summaryText: `${fullMonth} ${selectedYear} monthly telemetry statement. Total ${m.consumedKg.toFixed(1)} kg LPG consumed across ${m.sessionsCount} confirmed sessions with ${leakText.toLowerCase()}.`,
             metrics: [
               { label: 'Gas Consumed', value: `${m.consumedKg.toFixed(1)} kg` },
               { label: 'Total Sessions', value: `${m.sessionsCount} Sessions` },
@@ -729,8 +739,20 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({ onBack }) => {
                           <span className="font-mono-tech text-[11px]">{report.subtitle.split(' • ')[0]}</span>
                         )}
 
-                        <span className="flex items-center gap-1 font-semibold text-[#0891B2] text-[11px]">
-                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span
+                          className={`flex items-center gap-1 font-semibold text-[11px] ${
+                            (report.subtitle.split(' • ')[1] || '0 Leaks').startsWith('0')
+                              ? 'text-[#0891B2]'
+                              : 'text-amber-700'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block w-1.5 h-1.5 rounded-full ${
+                              (report.subtitle.split(' • ')[1] || '0 Leaks').startsWith('0')
+                                ? 'bg-emerald-500'
+                                : 'bg-amber-500'
+                            }`}
+                          />
                           <span>{report.subtitle.split(' • ')[1] || '0 Leaks'}</span>
                         </span>
                       </div>

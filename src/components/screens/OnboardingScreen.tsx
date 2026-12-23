@@ -162,15 +162,15 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="space-y-3 text-white relative z-10">
           <div className="flex items-center justify-between gap-2">
             <div className="flex-1 min-w-0 bg-white/95 rounded-2xl p-2.5 flex flex-col items-center">
-              <div className="w-12 h-12 flex items-center justify-center mb-1">
-                <img src={bluetoothSensorImg} alt="Bluetooth Sensor" className="max-w-full max-h-full object-contain" />
+              <div className="w-full h-14 flex items-center justify-center mb-1">
+                <img src={bluetoothSensorImg} alt="Bluetooth Sensor" className="h-11 w-11 object-contain" />
               </div>
               <p className="text-[10px] font-bold text-[#091220] truncate">Bluetooth Sensor</p>
             </div>
             <ArrowRight size={18} className="text-[#0891B2] animate-leakx-signal shrink-0" />
             <div className="flex-1 min-w-0 bg-white/95 rounded-2xl p-2.5 flex flex-col items-center">
-              <div className="w-12 h-12 flex items-center justify-center mb-1">
-                <img src={smartRegulatorImg} alt="Smart Regulator" className="max-w-full max-h-full object-contain" />
+              <div className="w-full h-14 flex items-center justify-center mb-1">
+                <img src={smartRegulatorImg} alt="Smart Regulator" className="w-24 max-w-full h-auto max-h-13 object-contain" />
               </div>
               <p className="text-[10px] font-bold text-[#091220] truncate">Smart Regulator</p>
             </div>
