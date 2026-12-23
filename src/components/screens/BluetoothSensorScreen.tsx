@@ -189,10 +189,10 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
               </p>
               <p
                 className={`text-[10px] font-semibold mt-0.5 ${
-                  sensor.airQuality === 'Poor' ? 'text-[#091220]' : 'text-[#0891B2]'
+                  sensor.isOn && sensor.airQuality === 'Poor' ? 'text-[#091220]' : 'text-[#0891B2]'
                 }`}
               >
-                Ambient
+                {sensor.isOn ? 'Ambient' : 'Offline'}
               </p>
             </div>
 
@@ -207,7 +207,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
               <div className="w-full max-w-[64px] mx-auto h-1 bg-[#091220]/10 rounded-full overflow-hidden mt-1.5">
                 <div
                   className={`h-full rounded-full ${
-                    sensor.batteryPercent <= 20 ? 'bg-red-500' : 'bg-[#0891B2]'
+                    sensor.batteryPercent <= 20 ? 'bg-red-500' : sensor.isOn ? 'bg-[#0891B2]' : 'bg-slate-400'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(0, sensor.batteryPercent))}%` }}
                 />
@@ -230,7 +230,7 @@ export const BluetoothSensorScreen: React.FC<BluetoothSensorScreenProps> = ({
                   : 'text-[#0891B2] bg-[#0891B2]/10'
               }`}
             >
-              {isLeak || regulator.cutoffCommanded ? 'Triggered' : 'Armed'}
+              {isLeak ? 'Active' : regulator.cutoffCommanded ? 'Isolated' : 'Armed'}
             </span>
           </div>
 
