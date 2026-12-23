@@ -213,6 +213,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subLabel: deviceState.regulator.valveState,
       percent: deviceState.regulator.batteryPercent,
       healthy: regulatorHealthy,
+      isOffline: deviceState.regulator.valveState === 'Unknown' || deviceState.regulator.connections.internet === 'Unavailable',
       img: smartRegulatorImg,
       onClick: () => onNavigate('remote-control'),
     },
@@ -222,6 +223,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subLabel: deviceState.sensor.isOn ? `${deviceState.sensor.ppmReading ?? 12} ppm` : 'OFF',
       percent: deviceState.sensor.batteryPercent,
       healthy: sensorHealthy,
+      isOffline: !deviceState.sensor.isOn || deviceState.sensor.sensorState === 'Offline' || deviceState.sensor.bluetoothStatus !== 'Connected',
       img: bluetoothSensorImg,
       onClick: () => onNavigate('bluetooth-sensor'),
     },
@@ -231,6 +233,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       subLabel: deviceState.cylinderStand.isOn ? `${deviceState.gasRemainingKg} kg` : 'OFF',
       percent: deviceState.cylinderStand.batteryPercent,
       healthy: standHealthy,
+      isOffline: !deviceState.cylinderStand.isOn || deviceState.cylinderStand.connectionState !== 'Connected',
       img: cylinderStandImg,
       onClick: () => onNavigate('remote-control'),
     },
@@ -696,13 +699,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
                     <div className="w-full flex items-center gap-1.5 pt-1.5 border-t border-[#091220]/8">
                       <span
+                        title={tile.healthy ? 'Online' : tile.isOffline ? 'Offline / Disconnected' : 'Attention needed'}
                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          tile.healthy ? 'bg-emerald-500' : 'bg-red-500'
+                          tile.healthy ? 'bg-emerald-500' : tile.isOffline ? 'bg-slate-400' : 'bg-red-500'
                         }`}
                       />
                       <div className="flex-1 h-1 rounded-full bg-[#091220]/10 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${isLow ? 'bg-red-500' : 'bg-emerald-500'}`}
+                          className={`h-full rounded-full ${isLow ? 'bg-red-500' : tile.isOffline ? 'bg-slate-400' : 'bg-emerald-500'}`}
                           style={{ width: `${Math.min(100, Math.max(8, tile.percent))}%` }}
                         />
                       </div>
@@ -829,9 +833,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
             <p className="text-[12px] text-[#091220]/80 leading-relaxed">
               Valve is{' '}
-              <strong className="text-[#091220]">{deviceState.valveState}</strong> with{' '}
-              <strong className="tabular-nums text-[#091220]">{deviceState.sensor.ppmReading ?? 12} ppm</strong>{' '}
-              air quality ({deviceState.sensor.airQuality}). At your current daily burn, refill is estimated around{' '}
+              <strong className="text-[#091220]">{deviceState.valveState}</strong>{' '}
+              {deviceState.sensor.isOn ? (
+                <>
+                  with <strong className="tabular-nums text-[#091220]">{deviceState.sensor.ppmReading ?? 12} ppm</strong>{' '}
+                  air quality ({deviceState.sensor.airQuality}).
+                </>
+              ) : (
+                <>and Bluetooth Gas Sensor is currently <strong className="text-[#091220]">Offline</strong>.</>
+              )}{' '}
+              At your current daily burn, refill is estimated around{' '}
               <strong className="tabular-nums text-[#0891B2]">{deviceState.estimatedEmptyDate || '~25 days'}</strong>.
             </p>
 
@@ -839,14 +850,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('analytics')}
-                className="lx-btn-secondary min-h-[42px] px-3 text-[12px] font-bold text-[#091220] cursor-pointer"
+                className="lx-btn-secondary min-h-[42px] px-2.5 text-[12px] font-bold text-[#091220] cursor-pointer flex items-center justify-center whitespace-nowrap"
               >
                 Forecast &amp; Trends
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('cylinder-refill')}
-                className="lx-btn-primary min-h-[42px] px-3 text-[12px] font-bold cursor-pointer"
+                className="lx-btn-primary min-h-[42px] px-2.5 text-[12px] font-bold cursor-pointer flex items-center justify-center whitespace-nowrap"
               >
                 Refill Planner
               </button>

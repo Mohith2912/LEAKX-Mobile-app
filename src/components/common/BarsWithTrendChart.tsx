@@ -101,9 +101,9 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
   return (
     <div className="space-y-3" onMouseLeave={() => setHoveredId(null)}>
       {/* Editorial Metric Header */}
-      <div className="flex items-start justify-between gap-3 pt-0.5 pb-2.5 border-b border-[#091220]/10">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2 pt-0.5 pb-2.5 border-b border-[#091220]/10">
+        <div className="min-w-[140px] flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="font-display font-mono-tech text-[26px] font-bold text-[#091220] tracking-tight leading-none">
               {activePoint.unitLabel}
             </span>
@@ -273,9 +273,9 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
               <div className="absolute inset-x-0 bottom-0 h-5 pointer-events-none">
                 {points.map((pt, idx) => {
                   const isActive = pt.id === activePoint.id;
-                  const nearActive = n > 12 && !isActive && Math.abs(idx - activeIdx) <= 1;
+                  const nearActive = n >= 10 && !isActive && Math.abs(idx - activeIdx) <= 1;
                   const showTick =
-                    !nearActive && (n <= 12 || idx === 0 || idx === n - 1 || idx % 4 === 0 || isActive);
+                    !nearActive && (n <= 8 || idx === 0 || idx === n - 1 || idx % (n >= 12 ? 2 : 1) === 0 || isActive);
                   if (!showTick) return null;
                   return (
                     <span
