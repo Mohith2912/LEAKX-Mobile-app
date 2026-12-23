@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
-import { SculptedValveEmblem } from '../common/BrandIcons';
 
 const nightUsageHistory = [
   { date: 'Last Night', time: '9:00 PM – 6:00 AM', usage: '0.00 kg', status: 'Valve Isolated' },
@@ -46,6 +45,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
   const [selectedPeriod, setSelectedPeriod] = useState<'AM' | 'PM'>('PM');
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [restoreFeedback, setRestoreFeedback] = useState<string | null>(null);
+  const [perKgInr, setPerKgInr] = useState<number>(63.59);
 
   useEffect(() => {
     leakxApi
@@ -53,6 +53,14 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
       .then((res) => {
         onToggleNightMode(res.enabled);
         onUpdateTimes(res.startTime || '9:00 PM', res.endTime || '6:00 AM');
+      })
+      .catch(() => {});
+    leakxApi
+      .getUsage()
+      .then((res) => {
+        if (res.pricing?.perKgInr) {
+          setPerKgInr(res.pricing.perKgInr);
+        }
       })
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -369,8 +377,8 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
         {/* Hero Status + Enable Switch Card */}
         <div className="lx-card p-4 space-y-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-sm flex items-center justify-center shrink-0">
-              <SculptedValveEmblem className="w-9 h-9" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#08111E] via-[#132944] to-[#08111E] border border-[#0891B2]/35 shadow-sm flex items-center justify-center shrink-0 text-[#22D3EE]">
+              <Moon size={22} />
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-[15px] font-bold text-[#091220] leading-tight truncate">
@@ -466,7 +474,7 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
             <Check size={14} className="text-emerald-600 shrink-0" />
             <span className="font-medium leading-snug">
               Gas valve OFF from <span className="font-mono-tech font-bold text-[#091220]">{startTime}</span> to{' '}
-              <span className="font-mono-tech font-bold text-[#091220]">{endTime}</span> (default 9:00 PM – 6:00 AM)
+              <span className="font-mono-tech font-bold text-[#091220]">{endTime}</span> daily
             </span>
           </div>
 
@@ -548,8 +556,10 @@ export const NightModeScreen: React.FC<NightModeScreenProps> = ({
 
             <div className="lx-card p-3.5 min-w-0">
               <IndianRupee size={16} className="text-amber-600 mb-1.5" />
-              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">₹256</div>
-              <div className="text-[11px] text-[#091220] truncate">Amount Saved</div>
+              <div className="font-mono-tech text-base font-bold text-[#091220] truncate">
+                ₹{Math.round(3.2 * perKgInr)}
+              </div>
+              <div className="text-[11px] text-[#091220] truncate">Est. Saved (@ ₹{perKgInr.toFixed(0)}/kg)</div>
             </div>
           </div>
         </div>

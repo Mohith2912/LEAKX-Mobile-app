@@ -6,7 +6,7 @@ import {
   Calendar,
   FileText,
   HelpCircle,
-  AlertTriangle,
+  Wrench,
   Star,
   CheckCircle2,
   Check,
@@ -63,17 +63,17 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [serviceHistory, setServiceHistory] = useState<ServiceRecord[]>([
     {
-      id: 'h-1',
-      title: 'Installation',
+      id: 'h-2',
+      title: 'Annual Maintenance',
       date: 'Jun 20, 2026',
-      engineer: 'Arjun Kumar',
+      engineer: 'Priya Singh',
       status: 'DONE',
     },
     {
-      id: 'h-2',
-      title: 'Annual Maintenance',
+      id: 'h-1',
+      title: 'Installation',
       date: 'May 5, 2026',
-      engineer: 'Priya Singh',
+      engineer: 'Arjun Kumar',
       status: 'DONE',
     },
   ]);
@@ -303,7 +303,7 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
       id: 'raise-ticket',
       title: 'Technician Support',
       subtitle: 'Track your issue',
-      icon: AlertTriangle,
+      icon: Wrench,
       iconBg: 'bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] text-rose-600 border border-[#091220]/10',
     },
     {
@@ -400,8 +400,18 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
                     </h4>
                     <p className="text-[12px] text-[#091220] mt-0.5 line-clamp-1">{t.description}</p>
                     <p className="font-mono-tech text-[10px] text-[#091220] mt-1">
-                      {new Date(t.createdAt).toLocaleDateString()}
-                      {t.preferredDate ? ` • Preferred: ${t.preferredDate}` : ''}
+                      {new Date(t.createdAt).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}
+                      {t.preferredDate
+                        ? ` • Preferred: ${new Date(t.preferredDate).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}`
+                        : ''}
                     </p>
                   </div>
                   <span className="font-display text-[9px] font-bold px-2.5 py-1 rounded-full lx-badge-neutral uppercase tracking-wider shrink-0">
@@ -1093,8 +1103,8 @@ export const SupportScreen: React.FC<SupportScreenProps> = ({ onBack }) => {
             {/* Modal Header */}
             <div className="lx-header px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
-                  <AlertTriangle size={17} className="text-white" />
+                  <div className="lx-header-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <Wrench size={17} className="text-white" />
                 </div>
                 <h3 className="font-display text-sm font-bold text-white truncate">
                   Raise Support Ticket
