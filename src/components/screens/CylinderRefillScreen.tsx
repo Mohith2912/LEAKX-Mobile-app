@@ -673,7 +673,9 @@ export const CylinderRefillScreen: React.FC<CylinderRefillScreenProps> = ({
                   </span>
                 </div>
                 <p className="text-[12px] font-medium text-[#091220] mt-0.5">
-                  Off by default. Automatically schedules a refill when gas is predicted to run low.
+                  {autoBookingEnabled
+                    ? `Enabled — auto-schedules a refill ${reminderLeadDays} days before predicted empty date.`
+                    : 'Optional and off by default. Turn ON to auto-schedule a refill when gas runs low.'}
                 </p>
               </div>
 
