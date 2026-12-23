@@ -23,11 +23,11 @@ export const LeakXLogo: React.FC<LeakXLogoProps> = ({
   const [fallbackSrc, setFallbackSrc] = useState<string | null>(null);
 
   const markSizes = {
-    sm: 'w-8 h-8',
-    header: 'w-9 h-9',
-    md: 'w-16 h-16',
-    lg: 'w-24 h-24',
-    xl: 'w-28 h-28',
+    sm: 'h-7 w-auto',
+    header: 'h-9 w-auto',
+    md: 'h-14 w-auto',
+    lg: 'h-20 w-auto',
+    xl: 'h-24 w-auto',
   };
 
   const wordmarkWidths = {

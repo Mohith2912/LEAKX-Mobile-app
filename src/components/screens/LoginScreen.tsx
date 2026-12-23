@@ -82,16 +82,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     <div className="w-full h-full min-h-0 lx-page flex flex-col select-none relative overflow-hidden">
       <UnifiedHeader
         title="Sign In"
-        subtitle="Access Your LEAKX Smart Safety Hub"
+        subtitle="Sign in to your LEAKX account"
         onBack={onBack}
-        rightSlot={
-          <div className="shrink-0 pr-0.5 py-0.5">
-            <LeakXLogo size="header" showText={true} onDarkBackground={true} />
-          </div>
-        }
       />
 
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 space-y-4">
+        {/* Centered Brand Lockup (X mark + LEAKX wordmark underneath) */}
+        <div className="rounded-2xl bg-[#08111E] border border-[#0891B2]/25 px-4 py-4 flex flex-col items-center text-center gap-1.5">
+          <LeakXLogo size="md" showText={true} onDarkBackground={true} />
+          <p className="text-[12px] text-white/75 mt-0.5">
+            Access your smart gas safety hub
+          </p>
+        </div>
+
         {accountCreatedSuccess && (
           <div className="p-3 rounded-xl bg-[#0891B2]/8 border border-[#0891B2]/35 text-[#091220] text-[13px] flex items-center gap-2.5 font-medium">
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />

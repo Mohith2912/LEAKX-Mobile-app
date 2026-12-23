@@ -108,17 +108,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           </div>
 
           <div className="grid grid-cols-3 divide-x divide-white/12 pt-3 border-t border-white/12 text-[11px] text-white">
-            <div className="flex items-center justify-center gap-1.5 px-1 min-w-0">
-              <SculptedWifiEmblem className="w-5 h-5 shrink-0" />
+            <div className="flex items-center justify-center gap-1 px-1 min-w-0">
+              <SculptedBluetoothEmblem className="w-4 h-4 shrink-0" />
+              <span className="truncate font-semibold">Bluetooth</span>
+            </div>
+            <div className="flex items-center justify-center gap-1 px-1 min-w-0">
+              <SculptedSignalEmblem className="w-4 h-4 shrink-0" />
+              <span className="truncate font-semibold">GSM</span>
+            </div>
+            <div className="flex items-center justify-center gap-1 px-1 min-w-0">
+              <SculptedWifiEmblem className="w-4 h-4 shrink-0" />
               <span className="truncate font-semibold">Internet</span>
-            </div>
-            <div className="flex items-center justify-center gap-1.5 px-1 min-w-0">
-              <SculptedBluetoothEmblem className="w-5 h-5 shrink-0" />
-              <span className="truncate font-semibold">BLE</span>
-            </div>
-            <div className="flex items-center justify-center gap-1.5 px-1 min-w-0">
-              <SculptedSignalEmblem className="w-5 h-5 shrink-0" />
-              <span className="truncate font-semibold">SIM</span>
             </div>
           </div>
         </div>
@@ -168,13 +168,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <div className="space-y-4 text-white">
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex-1 min-w-0 bg-gradient-to-b from-[#F8FAFC] to-[#E6EDF4] rounded-xl p-2.5 flex flex-col items-center">
-              <img src={bluetoothSensorImg} alt="BLE Sensor" className="w-12 h-12 object-contain mb-1" />
-              <p className="text-[11px] font-bold text-[#091220] truncate">BLE Sensor</p>
+              <div className="w-full h-14 flex items-center justify-center mb-1">
+                <img src={bluetoothSensorImg} alt="Bluetooth Sensor" className="h-11 w-11 object-contain" />
+              </div>
+              <p className="text-[11px] font-bold text-[#091220] truncate">Bluetooth Sensor</p>
             </div>
             <ArrowRight size={18} className="text-[#0891B2] animate-leakx-signal shrink-0" />
             <div className="flex-1 min-w-0 bg-gradient-to-b from-[#F8FAFC] to-[#E6EDF4] rounded-xl p-2.5 flex flex-col items-center">
-              <img src={smartRegulatorImg} alt="Smart Regulator" className="w-12 h-12 object-contain mb-1" />
-              <p className="text-[11px] font-bold text-[#091220] truncate">Regulator</p>
+              <div className="w-full h-14 flex items-center justify-center mb-1">
+                <img src={smartRegulatorImg} alt="Smart Regulator" className="w-24 max-w-full h-auto max-h-13 object-contain" />
+              </div>
+              <p className="text-[11px] font-bold text-[#091220] truncate">Smart Regulator</p>
             </div>
           </div>
           <div className="border-t border-white/12 pt-3 flex items-center justify-center gap-2 text-[12px] font-semibold text-white">
@@ -341,7 +345,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             onClick={handleNext}
             className="lx-btn-primary flex-1 min-h-[48px] py-3 px-5 !rounded-xl text-[14px] flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>{step === slides.length - 1 ? 'Continue to Account Setup' : 'Next Feature'}</span>
+            <span className="whitespace-nowrap">{step === slides.length - 1 ? 'Continue Setup' : 'Next Feature'}</span>
             <ArrowRight size={16} className="shrink-0" />
           </button>
         </div>
