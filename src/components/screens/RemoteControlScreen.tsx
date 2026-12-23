@@ -6,6 +6,7 @@ import {
   Radio,
   Scale,
   Wifi,
+  Bluetooth,
   ChevronRight,
   Flame,
   Zap,
@@ -238,7 +239,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             }
           />
 
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
+          <div key="view-regulator" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             {/* Full-Width Bright Silver Device Showcase Card — heading above centered regulator image */}
             <div className="lx-card p-3.5 space-y-3">
               <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
@@ -258,7 +259,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   />
                 </div>
 
-                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex items-center justify-between gap-2 mt-2">
+                <div className="w-full bg-white/90 backdrop-blur-xs border border-[#091220]/8 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 mt-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
@@ -278,23 +279,35 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
 
             {/* Safety Interlock Rejection Alert */}
             {(interlockError || isGasOnBlocked) && (
-              <div className="lx-alert-banner rounded-2xl p-3.5 flex items-start gap-3">
-                <ShieldAlert
-                  size={20}
-                  className={interlockError ? 'text-[#091220] shrink-0 mt-0.5' : 'text-[#091220] shrink-0 mt-0.5'}
-                />
-                <div className="text-[12px] leading-relaxed min-w-0">
-                  <p className="font-display text-[13px] font-bold">
-                    {interlockError ? 'Safety Interlock Rejection' : 'Safety Interlock Active'}
-                  </p>
-                  <p className="mt-0.5 font-medium">
-                    {interlockError
-                      ? interlockError
-                      : deviceState.sensor?.leakageDetected
-                      ? 'GAS_ON is blocked while gas leakage is detected. Clear leakage before restoring gas.'
-                      : 'GAS_ON is blocked while Valve Lock is active. Unlock valve first.'}
-                  </p>
+              <div className="lx-alert-banner rounded-2xl p-3.5 space-y-2.5">
+                <div className="flex items-start gap-3">
+                  <ShieldAlert
+                    size={20}
+                    className="text-amber-600 shrink-0 mt-0.5"
+                  />
+                  <div className="text-[12px] leading-relaxed min-w-0">
+                    <p className="font-display text-[13px] font-bold">
+                      {interlockError ? 'Safety Interlock Rejection' : 'Safety Interlock Active'}
+                    </p>
+                    <p className="mt-0.5 font-medium">
+                      {interlockError
+                        ? interlockError.replace(/\bGAS_ON\b/g, 'turning gas ON')
+                        : deviceState.sensor?.leakageDetected
+                        ? 'Turning gas ON is blocked while gas leakage is detected. Clear leakage before restoring gas.'
+                        : 'Turning gas ON is blocked while Valve Lock is active. Unlock the valve first.'}
+                    </p>
+                  </div>
                 </div>
+                {deviceState.isValveLocked && !deviceState.sensor?.leakageDetected && (
+                  <button
+                    type="button"
+                    disabled={isExecuting}
+                    onClick={() => executeValveCommand('TOGGLE_VALVE_LOCK', 'Valve lock disabled')}
+                    className="lx-btn-secondary w-full min-h-[38px] text-[11px] font-bold text-[#0891B2] cursor-pointer disabled:opacity-60"
+                  >
+                    Unlock Valve
+                  </button>
+                )}
               </div>
             )}
 
@@ -439,7 +452,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             }
           />
 
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
+          <div key="view-cylinder-stand" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             <div className="lx-card p-3.5 space-y-3">
               <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
                 <div className="w-full flex flex-col items-center gap-1 mb-2">
@@ -637,7 +650,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             }
           />
 
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
+          <div key="view-stand-positioning" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             {!deviceState.cylinderStand?.isOn && (
               <div className="lx-card p-3.5 flex items-center justify-between gap-2.5 border border-[#0891B2]/35 bg-white">
                 <span className="text-[12px] font-semibold text-[#091220]">
@@ -657,19 +670,19 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             )}
 
             <div className="lx-card p-5 space-y-5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-[#091220]/10 shadow-xs flex items-center justify-center shrink-0">
                     <SculptedStandEmblem className="w-7 h-7" />
                   </div>
                   <div className="min-w-0">
-                    <span className="lx-label block">JOYSTICK REMOTE CONTROL</span>
-                    <p className="text-[11px] font-medium text-[#091220]/70">
-                      Tap arrows or use WASD
+                    <span className="lx-label block">Joystick Remote Control</span>
+                    <p className="text-[11px] font-medium text-[#091220]/70 whitespace-nowrap">
+                      Tap arrows or use WASD keys
                     </p>
                   </div>
                 </div>
-                <span className="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] shrink-0">
+                <span className="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0891B2]/10 border border-[#0891B2]/35 text-[#0891B2] shrink-0 whitespace-nowrap">
                   X: {deviceState.cylinderStand?.positionX ?? 0} • Y: {deviceState.cylinderStand?.positionY ?? 0}
                 </span>
               </div>
@@ -749,7 +762,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
               </div>
 
               <p className="text-[11px] text-[#091220]/70 text-center leading-relaxed pt-1 border-t border-[#091220]/10">
-                Directional inputs update persisted stand position telemetry via `/api/control/device` (`UP`, `DOWN`, `LEFT`, `RIGHT`, `CENTER`). Physical motor driver hardware integration is not bundled in this build.
+                Directional inputs save stand coordinates (Up, Down, Left, Right, or Center) in real time. Connect a compatible motorized stand controller to actuate movement physically.
               </p>
             </div>
           </div>
@@ -770,7 +783,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             }
           />
 
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
+          <div key="view-sensor" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             <div className="lx-card p-3.5 space-y-3">
               <div className="rounded-2xl bg-gradient-to-br from-white via-[#F6FAFD] to-[#E6EFF8] border border-white p-4 flex flex-col items-center text-center">
                 <div className="w-full flex flex-col items-center gap-1 mb-2">
@@ -820,7 +833,9 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   <span className="text-[12px] font-medium text-[#091220] truncate">Gas Density</span>
                 </div>
                 <span className="font-mono-tech text-[13px] font-bold text-[#091220] shrink-0">
-                  {deviceState.sensor?.ppmReading ?? 0} PPM ({deviceState.sensor?.severity || 'None'})
+                  {deviceState.sensor?.isOn
+                    ? `${deviceState.sensor?.ppmReading ?? 0} PPM (${deviceState.sensor?.severity || 'None'})`
+                    : '-- PPM (Offline)'}
                 </span>
               </div>
 
@@ -830,17 +845,17 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   <span className="text-[12px] font-medium text-[#091220] truncate">Air Quality</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
-                  {deviceState.sensor?.airQuality || 'Good'}
+                  {deviceState.sensor?.isOn ? deviceState.sensor?.airQuality || 'Good' : 'Unavailable'}
                 </span>
               </div>
 
               <div className="flex items-center justify-between py-2.5 border-b border-[#091220]/20 gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Wifi size={17} className="text-sky-600 shrink-0" />
+                  <Bluetooth size={17} className="text-sky-600 shrink-0" />
                   <span className="text-[12px] font-medium text-[#091220] truncate">Bluetooth</span>
                 </div>
                 <span className="font-display text-[13px] font-bold text-[#091220] shrink-0">
-                  {deviceState.sensor?.bluetoothStatus || 'Connected'}
+                  {deviceState.sensor?.bluetoothStatus || 'Disconnected'}
                 </span>
               </div>
 
@@ -915,7 +930,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
             }
           />
 
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
+          <div key="view-hub" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
             {/* Quick Valve Control & Command Status Bar */}
             <div className="lx-card p-4 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1061,7 +1076,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   <div className="min-w-0 flex-1">
                     <span className="lx-label block text-[#0891B2]">Separate Positioning Entry</span>
                     <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
-                      Cylinder-Stand Positioning
+                      Cylinder Stand Positioning
                     </h3>
                     <p className="text-[11px] text-[#091220]/70 truncate">
                       Joystick remote • X: {deviceState.cylinderStand?.positionX ?? 0} • Y:{' '}

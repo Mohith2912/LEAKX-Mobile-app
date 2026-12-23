@@ -807,6 +807,8 @@ app.post('/api/control/valve', (req, res) => {
   const { action, actor = 'User' } = req.body || {};
   const { telemetry } = db;
 
+  let auditDetails = telemetry.regulator.lastCommandMessage || `Executed ${action}`;
+
   if (action === 'GAS_ON') {
     // Mandatory Safety Interlock (Section 18)
     if (telemetry.sensor.leakageDetected) {
@@ -847,6 +849,7 @@ app.post('/api/control/valve', (req, res) => {
     telemetry.regulator.lastCommandState = 'confirmed';
     telemetry.regulator.lastCommandMessage = 'Gas ON confirmed by Smart Gas Regulator.';
     telemetry.gasFlowRate = 0.42;
+    auditDetails = telemetry.regulator.lastCommandMessage;
   } else if (action === 'GAS_OFF' || action === 'EMERGENCY_OFF') {
     telemetry.regulator.valveState = 'Closed';
     telemetry.regulator.gasSupplyState = 'Isolated';
@@ -861,20 +864,25 @@ app.post('/api/control/valve', (req, res) => {
     if (action === 'EMERGENCY_OFF') {
       telemetry.isValveLocked = true;
     }
+    auditDetails = telemetry.regulator.lastCommandMessage;
   } else if (action === 'RESTART_REGULATOR') {
     telemetry.regulator.connections.internet = 'Connected';
     telemetry.regulator.connections.bluetooth = 'Connected';
     telemetry.regulator.lastCommandState = 'confirmed';
     telemetry.regulator.lastCommandMessage = 'Smart Gas Regulator rebooted & diagnostics OK.';
     telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
+    auditDetails = telemetry.regulator.lastCommandMessage;
   } else if (action === 'TOGGLE_CHILD_LOCK') {
     telemetry.isChildLockActive = !telemetry.isChildLockActive;
+    auditDetails = `Child Lock ${telemetry.isChildLockActive ? 'enabled' : 'disabled'}.`;
   } else if (action === 'TOGGLE_VALVE_LOCK') {
     telemetry.isValveLocked = !telemetry.isValveLocked;
+    auditDetails = `Valve Lock ${telemetry.isValveLocked ? 'enabled' : 'disabled'}.`;
   } else if (action === 'CONFIRM_REFILL') {
     // Start a new cylinder cycle cleanly without distorting consumption history
     telemetry.measuredTotalWeightKg = Number((telemetry.configuredTareWeightKg + telemetry.ratedFillKg).toFixed(2));
     telemetry.cylinderStand.lastValidReadingAt = new Date().toISOString();
+    auditDetails = `New cylinder refill confirmed. Stand weight: ${telemetry.measuredTotalWeightKg} kg (100% LPG).`;
     db.notifications.unshift({
       id: `notif-${Date.now().toString(36)}`,
       title: 'New Cylinder Cycle Started',
@@ -896,7 +904,7 @@ app.post('/api/control/valve', (req, res) => {
     actor,
     action: String(action),
     result: 'CONFIRMED',
-    details: telemetry.regulator.lastCommandMessage || `Executed ${action}`,
+    details: auditDetails,
   });
   saveDb(db);
   return res.json({
