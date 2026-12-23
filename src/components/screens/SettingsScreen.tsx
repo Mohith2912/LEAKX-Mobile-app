@@ -24,6 +24,7 @@ interface SettingsScreenProps {
   onLogout: () => void;
   onNavigateProfile: () => void;
   onNavigateSupport: () => void;
+  onNavigateDevices?: () => void;
   userRole?: 'user' | 'manager';
   userEmail?: string;
   onOpenManager?: () => void;
@@ -34,6 +35,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onLogout,
   onNavigateProfile,
   onNavigateSupport,
+  onNavigateDevices,
   userRole,
   userEmail,
   onOpenManager,
@@ -168,7 +170,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   const isManager = (userRole || profile?.role) === 'manager';
-  const displayName = profile?.name || 'AADHI';
+  const displayName = profile?.name || 'Aadhithya';
   const displayEmail = profile?.email || 'aadhi@email.com';
   const initials = displayName
     .split(' ')
@@ -277,7 +279,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
             <button
               type="button"
-              onClick={onNavigateProfile}
+              onClick={onNavigateDevices || onNavigateProfile}
               className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -289,14 +291,18 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     Connected Devices
                   </h5>
                   <p className="font-mono-tech text-[11px] text-[#091220] truncate">
-                    3 hardware devices
+                    Manage pairing &amp; hardware
                   </p>
                 </div>
               </div>
               <ChevronRight size={16} className="text-[#091220] shrink-0" />
             </button>
 
-            <div className="p-4 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={onNavigateProfile}
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F2F5FA] cursor-pointer transition-colors"
+            >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-9 h-9 rounded-2xl lx-icon-tile text-emerald-600 flex items-center justify-center shrink-0">
                   <Home size={16} />
@@ -313,7 +319,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </p>
                 </div>
               </div>
-            </div>
+              <ChevronRight size={16} className="text-[#091220] shrink-0" />
+            </button>
           </div>
         </div>
 
@@ -425,7 +432,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     Low-Battery Alert Threshold (Tap to change)
                   </h5>
                   <p className="font-mono-tech text-[11px] text-[#091220] truncate">
-                    {units} · Alert ≤ {lowBatteryThreshold}%
+                    Alert when ≤ {lowBatteryThreshold}% ({units})
                   </p>
                 </div>
               </div>
