@@ -378,7 +378,11 @@ export default function App() {
             />
           )}
 
-          {currentScreen === 'device-scanning' && (
+          {(currentScreen === 'device-scanning' ||
+            currentScreen === 'device-pairing' ||
+            currentScreen === 'wifi-setup' ||
+            currentScreen === 'device-paired' ||
+            currentScreen === 'account-created') && (
             <DevicePairingFlow
               onComplete={() => {
                 syncTelemetry();
@@ -530,6 +534,7 @@ export default function App() {
               onLogout={handleLogout}
               onNavigateProfile={() => handleNavigate('profile')}
               onNavigateSupport={() => handleNavigate('support')}
+              onNavigateDevices={() => handleNavigate('device-scanning')}
               userRole={userRole}
               userEmail={registeredUser.email}
               onOpenManager={() => handleNavigate('manager-dashboard')}

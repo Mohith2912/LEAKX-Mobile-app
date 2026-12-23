@@ -83,9 +83,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     },
     {
       id: '2',
-      name: 'LEAKx Support',
+      name: 'LEAKX Support',
       relation: '24/7 Support',
-      phone: '1800-XXX-XXXX',
+      phone: '1800-LEAKX-01',
     },
     {
       id: '3',
@@ -95,12 +95,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     },
   ]);
 
-  // Auto Booking state (defaults OFF per safety & user-authorization policy)
+  // Auto Booking state (synced with backend /api/refill, OFF by default)
   const [autoBookingEnabled, setAutoBookingEnabled] = useState(false);
   const [preferredSupplier, setPreferredSupplier] = useState('Indane');
-  const [triggerLevel] = useState('Below 20%');
-  const [advanceNotice] = useState('3 days');
+  const [triggerLevel] = useState('Below 25%');
+  const [advanceNotice, setAdvanceNotice] = useState('5 days');
   const [autoConfirm] = useState('Enabled');
+  const [annualUsedKg, setAnnualUsedKg] = useState(134.8);
+  const [annualSpendInr, setAnnualSpendInr] = useState(8574);
 
   // Modals & Notifications
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -164,6 +166,34 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       .catch(() => {
         // Fallback to local state if offline
       });
+    leakxApi
+      .getRefill()
+      .then((res) => {
+        if (!active) return;
+        setAutoBookingEnabled(Boolean(res.autoBookingEnabled));
+        if (res.preferredProvider) setPreferredSupplier(res.preferredProvider);
+        if (typeof res.reminderLeadDays === 'number') {
+          setAdvanceNotice(`${res.reminderLeadDays} days`);
+        }
+      })
+      .catch(() => {});
+    leakxApi
+      .getDevices()
+      .then((res) => {
+        if (!active || !res.devices) return;
+        const connected = res.devices.filter((d) => d.isPaired && d.connectionState === 'Connected').length;
+        setUserInfo((prev) => ({ ...prev, devicesConnected: connected }));
+      })
+      .catch(() => {});
+    leakxApi
+      .getUsage()
+      .then((res) => {
+        if (!active || !res.yearlySeries?.length) return;
+        const latest = res.yearlySeries[res.yearlySeries.length - 1];
+        setAnnualUsedKg(latest.consumedKg);
+        setAnnualSpendInr(Math.round(latest.estimatedCostInr));
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -326,19 +356,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
           </div>
 
-          {/* Figma 03a Profile Quick Annual Snapshot */}
+          {/* Profile Quick Annual Snapshot */}
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
-              <p className="font-mono-tech text-xs font-bold text-white truncate">134.8 kg</p>
-              <p className="text-[9px] font-semibold text-[#0891B2] truncate">Annual Used</p>
+              <p className="font-mono-tech text-xs font-bold text-white truncate">{annualUsedKg.toFixed(1)} kg</p>
+              <p className="text-[9px] font-semibold text-cyan-200 truncate">Annual Used</p>
             </div>
             <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
               <p className="font-mono-tech text-xs font-bold text-white truncate">12 mo</p>
-              <p className="text-[9px] font-semibold text-[#0891B2] truncate">Logged</p>
+              <p className="text-[9px] font-semibold text-cyan-200 truncate">Logged</p>
             </div>
             <div className="rounded-xl bg-white/[0.08] border border-white/10 py-1.5 px-2 min-w-0">
-              <p className="font-mono-tech text-xs font-bold text-[#0891B2] truncate">₹8,574</p>
-              <p className="text-[9px] font-medium text-white/75 truncate">Est. Spend</p>
+              <p className="font-mono-tech text-xs font-bold text-cyan-200 truncate">₹{annualSpendInr.toLocaleString('en-IN')}</p>
+              <p className="text-[9px] font-medium text-white/80 truncate">Est. Spend</p>
             </div>
           </div>
         </div>
@@ -561,10 +591,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             <button
               type="button"
-              onClick={() => {
+              onClick={async () => {
                 const next = !autoBookingEnabled;
                 setAutoBookingEnabled(next);
-                showToast(next ? 'Auto Booking enabled' : 'Auto Booking disabled');
+                try {
+                  await leakxApi.updateAutoBooking({ autoBookingEnabled: next });
+                  showToast(next ? 'Auto Booking enabled' : 'Auto Booking disabled');
+                } catch {
+                  showToast('Saved locally (sync pending)');
+                }
               }}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
                 autoBookingEnabled ? 'bg-[#0891B2]' : 'bg-[#091220]/10'
@@ -982,7 +1017,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   How does Auto Booking work?
                 </h5>
                 <p className="mt-0.5">
-                  When gas level drops below your trigger level (20%), LEAKX notifies your preferred supplier (IndianOil) 3 days in advance.
+                  When gas level drops below your trigger level ({triggerLevel}), LEAKX notifies your preferred supplier ({preferredSupplier}) {advanceNotice} in advance.
                 </p>
               </div>
 
