@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import {
   SculptedShieldEmblem,
   SculptedLocationEmblem,
@@ -75,7 +75,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
       />
 
       {/* Top Nav Row */}
-      <div className="px-4 pt-4 flex items-center justify-between z-10 shrink-0">
+      <div className="px-4 pt-4 pb-3 flex items-center justify-between z-20 shrink-0 bg-[#060B18]/85 backdrop-blur-md border-b border-white/[0.06]">
         {onBack ? (
           <button
             type="button"
@@ -176,7 +176,7 @@ export const AppPermissionsScreen: React.FC<AppPermissionsScreenProps> = ({
               onClick={allowAll}
               className="min-h-[38px] px-4 rounded-full bg-[#0891B2]/12 border border-[#0891B2]/35 inline-flex items-center gap-1.5 text-[11px] font-display font-semibold text-[#0891B2] hover:bg-[#0891B2]/20 hover:text-white cursor-pointer transition-colors"
             >
-              <Sparkles size={13} />
+              <Check size={13} strokeWidth={2.5} />
               <span>Allow All Safety Permissions</span>
             </button>
           </div>
