@@ -54,7 +54,7 @@ export const AndroidFrame: React.FC<AndroidFrameProps> = ({
               max-w-full
               rounded-none
               border-0
-              sm:w-auto sm:h-full sm:max-h-[min(880px,calc(100dvh-24px))] sm:aspect-[390/844] sm:max-w-[min(420px,calc(100vw-24px))] sm:rounded-[44px] sm:border-[7px] sm:border-[#2d3342] sm:ring-1 sm:ring-[#091220]/25 sm:shadow-[0_25px_80px_rgba(0,0,0,0.9)]
+              sm:w-[390px] sm:max-w-[calc(100vw-24px)] sm:h-[min(844px,calc(100dvh-24px))] sm:rounded-[44px] sm:border-[7px] sm:border-[#2d3342] sm:ring-1 sm:ring-[#091220]/25 sm:shadow-[0_25px_80px_rgba(0,0,0,0.9)]
             `}
             style={{
               boxSizing: 'border-box',
