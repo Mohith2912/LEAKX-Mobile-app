@@ -618,7 +618,7 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
         <>
           <UnifiedHeader
             title="Stand Positioning"
-            subtitle="Dedicated cylinder-stand joystick control"
+            subtitle="Dedicated cylinder stand joystick control"
             onBack={() => setActiveModal(positioningReturnTarget)}
             rightSlot={
               <span className="px-2.5 py-1 rounded-full font-display text-[11px] font-bold bg-[#0891B2]/20 text-white border border-[#0891B2]/45 shrink-0 whitespace-nowrap">
@@ -1074,8 +1074,12 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                     </h3>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="tabular-nums text-[12px] font-bold text-[#0891B2]">
-                      {deviceState.sensor?.ppmReading ?? 12} ppm
+                    <span
+                      className={`tabular-nums text-[12px] font-bold ${
+                        deviceState.sensor?.isOn ? 'text-[#0891B2]' : 'text-[#091220]/60'
+                      }`}
+                    >
+                      {deviceState.sensor?.isOn ? `${deviceState.sensor?.ppmReading ?? 12} ppm` : '-- ppm'}
                     </span>
                     <ChevronRight size={17} className="text-[#0891B2] group-hover:translate-x-0.5 transition-transform" />
                   </div>
@@ -1084,7 +1088,9 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   <img
                     src={bluetoothSensorImg}
                     alt="Bluetooth Sensor"
-                    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                    className={`h-28 w-auto object-contain group-hover:scale-105 transition-all duration-200 ${
+                      deviceState.sensor?.isOn ? 'opacity-100' : 'opacity-50'
+                    }`}
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -1092,8 +1098,12 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   <span className="text-[11px] text-[#091220]/75 truncate">
                     BLE leak detection &amp; auto cut-off
                   </span>
-                  <span className="text-[11px] font-bold text-[#0891B2] shrink-0">
-                    {deviceState.sensor?.airQuality || 'Good'}
+                  <span
+                    className={`text-[11px] font-bold shrink-0 ${
+                      deviceState.sensor?.isOn ? 'text-[#0891B2]' : 'text-[#091220]/60'
+                    }`}
+                  >
+                    {deviceState.sensor?.isOn ? deviceState.sensor?.airQuality || 'Good' : 'Offline'}
                   </span>
                 </div>
               </button>

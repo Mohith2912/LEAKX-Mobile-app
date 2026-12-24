@@ -101,9 +101,9 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
   return (
     <div className="space-y-3" onMouseLeave={() => setHoveredId(null)}>
       {/* Editorial Metric Header */}
-      <div className="flex flex-wrap items-start justify-between gap-2 pt-0.5 pb-2.5 border-b border-[#091220]/10">
-        <div className="min-w-[140px] flex-1">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      <div className="pt-0.5 pb-2.5 border-b border-[#091220]/10 space-y-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
             <span className="font-display font-mono-tech text-[26px] font-bold text-[#091220] tracking-tight leading-none">
               {activePoint.unitLabel}
             </span>
@@ -115,36 +115,36 @@ export const BarsWithTrendChart: React.FC<BarsWithTrendChartProps> = ({
               {deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`} vs avg
             </span>
           </div>
-          <p className="font-body text-[12px] text-[#091220]/70 font-normal mt-1 truncate">
-            {periodLabel}
-            {activePoint.secondaryLabel ? ` | ${activePoint.secondaryLabel}` : ''}
-          </p>
-        </div>
 
-        {allowModeToggle && (
-          <div className="flex items-center bg-[#F2F5F8] border border-[#091220]/12 p-0.5 rounded-lg shrink-0">
-            {(
-              [
-                { id: 'both', label: 'Both' },
-                { id: 'bars', label: 'Bars' },
-                { id: 'trend', label: 'Trend' },
-              ] as const
-            ).map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setViewMode(m.id)}
-                className={`font-display px-2.5 py-1 rounded-[6px] text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  viewMode === m.id
-                    ? 'bg-white text-[#091220] border border-[#091220]/14 shadow-[0_1px_1px_rgba(8,17,30,0.05)]'
-                    : 'text-[#091220]/65 border border-transparent hover:text-[#091220]'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-        )}
+          {allowModeToggle && (
+            <div className="flex items-center bg-[#F2F5F8] border border-[#091220]/12 p-0.5 rounded-lg shrink-0">
+              {(
+                [
+                  { id: 'both', label: 'Both' },
+                  { id: 'bars', label: 'Bars' },
+                  { id: 'trend', label: 'Trend' },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setViewMode(m.id)}
+                  className={`font-display px-2.5 py-1 rounded-[6px] text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    viewMode === m.id
+                      ? 'bg-white text-[#091220] border border-[#091220]/14 shadow-[0_1px_1px_rgba(8,17,30,0.05)]'
+                      : 'text-[#091220]/65 border border-transparent hover:text-[#091220]'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <p className="font-body text-[12px] text-[#091220]/70 font-normal leading-snug">
+          {periodLabel}
+          {activePoint.secondaryLabel ? ` | ${activePoint.secondaryLabel}` : ''}
+        </p>
       </div>
 
       {/* Editorial Plot Area with Crisp Hairline Rules */}
