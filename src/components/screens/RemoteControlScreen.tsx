@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Power,
   Shield,
@@ -23,11 +23,32 @@ import {
   ArrowLeft,
   ArrowRight,
   Crosshair,
+  RotateCcw,
+  RotateCw,
+  Repeat,
+  Pause,
+  Play,
+  Box,
+  Info,
 } from 'lucide-react';
 import { DeviceStatus, ValveCommandState } from '../../types';
 import { leakxApi } from '../../utils/leakxApi';
 import { UnifiedHeader } from '../common/UnifiedHeader';
 import { SculptedStandEmblem } from '../common/BrandIcons';
+import { CylinderStand3DViewport } from '../three/CylinderStand3DViewport';
+import {
+  DEFAULT_DIMENSIONS,
+  DEFAULT_LIMITS,
+  PistonMode,
+  RigViewMode,
+} from '../../kinematics/types';
+import {
+  computeStandPedestalClearance,
+  cylindricalToCartesian,
+  formatDeg,
+  formatMm,
+  joystickToStandMeters,
+} from '../../kinematics/cylindrical';
 import smartRegulatorImg from '../../assets/images/regenerated_image_1790746925963.png';
 import cylinderStandImg from '../../assets/images/regenerated_image_1790746929204.png';
 import bluetoothSensorImg from '../../assets/images/regenerated_image_1790749358138.png';
@@ -68,6 +89,58 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
   );
   const [interlockError, setInterlockError] = useState<string | null>(null);
   const [isExecuting, setIsExecuting] = useState(false);
+
+  // Embedded 3D Cylindrical Motion & Stand Simulator State
+  const [simRigMode, setSimRigMode] = useState<RigViewMode>('stand');
+  const [simTab, setSimTab] = useState<'joystick' | 'rtz' | 'specs'>('joystick');
+  const [simR, setSimR] = useState(0.14);
+  const [simTheta, setSimTheta] = useState(22);
+  const [simZ, setSimZ] = useState(0.2);
+  const [pistonMode, setPistonMode] = useState<PistonMode>('idle');
+  const [pistonExt, setPistonExt] = useState(0.06);
+  const [pistonSpeed, setPistonSpeed] = useState(0.14);
+  const [pistonPaused, setPistonPaused] = useState(false);
+  const pistonDirRef = useRef<1 | -1>(1);
+  const [simWireframe, setSimWireframe] = useState(false);
+  const [simTransparent, setSimTransparent] = useState(false);
+  const [simSection, setSimSection] = useState(false);
+  const [simExplode, setSimExplode] = useState(0);
+  const [simCoords, setSimCoords] = useState(true);
+  const [simTrail, setSimTrail] = useState(true);
+
+  // Independent piston actuation timer (decoupled from R-Theta-Z positioning)
+  useEffect(() => {
+    if (activeModal !== 'stand-positioning' || pistonMode === 'idle' || pistonPaused) return;
+    const id = window.setInterval(() => {
+      const step = pistonSpeed * 0.04;
+      setPistonExt((prev) => {
+        if (pistonMode === 'extend') {
+          if (prev + step >= DEFAULT_LIMITS.strokeMax) {
+            setPistonMode('idle');
+            return DEFAULT_LIMITS.strokeMax;
+          }
+          return prev + step;
+        }
+        if (pistonMode === 'retract') {
+          if (prev - step <= DEFAULT_LIMITS.strokeMin) {
+            setPistonMode('idle');
+            return DEFAULT_LIMITS.strokeMin;
+          }
+          return prev - step;
+        }
+        let next = prev + pistonDirRef.current * step;
+        if (next >= DEFAULT_LIMITS.strokeMax) {
+          next = DEFAULT_LIMITS.strokeMax;
+          pistonDirRef.current = -1;
+        } else if (next <= DEFAULT_LIMITS.strokeMin) {
+          next = DEFAULT_LIMITS.strokeMin;
+          pistonDirRef.current = 1;
+        }
+        return next;
+      });
+    }, 40);
+    return () => window.clearInterval(id);
+  }, [activeModal, pistonMode, pistonPaused, pistonSpeed]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -482,12 +555,17 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   <SculptedStandEmblem className="w-8 h-8" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="lx-label block text-[#0891B2]">Remote Positioning</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="lx-label block text-[#0891B2]">Remote Positioning</span>
+                    <span className="px-1.5 py-0.5 rounded-full bg-[#0891B2]/12 border border-[#0891B2]/35 text-[9px] font-bold text-[#0891B2] uppercase tracking-wider shrink-0">
+                      3D Live
+                    </span>
+                  </div>
                   <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                     Stand Positioning Control
                   </h3>
                   <p className="text-[11px] font-medium text-[#091220]/70 truncate mt-0.5 tabular-nums">
-                    Joystick console · X: {deviceState.cylinderStand?.positionX ?? 0} · Y:{' '}
+                    3D Simulator · X: {deviceState.cylinderStand?.positionX ?? 0} · Y:{' '}
                     {deviceState.cylinderStand?.positionY ?? 0}
                   </p>
                 </div>
@@ -613,137 +691,505 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
         </>
       ) : activeModal === 'stand-positioning' ? (
         /* ───────────────────────────────────────────────────────────── */
-        /* DEDICATED VIEW: CYLINDER-STAND POSITIONING JOYSTICK REMOTE    */
+        /* DEDICATED VIEW: 3D CYLINDRICAL MOTION & STAND SIMULATOR       */
         /* ───────────────────────────────────────────────────────────── */
-        <>
-          <UnifiedHeader
-            title="Stand Positioning"
-            subtitle="Dedicated cylinder stand joystick control"
-            onBack={() => setActiveModal(positioningReturnTarget)}
-            rightSlot={
-              <span className="px-2.5 py-1 rounded-full font-display text-[11px] font-bold bg-[#0891B2]/20 text-white border border-[#0891B2]/45 shrink-0 whitespace-nowrap">
-                {deviceState.cylinderStand?.isOn ? 'Stand ON' : 'Stand OFF'}
-              </span>
-            }
-          />
+        (() => {
+          const sx = deviceState.cylinderStand?.positionX ?? 0;
+          const sy = deviceState.cylinderStand?.positionY ?? 0;
+          const standPolar = joystickToStandMeters(sx, sy, DEFAULT_LIMITS.standRadiusMax);
+          const clearance = computeStandPedestalClearance(
+            0.22 + standPolar.x,
+            0.08 + standPolar.zDepth,
+            DEFAULT_DIMENSIONS
+          );
+          const cart = cylindricalToCartesian({ r: simR, theta: simTheta, z: simZ });
+          const isStandOn = Boolean(deviceState.cylinderStand?.isOn);
 
-          <div key="view-stand-positioning" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-8 space-y-4">
-            {!deviceState.cylinderStand?.isOn && (
-              <div className="lx-card p-3.5 flex items-center justify-between gap-2.5 border border-[#0891B2]/35 bg-white">
-                <span className="text-[12px] font-semibold text-[#091220]">
-                  Turn ON Smart Cylinder Stand power to enable joystick movement.
-                </span>
-                <button
-                  type="button"
-                  disabled={isExecuting}
-                  onClick={() =>
-                    executeDeviceControl({ action: 'STAND_POWER', enabled: true }, 'Cylinder Stand powered ON')
-                  }
-                  className="lx-btn-primary px-3 py-2 text-[11px] shrink-0 cursor-pointer"
-                >
-                  Power ON
-                </button>
-              </div>
-            )}
+          return (
+            <>
+              <UnifiedHeader
+                title="3D Stand Simulator"
+                subtitle="Live cylindrical motion & remote console"
+                onBack={() => setActiveModal(positioningReturnTarget)}
+                rightSlot={
+                  <button
+                    type="button"
+                    disabled={isExecuting}
+                    onClick={() =>
+                      executeDeviceControl(
+                        { action: 'STAND_POWER', enabled: !isStandOn },
+                        !isStandOn ? 'Cylinder Stand powered ON' : 'Cylinder Stand powered OFF'
+                      )
+                    }
+                    className={`px-2.5 py-1 rounded-full font-display text-[11px] font-bold border shrink-0 whitespace-nowrap cursor-pointer transition-colors ${
+                      isStandOn
+                        ? 'bg-[#0891B2]/25 text-white border-[#0891B2]/60'
+                        : 'bg-white/10 text-white/75 border-white/25'
+                    }`}
+                  >
+                    {isStandOn ? 'Stand ON' : 'Stand OFF'}
+                  </button>
+                }
+              />
 
-            <div className="lx-card p-5 space-y-5">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#091220]/10">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#F4F7FB] border border-[#091220]/10 flex items-center justify-center shrink-0">
-                    <SculptedStandEmblem className="w-7 h-7" />
+              <div key="view-stand-positioning" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-3.5 pt-3 pb-8 space-y-3">
+                {/* LIVE INTERACTIVE 3D VIEWPORT */}
+                <CylinderStand3DViewport
+                  standX={sx}
+                  standY={sy}
+                  standPoweredOn={isStandOn}
+                  gasPercent={deviceState.gasRemainingPercent}
+                  valveOpen={deviceState.isValveOpen}
+                  batteryPercent={deviceState.cylinderStand?.batteryPercent ?? 88}
+                  estimatedDays={deviceState.daysEstimated}
+                  rigMode={simRigMode}
+                  r={simR}
+                  theta={simTheta}
+                  z={simZ}
+                  pistonExt={pistonExt}
+                  wireframe={simWireframe}
+                  transparent={simTransparent}
+                  sectionView={simSection}
+                  explodedFactor={simExplode}
+                  showCoords={simCoords}
+                  showTrajectory={simTrail}
+                  heightClass="h-[268px]"
+                />
+
+                {/* Rig Mode Switcher */}
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#EBF0F6] border border-[#091220]/10">
+                  {(
+                    [
+                      { id: 'stand', label: 'LEAKX Stand' },
+                      { id: 'combined', label: 'Stand + Rig' },
+                      { id: 'actuator', label: 'R-θ-Z Rig' },
+                    ] as const
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setSimRigMode(m.id)}
+                      className={`py-1.5 rounded-xl font-display text-[11px] font-bold cursor-pointer transition-all ${
+                        simRigMode === m.id
+                          ? 'bg-[#08111E] text-white shadow-xs'
+                          : 'text-[#091220]/70 hover:text-[#091220]'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Display Mode Chips + Exploded Slider */}
+                <div className="lx-card px-3 py-2.5 space-y-2">
+                  <div className="grid grid-cols-5 gap-1">
+                    {[
+                      { label: 'Wire', active: simWireframe, toggle: () => setSimWireframe((v) => !v) },
+                      { label: 'X-Ray', active: simTransparent, toggle: () => setSimTransparent((v) => !v) },
+                      { label: 'Section', active: simSection, toggle: () => setSimSection((v) => !v) },
+                      { label: 'Coords', active: simCoords, toggle: () => setSimCoords((v) => !v) },
+                      { label: 'Trail', active: simTrail, toggle: () => setSimTrail((v) => !v) },
+                    ].map((chip) => (
+                      <button
+                        key={chip.label}
+                        type="button"
+                        onClick={chip.toggle}
+                        className={`py-1 rounded-lg text-[10px] font-bold border cursor-pointer transition-colors ${
+                          chip.active
+                            ? 'bg-[#0891B2] text-white border-[#0891B2]'
+                            : 'bg-[#F4F7FB] text-[#091220]/75 border-[#091220]/10'
+                        }`}
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
                   </div>
-                  <div className="min-w-0">
-                    <span className="lx-label block">Joystick Console</span>
-                    <p className="text-[11px] font-medium text-[#091220]/70">
-                      Tap arrows or use WASD
-                    </p>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold text-[#091220]/70 shrink-0 uppercase">
+                      Explode
+                    </span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.02}
+                      value={simExplode}
+                      onChange={(e) => setSimExplode(parseFloat(e.target.value))}
+                      className="flex-1 accent-[#0891B2] h-1.5"
+                      aria-label="Exploded view factor"
+                    />
+                    <span className="tabular-nums text-[10px] font-bold text-[#0891B2] w-8 text-right">
+                      {Math.round(simExplode * 100)}%
+                    </span>
                   </div>
                 </div>
-                <span className="tabular-nums text-[12px] font-bold text-[#0891B2] shrink-0">
-                  X: {deviceState.cylinderStand?.positionX ?? 0} · Y: {deviceState.cylinderStand?.positionY ?? 0}
-                </span>
-              </div>
 
-              {/* Circular Position Arena */}
-              <div className="rounded-2xl bg-[#F4F7FB] border border-[#091220]/10 h-44 relative flex items-center justify-center overflow-hidden">
-                <div className="w-36 h-36 rounded-full border border-dashed border-[#0891B2]/35 pointer-events-none absolute" />
-                <div className="w-20 h-20 rounded-full border border-[#0891B2]/20 pointer-events-none absolute" />
-                <div className="absolute inset-x-4 h-px bg-[#091220]/10" />
-                <div className="absolute inset-y-4 w-px bg-[#091220]/10" />
-                <div
-                  className={`w-5 h-5 rounded-full border-2 border-white shadow-sm transition-all duration-300 ease-out ${
-                    deviceState.cylinderStand?.isOn ? 'bg-[#0891B2]' : 'bg-[#091220]/35'
-                  }`}
-                  style={{
-                    transform: `translate(${((deviceState.cylinderStand?.positionX ?? 0) / 100) * 60}px, ${
-                      (-(deviceState.cylinderStand?.positionY ?? 0) / 100) * 60
-                    }px)`,
-                  }}
-                />
-                <span className="absolute bottom-2.5 right-3 text-[11px] font-bold text-[#091220]/75 uppercase tracking-wide">
-                  {deviceState.cylinderStand?.lastMoveDirection || 'Center'}
-                </span>
-              </div>
+                {!isStandOn && simRigMode !== 'actuator' && (
+                  <div className="lx-card p-3 flex items-center justify-between gap-2 border border-[#0891B2]/35 bg-white">
+                    <span className="text-[11px] font-semibold text-[#091220]">
+                      Turn ON Smart Cylinder Stand power to move the 3D stand.
+                    </span>
+                    <button
+                      type="button"
+                      disabled={isExecuting}
+                      onClick={() =>
+                        executeDeviceControl({ action: 'STAND_POWER', enabled: true }, 'Cylinder Stand powered ON')
+                      }
+                      className="lx-btn-primary px-3 py-1.5 text-[11px] shrink-0 cursor-pointer"
+                    >
+                      Power ON
+                    </button>
+                  </div>
+                )}
 
-              {/* Tactile Joystick Directional Pad */}
-              <div className="grid grid-cols-3 gap-2.5 w-48 mx-auto pt-1">
-                <div />
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
-                  onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'UP' }, 'Moved Up')}
-                  aria-label="Move Stand Forward"
-                  className="lx-btn-secondary h-14 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
-                >
-                  <ArrowUp size={20} />
-                </button>
-                <div />
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
-                  onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'LEFT' }, 'Moved Left')}
-                  aria-label="Move Stand Left"
-                  className="lx-btn-secondary h-14 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
-                >
-                  <ArrowLeft size={20} />
-                </button>
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
-                  onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'CENTER' }, 'Centered Stand')}
-                  aria-label="Center Stand"
-                  className="lx-btn-primary h-14 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
-                >
-                  <Crosshair size={18} />
-                </button>
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
-                  onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'RIGHT' }, 'Moved Right')}
-                  aria-label="Move Stand Right"
-                  className="lx-btn-secondary h-14 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
-                >
-                  <ArrowRight size={20} />
-                </button>
-                <div />
-                <button
-                  type="button"
-                  disabled={isExecuting || !deviceState.cylinderStand?.isOn}
-                  onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'DOWN' }, 'Moved Down')}
-                  aria-label="Move Stand Back"
-                  className="lx-btn-secondary h-14 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
-                >
-                  <ArrowDown size={20} />
-                </button>
-                <div />
-              </div>
+                {/* Console Tabs: Joystick | R-θ-Z | Specs */}
+                <div className="grid grid-cols-3 border-b border-[#091220]/12">
+                  {(
+                    [
+                      { id: 'joystick', label: 'Joystick' },
+                      { id: 'rtz', label: 'R-θ-Z & Piston' },
+                      { id: 'specs', label: 'Specs' },
+                    ] as const
+                  ).map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setSimTab(t.id)}
+                      className={`py-2 font-display text-[11.5px] font-bold border-b-2 cursor-pointer transition-colors ${
+                        simTab === t.id
+                          ? 'border-[#0891B2] text-[#0891B2]'
+                          : 'border-transparent text-[#091220]/60'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
 
-              <p className="text-[11px] text-[#091220]/70 text-center leading-relaxed pt-3 border-t border-[#091220]/10">
-                Directional commands sync live stand coordinates with your LEAKX telemetry console (Up, Down, Left, Right, and Center). Motor driver hardware is not bundled in this build.
-              </p>
-            </div>
-          </div>
-        </>
+                {simTab === 'joystick' && (
+                  <div className="lx-card p-4 space-y-4">
+                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#091220]/10">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#F4F7FB] border border-[#091220]/10 flex items-center justify-center shrink-0">
+                          <SculptedStandEmblem className="w-6 h-6" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="lx-label block">Joystick Console</span>
+                          <p className="text-[10.5px] font-medium text-[#091220]/70 truncate">
+                            Moves live 3D stand · Arrows / WASD
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0 tabular-nums">
+                        <span className="block text-[11.5px] font-bold text-[#0891B2]">
+                          X:{sx} · Y:{sy}
+                        </span>
+                        <span className="block text-[10px] text-[#091220]/65">
+                          {formatMm(standPolar.r)} · {formatDeg(standPolar.theta, 0)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Compact Concentric Arena Readout */}
+                    <div className="rounded-2xl bg-[#F4F7FB] border border-[#091220]/10 h-28 relative flex items-center justify-center overflow-hidden">
+                      <div className="w-24 h-24 rounded-full border border-dashed border-[#0891B2]/35 pointer-events-none absolute" />
+                      <div className="w-12 h-12 rounded-full border border-[#0891B2]/20 pointer-events-none absolute" />
+                      <div className="absolute inset-x-4 h-px bg-[#091220]/10" />
+                      <div className="absolute inset-y-3 w-px bg-[#091220]/10" />
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 border-white shadow-sm transition-all duration-300 ease-out ${
+                          isStandOn ? 'bg-[#0891B2]' : 'bg-[#091220]/35'
+                        }`}
+                        style={{
+                          transform: `translate(${(sx / 100) * 40}px, ${(-sy / 100) * 40}px)`,
+                        }}
+                      />
+                      <span className="absolute bottom-2 right-2.5 text-[10px] font-bold text-[#091220]/70 uppercase tracking-wide">
+                        {deviceState.cylinderStand?.lastMoveDirection || 'Center'}
+                      </span>
+                    </div>
+
+                    {/* Tactile Joystick Directional Pad */}
+                    <div className="grid grid-cols-3 gap-2 w-44 mx-auto">
+                      <div />
+                      <button
+                        type="button"
+                        disabled={isExecuting || !isStandOn}
+                        onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'UP' }, 'Moved Up')}
+                        aria-label="Move Stand Forward"
+                        className="lx-btn-secondary h-12 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                      >
+                        <ArrowUp size={18} />
+                      </button>
+                      <div />
+                      <button
+                        type="button"
+                        disabled={isExecuting || !isStandOn}
+                        onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'LEFT' }, 'Moved Left')}
+                        aria-label="Move Stand Left"
+                        className="lx-btn-secondary h-12 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                      >
+                        <ArrowLeft size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isExecuting || !isStandOn}
+                        onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'CENTER' }, 'Centered Stand')}
+                        aria-label="Center Stand"
+                        className="lx-btn-primary h-12 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                      >
+                        <Crosshair size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isExecuting || !isStandOn}
+                        onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'RIGHT' }, 'Moved Right')}
+                        aria-label="Move Stand Right"
+                        className="lx-btn-secondary h-12 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                      >
+                        <ArrowRight size={18} />
+                      </button>
+                      <div />
+                      <button
+                        type="button"
+                        disabled={isExecuting || !isStandOn}
+                        onClick={() => executeDeviceControl({ action: 'STAND_MOVE', direction: 'DOWN' }, 'Moved Down')}
+                        aria-label="Move Stand Back"
+                        className="lx-btn-secondary h-12 rounded-2xl flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-40"
+                      >
+                        <ArrowDown size={18} />
+                      </button>
+                      <div />
+                    </div>
+                  </div>
+                )}
+
+                {simTab === 'rtz' && (
+                  <div className="space-y-3">
+                    <div className="lx-card p-3.5 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="lx-label text-[#0891B2]">Cylindrical Coordinates (R-θ-Z)</span>
+                        {simRigMode === 'stand' && (
+                          <button
+                            type="button"
+                            onClick={() => setSimRigMode('combined')}
+                            className="text-[10px] font-bold text-[#0891B2] underline cursor-pointer"
+                          >
+                            Show Rig
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[11px] font-semibold text-[#091220]">
+                          <span>Radial (R)</span>
+                          <span className="tabular-nums text-[#0891B2]">{formatMm(simR)}</span>
+                        </div>
+                        <input
+                          type="range"
+                          min={DEFAULT_LIMITS.rMin}
+                          max={DEFAULT_LIMITS.rMax}
+                          step={0.005}
+                          value={simR}
+                          onChange={(e) => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setSimR(parseFloat(e.target.value));
+                          }}
+                          className="w-full accent-[#0891B2]"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[11px] font-semibold text-[#091220]">
+                          <span>Angular (θ)</span>
+                          <span className="tabular-nums text-[#0891B2]">{formatDeg(simTheta, 0)}</span>
+                        </div>
+                        <input
+                          type="range"
+                          min={0}
+                          max={360}
+                          step={1}
+                          value={simTheta}
+                          onChange={(e) => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setSimTheta(parseFloat(e.target.value));
+                          }}
+                          className="w-full accent-[#0891B2]"
+                        />
+                        <div className="grid grid-cols-2 gap-2 pt-0.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (simRigMode === 'stand') setSimRigMode('combined');
+                              setSimTheta((t) => (t + 15) % 360);
+                            }}
+                            className="lx-btn-secondary py-1.5 text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                          >
+                            <RotateCcw size={12} /> +15° CCW
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (simRigMode === 'stand') setSimRigMode('combined');
+                              setSimTheta((t) => (t - 15 + 360) % 360);
+                            }}
+                            className="lx-btn-secondary py-1.5 text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                          >
+                            <RotateCw size={12} /> -15° CW
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[11px] font-semibold text-[#091220]">
+                          <span>Vertical (Z)</span>
+                          <span className="tabular-nums text-[#0891B2]">{formatMm(simZ)}</span>
+                        </div>
+                        <input
+                          type="range"
+                          min={DEFAULT_LIMITS.zMin}
+                          max={DEFAULT_LIMITS.zMax}
+                          step={0.005}
+                          value={simZ}
+                          onChange={(e) => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setSimZ(parseFloat(e.target.value));
+                          }}
+                          className="w-full accent-[#0891B2]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="lx-card p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="lx-label text-[#0891B2]">Independent Piston Stroke</span>
+                        <span className="tabular-nums text-[10.5px] font-bold text-[#091220] uppercase">
+                          {pistonPaused ? 'Paused' : pistonMode}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[11px] font-semibold text-[#091220]">
+                          <span>Extension</span>
+                          <span className="tabular-nums text-[#0891B2]">
+                            {formatMm(pistonExt)} / {formatMm(DEFAULT_LIMITS.strokeMax)}
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={0}
+                          max={DEFAULT_LIMITS.strokeMax}
+                          step={0.002}
+                          value={pistonExt}
+                          onChange={(e) => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setPistonMode('idle');
+                            setPistonExt(parseFloat(e.target.value));
+                          }}
+                          className="w-full accent-[#0891B2]"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-4 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setPistonPaused(false);
+                            setPistonMode('extend');
+                          }}
+                          className="lx-btn-secondary py-1.5 text-[10.5px] font-bold cursor-pointer"
+                        >
+                          Extend
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setPistonPaused(false);
+                            setPistonMode('retract');
+                          }}
+                          className="lx-btn-secondary py-1.5 text-[10.5px] font-bold cursor-pointer"
+                        >
+                          Retract
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (simRigMode === 'stand') setSimRigMode('combined');
+                            setPistonPaused(false);
+                            setPistonMode((m) => (m === 'reciprocate' ? 'idle' : 'reciprocate'));
+                          }}
+                          className={`py-1.5 rounded-xl text-[10.5px] font-bold border flex items-center justify-center gap-0.5 cursor-pointer ${
+                            pistonMode === 'reciprocate'
+                              ? 'bg-[#0891B2] text-white border-[#0891B2]'
+                              : 'bg-[#F4F7FB] text-[#091220] border-[#091220]/15'
+                          }`}
+                        >
+                          <Repeat size={11} /> Auto
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPistonPaused((p) => !p)}
+                          className="lx-btn-secondary py-1.5 text-[10.5px] font-bold flex items-center justify-center cursor-pointer"
+                          title="Pause / Resume"
+                        >
+                          {pistonPaused ? <Play size={12} /> : <Pause size={12} />}
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <span className="text-[10.5px] text-[#091220]/70 shrink-0">Speed</span>
+                        <input
+                          type="range"
+                          min={0.04}
+                          max={0.4}
+                          step={0.02}
+                          value={pistonSpeed}
+                          onChange={(e) => setPistonSpeed(parseFloat(e.target.value))}
+                          className="flex-1 accent-[#0891B2]"
+                        />
+                        <span className="tabular-nums text-[10.5px] font-bold text-[#091220]">
+                          {Math.round(pistonSpeed * 1000)} mm/s
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {simTab === 'specs' && (
+                  <div className="lx-card p-3.5 space-y-2 text-[11.5px]">
+                    <div className="flex items-center gap-1.5 pb-2 border-b border-[#091220]/10">
+                      <Box size={14} className="text-[#0891B2]" />
+                      <span className="lx-label text-[#0891B2]">Kinematic Telemetry &amp; Limits</span>
+                    </div>
+                    {[
+                      ['Stand Position (X, Y)', `${sx}, ${sy}`],
+                      ['Stand Polar (R, θ)', `${formatMm(standPolar.r)} · ${formatDeg(standPolar.theta, 0)}`],
+                      ['Actuator R / θ / Z', `${formatMm(simR)} / ${formatDeg(simTheta, 0)} / ${formatMm(simZ)}`],
+                      ['Cartesian (X, Y)', `${formatMm(cart.x)}, ${formatMm(cart.y)}`],
+                      ['Piston Stroke / Max', `${formatMm(pistonExt)} / ${formatMm(DEFAULT_LIMITS.strokeMax)}`],
+                      ['Pedestal Clearance', `${Math.round(clearance.clearanceM * 1000)} mm${clearance.colliding ? ' (WARN)' : ''}`],
+                      ['Stand Deck Ø', `${formatMm(DEFAULT_DIMENSIONS.standDeckRadius * 2)}`],
+                      ['Cylinder Bore / Rod', `${DEFAULT_DIMENSIONS.boreDiameter * 1000} / ${DEFAULT_DIMENSIONS.rodDiameter * 1000} mm`],
+                    ].map(([k, v]) => (
+                      <div key={k} className="flex justify-between py-1 border-b border-[#091220]/8">
+                        <span className="text-[#091220]/70">{k}</span>
+                        <span className="tabular-nums font-bold text-[#091220]">{v}</span>
+                      </div>
+                    ))}
+                    <div className="p-2.5 mt-1 rounded-xl bg-[#F4F7FB] border border-[#0891B2]/25 text-[10.5px] text-[#091220]/80 leading-relaxed flex gap-2">
+                      <Info size={14} className="text-[#0891B2] shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Physical Constraint:</strong> The caster-wheeled Smart Cylinder Stand moves on the planar floor (Y = 0) only. Vertical Z elevation is performed by the linear guide column carrying the cylindrical actuator. This is a deterministic kinematic visualization (not FEA/dynamics).
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          );
+        })()
       ) : activeModal === 'sensor' ? (
         /* ───────────────────────────────────────────────────────────── */
         /* VIEW 3: BLUETOOTH SENSOR FULL SCREEN                          */
@@ -1047,12 +1493,17 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                     <SculptedStandEmblem className="w-7 h-7" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="lx-label block text-[#0891B2]">Remote Console</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="lx-label block text-[#0891B2]">Remote Console</span>
+                      <span className="px-1.5 py-0.5 rounded-full bg-[#0891B2]/12 border border-[#0891B2]/35 text-[9px] font-bold text-[#0891B2] uppercase tracking-wider shrink-0">
+                        3D Live
+                      </span>
+                    </div>
                     <h3 className="font-display text-[14px] font-bold text-[#091220] truncate">
                       Cylinder Stand Positioning
                     </h3>
                     <p className="text-[11px] text-[#091220]/70 truncate tabular-nums">
-                      Joystick · X: {deviceState.cylinderStand?.positionX ?? 0} · Y:{' '}
+                      3D Simulator · X: {deviceState.cylinderStand?.positionX ?? 0} · Y:{' '}
                       {deviceState.cylinderStand?.positionY ?? 0}
                     </p>
                   </div>
