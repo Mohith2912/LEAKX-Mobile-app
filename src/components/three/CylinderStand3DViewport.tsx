@@ -58,12 +58,12 @@ export interface CylinderStand3DViewportProps {
 }
 
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
-  stand: { pos: [0.36, 0.56, 0.94], target: [0.0, 0.31, 0.0] },
+  stand: { pos: [0.46, 0.68, 1.38], target: [0.0, 0.36, 0.0] },
   iso: { pos: [1.55, 1.18, 1.72], target: [-0.04, 0.36, -0.02] },
   front: { pos: [0.0, 0.58, 2.02], target: [-0.02, 0.34, 0.0] },
   side: { pos: [2.05, 0.62, 0.0], target: [-0.04, 0.36, 0.0] },
   top: { pos: [0.0, 2.4, 0.01], target: [0.0, 0.08, 0.0] },
-  reset: { pos: [0.36, 0.56, 0.94], target: [0.0, 0.31, 0.0] },
+  reset: { pos: [0.46, 0.68, 1.38], target: [0.0, 0.36, 0.0] },
 };
 
 export const CylinderStand3DViewport: React.FC<CylinderStand3DViewportProps> = (props) => {

@@ -112,17 +112,17 @@ export function buildLpgAndRegulator(): LpgAndRegulatorRig {
   decal.rotation.y = -0.52;
   cylinderGroup.add(decal);
 
-  // 3 Vertical Collar Struts & Top Carry Handle Ring
+  // 3 Vertical Collar Struts & Top Carry Handle Ring (elevated above OLED screen window!)
   [Math.PI / 6, (5 * Math.PI) / 6, (3 * Math.PI) / 2].forEach((a) => {
-    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.145, 0.012), bodyMat);
-    strut.position.set(Math.cos(a) * 0.098, 0.495, Math.sin(a) * 0.098);
+    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.21, 0.012), bodyMat);
+    strut.position.set(Math.cos(a) * 0.104, 0.53, Math.sin(a) * 0.104);
     strut.rotation.y = -a;
     strut.castShadow = true;
     cylinderGroup.add(strut);
   });
 
-  const handleRing = new THREE.Mesh(new THREE.TorusGeometry(0.098, 0.0135, 18, 56), bodyMat);
-  handleRing.position.y = 0.568;
+  const handleRing = new THREE.Mesh(new THREE.TorusGeometry(0.104, 0.0135, 18, 56), bodyMat);
+  handleRing.position.y = 0.635;
   handleRing.rotation.x = Math.PI / 2;
   handleRing.castShadow = true;
   cylinderGroup.add(handleRing);
