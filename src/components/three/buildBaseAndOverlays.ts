@@ -99,32 +99,78 @@ export function buildBaseAndOverlays(): BaseAndOverlaysHandle {
   // Coordinate System Vector Overlay (R, Theta arc, Z vertical line)
   const coordGroup = new THREE.Group();
   coordGroup.visible = false;
-  const rVecLine = new THREE.Line(
-    new THREE.BufferGeometry(),
-    new THREE.LineBasicMaterial({ color: '#38bdf8' })
-  );
+  const rVecArr = new Float32Array(2 * 3);
+  const rVecGeo = new THREE.BufferGeometry();
+  rVecGeo.setAttribute('position', new THREE.BufferAttribute(rVecArr, 3));
+  const rVecLine = new THREE.Line(rVecGeo, new THREE.LineBasicMaterial({ color: '#38bdf8' }));
+
+  const zDropArr = new Float32Array(2 * 3);
+  const zDropGeo = new THREE.BufferGeometry();
+  zDropGeo.setAttribute('position', new THREE.BufferAttribute(zDropArr, 3));
   const zDropLine = new THREE.Line(
-    new THREE.BufferGeometry(),
+    zDropGeo,
     new THREE.LineDashedMaterial({ color: '#34d399', dashSize: 0.03, gapSize: 0.02 })
   );
-  const arcLine = new THREE.Line(
-    new THREE.BufferGeometry(),
-    new THREE.LineBasicMaterial({ color: '#22d3ee' })
-  );
+
+  const ARC_SEGMENTS = 28;
+  const arcArr = new Float32Array((ARC_SEGMENTS + 1) * 3);
+  const arcGeo = new THREE.BufferGeometry();
+  arcGeo.setAttribute('position', new THREE.BufferAttribute(arcArr, 3));
+  const arcLine = new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: '#22d3ee' }));
   coordGroup.add(rVecLine, zDropLine, arcLine);
 
-  // Motion Trajectory Trails
-  const standTrailArr: THREE.Vector3[] = [];
-  const actTrailArr: THREE.Vector3[] = [];
+  // Motion Trajectory Trails (preallocated fixed buffers -> zero GC & zero WebGL warnings!)
+  const MAX_TRAIL = 180;
+  const standArr = new Float32Array(MAX_TRAIL * 3);
+  const standGeo = new THREE.BufferGeometry();
+  const standAttr = new THREE.BufferAttribute(standArr, 3);
+  standGeo.setAttribute('position', standAttr);
+  standGeo.setDrawRange(0, 0);
+  let standCount = 0;
+
+  const actArr = new Float32Array(MAX_TRAIL * 3);
+  const actGeo = new THREE.BufferGeometry();
+  const actAttr = new THREE.BufferAttribute(actArr, 3);
+  actGeo.setAttribute('position', actAttr);
+  actGeo.setDrawRange(0, 0);
+  let actCount = 0;
 
   const standTrailLine = new THREE.Line(
-    new THREE.BufferGeometry(),
-    new THREE.LineBasicMaterial({ color: '#fb923c', transparent: true, opacity: 0.9 })
+    standGeo,
+    new THREE.LineBasicMaterial({ color: '#fb923c', transparent: true, opacity: 0.92 })
   );
+  standTrailLine.frustumCulled = false;
+
   const actuatorTrailLine = new THREE.Line(
-    new THREE.BufferGeometry(),
-    new THREE.LineBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.85 })
+    actGeo,
+    new THREE.LineBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.88 })
   );
+  actuatorTrailLine.frustumCulled = false;
+
+  const pushFixed = (
+    arr: Float32Array,
+    attr: THREE.BufferAttribute,
+    geo: THREE.BufferGeometry,
+    count: number,
+    x: number,
+    y: number,
+    z: number
+  ): number => {
+    if (count < MAX_TRAIL) {
+      arr[count * 3] = x;
+      arr[count * 3 + 1] = y;
+      arr[count * 3 + 2] = z;
+      count += 1;
+    } else {
+      arr.copyWithin(0, 3);
+      arr[(MAX_TRAIL - 1) * 3] = x;
+      arr[(MAX_TRAIL - 1) * 3 + 1] = y;
+      arr[(MAX_TRAIL - 1) * 3 + 2] = z;
+    }
+    attr.needsUpdate = true;
+    geo.setDrawRange(0, count);
+    return count;
+  };
 
   return {
     baseGroup,
@@ -140,40 +186,35 @@ export function buildBaseAndOverlays(): BaseAndOverlaysHandle {
       const tipZ = originZ - reach * Math.sin(rad);
       const tipY = dims.baseHeight + dims.zBaseHeight + z + 0.02;
 
-      rVecLine.geometry.setFromPoints([
-        new THREE.Vector3(originX, by, originZ),
-        new THREE.Vector3(tipX, by, tipZ),
-      ]);
-      zDropLine.geometry.setFromPoints([
-        new THREE.Vector3(tipX, by, tipZ),
-        new THREE.Vector3(tipX, tipY, tipZ),
-      ]);
+      rVecArr[0] = originX; rVecArr[1] = by; rVecArr[2] = originZ;
+      rVecArr[3] = tipX; rVecArr[4] = by; rVecArr[5] = tipZ;
+      (rVecGeo.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
+
+      zDropArr[0] = tipX; zDropArr[1] = by; zDropArr[2] = tipZ;
+      zDropArr[3] = tipX; zDropArr[4] = tipY; zDropArr[5] = tipZ;
+      (zDropGeo.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
       zDropLine.computeLineDistances();
 
-      const arcPts: THREE.Vector3[] = [];
       const arcR = 0.24;
-      const steps = 28;
-      for (let i = 0; i <= steps; i++) {
-        const a = (i / steps) * (Math.max(0.05, Math.abs(thetaDeg)) * DEG_TO_RAD);
-        arcPts.push(new THREE.Vector3(originX + arcR * Math.cos(a), by, originZ - arcR * Math.sin(a)));
+      for (let i = 0; i <= ARC_SEGMENTS; i++) {
+        const a = (i / ARC_SEGMENTS) * (Math.max(0.05, Math.abs(thetaDeg)) * DEG_TO_RAD);
+        arcArr[i * 3] = originX + arcR * Math.cos(a);
+        arcArr[i * 3 + 1] = by;
+        arcArr[i * 3 + 2] = originZ - arcR * Math.sin(a);
       }
-      arcLine.geometry.setFromPoints(arcPts);
+      (arcGeo.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
     },
     pushStandPoint: (x, y, z) => {
-      standTrailArr.push(new THREE.Vector3(x, y, z));
-      if (standTrailArr.length > 180) standTrailArr.shift();
-      standTrailLine.geometry.setFromPoints(standTrailArr);
+      standCount = pushFixed(standArr, standAttr, standGeo, standCount, x, y, z);
     },
     pushActuatorPoint: (x, y, z) => {
-      actTrailArr.push(new THREE.Vector3(x, y, z));
-      if (actTrailArr.length > 180) actTrailArr.shift();
-      actuatorTrailLine.geometry.setFromPoints(actTrailArr);
+      actCount = pushFixed(actArr, actAttr, actGeo, actCount, x, y, z);
     },
     clearTrails: () => {
-      standTrailArr.length = 0;
-      actTrailArr.length = 0;
-      standTrailLine.geometry.setFromPoints([]);
-      actuatorTrailLine.geometry.setFromPoints([]);
+      standCount = 0;
+      actCount = 0;
+      standGeo.setDrawRange(0, 0);
+      actGeo.setDrawRange(0, 0);
     },
   };
 }

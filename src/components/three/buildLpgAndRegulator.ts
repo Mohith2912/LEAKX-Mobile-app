@@ -165,17 +165,17 @@ export function buildLpgAndRegulator(): LpgAndRegulatorRig {
   const lcdMat = new THREE.MeshStandardMaterial({
     map: lcdTex,
     emissiveMap: lcdTex,
-    emissive: '#1e40af',
-    emissiveIntensity: 0.45,
-    roughness: 0.2,
-    metalness: 0.12,
+    emissive: '#3b82f6',
+    emissiveIntensity: 0.72,
+    roughness: 0.18,
+    metalness: 0.08,
   });
   const lcdScreen = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.0688, 0.0688, 0.027, 48, 1, true, 0, Math.PI * 1.24),
+    new THREE.CylinderGeometry(0.0688, 0.0688, 0.029, 48, 1, true, 0, Math.PI * 0.82),
     lcdMat
   );
   lcdScreen.position.y = 0.08;
-  lcdScreen.rotation.y = -Math.PI * 0.62;
+  lcdScreen.rotation.y = -Math.PI * 0.41;
 
   const topBezel = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.0035, 12, 48), chromeMat);
   topBezel.position.y = 0.098;
