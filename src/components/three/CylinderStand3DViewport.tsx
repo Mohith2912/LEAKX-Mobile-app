@@ -58,12 +58,12 @@ export interface CylinderStand3DViewportProps {
 }
 
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
-  stand: { pos: [0.68, 0.72, 1.05], target: [0.0, 0.34, 0.0] },
-  iso: { pos: [1.45, 1.15, 1.65], target: [-0.04, 0.36, -0.02] },
-  front: { pos: [0.0, 0.62, 2.05], target: [-0.04, 0.36, 0.0] },
+  stand: { pos: [0.36, 0.56, 0.94], target: [0.0, 0.31, 0.0] },
+  iso: { pos: [1.55, 1.18, 1.72], target: [-0.04, 0.36, -0.02] },
+  front: { pos: [0.0, 0.58, 2.02], target: [-0.02, 0.34, 0.0] },
   side: { pos: [2.05, 0.62, 0.0], target: [-0.04, 0.36, 0.0] },
   top: { pos: [0.0, 2.4, 0.01], target: [0.0, 0.08, 0.0] },
-  reset: { pos: [0.68, 0.72, 1.05], target: [0.0, 0.34, 0.0] },
+  reset: { pos: [0.36, 0.56, 0.94], target: [0.0, 0.31, 0.0] },
 };
 
 export const CylinderStand3DViewport: React.FC<CylinderStand3DViewportProps> = (props) => {
@@ -110,7 +110,7 @@ export const CylinderStand3DViewport: React.FC<CylinderStand3DViewportProps> = (
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     renderer.setSize(host.clientWidth || 350, host.clientHeight || 260);
@@ -146,9 +146,9 @@ export const CylinderStand3DViewport: React.FC<CylinderStand3DViewportProps> = (
       cameraGoalRef.current = null;
     });
 
-    // Studio Lighting
-    scene.add(new THREE.AmbientLight('#dbeafe', 0.35));
-    scene.add(new THREE.HemisphereLight('#e0f2fe', '#1e293b', 0.5));
+    // Studio Lighting (extra soft bottom hemisphere fill so orange casters pop under deck!)
+    scene.add(new THREE.AmbientLight('#dbeafe', 0.44));
+    scene.add(new THREE.HemisphereLight('#e0f2fe', '#334155', 0.7));
 
     const keyLight = new THREE.DirectionalLight('#f8fafc', 2.05);
     keyLight.position.set(2.8, 4.0, 2.8);
@@ -245,12 +245,14 @@ export const CylinderStand3DViewport: React.FC<CylinderStand3DViewportProps> = (
     let prevStandWZ = 0;
     let trailAccum = 0;
 
-    const clock = new THREE.Clock();
+    let lastTimeMs = performance.now();
     let rafId = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      const now = performance.now();
+      const dt = Math.min((now - lastTimeMs) / 1000, 0.05);
+      lastTimeMs = now;
       const p = propsRef.current;
 
       // Mode visibility & anchoring
@@ -260,8 +262,8 @@ export const CylinderStand3DViewport: React.FC<CylinderStand3DViewportProps> = (
       actuatorRig.root.visible = showActuator;
       baseAndOverlays.standZoneGroup.visible = showStand;
 
-      const standAnchorX = p.rigMode === 'stand' ? 0 : 0.22;
-      const standAnchorZ = p.rigMode === 'stand' ? 0 : 0.08;
+      const standAnchorX = p.rigMode === 'stand' ? 0 : 0.3;
+      const standAnchorZ = p.rigMode === 'stand' ? 0 : 0.1;
       const actOriginX = p.rigMode === 'actuator' ? -0.14 : DEFAULT_DIMENSIONS.pedestalOffsetX;
       const actOriginZ = p.rigMode === 'actuator' ? 0 : DEFAULT_DIMENSIONS.pedestalOffsetZ;
 

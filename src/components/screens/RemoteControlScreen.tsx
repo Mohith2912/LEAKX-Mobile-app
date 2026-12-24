@@ -93,9 +93,9 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
   // Embedded 3D Cylindrical Motion & Stand Simulator State
   const [simRigMode, setSimRigMode] = useState<RigViewMode>('stand');
   const [simTab, setSimTab] = useState<'joystick' | 'rtz' | 'specs'>('joystick');
-  const [simR, setSimR] = useState(0.14);
-  const [simTheta, setSimTheta] = useState(22);
-  const [simZ, setSimZ] = useState(0.2);
+  const [simR, setSimR] = useState(0.08);
+  const [simTheta, setSimTheta] = useState(128);
+  const [simZ, setSimZ] = useState(0.32);
   const [pistonMode, setPistonMode] = useState<PistonMode>('idle');
   const [pistonExt, setPistonExt] = useState(0.06);
   const [pistonSpeed, setPistonSpeed] = useState(0.14);
@@ -698,8 +698,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
           const sy = deviceState.cylinderStand?.positionY ?? 0;
           const standPolar = joystickToStandMeters(sx, sy, DEFAULT_LIMITS.standRadiusMax);
           const clearance = computeStandPedestalClearance(
-            0.22 + standPolar.x,
-            0.08 + standPolar.zDepth,
+            0.3 + standPolar.x,
+            0.1 + standPolar.zDepth,
             DEFAULT_DIMENSIONS
           );
           const cart = cylindricalToCartesian({ r: simR, theta: simTheta, z: simZ });
@@ -732,8 +732,8 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                 }
               />
 
-              <div key="view-stand-positioning" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-3.5 pt-3 pb-8 space-y-3">
-                {/* LIVE INTERACTIVE 3D VIEWPORT */}
+              {/* PINNED 3D VIEWPORT — always stays visible while operating the joystick! */}
+              <div className="px-3.5 pt-2.5 pb-2 shrink-0 bg-[#F4F7FB] border-b border-[#091220]/10">
                 <CylinderStand3DViewport
                   standX={sx}
                   standY={sy}
@@ -753,8 +753,11 @@ export const RemoteControlScreen: React.FC<RemoteControlScreenProps> = ({
                   explodedFactor={simExplode}
                   showCoords={simCoords}
                   showTrajectory={simTrail}
-                  heightClass="h-[268px]"
+                  heightClass="h-[248px]"
                 />
+              </div>
+
+              <div key="view-stand-positioning" className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-3.5 pt-2.5 pb-8 space-y-3">
 
                 {/* Rig Mode Switcher */}
                 <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#EBF0F6] border border-[#091220]/10">
